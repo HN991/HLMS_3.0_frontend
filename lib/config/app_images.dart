@@ -1,0 +1,18 @@
+class AppImages {
+  //png and jped default path
+  static const _images = 'assets/images/';
+
+  static const appLogo = '${_images}company_logo.png';
+  static const defaultFemaleUser = '${_images}default_female_user.png';
+
+  // svg default path
+  static const _svg = 'assets/svg/';
+
+  static const home = '${_svg}home.svg';
+  static const socialWall = '${_svg}social_wall.svg';
+  static const courses = '${_svg}courses.svg';
+  static const pathways = '${_svg}learning_paths.svg';
+  static const events = '${_svg}learning_calendar.svg';
+  static const leaderboard = '${_svg}leaderboard.svg';
+  static const gradebook = '${_svg}gradebook.svg';
+}
