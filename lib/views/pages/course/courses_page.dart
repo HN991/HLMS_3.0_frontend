@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppText;
 
 class CoursesPage extends StatelessWidget {
   const CoursesPage({super.key});

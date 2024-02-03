@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/components/avatar.dart';
-import 'package:hslms/components/user_level.dart';
-import 'package:hslms/config/app_images.dart';
-import 'package:hslms/config/app_responsive.dart';
-import 'package:hslms/style/app_colors.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show Avatar, UserLevel, AppImages, AppResponsive, AppColors, AppText;
 
 class UserProfile extends StatelessWidget {
   final String username, userEmail;

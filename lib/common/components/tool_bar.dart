@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/config/app_responsive.dart';
-import 'package:hslms/style/app_colors.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppResponsive, AppColors;
 
 class ToolBar extends StatelessWidget implements PreferredSizeWidget {
   final String logoUrl;

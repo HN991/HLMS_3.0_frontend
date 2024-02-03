@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/style/app_text.dart';
 
-class GradebookPage extends StatelessWidget {
-  const GradebookPage({super.key});
+import 'package:hslms/common/config/app_packages.dart' show AppText;
+
+class SocialWallPage extends StatelessWidget {
+  const SocialWallPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Center(
       child: Text(
-        'Gradebook',
+        'Social Wall',
         style: AppText.title16_2,
       ),
     );

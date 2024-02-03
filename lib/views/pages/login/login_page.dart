@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/config/app_routes.dart';
-import 'package:hslms/config/app_string.dart';
-import 'package:hslms/style/app_colors.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppRoutes, AppString, AppColors, AppText;
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
