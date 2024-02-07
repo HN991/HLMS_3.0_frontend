@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/style/app_colors.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppColors;
 
 class RewardCenter extends StatelessWidget {
   const RewardCenter({super.key});

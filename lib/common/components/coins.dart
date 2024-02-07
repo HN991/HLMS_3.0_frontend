@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/style/app_colors.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
 
 class Coins extends StatelessWidget {
   final String coins;
@@ -17,7 +17,10 @@ class Coins extends StatelessWidget {
           blendMode: BlendMode.srcIn,
           shaderCallback: (bounds) =>
               AppColors.linearGradient1.createShader(bounds),
-          child: const Icon(Icons.diamond_rounded, size: 24,),
+          child: const Icon(
+            Icons.diamond_rounded,
+            size: 24,
+          ),
         ),
         const SizedBox(width: 4),
         Text(

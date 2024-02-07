@@ -1,22 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:hslms/components/coins.dart';
-import 'package:hslms/components/notifications.dart';
-import 'package:hslms/components/reward_center.dart';
-import 'package:hslms/components/tool_bar.dart';
-import 'package:hslms/components/user_profile.dart';
-import 'package:hslms/config/app_images.dart';
-import 'package:hslms/config/app_responsive.dart';
-import 'package:hslms/config/app_string.dart';
-import 'package:hslms/pages/courses_page.dart';
-import 'package:hslms/pages/events_page.dart';
-import 'package:hslms/pages/gradebook_page.dart';
-import 'package:hslms/pages/home_page.dart';
-import 'package:hslms/pages/leaderboard_page.dart';
-import 'package:hslms/pages/pathways_page.dart';
-import 'package:hslms/pages/social_wall_page.dart';
-import 'package:hslms/style/app_colors.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+  show AppColors, AppImages, AppResponsive, AppString, AppText, Coins, CoursesPage, EventsPage, GradebookPage, HomePage, LeaderboardPage, Notifications, PathwaysPage, RewardCenter, SocialWallPage, SvgPicture, ToolBar, UserProfile;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});

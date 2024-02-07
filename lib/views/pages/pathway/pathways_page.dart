@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/style/app_text.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppText;
 
 class PathwaysPage extends StatelessWidget {
   const PathwaysPage({super.key});
@@ -7,7 +8,10 @@ class PathwaysPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('Pathways', style: AppText.title16_2,),
+      child: Text(
+        'Pathways',
+        style: AppText.title16_2,
+      ),
     );
   }
 }

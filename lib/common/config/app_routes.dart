@@ -1,5 +1,4 @@
-import 'package:hslms/pages/login_page.dart';
-import 'package:hslms/pages/main_page.dart';
+import 'package:hslms/common/config/app_packages.dart' show LoginPage, MainPage;
 
 class AppRoutes {
   static final pages = {
