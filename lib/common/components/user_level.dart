@@ -36,7 +36,7 @@ class UserLevel extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             level,
-            style: AppText.title_12_1.copyWith(
+            style: AppText.title_12_7.copyWith(
               color: AppColors.white,
             ),
           ),

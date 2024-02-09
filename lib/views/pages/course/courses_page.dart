@@ -10,7 +10,7 @@ class CoursesPage extends StatelessWidget {
     return const Center(
       child: Text(
         'Courses',
-        style: AppText.title16_2,
+        style: AppText.title_16_6,
       ),
     );
   }

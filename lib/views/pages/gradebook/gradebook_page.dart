@@ -10,7 +10,7 @@ class GradebookPage extends StatelessWidget {
     return const Center(
       child: Text(
         'Gradebook',
-        style: AppText.title16_2,
+        style: AppText.title_16_6,
       ),
     );
   }

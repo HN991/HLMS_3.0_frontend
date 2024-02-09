@@ -1,7 +1,25 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-  show AppColors, AppImages, AppResponsive, AppString, AppText, Coins, CoursesPage, EventsPage, GradebookPage, HomePage, LeaderboardPage, Notifications, PathwaysPage, RewardCenter, SocialWallPage, SvgPicture, ToolBar, UserProfile;
+    show
+        AppColors,
+        AppImages,
+        AppResponsive,
+        AppString,
+        AppText,
+        Coins,
+        CoursesPage,
+        EventsPage,
+        GradebookPage,
+        HomePage,
+        LeaderboardPage,
+        Notifications,
+        PathwaysPage,
+        RewardCenter,
+        SocialWallPage,
+        SvgPicture,
+        ToolBar,
+        UserProfile;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -137,7 +155,7 @@ class _MainPageState extends State<MainPage> {
               Text(
                 tileTitle,
                 style: _selectedIndex == tileIndex
-                    ? AppText.title_12_1.copyWith(
+                    ? AppText.title_12_7.copyWith(
                         color: AppColors.blue,
                       )
                     : AppText.title_12_4.copyWith(

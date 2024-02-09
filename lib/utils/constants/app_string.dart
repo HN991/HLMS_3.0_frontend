@@ -8,4 +8,7 @@ class AppString {
   static const events = 'Events';
   static const leaderboard = 'Leaderboard';
   static const gradebook = 'Gradebook';
+  static const goodMorning = 'Good morning';
+  static const goodAfternoon = 'Good afternoon';
+  static const goodEvening = 'Good evening';
 }

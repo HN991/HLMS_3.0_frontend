@@ -28,7 +28,7 @@ class Notifications extends StatelessWidget {
               alignment: Alignment.center,
               child: Text(
                 notificationsCount,
-                style: AppText.title_14_1.copyWith(color: AppColors.white),
+                style: AppText.title_14_7.copyWith(color: AppColors.white),
               ),
             ),
           ),

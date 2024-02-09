@@ -43,3 +43,7 @@ export 'package:hslms/views/pages/login/login_page.dart';
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
+
+//home folder
+
+export 'package:hslms/views/components/home/greeting.dart';

@@ -10,7 +10,7 @@ class LeaderboardPage extends StatelessWidget {
     return const Center(
       child: Text(
         'Leaderboard',
-        style: AppText.title16_2,
+        style: AppText.title_16_6,
       ),
     );
   }

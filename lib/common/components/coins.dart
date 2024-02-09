@@ -25,7 +25,7 @@ class Coins extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           coins,
-          style: AppText.title_14_1.copyWith(color: AppColors.spaceCadet),
+          style: AppText.title_14_7.copyWith(color: AppColors.spaceCadet),
         )
       ],
     );
