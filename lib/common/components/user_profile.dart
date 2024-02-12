@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show Avatar, UserLevel, AppImages, AppResponsive, AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show Avatar, UserLevel, AppImages, AppResponsive, AppColors, AppText;
 
 class UserProfile extends StatelessWidget {
   final String username, userEmail;
@@ -30,9 +31,9 @@ class UserProfile extends StatelessWidget {
         //
         child: Row(
           children: [
-            const Stack(
+            Stack(
               children: [
-                Padding(
+                const Padding(
                   padding: EdgeInsets.all(1.0),
                   child: Avatar(
                     imgUrl: AppImages.defaultFemaleUser,
@@ -47,6 +48,8 @@ class UserProfile extends StatelessWidget {
                     sides: 6,
                     level: '7',
                     size: 16,
+                    fontSize:
+                        AppText.title_12_7.copyWith(color: AppColors.white),
                   ),
                 ),
               ],

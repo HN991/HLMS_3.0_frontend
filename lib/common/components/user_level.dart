@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart' show AppColors;
 
 class UserLevel extends StatelessWidget {
   final double sides;
   final String level;
   final double size;
+  final TextStyle fontSize;
   const UserLevel({
     super.key,
     required this.sides,
     required this.level,
     required this.size,
+    required this.fontSize,
   });
 
   @override
@@ -34,12 +36,7 @@ class UserLevel extends StatelessWidget {
         child: FittedBox(
           alignment: Alignment.center,
           fit: BoxFit.scaleDown,
-          child: Text(
-            level,
-            style: AppText.title_12_7.copyWith(
-              color: AppColors.white,
-            ),
-          ),
+          child: Text(level, style: fontSize),
         ),
       ),
     );

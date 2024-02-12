@@ -18,5 +18,7 @@ class AppString {
 
   static const socialWall = 'Social wall';
 
+  static const toLevelUp = ' to level up';
+
   static const title = 'HS | LMS';
 }

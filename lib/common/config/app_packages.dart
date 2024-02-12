@@ -1,5 +1,6 @@
 // Third-party package imports
 export 'package:flutter_svg/flutter_svg.dart';
+export 'package:percent_indicator/percent_indicator.dart';
 
 // Project-specific imports
 //Common main folder
