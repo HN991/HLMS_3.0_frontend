@@ -1,4 +1,4 @@
-//
+// all the words should be alphabetic order
 class AppString {
   static const courses = 'Courses';
 

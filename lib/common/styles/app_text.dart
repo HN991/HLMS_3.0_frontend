@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-//all the line sholud be the alphabatic order
+//all the line sholud be the alphabetic order
 class AppText {
   static const title_12_4 = TextStyle(
     fontSize: 12,
