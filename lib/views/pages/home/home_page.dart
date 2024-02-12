@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, GreetingWithName;
-import 'package:hslms/views/pages/home/profile_card.dart';
+    show AppResponsive, GreetingWithName, AppColors, ProfileCard;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -24,14 +23,7 @@ class HomePage extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 16.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      gradient: const LinearGradient(
-                        begin: AlignmentDirectional(0, 5),
-                        end: Alignment.bottomLeft,
-                        colors: [
-                          Color.fromRGBO(206, 35, 83, 1),
-                          Color.fromRGBO(23, 108, 236, 1),
-                        ],
-                      ),
+                      gradient: AppColors.linearGradient4,
                     ),
                     //Profile , Earned badges section
                     child: Row(
@@ -62,7 +54,7 @@ class HomePage extends StatelessWidget {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: const Color.fromRGBO(243, 246, 255, 1),
+                      color: AppColors.white,
                     ),
                     height: 390,
                     // child: const UpcomingCourseLayout(),

@@ -1,24 +1,41 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/views/components/home/profile_card/profile_pic.dart';
-import 'package:hslms/views/components/home/profile_card/user_full_name.dart';
-import 'package:hslms/views/components/home/profile_card/user_progress_bar.dart';
-import 'package:hslms/views/components/home/profile_card/user_rank.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppImages,
+        AppColors,
+        AppText,
+        UserAvatarLevel,
+        UserFullName,
+        UserRank,
+        UserProgressBar;
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
         //user profile pic custom widget
-        ProfilePic(),
+        UserAvatarLevel(
+          profilePicUrl: AppImages.defaultFemaleUser,
+          profilePicSize: 156,
+          profilePicBgColor: AppColors.cleanPurple,
+          userLevel: "7",
+          userLevelSides: 6,
+          userLevelsize: 56,
+          userLevelFontSize:
+              AppText.title_30_7.copyWith(color: AppColors.white),
+        ),
         // user first name custom widget
-        UserFullName(userFullName: "Nuwan Hasanka"),
+        const UserFullName(
+          userFullName: "Nuwan Hasanka",
+        ),
         // //user Rank custom widget
-        UserRank(),
+        const UserRank(),
         // //user progress bar
-        UserProgressBar(),
+        const UserProgressBar(),
         // //show earned badges for mobile
         // if (Responsive.isMobile(context)) const EarnedBadges()
       ],

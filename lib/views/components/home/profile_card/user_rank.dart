@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart' show AppText, AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppText, AppColors, AppString;
 
 class UserRank extends StatelessWidget {
   const UserRank({super.key});
@@ -17,7 +18,7 @@ class UserRank extends StatelessWidget {
         ),
       ),
       child: Text(
-        ' Rank: Skilled ',
+        '${AppString.rank}: Skilled',
         style: AppText.title_14_4.copyWith(color: AppColors.white),
       ),
     );
