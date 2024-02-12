@@ -2,7 +2,9 @@
 export 'package:flutter_svg/flutter_svg.dart';
 
 // Project-specific imports
-//Common folder
+//Common main folder
+//components sub folder
+
 export 'package:hslms/common/components/avatar.dart';
 export 'package:hslms/common/components/coins.dart';
 export 'package:hslms/common/components/notifications.dart';
@@ -11,21 +13,26 @@ export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
 
+//config sub folder
 export 'package:hslms/common/config/app_routes.dart';
 
+//style sub folder
 export 'package:hslms/common/styles/app_colors.dart';
 export 'package:hslms/common/styles/app_text.dart';
 
-//data folder
+//data main folder
 
-//utils folder
+//utils main folder
+//constants sub folder
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
+//helper sub folder
 export 'package:hslms/utils/helper/app_responsive.dart';
 
-//views folder
+//views main folder
+//pages sub folder
 export 'package:hslms/views/pages/main_page.dart';
 
 export 'package:hslms/views/pages/course/courses_page.dart';
@@ -44,6 +51,6 @@ export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
-//home folder
-
-export 'package:hslms/views/components/home/greeting.dart';
+//components sub folder
+//home section
+export 'package:hslms/views/components/home/greeting_with_name.dart';
