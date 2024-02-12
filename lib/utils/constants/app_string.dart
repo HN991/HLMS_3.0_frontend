@@ -1,11 +1,22 @@
+// all the words should be alphabetic order
 class AppString {
-  static const title = 'HS | LMS';
-  static const login = 'Log in';
-  static const home = 'Home';
-  static const socialWall = 'Social wall';
   static const courses = 'Courses';
-  static const pathways = 'Pathways';
+
   static const events = 'Events';
-  static const leaderboard = 'Leaderboard';
+
   static const gradebook = 'Gradebook';
+  static const goodAfternoon = 'Good afternoon';
+  static const goodEvening = 'Good evening';
+  static const goodMorning = 'Good morning';
+
+  static const home = 'Home';
+
+  static const leaderboard = 'Leaderboard';
+  static const login = 'Log in';
+
+  static const pathways = 'Pathways';
+
+  static const socialWall = 'Social wall';
+
+  static const title = 'HS | LMS';
 }

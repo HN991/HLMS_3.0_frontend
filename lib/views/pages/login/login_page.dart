@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppRoutes, AppString, AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppRoutes, AppString, AppColors, AppText;
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -18,7 +19,7 @@ class LoginPage extends StatelessWidget {
           ),
           child: Text(
             AppString.login,
-            style: AppText.title16_2.copyWith(
+            style: AppText.title_16_6.copyWith(
               color: AppColors.white,
             ),
           ),

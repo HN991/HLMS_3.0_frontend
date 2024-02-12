@@ -4,6 +4,7 @@ class AppColors {
   static const white = Color(0xffFFFFFF);
   static const blue = Color(0xff1785EC);
   static const red = Color(0xFFF44336);
+  static const yellow = Color(0xFFFFEB3B);
 
   static const background = Color(0xffF5F6FA);
   static const bodyText = Color(0xff414859);

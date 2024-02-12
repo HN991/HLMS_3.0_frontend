@@ -10,7 +10,7 @@ class PathwaysPage extends StatelessWidget {
     return const Center(
       child: Text(
         'Pathways',
-        style: AppText.title16_2,
+        style: AppText.title_16_6,
       ),
     );
   }
