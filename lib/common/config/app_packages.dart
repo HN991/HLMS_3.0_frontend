@@ -1,5 +1,6 @@
 // Third-party package imports
 export 'package:flutter_svg/flutter_svg.dart';
+export 'package:percent_indicator/percent_indicator.dart';
 
 // Project-specific imports
 //Common main folder
@@ -8,10 +9,13 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:hslms/common/components/avatar.dart';
 export 'package:hslms/common/components/coins.dart';
 export 'package:hslms/common/components/notifications.dart';
+export 'package:hslms/common/components/user_avatar_level.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
+export 'package:hslms/common/components/user_full_name.dart';
+export 'package:hslms/common/components/user_progress_bar.dart';
 
 //config sub folder
 export 'package:hslms/common/config/app_routes.dart';
@@ -54,3 +58,6 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 //components sub folder
 //home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
+export 'package:hslms/views/pages/home/profile_card.dart';
+//profile card section
+export 'package:hslms/views/components/home/profile_card/user_rank.dart';

@@ -30,6 +30,10 @@ class AppText {
     fontSize: 20,
     fontWeight: FontWeight.w900,
   );
+  static const title_30_7 = TextStyle(
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
+  );
   static const title_30_9 = TextStyle(
     fontSize: 30,
     fontWeight: FontWeight.w900,

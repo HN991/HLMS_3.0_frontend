@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show Avatar, UserLevel, AppImages, AppResponsive, AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppImages,
+        AppResponsive,
+        AppColors,
+        AppText,
+        UserAvatarLevel,
+        AppString;
 
 class UserProfile extends StatelessWidget {
   final String username, userEmail;
@@ -17,38 +24,34 @@ class UserProfile extends StatelessWidget {
         right: AppResponsive.isMobile(context) ? 10 : 30,
       ),
       child: PopupMenuButton(
-        tooltip: 'profile',
+        tooltip: AppString.profile,
         offset: const Offset(0, 50),
         itemBuilder: (context) {
           return [
             const PopupMenuItem(
               value: 0,
-              child: Text('Logout'),
+              child: Text(AppString.logout),
             )
           ];
         },
         //
         child: Row(
           children: [
-            const Stack(
+            Stack(
               children: [
                 Padding(
-                  padding: EdgeInsets.all(1.0),
-                  child: Avatar(
-                    imgUrl: AppImages.defaultFemaleUser,
-                    size: 41,
-                    bgColor: AppColors.cleanPurple,
+                  padding: const EdgeInsets.all(1.0),
+                  child: UserAvatarLevel(
+                    profilePicUrl: AppImages.defaultFemaleUser,
+                    profilePicSize: 41,
+                    userLevelSides: 6,
+                    userLevel: '7',
+                    userLevelsize: 16,
+                    userLevelFontSize: AppText.title_12_7.copyWith(
+                      color: AppColors.white,
+                    ),
                   ),
-                ),
-                Positioned(
-                  right: 0,
-                  bottom: 0,
-                  child: UserLevel(
-                    sides: 6,
-                    level: '7',
-                    size: 16,
-                  ),
-                ),
+                )
               ],
             ),
             if (!AppResponsive.isMobile(context)) const SizedBox(width: 4),

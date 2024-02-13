@@ -13,10 +13,16 @@ class AppString {
 
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
+  static const logout = 'Logout';
 
   static const pathways = 'Pathways';
+  static const profile = 'profile';
+
+  static const rank = 'Rank';
 
   static const socialWall = 'Social wall';
+
+  static const toLevelUp = ' to level up';
 
   static const title = 'HS | LMS';
 }

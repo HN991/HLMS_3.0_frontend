@@ -1,18 +1,67 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show GreetingWithName;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppResponsive, GreetingWithName, AppColors, ProfileCard;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Padding(
-        padding: EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            GreetingWithName(firstName: "Nuwan"),
+            const GreetingWithName(firstName: "Nuwan"),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  flex: 4,
+                  child: Container(
+                    padding: const EdgeInsets.only(top: 16.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      gradient: AppColors.linearGradient4,
+                    ),
+                    //Profile , Earned badges section
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: SizedBox(
+                            height:
+                                AppResponsive.isDesktop(context) ? 375 : 520,
+                            // user profile card
+                            child: const ProfileCard(),
+                          ),
+                        ),
+                        //user earned badges only show in web
+                        // if (!AppResponsive.isMobile(context)) const EarnedBadges()
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                //Upcomming Course
+                // if (!Responsive.isMobile(context))
+                Expanded(
+                  flex: 2,
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: AppColors.white,
+                    ),
+                    height: 390,
+                    // child: const UpcomingCourseLayout(),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),

@@ -35,4 +35,12 @@ class AppColors {
       Color(0xFFFFB700),
     ],
   );
+  static const linearGradient4 = LinearGradient(
+    begin: AlignmentDirectional(0, 5),
+    end: Alignment.bottomLeft,
+    colors: [
+      Color.fromRGBO(206, 35, 83, 1),
+      Color.fromRGBO(23, 108, 236, 1),
+    ],
+  );
 }
