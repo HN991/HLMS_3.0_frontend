@@ -46,7 +46,7 @@ export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';
 // dashboard sub section
-export 'package:hslms/views/pages/course/dashboard/dashboard_main_page.dart';
+export 'package:hslms/views/pages/course/dashboard_main_page.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';

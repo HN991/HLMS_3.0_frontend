@@ -6,7 +6,9 @@ class TitleName extends StatelessWidget {
   final String title;
   final TextStyle fontStyle;
   const TitleName({
-    super.key, required this.title, required this.fontStyle,
+    super.key,
+    required this.title,
+    required this.fontStyle,
   });
 
   @override

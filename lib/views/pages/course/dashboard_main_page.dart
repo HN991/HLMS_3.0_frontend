@@ -19,6 +19,7 @@ class DashboardMainPage extends StatelessWidget {
   final TabController _tabController;
 
   final String cousrseTitle = 'Deep Dive into the Internals of the Database';
+  final String deadlineDate = 'Mon 16 October';
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +42,16 @@ class DashboardMainPage extends StatelessWidget {
                   fontStyle: AppText.title_30_7,
                 ),
                 const SizedBox(height: 16.0),
-                const TitleName(
-                  title: '${AppString.deadline} Mon 16 October',
+                TitleName(
+                  title: '${AppString.deadline} $deadlineDate',
                   fontStyle: AppText.title_18_4,
                 ),
                 const SizedBox(height: 10),
                 const PercentIndicator(),
                 const SizedBox(height: 16),
-                const Timer(),
+                const Timer(
+                  remainTime: '08 : 45 : 15',
+                ),
                 const SizedBox(height: 16),
                 MainTabBar(tabController: _tabController),
               ],

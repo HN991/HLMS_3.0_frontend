@@ -3,11 +3,11 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppImages, AppText, AppColors, AppString;
 
 class Timer extends StatelessWidget {
+  final String remainTime;
   const Timer({
     super.key,
+    required this.remainTime,
   });
-
-  final String remainTime = '08 : 45 : 15';
 
   @override
   Widget build(BuildContext context) {

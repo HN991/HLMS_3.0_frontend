@@ -11,7 +11,7 @@ class AppColors {
   static const background = Color(0xffF5F6FA);
   static const lavanderLight = Color(0xffDFE2EC);
   static const backgroundGrey = Color(0xffEEF2FF);
-  static const antiflashWhite = Color(0xFFF5F6FA);
+  static const antiflashWhite = Color(0xffF5F6FA);
   static const frenchGrey = Color(0xff9BA2B2);
   static const unselectedGrey = Color(0xff7C7CA0);
   static const bodyText = Color(0xff414859);
@@ -19,7 +19,7 @@ class AppColors {
   static const transparent = Color(0x00FFFFFF);
   static const cleanPurple = Color(0xffB93679);
   static const commonBlue = Color(0xff1785EC);
-  static const mediumGreen = Color(0xFF48B936);
+  static const mediumGreen = Color(0xff48B936);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
