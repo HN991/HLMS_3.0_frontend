@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
+// Similar colors should be placed in one place except for gradient colors
 class AppColors {
   static const white = Color(0xffFFFFFF);
   static const blue = Color(0xff1785EC);
-  static const red = Color(0xFFF44336);
-  static const yellow = Color(0xFFFFEB3B);
+  static const red = Color(0xffF44336);
+  static const yellow = Color(0xffFFEB3B);
+  static const black = Color(0xff000000);
 
   static const background = Color(0xffF5F6FA);
+  static const lavanderLight = Color(0xffDFE2EC);
+  static const backgroundGrey = Color(0xffEEF2FF);
+  static const frenchGrey = Color(0xff9BA2B2);
+  static const unselectedGrey = Color(0xff7C7CA0);
   static const bodyText = Color(0xff414859);
   static const spaceCadet = Color(0xff26263A);
   static const cleanPurple = Color(0xffB93679);
-  static const lavanderLight = Color(0xffDFE2EC);
-  static const frenchGrey = Color(0xff9BA2B2);
-  static const backgroundGrey = Color(0xffEEF2FF);
   static const commonBlue = Color(0xff1785EC);
-  static const unselectedGrey = Color(0xff7C7CA0);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
@@ -31,16 +33,16 @@ class AppColors {
   );
   static const linearGradient3 = LinearGradient(
     colors: [
-      Color(0xFFE64A28),
-      Color(0xFFFFB700),
+      Color(0xffE64A28),
+      Color(0xffFFB700),
     ],
   );
   static const linearGradient4 = LinearGradient(
     begin: AlignmentDirectional(0, 5),
     end: Alignment.bottomLeft,
     colors: [
-      Color.fromRGBO(206, 35, 83, 1),
-      Color.fromRGBO(23, 108, 236, 1),
+      Color(0xffCE2353),
+      Color(0xff176CEC),
     ],
   );
 }

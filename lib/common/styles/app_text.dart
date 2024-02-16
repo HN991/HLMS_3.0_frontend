@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-//all the line sholud be the alphabetic order
+// Variable names should be placed in correct order
 class AppText {
   static const title_12_4 = TextStyle(
     fontSize: 12,
@@ -29,6 +29,10 @@ class AppText {
   static const title_20_9 = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w900,
+  );
+  static const title_24_7 = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w700,
   );
   static const title_30_7 = TextStyle(
     fontSize: 30,
