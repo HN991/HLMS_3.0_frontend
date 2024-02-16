@@ -148,9 +148,7 @@ class _MainPageState extends State<MainPage> {
                 width: 30,
                 height: 30,
                 // ignore: deprecated_member_use
-                color: _selectedIndex == tileIndex
-                    ? AppColors.blue
-                    : AppColors.unselectedGrey,
+                color: _selectedIndex == tileIndex ? AppColors.blue : null,
               ),
               Text(
                 tileTitle,

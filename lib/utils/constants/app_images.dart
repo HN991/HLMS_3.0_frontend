@@ -4,6 +4,7 @@ class AppImages {
 
   static const appLogo = '${_images}company_logo.png';
   static const defaultFemaleUser = '${_images}default_female_user.png';
+  static const trophy = '${_images}trophy.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
