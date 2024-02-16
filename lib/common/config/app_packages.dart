@@ -4,16 +4,18 @@
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:percent_indicator/percent_indicator.dart';
 
-
 // Project-specific imports
 // -------------------common main folder-------------------
 // --components sub folder--
 export 'package:hslms/common/components/avatar.dart';
 export 'package:hslms/common/components/coins.dart';
+export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/notifications.dart';
+export 'package:hslms/common/components/percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
+export 'package:hslms/common/components/timer.dart';
 export 'package:hslms/common/components/user_avatar_level.dart';
 export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
@@ -27,9 +29,7 @@ export 'package:hslms/common/config/app_routes.dart';
 export 'package:hslms/common/styles/app_colors.dart';
 export 'package:hslms/common/styles/app_text.dart';
 
-
 // -------------------data main folder--------------------
-
 
 // -------------------utils main folder--------------------
 // --constants sub folder--
@@ -40,12 +40,13 @@ export 'package:hslms/utils/constants/app_string.dart';
 // --helper sub folder--
 export 'package:hslms/utils/helper/app_responsive.dart';
 
-
 // -------------------views main folder--------------------
 // --pages sub folder--
 export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';
+// dashboard sub section
+export 'package:hslms/views/pages/course/dashboard/dashboard_main_page.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
