@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart'
-    show AppText, AppColors, AppString;
+import 'package:hslms/common/config/app_packages.dart' show AppText, AppColors;
 
 class MainTabBar extends StatelessWidget {
+  static const String moduleTitle = 'Modules';
+  static const String courseOverviewTitle = 'Course overview';
+  static const String reviewsTitle = 'Reviews';
+  static const String chatTitle = 'Chat';
   const MainTabBar({
     super.key,
     required TabController tabController,
@@ -44,7 +47,7 @@ class MainTabBar extends StatelessWidget {
                   child: Tab(
                     child: Center(
                       child: Text(
-                        AppString.module,
+                        moduleTitle,
                         style: AppText.title_18_4,
                       ),
                     ),
@@ -56,7 +59,7 @@ class MainTabBar extends StatelessWidget {
                   child: Tab(
                     child: Center(
                       child: Text(
-                        AppString.courseOverview,
+                        courseOverviewTitle,
                         style: AppText.title_18_4,
                       ),
                     ),
@@ -68,7 +71,7 @@ class MainTabBar extends StatelessWidget {
                   child: Tab(
                     child: Center(
                       child: Text(
-                        AppString.review,
+                        reviewsTitle,
                         style: AppText.title_18_4,
                       ),
                     ),
@@ -80,7 +83,7 @@ class MainTabBar extends StatelessWidget {
                   child: Tab(
                     child: Center(
                       child: Text(
-                        AppString.chat,
+                        chatTitle,
                         style: AppText.title_18_4,
                       ),
                     ),

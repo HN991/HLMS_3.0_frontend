@@ -10,8 +10,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppColors;
 
-class DashboardMainPage extends StatelessWidget {
-  const DashboardMainPage({
+class CourseDetailsPage extends StatelessWidget {
+  const CourseDetailsPage({
     super.key,
     required TabController tabController,
   }) : _tabController = tabController;

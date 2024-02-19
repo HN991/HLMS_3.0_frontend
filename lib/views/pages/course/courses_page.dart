@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart' show DashboardMainPage;
+import 'package:hslms/common/config/app_packages.dart' show CourseDetailsPage;
 
 class CoursesPage extends StatefulWidget {
   const CoursesPage({Key? key}) : super(key: key);
@@ -23,7 +23,7 @@ class _CoursesPageState extends State<CoursesPage>
     return Scaffold(
       body: SingleChildScrollView(
         child: SizedBox(
-          child: DashboardMainPage(tabController: _tabController),
+          child: CourseDetailsPage(tabController: _tabController),
         ),
       ),
     );
