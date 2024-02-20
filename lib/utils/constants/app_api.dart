@@ -6,11 +6,12 @@ class AppApi {
   static const String token = '0461c4f8dd1f94f353a77e03fd21bbb3';
 
   // API endpoints
+  // User related
   static const String coreUserGetUsers =
       'core_user_get_users&criteria[0][key]=id&criteria[0][value]=2';
 
-  static const String coreCourseGetCoursesByField =
-      'core_course_get_courses_by_field&value=1';
+  static const String coreUserGetCourseUserProfilesUserlist =
+      'core_user_get_course_user_profiles&userlist[0][userid]=2&userlist[0][courseid]=2';
 
   // Full URL
   static String getFullUrl(String endpoint) {

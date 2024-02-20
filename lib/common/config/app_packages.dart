@@ -31,13 +31,13 @@ export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
 // --models sub folder--
-export 'package:hslms/data/models/core_user_get_users_model.dart';
+export 'package:hslms/data/models/user_model.dart';
 
 // --provider sub folder--
-export 'package:hslms/data/providers/core_user_get_users_provider.dart';
+export 'package:hslms/data/providers/user_provider.dart';
 
 // --services sub folder--
-export 'package:hslms/data/services/core_user_get_users_service.dart';
+export 'package:hslms/data/services/user_api_service.dart';
 
 // -------------------utils main folder--------------------
 // --constants sub folder--

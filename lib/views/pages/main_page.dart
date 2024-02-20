@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AppApi,
         AppColors,
         AppFutureBuilder,
         AppImages,
@@ -10,7 +11,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
-        CoreUserGetUsersProvider,
         CoursesPage,
         EventsPage,
         GradebookPage,
@@ -22,7 +22,8 @@ import 'package:hslms/common/config/app_packages.dart'
         SocialWallPage,
         SvgPicture,
         ToolBar,
-        UserProfile;
+        UserProfile,
+        UserProvider;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -64,20 +65,20 @@ class _MainPageState extends State<MainPage> {
                 SizedBox(width: 24),
               ],
             ),
-          ChangeNotifierProvider<CoreUserGetUsersProvider>(
-            create: (_) => CoreUserGetUsersProvider(),
-            child: Consumer<CoreUserGetUsersProvider>(
-              builder: (context, coreUserGetUsersDataProvider, _) {
+          ChangeNotifierProvider<UserProvider>(
+            create: (_) =>
+                UserProvider(AppApi.coreUserGetUsers), //Define API endpoint
+            child: Consumer<UserProvider>(
+              builder: (context, userDataProvider, _) {
                 return AppFutureBuilder(
-                  fetchData: () =>
-                      coreUserGetUsersDataProvider.fetchCoreUserGetUsersData(),
+                  fetchData: () => userDataProvider.fetchUserData(),
                   successBuilder: () {
                     return UserProfile(
-                      username: coreUserGetUsersDataProvider.fullName.isNotEmpty
-                          ? coreUserGetUsersDataProvider.fullName
+                      username: userDataProvider.fullName.isNotEmpty
+                          ? userDataProvider.fullName
                           : '',
-                      userEmail: coreUserGetUsersDataProvider.email.isNotEmpty
-                          ? coreUserGetUsersDataProvider.email
+                      userEmail: userDataProvider.email.isNotEmpty
+                          ? userDataProvider.email
                           : '',
                     );
                   },
