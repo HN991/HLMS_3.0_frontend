@@ -4,9 +4,14 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class Timer extends StatelessWidget {
   final String remainTime;
+  final double timerContainerWidth;
+  final LinearGradient timerLinearGradient;
+
   const Timer({
     super.key,
     required this.remainTime,
+    required this.timerContainerWidth,
+    required this.timerLinearGradient,
   });
 
   @override
@@ -23,7 +28,7 @@ class Timer extends StatelessWidget {
               style: AppText.title_12_4.copyWith(color: AppColors.frenchGrey)),
           const SizedBox(height: 5),
           Container(
-            width: 141.0,
+            width: timerContainerWidth,
             decoration: BoxDecoration(
               border: Border.all(
                 color: AppColors.lavanderLight.withOpacity(1.0),
@@ -42,7 +47,7 @@ class Timer extends StatelessWidget {
                   const Padding(padding: EdgeInsets.fromLTRB(0, 13, 4, 13)),
                   ShaderMask(
                     shaderCallback: (Rect bounds) {
-                      return AppColors.linearGradient5.createShader(bounds);
+                      return timerLinearGradient.createShader(bounds);
                     },
                     child: Text(remainTime,
                         style: AppText.title_16_7

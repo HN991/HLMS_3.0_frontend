@@ -24,7 +24,7 @@ class AppString {
   static const logout = 'Logout';
 
   static const measureUp = 'Measure Up';
-  static const module = 'Module';
+  static const module = 'Modules';
 
   static const pathways = 'Pathways';
   static const profile = 'profile';
