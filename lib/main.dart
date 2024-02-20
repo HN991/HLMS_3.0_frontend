@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppFonts, AppRoutes, AppString, AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppFonts, AppRoutes, AppString, AppColors;
 
 void main() {
   runApp(const MyApp());

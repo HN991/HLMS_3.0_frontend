@@ -4,6 +4,10 @@ class AppString {
   static const achievements = 'Achievements';
 
   static const courses = 'Courses';
+  static const courseOverview = 'Course overview';
+  static const chat = 'Chat';
+
+  static const deadline = 'Deadline: ';
 
   static const events = 'Events';
 
@@ -20,16 +24,19 @@ class AppString {
   static const logout = 'Logout';
 
   static const measureUp = 'Measure Up';
+  static const module = 'Modules';
 
   static const pathways = 'Pathways';
   static const profile = 'profile';
 
   static const rank = 'Rank';
+  static const review = 'Reviews';
 
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
 
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
+  static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
 }
