@@ -8,6 +8,9 @@ export 'package:percent_indicator/percent_indicator.dart';
 // -------------------common main folder-------------------
 // --components sub folder--
 export 'package:hslms/common/components/avatar.dart';
+export 'package:hslms/common/components/badge_details.dart';
+export 'package:hslms/common/components/badge_image.dart';
+export 'package:hslms/common/components/badge_percentage.dart';
 export 'package:hslms/common/components/coins.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/notifications.dart';
@@ -35,6 +38,9 @@ export 'package:hslms/data/models/user_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/user_provider.dart';
+
+// --sample data sub folder
+export 'package:hslms/data/sample_data/badge_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/user_api_service.dart';
@@ -69,6 +75,7 @@ export 'package:hslms/views/pages/home/home_page.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
+export 'package:hslms/views/pages/leaderboard/leaderboard_responsive.dart';
 // achievement sub section
 export 'package:hslms/views/pages/leaderboard/achievement/achievement_page.dart';
 // measure up sub section

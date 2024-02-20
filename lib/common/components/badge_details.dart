@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+import 'package:hslms/common/config/app_packages.dart' show AppText;
+
+class BadgeDetails extends StatelessWidget {
+  final String badgeTitle;
+  final String badgeSubTitle;
+  final double badgeDetailsTopPadding;
+  final Color badgeTitleColor;
+  final Color badgeSubTitleColor;
+
+  const BadgeDetails(
+      {super.key,
+      required this.badgeTitle,
+      required this.badgeSubTitle,
+      required this.badgeDetailsTopPadding,
+      required this.badgeTitleColor,
+      required this.badgeSubTitleColor,
+      r});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: badgeDetailsTopPadding),
+          child: Text(
+            badgeTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.title_14_7.copyWith(color: badgeTitleColor),
+          ),
+        ),
+        Text(
+          badgeSubTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppText.title_12_4.copyWith(color: badgeSubTitleColor),
+        ),
+      ],
+    );
+  }
+}

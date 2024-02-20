@@ -18,6 +18,7 @@ class AppColors {
   static const spaceCadet = Color(0xff26263A);
   static const transparent = Color(0x00FFFFFF);
   static const cleanPurple = Color(0xffB93679);
+  static const lightOrange = Color(0xffFF5C00);
   static const commonBlue = Color(0xff1785EC);
   static const mediumGreen = Color(0xff48B936);
 
