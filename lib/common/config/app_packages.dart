@@ -38,6 +38,7 @@ export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
 // --helper sub folder--
+export 'package:hslms/utils/helper/app_custom_responsive.dart';
 export 'package:hslms/utils/helper/app_responsive.dart';
 
 // -------------------views main folder--------------------

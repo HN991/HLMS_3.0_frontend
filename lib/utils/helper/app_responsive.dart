@@ -13,22 +13,22 @@ class AppResponsive extends StatelessWidget {
   });
 
   static bool isMobile(BuildContext context) =>
-      MediaQuery.of(context).size.width < 650;
+      MediaQuery.of(context).size.width <= 500;
 
   static bool isTablet(BuildContext context) =>
-      MediaQuery.of(context).size.width < 1100 &&
-      MediaQuery.of(context).size.width >= 650;
+      MediaQuery.of(context).size.width <= 1280 &&
+      MediaQuery.of(context).size.width > 500;
 
   static isDesktop(BuildContext context) =>
-      MediaQuery.of(context).size.width >= 1100;
+      MediaQuery.of(context).size.width > 1280;
 
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.of(context).size.width;
 
-    if (width < 650) {
+    if (width <= 500) {
       return mobile;
-    } else if (width < 1100 && width >= 650) {
+    } else if (width <= 1280 && width > 500) {
       return tablet;
     } else {
       return desktop;
