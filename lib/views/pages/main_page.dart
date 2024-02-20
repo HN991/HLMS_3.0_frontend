@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AppApi,
         AppColors,
+        AppFutureBuilder,
         AppImages,
         AppResponsive,
         AppString,
@@ -19,7 +22,8 @@ import 'package:hslms/common/config/app_packages.dart'
         SocialWallPage,
         SvgPicture,
         ToolBar,
-        UserProfile;
+        UserProfile,
+        UserProvider;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -45,6 +49,11 @@ class _MainPageState extends State<MainPage> {
       appBar: ToolBar(
         logoUrl: AppImages.appLogo,
         actions: [
+          //This screen width part should removed once the UI design is completed
+          Text(
+            ' (Screen Width: ${MediaQuery.of(context).size.width})',
+            style: const TextStyle(fontSize: 10),
+          ),
           if (!AppResponsive.isMobile(context))
             const Row(
               children: [
@@ -56,10 +65,29 @@ class _MainPageState extends State<MainPage> {
                 SizedBox(width: 24),
               ],
             ),
-          const UserProfile(
-            username: 'Sabrina Holmes',
-            userEmail: 'S.Holmes@gmail.com',
-          )
+          ChangeNotifierProvider<UserProvider>(
+            create: (_) =>
+                UserProvider(AppApi.coreUserGetUsers), //Define API endpoint
+            child: Consumer<UserProvider>(
+              builder: (context, userDataProvider, _) {
+                return AppFutureBuilder(
+                  fetchData: () => userDataProvider.fetchUserData(),
+                  successBuilder: () {
+                    return UserProfile(
+                      username: userDataProvider.fullName.isNotEmpty
+                          ? userDataProvider.fullName
+                          : '',
+                      userEmail: userDataProvider.email.isNotEmpty
+                          ? userDataProvider.email
+                          : '',
+                    );
+                  },
+                  errorBuilder: (error) => Text('Error: $error'),
+                  loadingIndicatorHeight: 42.0,
+                );
+              },
+            ),
+          ),
         ],
       ),
       body: Row(

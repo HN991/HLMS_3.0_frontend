@@ -30,15 +30,25 @@ export 'package:hslms/common/styles/app_colors.dart';
 export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
+// --models sub folder--
+export 'package:hslms/data/models/user_model.dart';
+
+// --provider sub folder--
+export 'package:hslms/data/providers/user_provider.dart';
+
+// --services sub folder--
+export 'package:hslms/data/services/user_api_service.dart';
 
 // -------------------utils main folder--------------------
 // --constants sub folder--
+export 'package:hslms/utils/constants/app_api.dart';
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
 // --helper sub folder--
 export 'package:hslms/utils/helper/app_custom_responsive.dart';
+export 'package:hslms/utils/helper/app_futurebuilder.dart';
 export 'package:hslms/utils/helper/app_responsive.dart';
 
 // -------------------views main folder--------------------

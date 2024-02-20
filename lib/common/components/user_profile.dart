@@ -58,7 +58,7 @@ class UserProfile extends StatelessWidget {
             if (!AppResponsive.isMobile(context))
               SizedBox(
                 width: 115,
-                height: 36,
+                height: 37,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
