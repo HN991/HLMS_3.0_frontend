@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppFutureBuilder,
         AppImages,
         AppResponsive,
         AppString,
         AppText,
         Coins,
+        CoreUserGetUsersProvider,
         CoursesPage,
         EventsPage,
         GradebookPage,
@@ -45,6 +48,11 @@ class _MainPageState extends State<MainPage> {
       appBar: ToolBar(
         logoUrl: AppImages.appLogo,
         actions: [
+          //This screen width part should removed once the UI design is completed
+          Text(
+            ' (Screen Width: ${MediaQuery.of(context).size.width})',
+            style: const TextStyle(fontSize: 10),
+          ),
           if (!AppResponsive.isMobile(context))
             const Row(
               children: [
@@ -56,10 +64,29 @@ class _MainPageState extends State<MainPage> {
                 SizedBox(width: 24),
               ],
             ),
-          const UserProfile(
-            username: 'Sabrina Holmes',
-            userEmail: 'S.Holmes@gmail.com',
-          )
+          ChangeNotifierProvider<CoreUserGetUsersProvider>(
+            create: (_) => CoreUserGetUsersProvider(),
+            child: Consumer<CoreUserGetUsersProvider>(
+              builder: (context, coreUserGetUsersDataProvider, _) {
+                return AppFutureBuilder(
+                  fetchData: () =>
+                      coreUserGetUsersDataProvider.fetchCoreUserGetUsersData(),
+                  successBuilder: () {
+                    return UserProfile(
+                      username: coreUserGetUsersDataProvider.fullName.isNotEmpty
+                          ? coreUserGetUsersDataProvider.fullName
+                          : '',
+                      userEmail: coreUserGetUsersDataProvider.email.isNotEmpty
+                          ? coreUserGetUsersDataProvider.email
+                          : '',
+                    );
+                  },
+                  errorBuilder: (error) => Text('Error: $error'),
+                  loadingIndicatorHeight: 42.0,
+                );
+              },
+            ),
+          ),
         ],
       ),
       body: Row(
