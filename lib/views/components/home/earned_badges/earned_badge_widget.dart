@@ -29,6 +29,7 @@ class EarnedBadgeWidget extends StatelessWidget {
               badgeImage: badgeData.imageUrl,
               badgeProgress: 1,
               badgeWidth: 100,
+              showBorder: true,
             ),
             BadgeDetails(
               badgeDetailsTopPadding: 10,
