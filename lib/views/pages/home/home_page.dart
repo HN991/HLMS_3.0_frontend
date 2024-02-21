@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, GreetingWithName, AppColors, ProfileCard;
+    show AppResponsive, GreetingWithName, AppColors, ProfileCard, EarnedBadges;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -38,7 +38,8 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                         //user earned badges only show in web
-                        // if (!AppResponsive.isMobile(context)) const EarnedBadges()
+                        if (!AppResponsive.isMobile(context))
+                          const EarnedBadges()
                       ],
                     ),
                   ),
