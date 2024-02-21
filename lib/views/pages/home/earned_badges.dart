@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show AppResponsive, HorizontalScrollBadges, BadgeHeader, AppColors;
+
+class EarnedBadges extends StatelessWidget {
+  const EarnedBadges({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      flex: AppResponsive.isDesktop(context) ? 3 : 2,
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(
+            width: 1,
+            color: AppColors.transparent,
+          ),
+          color: AppColors.white.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        padding: const EdgeInsets.all(20.0),
+        margin: const EdgeInsets.all(20.0),
+        height: 280,
+        child: Column(
+          children: [
+            //badge head text and all view text only visible for web
+            if (!AppResponsive.isMobile(context)) const BadgeHeader(),
+            //call all earned badges in horazontal Widget
+            const HorizontalScrollBadges()
+          ],
+        ),
+      ),
+    );
+  }
+}

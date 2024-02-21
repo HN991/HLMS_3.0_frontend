@@ -3,6 +3,7 @@
 // Third-party package imports
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:percent_indicator/percent_indicator.dart';
+export 'package:provider/provider.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -35,9 +36,11 @@ export 'package:hslms/common/styles/app_text.dart';
 // -------------------data main folder--------------------
 // --models sub folder--
 export 'package:hslms/data/models/user_model.dart';
+export 'package:hslms/data/models/badge_data.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/user_provider.dart';
+export 'package:hslms/data/providers/earned_badge_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -72,6 +75,8 @@ export 'package:hslms/views/pages/gradebook/gradebook_page.dart';
 
 // home section
 export 'package:hslms/views/pages/home/home_page.dart';
+export 'package:hslms/views/pages/home/earned_badges.dart';
+export 'package:hslms/views/pages/home/profile_card.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -96,6 +101,11 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // --components sub folder--
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
-export 'package:hslms/views/pages/home/profile_card.dart';
+
 // profile card sub section
 export 'package:hslms/views/components/home/profile_card/user_rank.dart';
+
+// earned badges sub section
+export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badges.dart';
+export 'package:hslms/views/components/home/earned_badges/badge_header.dart';
+export 'package:hslms/views/components/home/earned_badges/earned_badge_widget.dart';

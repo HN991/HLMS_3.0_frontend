@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+
+class BadgeHeader extends StatelessWidget {
+  const BadgeHeader({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text("Earned badges",
+            style: AppText.title_24_7.copyWith(color: AppColors.white)),
+        Text('View all',
+            style: AppText.title_16_5.copyWith(color: AppColors.white))
+      ],
+    );
+  }
+}

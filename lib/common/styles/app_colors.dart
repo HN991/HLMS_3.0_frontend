@@ -7,6 +7,7 @@ class AppColors {
   static const red = Color(0xffF44336);
   static const yellow = Color(0xffFFEB3B);
   static const black = Color(0xff000000);
+  static const grey = Color(0xff9E9E9E);
 
   static const background = Color(0xffF5F6FA);
   static const lavanderLight = Color(0xffDFE2EC);
