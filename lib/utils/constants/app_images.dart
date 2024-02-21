@@ -6,6 +6,7 @@ class AppImages {
   static const defaultFemaleUser = '${_images}default_female_user.png';
   static const trophy = '${_images}trophy.png';
   static const alarm = '${_images}alarm.png';
+  static const defaultBadge = '${_images}default_badge.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -17,4 +18,12 @@ class AppImages {
   static const events = '${_svg}learning_calendar.svg';
   static const leaderboard = '${_svg}leaderboard.svg';
   static const gradebook = '${_svg}gradebook.svg';
+
+  // sample images - should be removed once the api call is finished
+  static const _sampleImages = 'assets/images/sample_images/';
+
+  static const badgeOne = '${_sampleImages}badge_01.png';
+  static const badgeTwo = '${_sampleImages}badge_02.png';
+  static const badgeThree = '${_sampleImages}badge_03.png';
+  static const badgeFour = '${_sampleImages}badge_04.png';
 }
