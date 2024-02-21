@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppText, AppString;
 
 class BadgeHeader extends StatelessWidget {
   const BadgeHeader({
@@ -11,9 +12,9 @@ class BadgeHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text("Earned badges",
+        Text(AppString.earnedBadges,
             style: AppText.title_24_7.copyWith(color: AppColors.white)),
-        Text('View all',
+        Text(AppString.viewAll,
             style: AppText.title_16_5.copyWith(color: AppColors.white))
       ],
     );

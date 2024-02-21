@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppText, BadgeData;
+    show AppColors, BadgeData, BadgeDetails, BadgeImage;
 
-class BadgeWidget extends StatelessWidget {
+class EarnedBadgeWidget extends StatelessWidget {
   final BadgeData badgeData;
 
-  const BadgeWidget({
+  const EarnedBadgeWidget({
     Key? key,
     required this.badgeData,
   }) : super(key: key);
@@ -14,7 +14,7 @@ class BadgeWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 100,
+      width: 130,
       color: AppColors.transparent,
       margin: const EdgeInsets.all(8),
       child: Card(
@@ -25,41 +25,17 @@ class BadgeWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                border: Border.all(
-                  color: AppColors.white,
-                  width: 2,
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: Image.asset(
-                  badgeData.imageUrl,
-                  height: 80,
-                  width: 80,
-                  fit: BoxFit.cover,
-                ),
-              ),
+            BadgeImage(
+              badgeImage: badgeData.imageUrl,
+              badgeProgress: 1,
+              badgeWidth: 100,
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    badgeData.title,
-                    style: AppText.title_16_6.copyWith(color: AppColors.white),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    badgeData.subtitle,
-                    style: const TextStyle(fontSize: 14, color: AppColors.grey),
-                  ),
-                ],
-              ),
+            BadgeDetails(
+              badgeDetailsTopPadding: 10,
+              badgeSubTitle: badgeData.title,
+              badgeTitle: badgeData.subtitle,
+              badgeSubTitleColor: AppColors.white.withOpacity(.71),
+              badgeTitleColor: AppColors.white,
             ),
           ],
         ),

@@ -9,6 +9,7 @@ class AppString {
 
   static const deadline = 'Deadline: ';
 
+  static const earnedBadges = 'Earned badges';
   static const events = 'Events';
 
   static const gradebook = 'Gradebook';
@@ -39,4 +40,6 @@ class AppString {
   static const topEmployees = 'Top Employees';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
+
+  static const viewAll = 'View all';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show BadgeWidget, ChangeNotifierProvider, Consumer, EarnedBadgeProvider;
+    show EarnedBadgeProvider, EarnedBadgeWidget;
+import 'package:provider/provider.dart';
 
 class HorizontalScrollBadges extends StatelessWidget {
   const HorizontalScrollBadges({super.key});
@@ -17,7 +18,7 @@ class HorizontalScrollBadges extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: provider.badges.length,
               itemBuilder: (context, index) {
-                return BadgeWidget(
+                return EarnedBadgeWidget(
                   badgeData: provider.badges[index],
                 );
               },
