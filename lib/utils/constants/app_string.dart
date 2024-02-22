@@ -41,5 +41,7 @@ class AppString {
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
 
+  static const upcomingEvent = 'Upcoming Event';
+
   static const viewAll = 'View all';
 }
