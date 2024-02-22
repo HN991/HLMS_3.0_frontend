@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, UpcomingDeadlineList, UpcomingDeadlineProvider;
 
-class UpcomingCourseLayout extends StatelessWidget {
-  const UpcomingCourseLayout({
+class UpcomingDeadlinesPage extends StatelessWidget {
+  const UpcomingDeadlinesPage({
     Key? key,
   }) : super(key: key);
 

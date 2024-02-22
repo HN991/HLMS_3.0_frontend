@@ -7,7 +7,7 @@ import 'package:hslms/common/config/app_packages.dart'
         EarnedBadges,
         GreetingWithName,
         ProfileCard,
-        UpcomingCourseLayout;
+        UpcomingDeadlinesPage;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -69,7 +69,7 @@ class HomePage extends StatelessWidget {
                         // color: const Color.fromRGBO(243, 246, 255, 1),
                       ),
                       height: 390,
-                      child: const UpcomingCourseLayout(),
+                      child: const UpcomingDeadlinesPage(),
                     ),
                   ),
                 ],
