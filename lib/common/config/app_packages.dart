@@ -3,6 +3,7 @@
 // Third-party package imports
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:percent_indicator/percent_indicator.dart';
+export 'package:intl/intl.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -12,6 +13,7 @@ export 'package:hslms/common/components/badge_details.dart';
 export 'package:hslms/common/components/badge_image.dart';
 export 'package:hslms/common/components/badge_percentage.dart';
 export 'package:hslms/common/components/coins.dart';
+export 'package:hslms/common/components/countdown_timer.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/notifications.dart';
 export 'package:hslms/common/components/percent_indicator.dart';
@@ -34,12 +36,14 @@ export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
 // --models sub folder--
-export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/badge_data.dart';
+export 'package:hslms/data/models/user_model.dart';
+export 'package:hslms/data/models/upcoming_deadlines_model.dart';
 
 // --provider sub folder--
-export 'package:hslms/data/providers/user_provider.dart';
 export 'package:hslms/data/providers/earned_badge_provider.dart';
+export 'package:hslms/data/providers/user_provider.dart';
+export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -73,9 +77,10 @@ export 'package:hslms/views/pages/event/events_page.dart';
 export 'package:hslms/views/pages/gradebook/gradebook_page.dart';
 
 // home section
-export 'package:hslms/views/pages/home/home_page.dart';
 export 'package:hslms/views/pages/home/earned_badges.dart';
+export 'package:hslms/views/pages/home/home_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
+export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -105,6 +110,11 @@ export 'package:hslms/views/components/home/greeting_with_name.dart';
 export 'package:hslms/views/components/home/profile_card/user_rank.dart';
 
 // earned badges sub section
-export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badges.dart';
 export 'package:hslms/views/components/home/earned_badges/badge_header.dart';
 export 'package:hslms/views/components/home/earned_badges/earned_badge_widget.dart';
+export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badges.dart';
+
+// upcomming deadlines
+export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
+export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
+export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
