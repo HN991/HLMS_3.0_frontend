@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppImages,
         AppColors,
+        AppImages,
+        AppResponsive,
         AppText,
         UserAvatarLevel,
         UserFullName,
-        UserRank,
-        UserProgressBar;
+        UserProgressBar,
+        UserRank;
 
 class ProfileCard extends StatelessWidget {
   const ProfileCard({super.key});
@@ -29,8 +30,12 @@ class ProfileCard extends StatelessWidget {
               AppText.title_30_7.copyWith(color: AppColors.white),
         ),
         // user first name custom widget
-        const UserFullName(
+        UserFullName(
           userFullName: "Nuwan Hasanka",
+          fullNameColor: AppColors.white,
+          fontStyle: AppResponsive.isMobile(context)
+              ? AppText.title_20_9
+              : AppText.title_30_7,
         ),
         // //user Rank custom widget
         const UserRank(),

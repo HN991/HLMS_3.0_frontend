@@ -9,6 +9,9 @@ class AppImages {
   static const defaultBadge = '${_images}default_badge.png';
   static const fire = '${_images}fire.png';
   static const rocket = '${_images}rocket.png';
+  static const flashGradient = '${_images}flash_gradient.png';
+  static const flashWhite = '${_images}flash_white.png';
+  static const defaultAvatar = '${_images}default_avatar.png';
 
   // svg default path
   static const _svg = 'assets/svg/';

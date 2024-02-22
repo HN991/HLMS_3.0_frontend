@@ -34,6 +34,14 @@ class AppText {
     fontSize: 18,
     fontWeight: FontWeight.w400,
   );
+  static const title_18_7 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+  );
+  static const title_20_7 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+  );
   static const title_20_9 = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w900,

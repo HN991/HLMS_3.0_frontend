@@ -30,7 +30,7 @@ class BadgeImage extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
-        if (badgeProgress == 1.0 && showBorder == true)
+        if (badgeProgress == 100 && showBorder == true)
           ClipRRect(
             borderRadius: BorderRadius.circular(100.0),
             child: Container(
@@ -42,16 +42,18 @@ class BadgeImage extends StatelessWidget {
                   width: 2.0,
                 ),
               ),
-              child: Image.asset(//network
+              child: Image.asset(
+                //network
                 badgeImage,
                 fit: BoxFit.cover,
               ),
             ),
           ),
-        if (badgeProgress == 1.0 && showBorder != true)
+        if (badgeProgress == 100 && showBorder != true)
           ClipRRect(
             borderRadius: BorderRadius.circular(100.0),
-            child: Image.asset(//network
+            child: Image.asset(
+              //network
               badgeImage,
               width: badgeWidth,
               fit: BoxFit.cover,

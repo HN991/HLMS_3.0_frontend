@@ -17,7 +17,10 @@ export 'package:hslms/common/components/countdown_timer.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/notifications.dart';
 export 'package:hslms/common/components/percent_indicator.dart';
+export 'package:hslms/common/components/progress_bar.dart';
+export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/reward_center.dart';
+export 'package:hslms/common/components/rounded_flash.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -88,7 +91,7 @@ export 'package:hslms/views/pages/leaderboard/leaderboard_responsive.dart';
 // achievement sub section
 export 'package:hslms/views/pages/leaderboard/achievement/achievement_page.dart';
 // measure up sub section
-export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_page_one.dart';
+export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_main_page.dart';
 // top employee sub section
 export 'package:hslms/views/pages/leaderboard/top_employee/global_rating_page.dart';
 export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dart';
@@ -105,16 +108,18 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // --components sub folder--
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
-
 // profile card sub section
 export 'package:hslms/views/components/home/profile_card/user_rank.dart';
-
 // earned badges sub section
 export 'package:hslms/views/components/home/earned_badges/badge_header.dart';
 export 'package:hslms/views/components/home/earned_badges/earned_badge_widget.dart';
 export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badges.dart';
-
 // upcomming deadlines
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
+
+// leaderboard section
+export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';
+export 'package:hslms/views/components/leaderboard/measure_up_user.dart';
+export 'package:hslms/views/components/leaderboard/vs.dart';

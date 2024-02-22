@@ -27,7 +27,7 @@ class EarnedBadgeWidget extends StatelessWidget {
           children: [
             BadgeImage(
               badgeImage: badgeData.imageUrl,
-              badgeProgress: 1,
+              badgeProgress: 100,
               badgeWidth: 100,
               showBorder: true,
             ),

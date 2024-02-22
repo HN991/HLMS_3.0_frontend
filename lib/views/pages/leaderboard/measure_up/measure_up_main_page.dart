@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, TitleName;
+    show
+        AppColors,
+        AppCustomResponsive,
+        AppImages,
+        AppString,
+        AppText,
+        MeasureUpOpponent,
+        MeasureUpUser,
+        TitleName,
+        Vs;
 
 class MeasureUpPageOne extends StatelessWidget {
   const MeasureUpPageOne({
@@ -18,7 +27,7 @@ class MeasureUpPageOne extends StatelessWidget {
         children: [
           // Compare section
           Container(
-            height: 330.0,
+            height: !AppCustomResponsive.isTabletSmall(context) ? 330.0 : 522.0,
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: const BorderRadius.only(
@@ -34,12 +43,12 @@ class MeasureUpPageOne extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Padding(
-              padding: EdgeInsets.fromLTRB(20.0, 18.0, 3.0, 15.0),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20.0, 18.0, 3.0, 15.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
-                  Row(
+                  const Row(
                     children: [
                       TitleName(
                         title: AppString.measureUp,
@@ -47,16 +56,49 @@ class MeasureUpPageOne extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: 25.0,
+                  if (!AppCustomResponsive.isTabletSmall(context))
+                    const Padding(
+                      padding: EdgeInsets.only(
+                        top: 25.0,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          MeasureUpUser(
+                              profilePicUrl: AppImages.defaultFemaleUser,
+                              userLevel: '7',
+                              userFullName: 'Sabrina Holmes',
+                              firstXpValue: 768,
+                              secondXpValue: 1000,
+                              percentage: 76),
+                          Vs(),
+                          MeasureUpOpponent(),
+                        ],
+                      ),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [],
+                  if (AppCustomResponsive.isTabletSmall(context))
+                    const Column(
+                      children: [
+                        MeasureUpUser(
+                            profilePicUrl: AppImages.defaultFemaleUser,
+                            userLevel: '7',
+                            userFullName: 'Sabrina Holmes',
+                            firstXpValue: 768,
+                            secondXpValue: 1000,
+                            percentage: 76),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(top: 18.0),
+                              child: Vs(),
+                            ),
+                            MeasureUpOpponent(),
+                          ],
+                        ),
+                      ],
                     ),
-                  )
                 ]),
               ),
             ),

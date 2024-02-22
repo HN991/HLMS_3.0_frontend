@@ -20,4 +20,44 @@ class LeaderboardResponsive {
       return 2;
     }
   }
+
+  double getVsWidth(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        (AppCustomResponsive.isMobileMedium(context) ||
+            AppCustomResponsive.isMobileSmall(context))) {
+      return 70;
+    } else {
+      // Default for other screen sizes
+      return 130;
+    }
+  }
+
+  double getFirstAngleLinePosition(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        (AppCustomResponsive.isMobileMedium(context) ||
+            AppCustomResponsive.isMobileSmall(context))) {
+      return 0.0;
+    } else if ((AppCustomResponsive.isTabletSmall(context))) {
+      return 40.0;
+    } else {
+      // Default for other screen sizes
+      return 28.0;
+    }
+  }
+
+  double getSecondAngleLinePosition(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        (AppCustomResponsive.isMobileMedium(context) ||
+            AppCustomResponsive.isMobileSmall(context))) {
+      return 25.0;
+    } else if ((AppCustomResponsive.isTabletSmall(context))) {
+      return 53.0;
+    } else {
+      // Default for other screen sizes
+      return 56.0;
+    }
+  }
 }
