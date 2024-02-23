@@ -13,6 +13,7 @@ class AppColors {
   static const lavanderLight = Color(0xffDFE2EC);
   static const backgroundGrey = Color(0xffEEF2FF);
   static const antiflashWhite = Color(0xffF5F6FA);
+  static const linkWater = Color(0xffC7CAD9);
   static const frenchGrey = Color(0xff9BA2B2);
   static const unselectedGrey = Color(0xff7C7CA0);
   static const bodyText = Color(0xff414859);
@@ -59,4 +60,14 @@ class AppColors {
       Color(0xffE50051),
     ],
   );
+  static LinearGradient linearGradient6({bool reverse = false}) {
+    const Color startColor = Color(0xff1785EC);
+    const Color endColor = Color(0xffFFFFFF);
+
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: reverse ? [endColor, startColor] : [startColor, endColor],
+    );
+  }
 }

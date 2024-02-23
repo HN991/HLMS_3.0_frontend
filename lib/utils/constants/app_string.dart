@@ -45,4 +45,9 @@ class AppString {
   static const upcomingEvent = 'Upcoming Event';
 
   static const viewAll = 'View all';
+  static const vs = 'VS';
+
+  static const whoIs = 'Who is?';
+
+  static const xp = 'XP';
 }
