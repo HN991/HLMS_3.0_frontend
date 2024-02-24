@@ -8,18 +8,31 @@ class BadgeDetails extends StatelessWidget {
   final double badgeDetailsTopPadding;
   final Color badgeTitleColor;
   final Color badgeSubTitleColor;
+  final bool? enableGesture; // To show clipped badge details in full
 
-  const BadgeDetails(
-      {super.key,
-      required this.badgeTitle,
-      required this.badgeSubTitle,
-      required this.badgeDetailsTopPadding,
-      required this.badgeTitleColor,
-      required this.badgeSubTitleColor,
-      r});
+  const BadgeDetails({
+    super.key,
+    required this.badgeTitle,
+    required this.badgeSubTitle,
+    required this.badgeDetailsTopPadding,
+    required this.badgeTitleColor,
+    required this.badgeSubTitleColor,
+    this.enableGesture,
+  });
 
   @override
   Widget build(BuildContext context) {
+    return enableGesture == true
+        ? Tooltip(
+            message: '$badgeTitle - $badgeSubTitle',
+            child: GestureDetector(
+              child: _buildBadgeDetails(),
+            ),
+          )
+        : _buildBadgeDetails();
+  }
+
+  Widget _buildBadgeDetails() {
     return Column(
       children: [
         Padding(
@@ -27,14 +40,14 @@ class BadgeDetails extends StatelessWidget {
           child: Text(
             badgeTitle,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            overflow: TextOverflow.clip,
             style: AppText.title_14_7.copyWith(color: badgeTitleColor),
           ),
         ),
         Text(
           badgeSubTitle,
           maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          overflow: TextOverflow.clip,
           style: AppText.title_12_4.copyWith(color: badgeSubTitleColor),
         ),
       ],

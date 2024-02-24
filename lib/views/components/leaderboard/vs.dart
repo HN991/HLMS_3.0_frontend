@@ -43,8 +43,7 @@ class Vs extends StatelessWidget {
             left: secondAngleLinePosition,
             top: !AppCustomResponsive.isTabletSmall(context) ? 151.0 : 87.0,
             child: Container(
-              height:
-                  !AppCustomResponsive.isTabletSmall(context) ? 105.0 : 40.0,
+              height: !AppCustomResponsive.isTabletSmall(context) ? 80.0 : 40.0,
               width: 4.0,
               decoration: BoxDecoration(
                 gradient: AppColors.linearGradient6(),

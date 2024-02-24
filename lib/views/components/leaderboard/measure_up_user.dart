@@ -52,9 +52,11 @@ class MeasureUpUser extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 13.0),
             child: UserFullName(
-                userFullName: userFullName,
-                fullNameColor: AppColors.spaceCadet,
-                fontStyle: AppText.title_14_7),
+              userFullName: userFullName,
+              fullNameColor: AppColors.spaceCadet,
+              fontStyle: AppText.title_14_7,
+              enableGesture: true,
+            ),
           ),
           ProgressBarFlash(
               progressBarWidth: 150.0,
@@ -86,7 +88,7 @@ class MeasureUpUser extends StatelessWidget {
                   TextSpan(
                     text: '$secondXpValue',
                     style: AppText.title_14_4.copyWith(
-                      color: AppColors.frenchGrey,
+                      color: AppColors.metallicSilver,
                       fontFamily: 'Satoshi',
                     ),
                   ),

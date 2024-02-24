@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 class Avatar extends StatelessWidget {
   final String imgUrl;
   final double size;
-  final Color? bgColor;
+  final dynamic bgColor;
+  final bool? showBorder;
+
   const Avatar({
     super.key,
     required this.imgUrl,
     required this.size,
     this.bgColor,
+    this.showBorder,
   });
 
   @override
@@ -19,11 +22,17 @@ class Avatar extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: bgColor,
+        border: showBorder ?? false
+            ? Border.all(
+                width: 3,
+                style: BorderStyle.solid,
+                color: Colors.white,
+              )
+            : null,
+        color: bgColor is Color ? bgColor : null,
+        gradient: bgColor is Gradient ? bgColor : null,
         image: DecorationImage(
-          image: AssetImage(
-            imgUrl,
-          ),
+          image: AssetImage(imgUrl),
         ),
       ),
     );

@@ -12,6 +12,7 @@ class AppImages {
   static const flashGradient = '${_images}flash_gradient.png';
   static const flashWhite = '${_images}flash_white.png';
   static const defaultAvatar = '${_images}default_avatar.png';
+  static const crown = '${_images}crown.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -27,9 +28,13 @@ class AppImages {
 
   // sample images - should be removed once the api call is finished
   static const _sampleImages = 'assets/images/sample_images/';
-
+  // badges
   static const badgeOne = '${_sampleImages}badge_01.png';
   static const badgeTwo = '${_sampleImages}badge_02.png';
   static const badgeThree = '${_sampleImages}badge_03.png';
   static const badgeFour = '${_sampleImages}badge_04.png';
+  // users
+  static const femaleUserOne = '${_sampleImages}female_user_01.png';
+  static const femaleUserTwo = '${_sampleImages}female_user_02.png';
+  static const maleUserOne = '${_sampleImages}male_user_01.png';
 }

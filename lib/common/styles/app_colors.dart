@@ -14,6 +14,7 @@ class AppColors {
   static const backgroundGrey = Color(0xffEEF2FF);
   static const antiflashWhite = Color(0xffF5F6FA);
   static const linkWater = Color(0xffC7CAD9);
+  static const metallicSilver = Color(0xffAAA7B0);
   static const frenchGrey = Color(0xff9BA2B2);
   static const unselectedGrey = Color(0xff7C7CA0);
   static const bodyText = Color(0xff414859);
@@ -21,6 +22,7 @@ class AppColors {
   static const transparent = Color(0x00FFFFFF);
   static const cleanPurple = Color(0xffB93679);
   static const lightOrange = Color(0xffFF5C00);
+   static const orangeAccent = Color(0xffFFAB40);
   static const commonBlue = Color(0xff1785EC);
   static const mediumGreen = Color(0xff48B936);
 
@@ -70,4 +72,13 @@ class AppColors {
       colors: reverse ? [endColor, startColor] : [startColor, endColor],
     );
   }
+  static const LinearGradient linearGradient7 = LinearGradient(
+    stops: [0.0, 1.0],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [
+      Color(0xffE62A28),
+      Color(0xffFFB803)
+    ],
+  );
 }
