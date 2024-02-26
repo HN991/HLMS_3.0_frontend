@@ -105,7 +105,7 @@ class _MainPageState extends State<MainPage> {
 
   Drawer _sideMenu() {
     return Drawer(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.antiflashWhite,
       elevation: 0,
       width: 112,
       child: SingleChildScrollView(

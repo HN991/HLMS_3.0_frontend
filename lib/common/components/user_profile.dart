@@ -63,10 +63,13 @@ class UserProfile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      username,
-                      style: AppText.title_14_4.copyWith(
-                        color: AppColors.spaceCadet,
+                    FittedBox(
+                      child: Text(
+                        'Jonathan Lawrence ',
+                        maxLines: 1,
+                        style: AppText.title_14_4.copyWith(
+                          color: AppColors.spaceCadet,
+                        ),
                       ),
                     ),
                     FittedBox(

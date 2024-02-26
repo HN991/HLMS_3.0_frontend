@@ -39,4 +39,11 @@ class AppString {
   static const topEmployees = 'Top Employees';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
+
+  static const username = 'Username';
+  static const password = 'Password';
+  static const welcomeBack = 'Welcome Back';
+  static const loginToYourAccount = 'Login to your account';
+  static const rememberMe = 'Remember me';
+  static const forgotPassword = 'Forgot password?';
 }
