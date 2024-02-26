@@ -26,7 +26,7 @@ Widget topEmployeesSampleDataWidget(String positionLevel) {
           xpValue: xpValue);
     case '3':
       fullName = 'Sahil Sood';
-      xpValue = 765;
+      xpValue = 798;
       return TopRunnerUps(
           runnerUpsProfileImage: AppImages.maleUserOne,
           fullName: fullName,

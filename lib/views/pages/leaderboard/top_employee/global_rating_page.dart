@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppResponsive, AppString, AppText, TitleName;
+    show
+        AppColors,
+        AppResponsive,
+        AppString,
+        AppText,
+        LeaderboardResponsive,
+        RoundedUserContainer,
+        TitleName,
+        usersSampleData;
 
 class GlobalRatingPage extends StatelessWidget {
   const GlobalRatingPage({
@@ -10,6 +18,15 @@ class GlobalRatingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Find the index of logged user "Sabrina Holmes" from the user sample data list
+    int isLoggedUserIndex = usersSampleData
+        .indexWhere((user) => user['fullName'] == 'Sabrina Holmes');
+
+    final double roundedUserContainerWidth =
+        LeaderboardResponsive().getRoundedUserContainerWidth(context);
+    final double xpContainerLeftPosition =
+        LeaderboardResponsive().getXpContainerLeftPosition(context);
+
     return Padding(
       padding: !AppResponsive.isDesktop(context)
           ? const EdgeInsets.only(bottom: 8.0)
@@ -44,8 +61,43 @@ class GlobalRatingPage extends StatelessWidget {
             child: Scrollbar(
               child: SingleChildScrollView(
                 scrollDirection: Axis.vertical,
-                child: Container(
+                child: SizedBox(
                   height: 730.0,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: 20,
+                    itemBuilder: (context, index) {
+                      int itemNumber = index + 1;
+
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 15.0),
+                            child: Text(
+                              '$itemNumber', // Display the item number
+                              style: AppText.title_14_7.copyWith(
+                                color: AppColors.spaceCadet,
+                              ),
+                            ),
+                          ),
+                          RoundedUserContainer(
+                            roundedUserContainerWidth:
+                                roundedUserContainerWidth,
+                            fullName: usersSampleData[index]['fullName'],
+                            showArrow: true,
+                            xpContainerLeftPosition: xpContainerLeftPosition,
+                            roundedUserContainerBottomPadding: 17.0,
+                            xpValue: usersSampleData[index]['xp'],
+                            userImageURL: usersSampleData[index]['imageURL'],
+                            specialBackgoundColor: AppColors.titanWhite,
+                            originalIndex:
+                                index, // Pass the current index as originalIndex
+                          )
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
@@ -82,6 +134,32 @@ class GlobalRatingPage extends StatelessWidget {
                       width: 1.0,
                     ),
                   ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 15.0),
+                      child: Text(
+                        '${isLoggedUserIndex + 1}',
+                        style: AppText.title_14_7.copyWith(
+                          color: AppColors.spaceCadet,
+                        ),
+                      ),
+                    ),
+                    RoundedUserContainer(
+                      roundedUserContainerWidth: roundedUserContainerWidth,
+                      fullName: usersSampleData[isLoggedUserIndex]['fullName'],
+                      showArrow: true,
+                      xpContainerLeftPosition: 400.0,
+                      roundedUserContainerBottomPadding: 0.0,
+                      xpValue: usersSampleData[isLoggedUserIndex]['xp'],
+                      userImageURL: usersSampleData[isLoggedUserIndex]
+                          ['imageURL'],
+                      specialBackgoundColor: AppColors.twilightBlue,
+                      originalIndex: isLoggedUserIndex,
+                    )
+                  ],
                 ),
               ),
             ),

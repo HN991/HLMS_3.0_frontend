@@ -50,4 +50,6 @@ class AppString {
   static const whoIs = 'Who is?';
 
   static const xp = 'XP';
+
+  static const you = 'You';
 }

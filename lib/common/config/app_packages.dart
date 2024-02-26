@@ -52,6 +52,7 @@ export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
+export 'package:hslms/data/sample_data/users_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/user_api_service.dart';
@@ -125,6 +126,7 @@ export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline
 export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';
 export 'package:hslms/views/components/leaderboard/measure_up_user.dart';
 export 'package:hslms/views/components/leaderboard/rounded_xp_container.dart';
+export 'package:hslms/views/components/leaderboard/rounded_user_container.dart';
 export 'package:hslms/views/components/leaderboard/top_employee_position_circle.dart';
 export 'package:hslms/views/components/leaderboard/top_runner_ups.dart';
 export 'package:hslms/views/components/leaderboard/top_winner.dart';

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'package:hslms/common/config/app_packages.dart' show AppColors;
+
 class Avatar extends StatelessWidget {
   final String imgUrl;
   final double size;
   final dynamic bgColor;
   final bool? showBorder;
+  final double? avatarBorderWidth;
+  final Color? avatarBorderColor;
 
   const Avatar({
     super.key,
@@ -12,6 +16,8 @@ class Avatar extends StatelessWidget {
     required this.size,
     this.bgColor,
     this.showBorder,
+    this.avatarBorderWidth,
+    this.avatarBorderColor,
   });
 
   @override
@@ -24,9 +30,9 @@ class Avatar extends StatelessWidget {
         shape: BoxShape.circle,
         border: showBorder ?? false
             ? Border.all(
-                width: 3,
+                width: avatarBorderWidth ?? 3.0,
                 style: BorderStyle.solid,
-                color: Colors.white,
+                color: avatarBorderColor ?? AppColors.white,
               )
             : null,
         color: bgColor is Color ? bgColor : null,

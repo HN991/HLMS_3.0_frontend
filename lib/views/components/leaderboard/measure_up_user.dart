@@ -79,7 +79,7 @@ class MeasureUpUser extends StatelessWidget {
                     ),
                   ),
                   TextSpan(
-                    text: '$firstXpValue/',
+                    text: ' $firstXpValue/',
                     style: AppText.title_14_7.copyWith(
                       color: AppColors.spaceCadet,
                       fontFamily: 'Satoshi',

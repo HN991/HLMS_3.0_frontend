@@ -13,6 +13,8 @@ class AppImages {
   static const flashWhite = '${_images}flash_white.png';
   static const defaultAvatar = '${_images}default_avatar.png';
   static const crown = '${_images}crown.png';
+  static const upArrow = '${_images}up_arrow.png';
+  static const downArrow = '${_images}down_arrow.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -36,5 +38,10 @@ class AppImages {
   // users
   static const femaleUserOne = '${_sampleImages}female_user_01.png';
   static const femaleUserTwo = '${_sampleImages}female_user_02.png';
+  static const femaleUserThree = '${_sampleImages}female_user_03.png';
+  static const femaleUserFour = '${_sampleImages}female_user_04.png';
+  static const femaleUserFive = '${_sampleImages}female_user_05.png';
+  static const femaleUserSix = '${_sampleImages}female_user_06.png';
   static const maleUserOne = '${_sampleImages}male_user_01.png';
+  static const maleUserTwo = '${_sampleImages}male_user_02.png';
 }
