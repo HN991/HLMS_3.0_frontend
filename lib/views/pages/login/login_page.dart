@@ -15,7 +15,7 @@ class LoginPage extends StatelessWidget {
             Navigator.of(context).pushReplacementNamed(AppRoutes.main);
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.blue,
+            backgroundColor: AppColors.commonBlue,
           ),
           child: Text(
             AppString.login,

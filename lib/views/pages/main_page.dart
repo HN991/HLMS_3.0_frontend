@@ -176,13 +176,14 @@ class _MainPageState extends State<MainPage> {
                 width: 30,
                 height: 30,
                 // ignore: deprecated_member_use
-                color: _selectedIndex == tileIndex ? AppColors.blue : null,
+                color:
+                    _selectedIndex == tileIndex ? AppColors.commonBlue : null,
               ),
               Text(
                 tileTitle,
                 style: _selectedIndex == tileIndex
                     ? AppText.title_12_7.copyWith(
-                        color: AppColors.blue,
+                        color: AppColors.commonBlue,
                       )
                     : AppText.title_12_4.copyWith(
                         color: AppColors.unselectedGrey,

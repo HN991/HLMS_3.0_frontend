@@ -30,7 +30,7 @@ class UserLevel extends StatelessWidget {
               strokeAlign: BorderSide.strokeAlignOutside,
             ),
           ),
-          gradient: AppColors.linearGradient3,
+          gradient: AppColors.linearGradient2,
         ),
         child: Center(
           child: FittedBox(
