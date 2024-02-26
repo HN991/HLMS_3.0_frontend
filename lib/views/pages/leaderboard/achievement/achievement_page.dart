@@ -106,6 +106,7 @@ class AchievementPage extends StatelessWidget {
                                                 AppColors.spaceCadet,
                                             badgeSubTitleColor:
                                                 AppColors.frenchGrey,
+                                            enableGesture: true,
                                           )
                                         ],
                                       ),

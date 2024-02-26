@@ -21,7 +21,7 @@ class BadgePercentage extends StatelessWidget {
   Widget build(BuildContext context) {
     Color progressColor;
 
-    if (badgeProgress == 1.0) {
+    if (badgeProgress == 100) {
       progressColor = AppColors.mediumGreen;
     } else if (badgeUsage == 'leaderboard') {
       progressColor = AppColors.lightOrange; // Orange color for leaderboard
@@ -35,7 +35,7 @@ class BadgePercentage extends StatelessWidget {
       lineWidth: 4.0,
       animation: true,
       animationDuration: 2500,
-      percent: badgeProgress,
+      percent: badgeProgress / 100,
       center: BadgeImage(
         badgeProgress: badgeProgress,
         badgeImage: badgeImage,

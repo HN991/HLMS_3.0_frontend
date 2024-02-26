@@ -19,7 +19,7 @@ class LoginPage extends StatelessWidget {
                 height: double.infinity,
                 //color: Colors.white,
                 decoration: const BoxDecoration(
-                  gradient: AppColors.linearGradient6,
+                  gradient: AppColors.linearGradient8,
                 ),
               ),
             ),

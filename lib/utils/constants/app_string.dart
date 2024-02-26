@@ -9,6 +9,7 @@ class AppString {
 
   static const deadline = 'Deadline: ';
 
+  static const earnedBadges = 'Earned badges';
   static const events = 'Events';
 
   static const gradebook = 'Gradebook';
@@ -46,4 +47,16 @@ class AppString {
   static const loginToYourAccount = 'Login to your account';
   static const rememberMe = 'Remember me';
   static const forgotPassword = 'Forgot password?';
+  //this related to upcoming deadline
+  static const upcomingEvent = 'Upcoming Event';
+
+  static const viewAll = 'View all';
+  static const vs = 'VS';
+
+  static const whoIs = 'Who is?';
+
+  static const xp = 'XP';
+
+  static const you = 'You';
+
 }

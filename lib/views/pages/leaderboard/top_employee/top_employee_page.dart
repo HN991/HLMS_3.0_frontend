@@ -1,7 +1,15 @@
 import 'package:flutter/widgets.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppString, AppText, TitleName;
+    show
+        AppColors,
+        AppCustomResponsive,
+        AppImages,
+        AppString,
+        AppText,
+        LeaderboardResponsive,
+        TitleName,
+        topEmployeesSampleDataWidget;
 
 class TopEmployeePage extends StatelessWidget {
   const TopEmployeePage({
@@ -10,6 +18,9 @@ class TopEmployeePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double height =
+        LeaderboardResponsive().getTopEmployeeSectionHeight(context);
+
     return ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(10.0),
@@ -17,7 +28,7 @@ class TopEmployeePage extends StatelessWidget {
       ),
       child: Container(
         color: AppColors.white,
-        height: 350.0,
+        height: height,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(28.0, 28.0, 3.0, 28.0),
           child: Align(
@@ -37,11 +48,40 @@ class TopEmployeePage extends StatelessWidget {
                   ),
                 ],
               ),
-              const Padding(
-                padding: EdgeInsets.only(
-                  top: 10.0,
+              if (!(AppCustomResponsive.isTabletSmall(context) ||
+                  AppCustomResponsive.isMobileLarge(context) ||
+                  AppCustomResponsive.isMobileMedium(context) ||
+                  AppCustomResponsive.isMobileSmall(context)))
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: 10.0,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      topEmployeesSampleDataWidget('2'),
+                      topEmployeesSampleDataWidget('1'),
+                      topEmployeesSampleDataWidget('3'),
+                    ],
+                  ),
                 ),
-              )
+              if (AppCustomResponsive.isTabletSmall(context) ||
+                  AppCustomResponsive.isMobileLarge(context) ||
+                  AppCustomResponsive.isMobileMedium(context) ||
+                  AppCustomResponsive.isMobileSmall(context))
+                Padding(
+                  padding: const EdgeInsets.only(
+                    top: 10.0,
+                  ),
+                  child: Column(
+                    children: [
+                      topEmployeesSampleDataWidget('1'),
+                      topEmployeesSampleDataWidget('2'),
+                      topEmployeesSampleDataWidget('3'),
+                    ],
+                  ),
+                )
             ]),
           ),
         ),
