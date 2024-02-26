@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 // Similar colors should be placed in one place except for gradient colors
 class AppColors {
   static const white = Color(0xffFFFFFF);
+  static const blue = Color(0xff1785EC);
   static const red = Color(0xffF44336);
   static const yellow = Color(0xffFFEB3B);
   static const black = Color(0xff000000);
   static const grey = Color(0xff9E9E9E);
 
-  static const background = Color(0xffF5F6FA);
   static const lavanderLight = Color(0xffDFE2EC);
   static const backgroundGrey = Color(0xffEEF2FF);
   static const titanWhite = Color(0xffF0EEFF);
@@ -28,6 +28,7 @@ class AppColors {
   static const commonBlue = Color(0xff1785EC);
   static const ceruleanBlue = Color(0xff3643B9);
   static const mediumGreen = Color(0xff48B936);
+  static const darkGrey = Color(0xFF404859);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
@@ -63,6 +64,12 @@ class AppColors {
       Color(0xffCE0D47),
       Color(0xffDF034E),
       Color(0xffE50051),
+    ],
+  );
+  static const linearGradient8 = LinearGradient(
+    colors: [
+      Color(0xff4568dc),
+      Color(0xffb06ab3),
     ],
   );
   static LinearGradient linearGradient6({bool reverse = false}) {

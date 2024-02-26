@@ -30,6 +30,8 @@ export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
+export 'package:hslms/common/components/default_text_field.dart';
+export 'package:hslms/common/components/default_button.dart';
 
 // --config sub folder--
 export 'package:hslms/common/config/app_routes.dart';
@@ -101,6 +103,7 @@ export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dar
 
 // login section
 export 'package:hslms/views/pages/login/login_page.dart';
+export 'package:hslms/views/pages/login/login_form.dart';
 
 // pathway section
 export 'package:hslms/views/pages/pathway/pathways_page.dart';

@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         fontFamily: AppFonts.satoshiFontFamily,
-        scaffoldBackgroundColor: AppColors.background,
+        scaffoldBackgroundColor: AppColors.antiflashWhite,
       ),
       initialRoute: AppRoutes.login,
       routes: AppRoutes.pages,
