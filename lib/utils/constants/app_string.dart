@@ -3,14 +3,19 @@
 class AppString {
   static const achievements = 'Achievements';
 
+  static const completed = 'Completed';
+  static const continues = 'Continue';
   static const courses = 'Courses';
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
+  static const current = 'Current';
 
   static const deadline = 'Deadline: ';
 
   static const earnedBadges = 'Earned badges';
   static const events = 'Events';
+
+  static const forgotPassword = 'Forgot password?';
 
   static const gradebook = 'Gradebook';
   static const goodAfternoon = 'Good afternoon';
@@ -22,15 +27,22 @@ class AppString {
 
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
+  static const loginToYourAccount = 'Login to your account';
   static const logout = 'Logout';
 
   static const measureUp = 'Measure Up';
   static const module = 'Modules';
+  static const mostPopular = 'Most Popular';
 
+  static const password = 'Password';
   static const pathways = 'Pathways';
   static const profile = 'profile';
 
   static const rank = 'Rank';
+  static const rememberMe = 'Remember me';
+  static const recent = 'Recent';
+  static const recommended = 'Recommended';
+  static const rePass = 'Re-pass';
   static const review = 'Reviews';
 
   static const socialWall = 'Social wall';
@@ -41,22 +53,17 @@ class AppString {
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
 
-  static const username = 'Username';
-  static const password = 'Password';
-  static const welcomeBack = 'Welcome Back';
-  static const loginToYourAccount = 'Login to your account';
-  static const rememberMe = 'Remember me';
-  static const forgotPassword = 'Forgot password?';
   //this related to upcoming deadline
   static const upcomingEvent = 'Upcoming Event';
+  static const username = 'Username';
 
   static const viewAll = 'View all';
   static const vs = 'VS';
 
+  static const welcomeBack = 'Welcome Back';
   static const whoIs = 'Who is?';
 
   static const xp = 'XP';
 
   static const you = 'You';
-
 }
