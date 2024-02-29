@@ -8,7 +8,8 @@ import 'package:hslms/common/config/app_packages.dart'
         GreetingWithName,
         MyCoursePage,
         ProfileCard,
-        UpcomingDeadlinesPage;
+        UpcomingDeadlinesPage,
+        MyCurrentModulePage;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -88,6 +89,39 @@ class HomePage extends StatelessWidget {
                       // color: Colors.yellow,
                       child: const MyCoursePage(),
                     ),
+                  ),
+
+                  //My Current module and my progress
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Container(
+                          // height: 750,
+                          // margin: const EdgeInsets.symmetric(horizontal: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          // color: Colors.pink,
+                          child: const MyCurrentModulePage(),
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 20,
+                      ),
+                      // My Progress chart
+                      // if (!AppResponsive.isMobile(context))
+                      //   Expanded(
+                      //     flex: 5,
+                      //     child: Container(
+                      //       color: const Color.fromRGBO(244, 246, 255, 1),
+                      //       child: Column(
+                      //         children: [
+                      //           const MyProgressHeader(),
+                      //           ProgressBarChart(),
+                      //         ],
+                      //       ),
+                      //     ),
+                      //   ),
+                    ],
                   ),
                 ],
               ),
