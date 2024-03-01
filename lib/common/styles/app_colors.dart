@@ -66,12 +66,7 @@ class AppColors {
       Color(0xffE50051),
     ],
   );
-  static const linearGradient8 = LinearGradient(
-    colors: [
-      Color(0xff4568dc),
-      Color(0xffb06ab3),
-    ],
-  );
+
   static LinearGradient linearGradient6({bool reverse = false}) {
     const Color startColor = Color(0xff1785EC);
     const Color endColor = Color(0xffFFFFFF);
@@ -88,5 +83,21 @@ class AppColors {
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
     colors: [Color(0xffE62A28), Color(0xffFFB803)],
+  );
+
+  static const linearGradient8 = LinearGradient(
+    colors: [
+      Color(0xff4568dc),
+      Color(0xffb06ab3),
+    ],
+  );
+
+  static const linearGradient9 = LinearGradient(
+    begin: AlignmentDirectional(0, 5),
+    end: Alignment.topRight,
+    colors: [
+      Color(0xff176CEC),
+      Color(0xffCE2353),
+    ],
   );
 }

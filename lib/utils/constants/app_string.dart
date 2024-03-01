@@ -31,8 +31,10 @@ class AppString {
   static const logout = 'Logout';
 
   static const measureUp = 'Measure Up';
-  static const module = 'Modules';
+  static const module = 'Module';
+  static const modules = 'Modules';
   static const mostPopular = 'Most Popular';
+  static const myCurrentModule = 'My current module';
 
   static const password = 'Password';
   static const pathways = 'Pathways';

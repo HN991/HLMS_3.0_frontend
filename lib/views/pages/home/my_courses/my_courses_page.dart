@@ -37,7 +37,7 @@ class _MyCoursePageState extends State<MyCoursePage>
           children: [
             //title
             const TitleName(
-                title: AppString.continues, fontStyle: AppText.title_24_7),
+                title: AppString.courses, fontStyle: AppText.title_24_7),
             //tooglebutton
             if (!AppResponsive.isMobile(context))
               Expanded(
