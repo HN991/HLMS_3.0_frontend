@@ -6,6 +6,7 @@ class AppString {
   static const courses = 'Courses';
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
+  static const continuous = 'Continue';
 
   static const deadline = 'Deadline: ';
 
@@ -23,6 +24,8 @@ class AppString {
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
   static const logout = 'Logout';
+  static const lesson = 'Lesson';
+  static const lessons = 'Lessons';
 
   static const measureUp = 'Measure Up';
   static const module = 'Modules';
@@ -32,14 +35,17 @@ class AppString {
 
   static const rank = 'Rank';
   static const review = 'Reviews';
+  static const rePass = 'Re-pass';
 
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
+  static const startLearning = 'Start learning';
 
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
+  static const testing = 'Testing';
 
   static const username = 'Username';
   static const password = 'Password';
@@ -49,6 +55,7 @@ class AppString {
   static const forgotPassword = 'Forgot password?';
   //this related to upcoming deadline
   static const upcomingEvent = 'Upcoming Event';
+  static const unlock = 'Unlock';
 
   static const viewAll = 'View all';
   static const vs = 'VS';
@@ -58,5 +65,4 @@ class AppString {
   static const xp = 'XP';
 
   static const you = 'You';
-
 }

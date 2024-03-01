@@ -53,6 +53,7 @@ export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
+export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 
@@ -77,6 +78,7 @@ export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
+export 'package:hslms/views/pages/course/course_module.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -124,6 +126,9 @@ export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badg
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
+// course section
+export 'package:hslms/views/components/course/module/module_container.dart';
+export 'package:hslms/views/components/course/module/module_default_button.dart';
 
 // leaderboard section
 export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';
