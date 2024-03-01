@@ -29,6 +29,8 @@ class AppString {
   static const login = 'Log in';
   static const loginToYourAccount = 'Login to your account';
   static const logout = 'Logout';
+  static const lesson = 'Lesson';
+  static const lessons = 'Lessons';
 
   static const measureUp = 'Measure Up';
   static const module = 'Module';
@@ -49,14 +51,17 @@ class AppString {
 
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
+  static const startLearning = 'Start learning';
 
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
+  static const testing = 'Testing';
 
   //this related to upcoming deadline
   static const upcomingEvent = 'Upcoming Event';
+  static const unlock = 'Unlock';
   static const username = 'Username';
 
   static const viewAll = 'View all';

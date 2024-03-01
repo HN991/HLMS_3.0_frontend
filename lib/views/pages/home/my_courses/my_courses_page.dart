@@ -59,7 +59,7 @@ class _MyCoursePageState extends State<MyCoursePage>
             Text(
               AppString.viewAll,
               style: AppText.title_16_5.copyWith(
-                color: AppColors.commonBlue,
+                color: AppColors.blue,
               ),
             ),
           ],

@@ -58,6 +58,7 @@ export 'package:hslms/data/providers/user_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
+export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 
@@ -85,6 +86,7 @@ export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
+export 'package:hslms/views/pages/course/course_module.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -128,6 +130,10 @@ export 'package:hslms/views/pages/pathway/pathways_page.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
+// course section
+export 'package:hslms/views/components/course/module/module_container.dart';
+export 'package:hslms/views/components/course/module/module_default_button.dart';
+
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
 // profile card sub section
@@ -140,7 +146,6 @@ export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badg
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
-
 // my_courses sub section
 export 'package:hslms/views/components/home/my_courses/completed_and_repass.dart';
 export 'package:hslms/views/components/home/my_courses/continue_and_coundown_timer.dart';
@@ -149,7 +154,6 @@ export 'package:hslms/views/components/home/my_courses/course_deadline_and_perce
 export 'package:hslms/views/components/home/my_courses/course_title_and_category.dart';
 export 'package:hslms/views/components/home/my_courses/course_widget.dart';
 export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
-
 // my_current_module sub section
 export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';

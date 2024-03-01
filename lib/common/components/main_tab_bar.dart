@@ -55,7 +55,7 @@ class MainTabBar extends StatelessWidget {
               indicatorSize: TabBarIndicatorSize.tab,
               indicator: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
-                color: AppColors.commonBlue,
+                color: AppColors.blue,
               ),
               tabs: [
                 SizedBox(
