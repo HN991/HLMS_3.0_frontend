@@ -9,6 +9,7 @@ class AppString {
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
   static const current = 'Current';
+  static const completedLessons = 'completed lessons';
 
   static const deadline = 'Deadline: ';
 
@@ -16,6 +17,7 @@ class AppString {
   static const events = 'Events';
 
   static const forgotPassword = 'Forgot password?';
+  static const fri = 'Fri';
 
   static const gradebook = 'Gradebook';
   static const goodAfternoon = 'Good afternoon';
@@ -35,8 +37,10 @@ class AppString {
   static const measureUp = 'Measure Up';
   static const module = 'Module';
   static const modules = 'Modules';
+  static const mon = 'Mon';
   static const mostPopular = 'Most Popular';
   static const myCurrentModule = 'My current module';
+  static const myProgress = 'My Progress';
 
   static const password = 'Password';
   static const pathways = 'Pathways';
@@ -49,15 +53,19 @@ class AppString {
   static const rePass = 'Re-pass';
   static const review = 'Reviews';
 
+  static const sat = 'Sat';
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
   static const startLearning = 'Start learning';
+  static const sun = 'Sun';
 
-  static const toLevelUp = ' to level up';
-  static const topEmployees = 'Top Employees';
+  static const testing = 'Testing';
+  static const thu = 'Thu';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
-  static const testing = 'Testing';
+  static const toLevelUp = ' to level up';
+  static const topEmployees = 'Top Employees';
+  static const tue = 'Tue';
 
   //this related to upcoming deadline
   static const upcomingEvent = 'Upcoming Event';
@@ -67,6 +75,7 @@ class AppString {
   static const viewAll = 'View all';
   static const vs = 'VS';
 
+  static const wed = 'Wed';
   static const welcomeBack = 'Welcome Back';
   static const whoIs = 'Who is?';
 
