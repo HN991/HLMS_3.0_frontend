@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, ModuleContainer, courseModuleSampleData;
 
 class CourseModule extends StatelessWidget {
   const CourseModule({Key? key}) : super(key: key);

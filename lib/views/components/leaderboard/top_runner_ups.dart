@@ -47,7 +47,7 @@ class TopRunnerUps extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 65.0),
               child: TopEmployeePositionCircle(
                 positionLevel: positionLevel,
-                color: AppColors.commonBlue,
+                color: AppColors.blue,
               )),
         ),
         Padding(

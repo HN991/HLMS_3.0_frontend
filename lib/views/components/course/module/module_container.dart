@@ -36,24 +36,24 @@ class ModuleContainer extends StatelessWidget {
           moduleDisplayText = AppString.rePass;
           moduleTextColor = AppColors.black;
           moduleButtonColor = AppColors.white;
-          moduleButtonBorderColor = AppColors.mainBlue;
+          moduleButtonBorderColor = AppColors.ceruleanBlue;
           moduleContainerColor = AppColors.white;
           moduleImagePath = AppImages.badgeFour;
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
           moduleDisplayText = AppString.continues;
-          moduleTextColor = AppColors.commonBlue;
+          moduleTextColor = AppColors.blue;
           moduleButtonColor = AppColors.white;
-          moduleButtonBorderColor = AppColors.commonBlue;
-          moduleContainerColor = AppColors.commonBlue;
+          moduleButtonBorderColor = AppColors.blue;
+          moduleContainerColor = AppColors.blue;
           moduleImagePath = AppImages.defaultBadge;
         } else if (completedModuleCount == 0) {
           if (item['moduleId'] == AppString.testing) {
             moduleDisplayText = AppString.unlock;
             moduleTextColor = AppColors.white;
             moduleButtonColor = AppColors.summerSkyBlue;
-            moduleButtonBorderColor = AppColors.commonBlue;
-            moduleContainerColor = AppColors.commonBlue;
+            moduleButtonBorderColor = AppColors.blue;
+            moduleContainerColor = AppColors.blue;
             moduleImagePath = AppImages.defaultBadge;
           } else {
             moduleDisplayText = AppString.startLearning;
@@ -65,10 +65,10 @@ class ModuleContainer extends StatelessWidget {
           }
         } else {
           moduleDisplayText = AppString.unlock;
-          moduleTextColor = AppColors.commonBlue;
+          moduleTextColor = AppColors.blue;
           moduleButtonColor = AppColors.white;
-          moduleButtonBorderColor = AppColors.commonBlue;
-          moduleContainerColor = AppColors.commonBlue;
+          moduleButtonBorderColor = AppColors.blue;
+          moduleContainerColor = AppColors.blue;
           moduleImagePath = AppImages.defaultBadge;
         }
 
