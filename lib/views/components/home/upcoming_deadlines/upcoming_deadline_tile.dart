@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppText, DateFormat, AppImages;
+    show AppText, AppDateTimeFormats, AppImages;
 
 class UpcomingDeadlineTile extends StatelessWidget {
   final String deadlineName;
@@ -14,11 +14,8 @@ class UpcomingDeadlineTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Parse deadline string to DateTime object
-    final deadlineDateConvert = DateTime.parse(deadlineDate);
-
-    // Format the deadline date using intl package
-    final formattedDeadline =
-        DateFormat('E d MMMM').format(deadlineDateConvert);
+    final formattedDeadline = AppDateTimeFormats.formatDate(
+        deadlineDate, AppDateTimeFormats.dateEDMMMM);
     return ListTile(
       leading: Image.asset(
         AppImages.rocket,

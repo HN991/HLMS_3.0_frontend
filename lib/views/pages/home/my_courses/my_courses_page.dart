@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppColors,
+        AppResponsive,
+        AppString,
+        AppText,
+        MainTabBar,
+        MostPopularCoursesPage,
+        MyCurrentCouresPage,
+        MyRecentCoursesPage,
+        MyRecommendedCoursePage,
+        TitleName;
+
+class MyCoursePage extends StatefulWidget {
+  const MyCoursePage({super.key});
+
+  @override
+  State<MyCoursePage> createState() => _MyCoursePageState();
+}
+
+class _MyCoursePageState extends State<MyCoursePage>
+    with TickerProviderStateMixin {
+  late final TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 4, vsync: this);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            //title
+            const TitleName(
+                title: AppString.courses, fontStyle: AppText.title_24_7),
+            //tooglebutton
+            if (!AppResponsive.isMobile(context))
+              Expanded(
+                child: MainTabBar(
+                  tabContainerWidth: 566,
+                  tabController: _tabController,
+                  tabOneName: AppString.current,
+                  tabTwoName: AppString.recommended,
+                  tabThreeName: AppString.mostPopular,
+                  tabFourName: AppString.recent,
+                  tabOneNameWidth: 101,
+                  tabTwoNameWidth: 125,
+                  tabThreeNameWidth: 150,
+                  tabFourNameWidth: 60,
+                  unselectedLabelColor: AppColors.bodyText,
+                ),
+              ),
+            //viwe all
+            Text(
+              AppString.viewAll,
+              style: AppText.title_16_5.copyWith(
+                color: AppColors.commonBlue,
+              ),
+            ),
+          ],
+        ),
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            // color: const Color.fromARGB(255, 26, 70, 204),
+          ),
+          child: Container(
+            margin: const EdgeInsets.only(top: 20),
+            padding: const EdgeInsets.all(0),
+            color: AppColors.white,
+            height: 335,
+            child: TabBarView(
+              controller: _tabController,
+              children: const [
+                MyCurrentCouresPage(),
+                MyRecommendedCoursePage(),
+                MostPopularCoursesPage(),
+                MyRecentCoursesPage()
+              ],
+            ),
+          ),
+        )
+      ],
+    );
+  }
+}

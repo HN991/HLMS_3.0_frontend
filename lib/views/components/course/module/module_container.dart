@@ -41,7 +41,7 @@ class ModuleContainer extends StatelessWidget {
           moduleImagePath = AppImages.badgeFour;
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
-          moduleDisplayText = AppString.continuous;
+          moduleDisplayText = AppString.continues;
           moduleTextColor = AppColors.commonBlue;
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.commonBlue;
@@ -73,31 +73,31 @@ class ModuleContainer extends StatelessWidget {
         }
 
         TextStyle moduleIdTextStyle = AppText.title_14_4.copyWith(
-          color: (moduleDisplayText == AppString.continuous ||
+          color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
         );
         TextStyle moduleTitleTextStyle = AppText.title_18_7.copyWith(
-          color: (moduleDisplayText == AppString.continuous ||
+          color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
         );
         TextStyle moduleSubTitleTextStyle = AppText.title_16_5.copyWith(
-          color: (moduleDisplayText == AppString.continuous ||
+          color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
         );
         TextStyle moduleDescriptionTextStyle = AppText.title_16_4.copyWith(
-          color: (moduleDisplayText == AppString.continuous ||
+          color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
         );
         TextStyle moduleCountTextStyle = AppText.title_18_7.copyWith(
-          color: (moduleDisplayText == AppString.continuous ||
+          color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
