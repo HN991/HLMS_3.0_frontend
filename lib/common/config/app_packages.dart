@@ -49,10 +49,15 @@ export 'package:hslms/data/models/my_current_module_data.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
 
+//my_progress_bar_data sub folder
+export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
+export 'package:hslms/data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
+
 // --provider sub folder--
 export 'package:hslms/data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/providers/my_course_provider.dart';
 export 'package:hslms/data/providers/my_current_module_provider.dart';
+export 'package:hslms/data/providers/my_progress_bar_provider.dart';
 export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 
@@ -98,6 +103,7 @@ export 'package:hslms/views/pages/gradebook/gradebook_page.dart';
 export 'package:hslms/views/pages/home/earned_badges.dart';
 export 'package:hslms/views/pages/home/home_page.dart';
 export 'package:hslms/views/pages/home/my_current_module_page.dart';
+export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
 
@@ -160,6 +166,11 @@ export 'package:hslms/views/components/home/my_current_module/my_current_module_
 export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
+
+//  my_progress_bar_chart sub section
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_header.dart';
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_graph.dart';
 
 // leaderboard section
 export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';

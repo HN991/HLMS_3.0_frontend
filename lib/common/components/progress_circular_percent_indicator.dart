@@ -10,6 +10,7 @@ class ProgressCircularPercentIndicator extends StatelessWidget {
   final Color backgroundColor;
   final double centerContainerHeight;
   final double centerContainerWidth;
+  final Color centerContainerColor;
   final Widget centerChild;
 
   const ProgressCircularPercentIndicator({
@@ -22,6 +23,7 @@ class ProgressCircularPercentIndicator extends StatelessWidget {
     required this.centerContainerHeight,
     required this.centerContainerWidth,
     required this.centerChild,
+    required this.centerContainerColor,
   }) : super(key: key);
 
   @override
@@ -38,7 +40,7 @@ class ProgressCircularPercentIndicator extends StatelessWidget {
         height: centerContainerHeight,
         width: centerContainerWidth,
         decoration: BoxDecoration(
-          color: progressColor,
+          color: centerContainerColor,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Center(child: centerChild),
