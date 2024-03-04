@@ -7,18 +7,37 @@ import 'package:hslms/common/config/app_packages.dart'
         AppImages,
         AppString,
         AppText,
+        LeaderboardResponsive,
         MeasureUpOpponent,
         MeasureUpUser,
+        MultiSliver,
+        RoundedUserContainer,
         TitleName,
         Vs;
 
-class MeasureUpPageOne extends StatelessWidget {
-  const MeasureUpPageOne({
+class MeasureUpMainPage extends StatelessWidget {
+  final ScrollController _scrollController;
+  final Function(Map<String, dynamic>) onUserListItemClick;
+  final List<Map<String, dynamic>> fullUserList;
+
+  const MeasureUpMainPage({
     super.key,
-  });
+    required ScrollController scrollController,
+    required this.onUserListItemClick,
+    required this.fullUserList,
+  }) : _scrollController = scrollController;
 
   @override
   Widget build(BuildContext context) {
+    final double roundedUserContainerWidth = LeaderboardResponsive()
+        .getSelectOpponRoundedUserContainerWidth(context);
+
+    final double selectOpponListRightPadding =
+        LeaderboardResponsive().getSelectOpponListRightPadding(context);
+
+    final double selectOpponXpContainerLeftPosition =
+        LeaderboardResponsive().getSelectOpponXpContainerLeftPosition(context);
+
     return Padding(
       padding: const EdgeInsets.only(
         bottom: 8.0,
@@ -66,12 +85,13 @@ class MeasureUpPageOne extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           MeasureUpUser(
-                              profilePicUrl: AppImages.defaultFemaleUser,
-                              userLevel: '7',
-                              userFullName: 'Sabrina Holmes',
-                              firstXpValue: 768,
-                              secondXpValue: 1000,
-                              percentage: 76),
+                            profilePicUrl: AppImages.defaultFemaleUser,
+                            userLevel: '7',
+                            userFullName: 'Sabrina Holmes',
+                            firstXpValue: 768,
+                            secondXpValue: 1000,
+                            percentage: 76,
+                          ),
                           Vs(),
                           MeasureUpOpponent(),
                         ],
@@ -81,12 +101,13 @@ class MeasureUpPageOne extends StatelessWidget {
                     const Column(
                       children: [
                         MeasureUpUser(
-                            profilePicUrl: AppImages.defaultFemaleUser,
-                            userLevel: '7',
-                            userFullName: 'Sabrina Holmes',
-                            firstXpValue: 768,
-                            secondXpValue: 1000,
-                            percentage: 76),
+                          profilePicUrl: AppImages.defaultFemaleUser,
+                          userLevel: '7',
+                          userFullName: 'Sabrina Holmes',
+                          firstXpValue: 768,
+                          secondXpValue: 1000,
+                          percentage: 76,
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
@@ -149,11 +170,76 @@ class MeasureUpPageOne extends StatelessWidget {
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.only(
-                right: 23.0,
+              padding: EdgeInsets.only(
+                right: selectOpponListRightPadding,
                 bottom: 15.0,
               ),
-              child: Container(),
+              child: Scrollbar(
+                thumbVisibility: true,
+                thickness: 4.0,
+                controller: _scrollController,
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    MultiSliver(
+                      children: <Widget>[
+                        SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              // Filter out the logged user with the name "Sabrina Holmes" from the usersSampleData list
+                              List<Map<String, dynamic>> filteredUserList =
+                                  fullUserList
+                                      .where((user) =>
+                                          user['fullName'].toLowerCase() !=
+                                          'sabrina holmes')
+                                      .toList();
+
+                              int itemNumber = index + 1;
+                              Map<String, dynamic> userData =
+                                  filteredUserList[index];
+
+                              return InkWell(
+                                onTap: () {
+                                  // Pass the selected user data to the callback
+                                  onUserListItemClick(userData);
+                                },
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 15.0),
+                                      child: Text(
+                                        '$itemNumber',
+                                        style: AppText.title_14_7.copyWith(
+                                          color: AppColors.spaceCadet,
+                                        ),
+                                      ),
+                                    ),
+                                    RoundedUserContainer(
+                                      roundedUserContainerWidth:
+                                          roundedUserContainerWidth,
+                                      fullName: userData['fullName'],
+                                      showArrow: false,
+                                      xpContainerLeftPosition:
+                                          selectOpponXpContainerLeftPosition,
+                                      roundedUserContainerBottomPadding: 9.0,
+                                      xpValue: userData['xp'],
+                                      userImageURL: userData['imageURL'],
+                                      applyHoverEffect: true,
+                                    )
+                                  ],
+                                ),
+                              );
+                            },
+                            childCount: 20, // item count
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],

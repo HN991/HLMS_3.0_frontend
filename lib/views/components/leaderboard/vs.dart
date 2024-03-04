@@ -59,7 +59,7 @@ class Vs extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.commonBlue,
+                  color: AppColors.blue,
                   width: 2.0,
                 ),
               ),

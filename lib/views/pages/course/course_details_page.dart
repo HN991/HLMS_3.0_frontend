@@ -8,7 +8,8 @@ import 'package:hslms/common/config/app_packages.dart'
         PercentIndicator,
         AppText,
         AppString,
-        AppColors;
+        AppColors,
+        CourseModule;
 
 class CourseDetailsPage extends StatelessWidget {
   const CourseDetailsPage({
@@ -71,9 +72,18 @@ class CourseDetailsPage extends StatelessWidget {
             ),
           ),
           Container(
-            height: 4.0,
+            height: 3.0,
             decoration: const BoxDecoration(
-              color: AppColors.backgroundGrey,
+              color: AppColors.lavanderLight,
+            ),
+          ),
+          SizedBox(
+            height: 400,
+            child: TabBarView(
+              controller: _tabController,
+              children: const [
+                CourseModule(),
+              ],
             ),
           ),
         ],

@@ -5,14 +5,16 @@ class UserFullName extends StatelessWidget {
   final Color fullNameColor;
   final TextStyle fontStyle;
   final bool? enableGesture; // To show clipped username in full
+  final TextAlign textAlignment;
 
   const UserFullName({
-    Key? key,
+    super.key,
     required this.userFullName,
     required this.fullNameColor,
     required this.fontStyle,
     this.enableGesture,
-  }) : super(key: key);
+    this.textAlignment = TextAlign.center, // Default alignment is center
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class UserFullName extends StatelessWidget {
   Widget _buildUserFullName() {
     return Text(
       userFullName,
-      textAlign: TextAlign.center,
+      textAlign: textAlignment,
       maxLines: 1,
       overflow: TextOverflow.clip,
       style: TextStyle(

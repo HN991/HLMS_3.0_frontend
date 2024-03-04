@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppNumberFormats,
         AppString,
         AppText,
         ProgressBarFlash,
@@ -15,7 +16,6 @@ class MeasureUpUser extends StatelessWidget {
   final String userFullName;
   final int firstXpValue;
   final int secondXpValue;
-
   final double percentage;
 
   const MeasureUpUser({
@@ -79,14 +79,15 @@ class MeasureUpUser extends StatelessWidget {
                     ),
                   ),
                   TextSpan(
-                    text: ' $firstXpValue/',
+                    text:
+                        ' ${AppNumberFormats.numberFormatMBTQ(firstXpValue)}/',
                     style: AppText.title_14_7.copyWith(
                       color: AppColors.spaceCadet,
                       fontFamily: 'Satoshi',
                     ),
                   ),
                   TextSpan(
-                    text: '$secondXpValue',
+                    text: AppNumberFormats.numberFormatMBTQ(secondXpValue),
                     style: AppText.title_14_4.copyWith(
                       color: AppColors.metallicSilver,
                       fontFamily: 'Satoshi',

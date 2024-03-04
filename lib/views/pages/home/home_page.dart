@@ -6,6 +6,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         EarnedBadges,
         GreetingWithName,
+        MyCoursePage,
+        MyCurrentModulePage,
+        MyProgressBarPage,
         ProfileCard,
         UpcomingDeadlinesPage;
 
@@ -17,64 +20,108 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const GreetingWithName(firstName: "Nuwan"),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                  color: AppColors.backgroundGrey,
-                  borderRadius: BorderRadius.circular(10)),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
                 children: [
-                  Expanded(
-                    flex: 4,
-                    child: Container(
-                      padding: const EdgeInsets.only(top: 16.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        gradient: AppColors.linearGradient4,
-                      ),
-                      //Profile , Earned badges section
-                      child: Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: SizedBox(
-                              height:
-                                  AppResponsive.isDesktop(context) ? 375 : 520,
-                              // user profile card
-                              child: const ProfileCard(),
+                  const GreetingWithName(firstName: "Nuwan"),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                        color: AppColors.backgroundGrey,
+                        borderRadius: BorderRadius.circular(10)),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Container(
+                            padding: const EdgeInsets.only(top: 16.0),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: AppColors.linearGradient4,
+                            ),
+                            //Profile , Earned badges section
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  flex: 2,
+                                  child: SizedBox(
+                                    height: AppResponsive.isDesktop(context)
+                                        ? 375
+                                        : 520,
+                                    // user profile card
+                                    child: const ProfileCard(),
+                                  ),
+                                ),
+                                //user earned badges only show in web
+                                if (!AppResponsive.isMobile(context))
+                                  const EarnedBadges()
+                              ],
                             ),
                           ),
-                          //user earned badges only show in web
-                          if (!AppResponsive.isMobile(context))
-                            const EarnedBadges()
-                        ],
-                      ),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        //Upcomming Course
+                        // if (!Responsive.isMobile(context))
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              // color: const Color.fromRGBO(243, 246, 255, 1),
+                            ),
+                            height: 390,
+                            child: const UpcomingDeadlinesPage(),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  //Upcomming Course
-                  // if (!Responsive.isMobile(context))
+                  //current course list
                   Expanded(
-                    flex: 2,
                     child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        // color: const Color.fromRGBO(243, 246, 255, 1),
-                      ),
-                      height: 390,
-                      child: const UpcomingDeadlinesPage(),
+                      padding: const EdgeInsets.all(16),
+                      // color: Colors.yellow,
+                      child: const MyCoursePage(),
                     ),
+                  ),
+
+                  //My Current module and my progress
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Container(
+                          // height: 750,
+                          // margin: const EdgeInsets.symmetric(horizontal: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          // color: Colors.pink,
+                          child: const MyCurrentModulePage(),
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 30,
+                      ),
+                      // My Progress chart
+                      if (!AppResponsive.isMobile(context))
+                        Expanded(
+                          flex: 5,
+                          child: Container(
+                            color: AppColors.backgroundGrey,
+                            child: const MyProgressBarPage(),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
-            ),
+            )
           ],
         ),
       ),

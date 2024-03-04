@@ -6,8 +6,10 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppResponsive,
         GlobalRatingPage,
-        MeasureUpPageOne,
-        TopEmployeePage;
+        MeasureUpComparisonPage,
+        MeasureUpMainPage,
+        TopEmployeePage,
+        usersSampleData;
 
 class LeaderboardPage extends StatefulWidget {
   const LeaderboardPage({super.key});
@@ -17,6 +19,10 @@ class LeaderboardPage extends StatefulWidget {
 }
 
 class _LeaderboardPageState extends State<LeaderboardPage> {
+  final ScrollController _scrollController = ScrollController();
+  Map<String, dynamic>? selectedUserData;
+  bool showMeasureUpMainPage = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,10 +61,29 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                             const GlobalRatingPage(),
 
                             if (!AppResponsive.isDesktop(context))
-                              const Column(
+                              Column(
                                 children: [
-                                  MeasureUpPageOne(),
-                                  AchievementPage(),
+                                  // Measure up section
+                                  showMeasureUpMainPage
+                                      ? MeasureUpMainPage(
+                                          onUserListItemClick: (userData) {
+                                            setState(() {
+                                              showMeasureUpMainPage = false;
+                                              selectedUserData = userData;
+                                            });
+                                          },
+                                          scrollController: _scrollController,
+                                          fullUserList: usersSampleData,
+                                        )
+                                      : MeasureUpComparisonPage(
+                                          onCompareAgainClick: () {
+                                            setState(() {
+                                              showMeasureUpMainPage = true;
+                                            });
+                                          },
+                                          selectedUserData: selectedUserData,
+                                        ),
+                                  const AchievementPage(),
                                 ],
                               ),
                           ],
@@ -69,17 +94,36 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
 
                   if (AppResponsive.isDesktop(context))
                     // 2nd column
-                    const Expanded(
+                    Expanded(
                       flex: 7,
                       child: Padding(
-                        padding: EdgeInsets.fromLTRB(10.0, 30.0, 30.0, 30.0),
+                        padding:
+                            const EdgeInsets.fromLTRB(10.0, 30.0, 30.0, 30.0),
                         child: Column(
                           children: [
                             // Measure up section
-                            MeasureUpPageOne(),
+                            showMeasureUpMainPage
+                                ? MeasureUpMainPage(
+                                    onUserListItemClick: (userData) {
+                                      setState(() {
+                                        showMeasureUpMainPage = false;
+                                        selectedUserData = userData;
+                                      });
+                                    },
+                                    scrollController: _scrollController,
+                                    fullUserList: usersSampleData,
+                                  )
+                                : MeasureUpComparisonPage(
+                                    onCompareAgainClick: () {
+                                      setState(() {
+                                        showMeasureUpMainPage = true;
+                                      });
+                                    },
+                                    selectedUserData: selectedUserData,
+                                  ),
 
                             // Achievements section
-                            Padding(
+                            const Padding(
                               padding: EdgeInsets.only(
                                 top: 8.0,
                               ),

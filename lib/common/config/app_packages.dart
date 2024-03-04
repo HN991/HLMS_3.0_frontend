@@ -1,10 +1,11 @@
 // File paths should be placed under the correct folder by considering the first letter of each file name
 
 // Third-party package imports
-export 'package:flutter_svg/flutter_svg.dart';
-export 'package:percent_indicator/percent_indicator.dart';
-export 'package:intl/intl.dart';
 export 'package:avatar_glow/avatar_glow.dart';
+export 'package:flutter_svg/flutter_svg.dart';
+export 'package:intl/intl.dart';
+export 'package:percent_indicator/percent_indicator.dart';
+export 'package:sliver_tools/sliver_tools.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -15,11 +16,14 @@ export 'package:hslms/common/components/badge_image.dart';
 export 'package:hslms/common/components/badge_percentage.dart';
 export 'package:hslms/common/components/coins.dart';
 export 'package:hslms/common/components/countdown_timer.dart';
+export 'package:hslms/common/components/default_text_field.dart';
+export 'package:hslms/common/components/default_button.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/notifications.dart';
 export 'package:hslms/common/components/percent_indicator.dart';
 export 'package:hslms/common/components/progress_bar.dart';
 export 'package:hslms/common/components/progress_bar_flash.dart';
+export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
 export 'package:hslms/common/components/title_name.dart';
@@ -30,8 +34,6 @@ export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
-export 'package:hslms/common/components/default_text_field.dart';
-export 'package:hslms/common/components/default_button.dart';
 
 // --config sub folder--
 export 'package:hslms/common/config/app_routes.dart';
@@ -43,18 +45,28 @@ export 'package:hslms/common/styles/app_text.dart';
 // -------------------data main folder--------------------
 // --models sub folder--
 export 'package:hslms/data/models/badge_data.dart';
+export 'package:hslms/data/models/my_course_data.dart';
+export 'package:hslms/data/models/my_current_module_data.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/token_model.dart';
 
+//my_progress_bar_data sub folder
+export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
+export 'package:hslms/data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
+
 // --provider sub folder--
 export 'package:hslms/data/providers/earned_badge_provider.dart';
-export 'package:hslms/data/providers/user_provider.dart';
+export 'package:hslms/data/providers/my_course_provider.dart';
+export 'package:hslms/data/providers/my_current_module_provider.dart';
+export 'package:hslms/data/providers/my_progress_bar_provider.dart';
 export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
+export 'package:hslms/data/providers/user_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
+export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 
@@ -73,6 +85,9 @@ export 'package:hslms/utils/constants/app_string.dart';
 
 // --controller sub folder--
 export 'package:hslms/data/controllers/auth_controller.dart';
+// --formatters sub folder--
+export 'package:hslms/utils/formatters/app_number_formats.dart';
+export 'package:hslms/utils/formatters/app_date_time_formats.dart';
 
 // --helper sub folder--
 export 'package:hslms/utils/helper/app_custom_responsive.dart';
@@ -85,6 +100,7 @@ export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
+export 'package:hslms/views/pages/course/course_module.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -95,8 +111,17 @@ export 'package:hslms/views/pages/gradebook/gradebook_page.dart';
 // home section
 export 'package:hslms/views/pages/home/earned_badges.dart';
 export 'package:hslms/views/pages/home/home_page.dart';
+export 'package:hslms/views/pages/home/my_current_module_page.dart';
+export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
+
+// my cousrse sub section
+export 'package:hslms/views/pages/home/my_courses/most_popular_courses_page.dart';
+export 'package:hslms/views/pages/home/my_courses/my_courses_page.dart';
+export 'package:hslms/views/pages/home/my_courses/my_current_coures_page.dart';
+export 'package:hslms/views/pages/home/my_courses/my_recent_courses_page.dart';
+export 'package:hslms/views/pages/home/my_courses/my_recommended_course_page.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -105,6 +130,7 @@ export 'package:hslms/views/pages/leaderboard/leaderboard_responsive.dart';
 export 'package:hslms/views/pages/leaderboard/achievement/achievement_page.dart';
 // measure up sub section
 export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_main_page.dart';
+export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_comparison_page.dart';
 // top employee sub section
 export 'package:hslms/views/pages/leaderboard/top_employee/global_rating_page.dart';
 export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dart';
@@ -120,6 +146,10 @@ export 'package:hslms/views/pages/pathway/pathways_page.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
+// course section
+export 'package:hslms/views/components/course/module/module_container.dart';
+export 'package:hslms/views/components/course/module/module_default_button.dart';
+
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
 // profile card sub section
@@ -132,8 +162,28 @@ export 'package:hslms/views/components/home/earned_badges/horizontal_scroll_badg
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
+// my_courses sub section
+export 'package:hslms/views/components/home/my_courses/completed_and_repass.dart';
+export 'package:hslms/views/components/home/my_courses/continue_and_coundown_timer.dart';
+export 'package:hslms/views/components/home/my_courses/course_banner.dart';
+export 'package:hslms/views/components/home/my_courses/course_deadline_and_percentage.dart';
+export 'package:hslms/views/components/home/my_courses/course_title_and_category.dart';
+export 'package:hslms/views/components/home/my_courses/course_widget.dart';
+export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
+// my_current_module sub section
+export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
+export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';
+export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
+export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
+export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
+
+//  my_progress_bar_chart sub section
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_header.dart';
+export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_graph.dart';
 
 // leaderboard section
+export 'package:hslms/views/components/leaderboard/achievement_type_points.dart';
 export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';
 export 'package:hslms/views/components/leaderboard/measure_up_user.dart';
 export 'package:hslms/views/components/leaderboard/rounded_xp_container.dart';
@@ -141,5 +191,6 @@ export 'package:hslms/views/components/leaderboard/rounded_user_container.dart';
 export 'package:hslms/views/components/leaderboard/top_employee_position_circle.dart';
 export 'package:hslms/views/components/leaderboard/top_runner_ups.dart';
 export 'package:hslms/views/components/leaderboard/top_winner.dart';
+export 'package:hslms/views/components/leaderboard/user_achievement_comparison.dart';
 export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';
