@@ -45,6 +45,8 @@ export 'package:hslms/common/styles/app_text.dart';
 export 'package:hslms/data/models/badge_data.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
+export 'package:hslms/data/models/error_model.dart';
+export 'package:hslms/data/models/token_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/earned_badge_provider.dart';
@@ -58,6 +60,9 @@ export 'package:hslms/data/sample_data/users_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/user_api_service.dart';
+export 'package:hslms/data/services/auth_api_service.dart';
+
+export 'package:hslms/data/services/auth_api_service_impl.dart';
 
 // -------------------utils main folder--------------------
 // --constants sub folder--
@@ -65,6 +70,9 @@ export 'package:hslms/utils/constants/app_api.dart';
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
+
+// --controller sub folder--
+export 'package:hslms/data/controllers/auth_controller.dart';
 
 // --helper sub folder--
 export 'package:hslms/utils/helper/app_custom_responsive.dart';

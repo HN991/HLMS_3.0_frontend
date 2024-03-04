@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/components/default_text_field.dart';
-
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppRoutes, AppString, AppText, DefaultButton;
+    show
+        AppRoutes,
+        AppString,
+        AppText,
+        AuthApiServiceImpl,
+        AuthController,
+        DefaultButton,
+        DefaultTextField;
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -13,9 +18,11 @@ class LoginForm extends StatefulWidget {
 }
 
 class _LoginFormState extends State<LoginForm> {
-  TextEditingController _controllerUsername = TextEditingController();
-  TextEditingController _controllerPassword = TextEditingController();
+  final TextEditingController _controllerUsername = TextEditingController();
+  final TextEditingController _controllerPassword = TextEditingController();
   bool? isCheck = false;
+  final AuthController _authController = AuthController(AuthApiServiceImpl());
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -75,32 +82,34 @@ class _LoginFormState extends State<LoginForm> {
             ],
           ),
         ),
-        ElevatedButton(
-          onPressed: () {
-            //print('Test');
-            Navigator.of(context).pushReplacementNamed(AppRoutes.main);
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.blue,
-          ),
-          child: Text(
-            AppString.login,
-            style: AppText.title_16_6.copyWith(
-              color: AppColors.white,
-            ),
-          ),
-        ),
         DefaultButton(
           txtName: AppString.login,
           btnPadding: 25,
-          onPressed: (){},
+          onPressed: () async {
+            try {
+              final auth = await _authController.checkAuthentication(
+                _controllerUsername.text.toString(),
+                _controllerPassword.text.toString(),
+              );
+
+              auth == true
+                  ? Navigator.of(context).pushReplacementNamed(AppRoutes.main)
+                  : null;
+              // Handle successful login (e.g., navigate to another page)
+            } on Exception catch (ex) {
+              // Handle login errors (e.g., display error message)
+            }
+          },
+          // () {
+          //   loginAuth(_controllerUsername.text.toString(),
+          //       _controllerPassword.text.toString());
+          // },
         ),
       ],
     );
   }
 
-   void login(String username, String password) {
-    print('ddd');
-    print(password);
+  loginAuth(String username, String password) {
+    _authController.checkAuthentication(username, password);
   }
 }
