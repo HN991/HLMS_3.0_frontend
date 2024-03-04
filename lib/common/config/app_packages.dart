@@ -1,10 +1,11 @@
 // File paths should be placed under the correct folder by considering the first letter of each file name
 
 // Third-party package imports
-export 'package:flutter_svg/flutter_svg.dart';
-export 'package:percent_indicator/percent_indicator.dart';
-export 'package:intl/intl.dart';
 export 'package:avatar_glow/avatar_glow.dart';
+export 'package:flutter_svg/flutter_svg.dart';
+export 'package:intl/intl.dart';
+export 'package:percent_indicator/percent_indicator.dart';
+export 'package:sliver_tools/sliver_tools.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -66,6 +67,9 @@ export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
+// --formatters sub folder--
+export 'package:hslms/utils/formatters/app_number_formats.dart';
+
 // --helper sub folder--
 export 'package:hslms/utils/helper/app_custom_responsive.dart';
 export 'package:hslms/utils/helper/app_futurebuilder.dart';
@@ -97,6 +101,7 @@ export 'package:hslms/views/pages/leaderboard/leaderboard_responsive.dart';
 export 'package:hslms/views/pages/leaderboard/achievement/achievement_page.dart';
 // measure up sub section
 export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_main_page.dart';
+export 'package:hslms/views/pages/leaderboard/measure_up/measure_up_comparison_page.dart';
 // top employee sub section
 export 'package:hslms/views/pages/leaderboard/top_employee/global_rating_page.dart';
 export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dart';
@@ -126,6 +131,7 @@ export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
 
 // leaderboard section
+export 'package:hslms/views/components/leaderboard/achievement_type_points.dart';
 export 'package:hslms/views/components/leaderboard/measure_up_opponent.dart';
 export 'package:hslms/views/components/leaderboard/measure_up_user.dart';
 export 'package:hslms/views/components/leaderboard/rounded_xp_container.dart';
@@ -133,5 +139,6 @@ export 'package:hslms/views/components/leaderboard/rounded_user_container.dart';
 export 'package:hslms/views/components/leaderboard/top_employee_position_circle.dart';
 export 'package:hslms/views/components/leaderboard/top_runner_ups.dart';
 export 'package:hslms/views/components/leaderboard/top_winner.dart';
+export 'package:hslms/views/components/leaderboard/user_achievement_comparison.dart';
 export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';

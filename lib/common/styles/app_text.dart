@@ -22,6 +22,10 @@ class AppText {
     fontSize: 14,
     fontWeight: FontWeight.w400,
   );
+    static const title_14_5 = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+  );
   static const title_14_6 = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,

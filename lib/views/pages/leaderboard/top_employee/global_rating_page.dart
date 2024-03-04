@@ -151,7 +151,7 @@ class GlobalRatingPage extends StatelessWidget {
                       roundedUserContainerWidth: roundedUserContainerWidth,
                       fullName: usersSampleData[isLoggedUserIndex]['fullName'],
                       showArrow: true,
-                      xpContainerLeftPosition: 400.0,
+                      xpContainerLeftPosition: xpContainerLeftPosition,
                       roundedUserContainerBottomPadding: 0.0,
                       xpValue: usersSampleData[isLoggedUserIndex]['xp'],
                       userImageURL: usersSampleData[isLoggedUserIndex]

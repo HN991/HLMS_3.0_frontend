@@ -162,4 +162,131 @@ class LeaderboardResponsive {
       return 300.0;
     }
   }
+
+  double getUserFullNameWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 290.0;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return 220.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 160.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 310.0;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 255.0;
+    } else {
+      // Default for other screen sizes
+      return 180.0;
+    }
+  }
+
+  double getSelectOpponRoundedUserContainerWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 460.0;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return 390.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 330.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 700.0;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 535.0;
+    } else {
+      // Default for other screen sizes
+      return 250.0;
+    }
+  }
+
+  double getSelectOpponListRightPadding(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context)) {
+      return 15;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 20.0;
+    } else {
+      // Default for other screen sizes
+      return 7.0;
+    }
+  }
+
+  double getSelectOpponXpContainerLeftPosition(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 360.0;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return 290.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 230.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 600.0;
+    } else {
+      // Default for other screen sizes
+      return 435.0;
+    }
+  }
+
+  double getMeasureUpComparisonButtonWidth(BuildContext context) {
+    if (AppCustomResponsive.isTabletLarge(context)) {
+      return 600.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 210.0;
+    } else {
+      // Default for other screen sizes
+      return 480.0;
+    }
+  }
+
+  double getMeasureUpComparisonLeftPadding(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return 14.0;
+    } else {
+      // Default for other screen sizes
+      return 20.0;
+    }
+  }
+
+  double getAchievementTypePointsLeftPadding(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return 4.0;
+    } else {
+      // Default for other screen sizes
+      return 17.0;
+    }
+  }
+
+  double getAchievementTypePointsContainerWidth(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return 61.0;
+    } else {
+      // Default for other screen sizes
+      return 65.0;
+    }
+  }
+
+  double getUserAchievementComparisonContainerWidth(BuildContext context) {
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return 194.8;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 250.0;
+    } else {
+      // Default for other screen sizes
+      return 215.0;
+    }
+  }
 }
