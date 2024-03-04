@@ -2,10 +2,15 @@
 
 class AppString {
   static const achievements = 'Achievements';
+  static const achievementPoints = 'Achievement points';
 
+  static const coins = 'Coins';
+  static const compareAgain = 'Compare Again';
+    static const completionRatio = 'Completion Ratio';
   static const completed = 'Completed';
   static const continues = 'Continue';
   static const courses = 'Courses';
+    static const coursesCompleted = 'Courses Completed';
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
   static const current = 'Current';
@@ -42,11 +47,16 @@ class AppString {
   static const myCurrentModule = 'My current module';
   static const myProgress = 'My Progress';
 
+    static const narration = 'Narration';
+
   static const password = 'Password';
   static const pathways = 'Pathways';
   static const profile = 'profile';
 
+    static const questRewards = 'Quest Rewards';
+
   static const rank = 'Rank';
+    static const retries = 'Retries';
   static const rememberMe = 'Remember me';
   static const recent = 'Recent';
   static const recommended = 'Recommended';

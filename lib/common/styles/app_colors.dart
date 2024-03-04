@@ -24,6 +24,7 @@ class AppColors {
   static const cleanPurple = Color(0xffB93679);
   static const lightOrange = Color(0xffFF5C00);
   static const orangeAccent = Color(0xffFFAB40);
+   static const denimBlue = Color(0xff7DBBF5);
   static const dodgerBlue = Color(0xff448AFF);
   static const summerSkyBlue = Color(0xff459DF0);
   static const ceruleanBlue = Color(0xff3643B9);

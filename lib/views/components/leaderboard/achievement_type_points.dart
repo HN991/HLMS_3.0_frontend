@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppNumberFormats, AppText, LeaderboardResponsive;
+
+class AchievementTypePoints extends StatelessWidget {
+  final String achievementType;
+  final dynamic achievementPoints;
+
+  const AchievementTypePoints({
+    super.key,
+    required this.achievementType,
+    required this.achievementPoints,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final double leftPadding =
+        LeaderboardResponsive().getAchievementTypePointsLeftPadding(context);
+
+    final double containerWidth =
+        LeaderboardResponsive().getAchievementTypePointsContainerWidth(context);
+
+    return Padding(
+      padding: EdgeInsets.only(left: leftPadding, top: 15.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            achievementType,
+            style: AppText.title_14_5.copyWith(color: AppColors.spaceCadet),
+          ),
+          SizedBox(
+            width: containerWidth,
+            child: Center(
+              child: FittedBox(
+                child: _buildAchievementTypePointsWidget(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAchievementTypePointsWidget() {
+    if (achievementPoints is double) {
+      // Handle numeric achievement points
+      return Text(
+        AppNumberFormats.numberFormatMBTQ(achievementPoints),
+        maxLines: 1,
+        overflow: TextOverflow.clip,
+        style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+      );
+    } else if (achievementPoints is String) {
+      // Handle percentage based achievement points
+      if (achievementPoints.endsWith('%')) {
+        return Text(
+          achievementPoints,
+          maxLines: 1,
+          overflow: TextOverflow.clip,
+          style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+        );
+      }
+    } else if (achievementPoints is Image) {
+      // Handle Images
+      return SizedBox(
+        width: 25.0,
+        height: 25.0,
+        child: achievementPoints,
+      );
+    }
+
+    // Handle other types
+    return Container();
+  }
+}
