@@ -150,9 +150,9 @@ class MeasureUpComparisonPage extends StatelessWidget {
                     child: SizedBox(
                       width: measureUpComparisonButtonWidth,
                       child: MaterialButton(
-                        color: AppColors.commonBlue,
+                        color: AppColors.blue,
                         hoverColor: AppColors.denimBlue,
-                        highlightColor: AppColors.commonBlue,
+                        highlightColor: AppColors.blue,
                         splashColor: AppColors.transparent,
                         height: 55.0,
 

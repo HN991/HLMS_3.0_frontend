@@ -47,4 +47,7 @@ class AppImages {
   // other
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';
+
+  //banner
+  static const banner = '${_sampleImages}banner.jpg';
 }
