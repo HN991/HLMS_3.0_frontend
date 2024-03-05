@@ -6,7 +6,7 @@ class DefaultButton extends StatelessWidget {
   final Color textColor;
   final Color btnColor;
   final double btnPadding;
-  final  void onPressed;
+  final VoidCallback onPressed;
   const DefaultButton({
     super.key,
     required this.txtName,
@@ -23,9 +23,7 @@ class DefaultButton extends StatelessWidget {
         top: btnPadding,
       ),
       child: ElevatedButton(
-        onPressed: () {
-          onPressed;
-        },
+        onPressed: onPressed,
         style: TextButton.styleFrom(
             backgroundColor: btnColor,
             elevation: 2,

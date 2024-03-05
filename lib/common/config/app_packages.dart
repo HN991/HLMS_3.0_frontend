@@ -49,6 +49,8 @@ export 'package:hslms/data/models/my_course_data.dart';
 export 'package:hslms/data/models/my_current_module_data.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
+export 'package:hslms/data/models/error_model.dart';
+export 'package:hslms/data/models/token_model.dart';
 
 //my_progress_bar_data sub folder
 export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
@@ -70,6 +72,9 @@ export 'package:hslms/data/sample_data/users_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/user_api_service.dart';
+export 'package:hslms/data/services/auth_api_service.dart';
+
+export 'package:hslms/data/services/auth_api_service_impl.dart';
 
 // -------------------utils main folder--------------------
 // --constants sub folder--
@@ -78,6 +83,8 @@ export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
+// --controller sub folder--
+export 'package:hslms/data/controllers/auth_controller.dart';
 // --formatters sub folder--
 export 'package:hslms/utils/formatters/app_number_formats.dart';
 export 'package:hslms/utils/formatters/app_date_time_formats.dart';
