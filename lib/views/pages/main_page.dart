@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hslms/views/pages/content_view/content_view_page.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
@@ -13,7 +14,7 @@ import 'package:hslms/common/config/app_packages.dart'
         Coins,
         CoursesPage,
         EventsPage,
-        GradebookPage,
+        // GradebookPage,
         HomePage,
         LeaderboardPage,
         Notifications,
@@ -40,7 +41,8 @@ class _MainPageState extends State<MainPage> {
     const PathwaysPage(),
     const EventsPage(),
     const LeaderboardPage(),
-    const GradebookPage()
+    // const GradebookPage(),
+    const ContentViewPage(),
   ];
   int _selectedIndex = 0;
   @override
