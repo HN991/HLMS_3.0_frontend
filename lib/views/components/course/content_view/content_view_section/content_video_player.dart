@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:chewie/chewie.dart';
-import 'package:provider/provider.dart';
+export 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show VideoPlayerProvider, AppColors;
+    show AppColors, ChangeNotifierProvider, VideoPlayerProvider;
 
-class VideoPlayer extends StatelessWidget {
+class ContentVideoPlayer extends StatelessWidget {
   final String videoURL;
-  const VideoPlayer({super.key, required this.videoURL});
+  const ContentVideoPlayer({super.key, required this.videoURL});
 
   @override
   Widget build(BuildContext context) {

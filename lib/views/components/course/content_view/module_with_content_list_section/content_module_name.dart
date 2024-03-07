@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, AppColors, AppText;
+    show AppResponsive, AppColors, AppText, AppString;
 
 class CourseModuleName extends StatelessWidget {
   final int moduleId;
@@ -18,7 +18,7 @@ class CourseModuleName extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Module $moduleId',
+          '${AppString.module}$moduleId',
           style: AppText.title_14_4.copyWith(color: AppColors.black),
         ),
         Expanded(

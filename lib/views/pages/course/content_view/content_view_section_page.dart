@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppImages,
         AppColors,
+        AppImages,
         AppResponsive,
         ContentList,
         ContentTheory,
-        ContentViewHeader,
-        VideoPlayer;
+        ContentVideoPlayer,
+        ContentViewHeader;
 
 class ContentViewSectionPage extends StatelessWidget {
   const ContentViewSectionPage({
@@ -47,7 +47,7 @@ class ContentViewSectionPage extends StatelessWidget {
               Container(
                 height: AppResponsive.isDesktop(context) ? 400 : 200,
                 color: AppColors.blue,
-                child: const VideoPlayer(videoURL: AppImages.video),
+                child: const ContentVideoPlayer(videoURL: AppImages.video),
               ),
               //theory
               if (!AppResponsive.isMobile(context)) const ContentTheory(),

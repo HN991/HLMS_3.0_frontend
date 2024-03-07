@@ -31,9 +31,9 @@ class AppColors {
   static const summerSkyBlue = Color(0xff459DF0);
   static const ceruleanBlue = Color(0xff3643B9);
   static const mediumGreen = Color(0xff48B936);
-  static const darkGrey = Color(0xFF404859);
+  static const darkGrey = Color(0xff404859);
   static const celadonGreen = Color(0xFFa8e3a7);
-  static const pink200 = Color(0xFFF48FB1);
+  static const pink200 = Color(0xffF48FB1);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(

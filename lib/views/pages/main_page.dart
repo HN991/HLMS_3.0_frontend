@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/views/pages/content_view/content_view_page.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
@@ -12,9 +11,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
+        ContentViewPage,
         CoursesPage,
         EventsPage,
-        // GradebookPage,
         HomePage,
         LeaderboardPage,
         Notifications,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show VideoPlayerController;
 
 class VideoPlayerProvider extends ChangeNotifier {
   late VideoPlayerController _videoPlayerController;
