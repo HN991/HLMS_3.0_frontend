@@ -6,11 +6,11 @@ class AppString {
 
   static const coins = 'Coins';
   static const compareAgain = 'Compare Again';
-    static const completionRatio = 'Completion Ratio';
+  static const completionRatio = 'Completion Ratio';
   static const completed = 'Completed';
   static const continues = 'Continue';
   static const courses = 'Courses';
-    static const coursesCompleted = 'Courses Completed';
+  static const coursesCompleted = 'Courses Completed';
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
   static const current = 'Current';
@@ -39,6 +39,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
 
+  static const markAsDone = 'Mark as done';
   static const measureUp = 'Measure Up';
   static const module = 'Module';
   static const modules = 'Modules';
@@ -47,16 +48,18 @@ class AppString {
   static const myCurrentModule = 'My current module';
   static const myProgress = 'My Progress';
 
-    static const narration = 'Narration';
+  static const narration = 'Narration';
+  static const next = 'Next';
 
   static const password = 'Password';
   static const pathways = 'Pathways';
+  static const previous = 'Previous';
   static const profile = 'profile';
 
-    static const questRewards = 'Quest Rewards';
+  static const questRewards = 'Quest Rewards';
 
   static const rank = 'Rank';
-    static const retries = 'Retries';
+  static const retries = 'Retries';
   static const rememberMe = 'Remember me';
   static const recent = 'Recent';
   static const recommended = 'Recommended';

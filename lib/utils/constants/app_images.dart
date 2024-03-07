@@ -50,4 +50,6 @@ class AppImages {
 
   //banner
   static const banner = '${_sampleImages}banner.jpg';
+
+  static const video = '${_sampleImages}sample_video.mp4';
 }

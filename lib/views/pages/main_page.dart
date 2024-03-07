@@ -11,9 +11,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
+        ContentViewPage,
         CoursesPage,
         EventsPage,
-        GradebookPage,
         HomePage,
         LeaderboardPage,
         Notifications,
@@ -40,7 +40,8 @@ class _MainPageState extends State<MainPage> {
     const PathwaysPage(),
     const EventsPage(),
     const LeaderboardPage(),
-    const GradebookPage()
+    // const GradebookPage(),
+    const ContentViewPage(),
   ];
   int _selectedIndex = 0;
   @override

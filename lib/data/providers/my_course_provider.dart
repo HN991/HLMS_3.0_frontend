@@ -40,7 +40,7 @@ class MyCourseProvider extends ChangeNotifier {
       imageUrl: AppImages.banner,
       title: 'Dark Programming Language',
       category: 'Cross Platform',
-      deadlineDate: '2024-10-20',
+      deadlineDate: '2024-04-16',
       // percentage: '35%',
       progress: 35,
     ),

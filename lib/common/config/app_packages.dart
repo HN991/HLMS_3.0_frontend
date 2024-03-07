@@ -6,7 +6,7 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:intl/intl.dart';
 export 'package:percent_indicator/percent_indicator.dart';
 export 'package:sliver_tools/sliver_tools.dart';
-
+export 'package:video_player/video_player.dart';
 // Project-specific imports
 // -------------------common main folder-------------------
 // --components sub folder--
@@ -51,18 +51,22 @@ export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/token_model.dart';
-
-//my_progress_bar_data sub folder
-export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
+//content_view section
+export 'package:hslms/data/models/content_view/content.dart';
+export 'package:hslms/data/models/content_view/module.dart';
+//my_progress_bar_data section
 export 'package:hslms/data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
+export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
 
 // --provider sub folder--
+export 'package:hslms/data/providers/contetn_list_provider.dart';
 export 'package:hslms/data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/providers/my_course_provider.dart';
 export 'package:hslms/data/providers/my_current_module_provider.dart';
 export 'package:hslms/data/providers/my_progress_bar_provider.dart';
 export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
+export 'package:hslms/data/providers/video_player_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -101,6 +105,12 @@ export 'package:hslms/views/pages/main_page.dart';
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
 export 'package:hslms/views/pages/course/course_module.dart';
+// content veiw section sub section
+export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
+export 'package:hslms/views/pages/course/content_view/content_view_page.dart';
+export 'package:hslms/views/pages/course/content_view/content_view_section_page.dart';
+export 'package:hslms/views/pages/course/content_view/go_to_previous_module_page.dart';
+export 'package:hslms/views/pages/course/content_view/go_to_next_module_page.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -149,6 +159,20 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // course section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+// Content view section
+export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
+export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';
+// content_view_section sub section
+export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
+export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
+export 'package:hslms/views/components/course/content_view/content_view_section/content_video_player.dart';
+
+// module_with_content_list_section sub section
+export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_list.dart';
+export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_name.dart';
+export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_progress.dart';
+export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_name.dart';
+export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_time_line_tile.dart';
 
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';

@@ -43,6 +43,9 @@ dependencies:
   avatar_glow: ^3.0.1
   sliver_tools: ^0.2.12
   fl_chart: ^0.66.2
+  timeline_tile: ^2.0.0
+  chewie: ^1.7.5
+  video_player: ^2.8.2
 
 dev_dependencies:
   flutter_test:
