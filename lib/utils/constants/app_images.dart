@@ -15,6 +15,8 @@ class AppImages {
   static const crown = '${_images}crown.png';
   static const upArrow = '${_images}up_arrow.png';
   static const downArrow = '${_images}down_arrow.png';
+  static const google = '${_images}google.png';
+  static const facebook = '${_images}facebook.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -35,6 +37,8 @@ class AppImages {
   static const badgeTwo = '${_sampleImages}badge_02.png';
   static const badgeThree = '${_sampleImages}badge_03.png';
   static const badgeFour = '${_sampleImages}badge_04.png';
+  static const backgroundImg = '${_sampleImages}background_img.jpg';
+  static const backgroundImg_1 = '${_sampleImages}background_img_1.jpg';
   // users
   static const femaleUserOne = '${_sampleImages}female_user_01.png';
   static const femaleUserTwo = '${_sampleImages}female_user_02.png';

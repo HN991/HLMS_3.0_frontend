@@ -34,6 +34,8 @@ class AppColors {
   static const darkGrey = Color(0xff404859);
   static const celadonGreen = Color(0xFFa8e3a7);
   static const pink200 = Color(0xffF48FB1);
+  static const silverGray = Color(0xfff1f3f6);
+  static const mediumRedViolet = Color(0xffb63f82);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
