@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AppColors,
+        AppImages,
         AppRoutes,
         AppString,
         AppText,
         AuthApiServiceImpl,
         AuthController,
         DefaultButton,
-        DefaultTextField;
+        DefaultTextField,
+        RoundButton;
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -26,18 +29,14 @@ class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
-          AppString.welcomeBack,
-          style: AppText.title_18_4,
-        ),
         const Padding(
           padding: EdgeInsets.only(top: 10),
           child: Text(
-            AppString.loginToYourAccount,
-            style: AppText.title_24_7,
+            AppString.login_,
+            style: AppText.title_26_7,
           ),
         ),
         DefaultTextField(
@@ -52,31 +51,15 @@ class _LoginFormState extends State<LoginForm> {
           padding: 15,
         ),
         Padding(
-          padding: const EdgeInsets.only(top: 20),
+          padding: const EdgeInsets.only(top: 1),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Row(
-                children: [
-                  Checkbox(
-                    value: isCheck,
-                    onChanged: (value) {
-                      setState(() {
-                        isCheck = value;
-                      });
-                    },
-                  ),
-                  const Text(
-                    AppString.rememberMe,
-                    style: AppText.title_14_4,
-                  ),
-                ],
-              ),
               TextButton(
                 onPressed: () {},
                 child: const Text(
                   AppString.forgotPassword,
-                  style: AppText.title_14_4,
+                  style: AppText.title_12_3,
                 ),
               )
             ],
@@ -85,6 +68,7 @@ class _LoginFormState extends State<LoginForm> {
         DefaultButton(
           txtName: AppString.login,
           btnPadding: 25,
+          btnColor: AppColors.mediumRedViolet,
           onPressed: () async {
             try {
               final auth = await _authController.checkAuthentication(
@@ -105,11 +89,45 @@ class _LoginFormState extends State<LoginForm> {
           //       _controllerPassword.text.toString());
           // },
         ),
+        const SizedBox(
+          height: 20,
+        ),
+        Text(
+          AppString.or,
+          style: AppText.title_16_4.copyWith(
+            color: AppColors.black,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  RoundButton(
+                    imageUrl: AppImages.google,
+                    onTap: () {},
+                    size: 30,
+                  ),
+                  const SizedBox(
+                    width: 20,
+                  ),
+                  RoundButton(
+                    imageUrl: AppImages.facebook,
+                    onTap: () {},
+                    size: 30,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
 
-  loginAuth(String username, String password) {
-    _authController.checkAuthentication(username, password);
-  }
+  // loginAuth(String username, String password) {
+  //   _authController.checkAuthentication(username, password);
+  // }
 }

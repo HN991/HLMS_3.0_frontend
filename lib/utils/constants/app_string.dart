@@ -34,7 +34,7 @@ class AppString {
 
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
-  static const loginToYourAccount = 'Login to your account';
+  static const login_ = 'Log In';
   static const logout = 'Logout';
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
@@ -50,6 +50,8 @@ class AppString {
 
   static const narration = 'Narration';
   static const next = 'Next';
+
+  static const or = 'or';
 
   static const password = 'Password';
   static const pathways = 'Pathways';
@@ -89,7 +91,6 @@ class AppString {
   static const vs = 'VS';
 
   static const wed = 'Wed';
-  static const welcomeBack = 'Welcome Back';
   static const whoIs = 'Who is?';
 
   static const xp = 'XP';

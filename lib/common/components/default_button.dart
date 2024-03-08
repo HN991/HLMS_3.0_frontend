@@ -4,7 +4,7 @@ import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
 class DefaultButton extends StatelessWidget {
   final String txtName;
   final Color textColor;
-  final Color btnColor;
+  final dynamic btnColor;
   final double btnPadding;
   final VoidCallback onPressed;
   const DefaultButton({

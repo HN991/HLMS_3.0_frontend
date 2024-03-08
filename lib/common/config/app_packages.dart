@@ -34,7 +34,7 @@ export 'package:hslms/common/components/user_level.dart';
 export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
-
+export 'package:hslms/common/components/round_button.dart';
 // --config sub folder--
 export 'package:hslms/common/config/app_routes.dart';
 
