@@ -8,10 +8,12 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         AuthApiServiceImpl,
-        AuthController,
+        AuthProvider,
         DefaultButton,
         DefaultTextField,
-        RoundButton;
+        ErrorModel,
+        RoundButton,
+        SiteInfoServiceImpl;
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -24,7 +26,8 @@ class _LoginFormState extends State<LoginForm> {
   final TextEditingController _controllerUsername = TextEditingController();
   final TextEditingController _controllerPassword = TextEditingController();
   bool? isCheck = false;
-  final AuthController _authController = AuthController(AuthApiServiceImpl());
+  final AuthProvider _authProvider =
+      AuthProvider(AuthApiServiceImpl(), SiteInfoServiceImpl());
 
   @override
   Widget build(BuildContext context) {
@@ -71,23 +74,19 @@ class _LoginFormState extends State<LoginForm> {
           btnColor: AppColors.mediumRedViolet,
           onPressed: () async {
             try {
-              final auth = await _authController.checkAuthentication(
+              final auth = await _authProvider.checkAuthentication(
                 _controllerUsername.text.toString(),
                 _controllerPassword.text.toString(),
               );
 
               auth == true
                   ? Navigator.of(context).pushReplacementNamed(AppRoutes.main)
-                  : null;
+                  : print((auth as ErrorModel).errorcode);
               // Handle successful login (e.g., navigate to another page)
             } on Exception catch (ex) {
               // Handle login errors (e.g., display error message)
             }
           },
-          // () {
-          //   loginAuth(_controllerUsername.text.toString(),
-          //       _controllerPassword.text.toString());
-          // },
         ),
         const SizedBox(
           height: 20,
@@ -126,8 +125,4 @@ class _LoginFormState extends State<LoginForm> {
       ],
     );
   }
-
-  // loginAuth(String username, String password) {
-  //   _authController.checkAuthentication(username, password);
-  // }
 }

@@ -18,18 +18,16 @@ class CourseModuleName extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${AppString.module}$moduleId',
+          '${AppString.module}: $moduleId',
           style: AppText.title_14_4.copyWith(color: AppColors.black),
         ),
-        Expanded(
-          child: Text(
-            moduleName,
-            style: AppResponsive.isDesktop(context)
-                ? AppText.title_16_4.copyWith(color: AppColors.black)
-                : AppText.title_14_4.copyWith(color: AppColors.black),
-            maxLines: 2,
-            // overflow: TextOverflow.ellipsis,
-          ),
+        Text(
+          moduleName,
+          style: AppResponsive.isDesktop(context)
+              ? AppText.title_16_4.copyWith(color: AppColors.black)
+              : AppText.title_14_4.copyWith(color: AppColors.black),
+          maxLines: 2,
+          // overflow: TextOverflow.ellipsis,
         ),
       ],
     );

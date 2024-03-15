@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, ContentList, ContentListProvider;
+    show AppResponsive, ContentList, ContentListProvider, modules;
 
 class ContentListPage extends StatelessWidget {
   const ContentListPage({
@@ -12,7 +12,7 @@ class ContentListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => ContentListProvider(),
+      create: (context) => ContentListProvider(modules),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

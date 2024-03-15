@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show UserApiService;
+import 'package:hslms/common/config/app_packages.dart'
+    show SessionProvider, UserService;
 
 class UserProvider extends ChangeNotifier {
-  final UserApiService apiService;
+  final UserService userService;
 
-  UserProvider(String apiEndpoint) : apiService = UserApiService(apiEndpoint);
+  UserProvider(this.userService);
 
   late String firstName = ''; // Initialize a default value
   late String fullName = 'Name'; // Initialize a default value
@@ -15,11 +16,18 @@ class UserProvider extends ChangeNotifier {
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchUserData() async {
+    const String endpoint = 'webservice/rest/server.php?';
     if (!_isDataLoaded) {
       try {
-        final user = await apiService.fetchUser();
+        final user = await userService.fetchUser(
+            endpoint,
+            await SessionProvider.getuserId(),
+            await SessionProvider.getToken());
+
         if (user.isNotEmpty) {
-          firstName = user[0].firstname;
+          user[0].firstname != null
+              ? firstName = user[0].firstname.toString()
+              : null;
           fullName = user[0].fullname;
           email = user[0].email;
         }
