@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppColors,
-        AppCustomResponsive,
-        AppString,
-        AppText,
-        LeaderboardResponsive;
+    show AppColors, AppString, AppText, LeaderboardResponsive;
 
 class Vs extends StatelessWidget {
   const Vs({
@@ -16,22 +11,30 @@ class Vs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double vsWidth = LeaderboardResponsive().getVsWidth(context);
+    final double vsHeight = LeaderboardResponsive().getVsHeight(context);
     final double firstAngleLinePosition =
         LeaderboardResponsive().getFirstAngleLinePosition(context);
-    final double secondAngleLinePosition =
-        LeaderboardResponsive().getSecondAngleLinePosition(context);
+    final double secondAngleLineLeftPosition =
+        LeaderboardResponsive().getSecondAngleLineLeftPosition(context);
+    final double secondAngleLineTopPosition =
+        LeaderboardResponsive().getSecondAngleLineTopPosition(context);
+    final double firstAngleLineHeight =
+        LeaderboardResponsive().getFirstAngleLineHeight(context);
+    final double secondAngleLineHeight =
+        LeaderboardResponsive().getFirstAngleLineHeight(context);
+    final double vsCircleTopPosition =
+        LeaderboardResponsive().getVsCircleTopPosition(context);
 
     return SizedBox(
       width: vsWidth,
-      height: !AppCustomResponsive.isTabletSmall(context) ? 235.0 : 130.0,
+      height: vsHeight,
       child: Stack(
         alignment: Alignment.topCenter,
         children: [
           Positioned(
             right: firstAngleLinePosition,
             child: Container(
-              height:
-                  !AppCustomResponsive.isTabletSmall(context) ? 105.0 : 40.0,
+              height: firstAngleLineHeight,
               width: 4.0,
               decoration: BoxDecoration(
                 gradient: AppColors.linearGradient6(reverse: true),
@@ -40,10 +43,10 @@ class Vs extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: secondAngleLinePosition,
-            top: !AppCustomResponsive.isTabletSmall(context) ? 151.0 : 87.0,
+            left: secondAngleLineLeftPosition,
+            top: secondAngleLineTopPosition,
             child: Container(
-              height: !AppCustomResponsive.isTabletSmall(context) ? 80.0 : 40.0,
+              height: secondAngleLineHeight,
               width: 4.0,
               decoration: BoxDecoration(
                 gradient: AppColors.linearGradient6(),
@@ -52,7 +55,7 @@ class Vs extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: !AppCustomResponsive.isTabletSmall(context) ? 99.0 : 35.0,
+            top: vsCircleTopPosition,
             child: Container(
               height: 55.0,
               width: 55,

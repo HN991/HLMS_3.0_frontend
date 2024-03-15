@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppImages,
+        AppResponsive,
         AppString,
         AppText,
         LeaderboardResponsive,
@@ -36,15 +37,19 @@ class TopEmployeePage extends StatelessWidget {
             child: Column(children: [
               Row(
                 children: [
-                  const TitleName(
+                  TitleName(
                     title: AppString.topEmployees,
-                    fontStyle: AppText.title_30_7,
+                    fontStyle: !AppResponsive.isMobile(context)
+                        ? AppText.title_30_7
+                        : AppText.title_26_7,
                   ),
-                  const SizedBox(width: 6.0),
+                  SizedBox(
+                    width: !AppResponsive.isMobile(context) ? 6.0 : 4.0,
+                  ),
                   Image.asset(
                     AppImages.trophy,
-                    width: 34.0,
-                    height: 34.0,
+                    width: !AppResponsive.isMobile(context) ? 34.0 : 30.0,
+                    height: !AppResponsive.isMobile(context) ? 34.0 : 30.0,
                   ),
                 ],
               ),

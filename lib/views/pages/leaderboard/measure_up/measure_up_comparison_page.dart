@@ -4,6 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
+        AppResponsive,
         AppString,
         AppText,
         LeaderboardResponsive,
@@ -39,6 +40,8 @@ class MeasureUpComparisonPage extends StatelessWidget {
         LeaderboardResponsive().getMeasureUpComparisonButtonWidth(context);
     final double leftPadding =
         LeaderboardResponsive().getMeasureUpComparisonLeftPadding(context);
+    final double height =
+        LeaderboardResponsive().getMeasureUpComparisonHeight(context);
 
     return Padding(
       padding: const EdgeInsets.only(
@@ -48,8 +51,7 @@ class MeasureUpComparisonPage extends StatelessWidget {
         children: [
           // Compare
           Container(
-            height:
-                !AppCustomResponsive.isTabletSmall(context) ? 730.0 : 1301.0,
+            height: height,
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(10.0),
@@ -67,15 +69,20 @@ class MeasureUpComparisonPage extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
-                  const Row(
+                  Row(
                     children: [
                       TitleName(
                         title: AppString.measureUp,
-                        fontStyle: AppText.title_24_7,
+                        fontStyle: !AppResponsive.isMobile(context)
+                            ? AppText.title_24_7
+                            : AppText.title_20_7,
                       ),
                     ],
                   ),
-                  if (!AppCustomResponsive.isTabletSmall(context))
+                  if (!(AppCustomResponsive.isTabletSmall(context) ||
+                      AppCustomResponsive.isMobileLarge(context) ||
+                      AppCustomResponsive.isMobileMedium(context) ||
+                      AppCustomResponsive.isMobileSmall(context)))
                     Padding(
                       padding: const EdgeInsets.only(
                         top: 25.0,
@@ -108,7 +115,10 @@ class MeasureUpComparisonPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                  if (AppCustomResponsive.isTabletSmall(context))
+                  if (AppCustomResponsive.isTabletSmall(context) ||
+                      AppCustomResponsive.isMobileLarge(context) ||
+                      AppCustomResponsive.isMobileMedium(context) ||
+                      AppCustomResponsive.isMobileSmall(context))
                     Padding(
                       padding: const EdgeInsets.only(
                         top: 25.0,

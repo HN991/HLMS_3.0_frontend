@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:chewie/chewie.dart';
-export 'package:provider/provider.dart';
+import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, ChangeNotifierProvider, VideoPlayerProvider;
+    show AppColors, VideoPlayerProvider;
 
 class ContentVideoPlayer extends StatelessWidget {
   final String videoURL;
