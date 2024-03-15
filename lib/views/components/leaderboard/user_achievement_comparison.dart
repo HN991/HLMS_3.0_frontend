@@ -93,7 +93,7 @@ class UserAchievementComparison extends StatelessWidget {
                 AchievementTypePoints(
                   achievementType: AppString.narration,
                   achievementPoints: userData?['narration'] is String
-                      ? Image.network(userData?['narration'])
+                      ? Image.asset(userData?['narration'])
                       : Container(),
                 ),
                 AchievementTypePoints(

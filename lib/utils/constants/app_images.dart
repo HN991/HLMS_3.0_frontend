@@ -49,11 +49,8 @@ class AppImages {
   static const maleUserOne = '${_sampleImages}male_user_01.png';
   static const maleUserTwo = '${_sampleImages}male_user_02.png';
   // other
+  static const banner = '${_sampleImages}banner.jpg';
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';
-
-  //banner
-  static const banner = '${_sampleImages}banner.jpg';
-
   static const video = '${_sampleImages}sample_video.mp4';
 }

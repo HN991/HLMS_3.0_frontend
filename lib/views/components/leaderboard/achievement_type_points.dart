@@ -65,8 +65,8 @@ class AchievementTypePoints extends StatelessWidget {
     } else if (achievementPoints is Image) {
       // Handle Images
       return SizedBox(
-        width: 25.0,
-        height: 25.0,
+        width: 20.0,
+        height: 20.0,
         child: achievementPoints,
       );
     }

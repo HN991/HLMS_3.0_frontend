@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppImages,
+        AppResponsive,
         AppString,
         AppText,
         LeaderboardResponsive,
@@ -29,6 +30,9 @@ class MeasureUpMainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double compareContainerWidth =
+        LeaderboardResponsive().getCompareContainerWidth(context);
+
     final double roundedUserContainerWidth = LeaderboardResponsive()
         .getSelectOpponRoundedUserContainerWidth(context);
 
@@ -46,7 +50,7 @@ class MeasureUpMainPage extends StatelessWidget {
         children: [
           // Compare section
           Container(
-            height: !AppCustomResponsive.isTabletSmall(context) ? 330.0 : 522.0,
+            height: compareContainerWidth,
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: const BorderRadius.only(
@@ -67,15 +71,20 @@ class MeasureUpMainPage extends StatelessWidget {
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
-                  const Row(
+                  Row(
                     children: [
                       TitleName(
                         title: AppString.measureUp,
-                        fontStyle: AppText.title_24_7,
+                        fontStyle: !AppResponsive.isMobile(context)
+                            ? AppText.title_24_7
+                            : AppText.title_20_7,
                       ),
                     ],
                   ),
-                  if (!AppCustomResponsive.isTabletSmall(context))
+                  if (!(AppCustomResponsive.isTabletSmall(context) ||
+                      AppCustomResponsive.isMobileLarge(context) ||
+                      AppCustomResponsive.isMobileMedium(context) ||
+                      AppCustomResponsive.isMobileSmall(context)))
                     const Padding(
                       padding: EdgeInsets.only(
                         top: 25.0,
@@ -97,7 +106,10 @@ class MeasureUpMainPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                  if (AppCustomResponsive.isTabletSmall(context))
+                  if (AppCustomResponsive.isTabletSmall(context) ||
+                      AppCustomResponsive.isMobileLarge(context) ||
+                      AppCustomResponsive.isMobileMedium(context) ||
+                      AppCustomResponsive.isMobileSmall(context))
                     const Column(
                       children: [
                         MeasureUpUser(
@@ -139,13 +151,15 @@ class MeasureUpMainPage extends StatelessWidget {
                 ),
               ],
             ),
-            child: const Padding(
-              padding: EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 28.0),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 28.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: TitleName(
                   title: AppString.selectOpponent,
-                  fontStyle: AppText.title_24_7,
+                  fontStyle: !AppResponsive.isMobile(context)
+                      ? AppText.title_24_7
+                      : AppText.title_20_7,
                 ),
               ),
             ),
@@ -209,10 +223,16 @@ class MeasureUpMainPage extends StatelessWidget {
                                     Padding(
                                       padding:
                                           const EdgeInsets.only(bottom: 15.0),
-                                      child: Text(
-                                        '$itemNumber',
-                                        style: AppText.title_14_7.copyWith(
-                                          color: AppColors.spaceCadet,
+                                      child: SizedBox(
+                                        width: 30.0,
+                                        height: 20.0,
+                                        child: FittedBox(
+                                          child: Text(
+                                            '$itemNumber',
+                                            style: AppText.title_14_7.copyWith(
+                                              color: AppColors.spaceCadet,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),

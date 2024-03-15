@@ -36,6 +36,7 @@ export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
 export 'package:hslms/common/components/round_button.dart';
+
 // --config sub folder--
 export 'package:hslms/common/config/app_routes.dart';
 
@@ -134,7 +135,6 @@ export 'package:hslms/views/pages/home/my_current_module_page.dart';
 export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
-
 // my cousrse sub section
 export 'package:hslms/views/pages/home/my_courses/most_popular_courses_page.dart';
 export 'package:hslms/views/pages/home/my_courses/my_courses_page.dart';
@@ -166,17 +166,17 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
 // course section
+// module sub section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
-// Content view section
+// content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
 export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';
-// content_view_section sub section
+// content_view_section part
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_video_player.dart';
-
-// module_with_content_list_section sub section
+// module_with_content_list_section part
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_list.dart';
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_name.dart';
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_progress.dart';
