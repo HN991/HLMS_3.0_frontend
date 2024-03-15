@@ -58,11 +58,8 @@ class AppImages {
   static const maleUserTwo = '${_sampleImages}male_user_02.png';
   static const maleUserThree = '${_sampleImages}male_user_03.png';
   static const maleUserFour = '${_sampleImages}male_user_04.png';
-
-  static const certificate = '${_sampleImages}certificate.png';
-
-  //banner
   // other
+  static const certificate = '${_sampleImages}certificate.png';
   static const banner = '${_sampleImages}banner.jpg';
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';

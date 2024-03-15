@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppColors,
+        AppResponsive,
+        AboutTheCourse,
+        HowLearningHapeens,
+        Certification;
 
 class CourseOverview extends StatelessWidget {
   final List<Map<String, dynamic>> courseOverviewSampleData;
@@ -16,9 +22,6 @@ class CourseOverview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isDesktop = AppResponsive.isDesktop(context);
-    // bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
-    // final double badgeHeight =
-    //     CoursePageResponsive().getOverviewBadgeHeight(context);
 
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,

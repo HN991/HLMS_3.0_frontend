@@ -1,5 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppCustomResponsive,
+        CoursePageResponsive,
+        AppColors,
+        AppString,
+        AppText,
+        AppImages;
 
 class AboutTheCourse extends StatelessWidget {
   const AboutTheCourse({

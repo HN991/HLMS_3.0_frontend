@@ -173,10 +173,12 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // module sub section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+// overview sub section
 export 'package:hslms/views/components/course/overview/learning_card.dart';
 export 'package:hslms/views/components/course/overview/about_the_course.dart';
 export 'package:hslms/views/components/course/overview/how_learning_happens.dart';
 export 'package:hslms/views/components/course/overview/certification.dart';
+// review sub section
 export 'package:hslms/views/components/course/review/review_card.dart';
 // content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';

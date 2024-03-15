@@ -163,94 +163,74 @@ class CourseReview extends StatelessWidget {
                                       width: 270.0,
                                       height: 244.0,
                                       color: AppColors.white,
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                      child: ListView(
                                         children: [
-                                          for (var item in [
-                                            {
-                                              'title': 'Content Relevance',
-                                              'currentStep': 5
+                                          {
+                                            'title': 'Content Relevance',
+                                            'currentStep': 5
+                                          },
+                                          {
+                                            'title': 'Course Materials',
+                                            'currentStep': 5
+                                          },
+                                          {
+                                            'title': 'Instructor Knowledge',
+                                            'currentStep': 4
+                                          },
+                                          {
+                                            'title': 'Course Delivery',
+                                            'currentStep': 3
+                                          },
+                                          {
+                                            'title': 'Overall Experience',
+                                            'currentStep': 5
+                                          },
+                                        ].map((item) {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              // Add your logic to handle clicking the "Add Review" button
+                                              // and passing the title and current step to the next screen.
                                             },
-                                            {
-                                              'title': 'Course Materials',
-                                              'currentStep': 5
-                                            },
-                                            {
-                                              'title': 'Instructor Knowledge',
-                                              'currentStep': 4
-                                            },
-                                            {
-                                              'title': 'Course Delivery',
-                                              'currentStep': 3
-                                            },
-                                            {
-                                              'title': 'Overall Experience',
-                                              'currentStep': 5
-                                            },
-                                          ])
-                                            GestureDetector(
-                                              onTap: () {
-                                                // Add your logic to handle clicking the "Add Review" button
-                                                // and passing the title and current step to the next screen.
-                                              },
-                                              child: Row(
-                                                children: [
-                                                  Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      const SizedBox(
-                                                        height: 8.0,
-                                                      ),
-                                                      Text(
-                                                        item['title']
-                                                            .toString(),
-                                                        style: AppText
-                                                            .title_16_5
-                                                            .copyWith(
-                                                          color: AppColors
-                                                              .spaceCadet,
-                                                        ),
-                                                      ),
-                                                      const SizedBox(
-                                                        height: 8.0,
-                                                      ),
-                                                      Container(
-                                                        width: 270.0,
-                                                        height: 6.0,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          border: Border.all(
-                                                              color: AppColors
-                                                                  .white),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      8.0),
-                                                        ),
-                                                        child:
-                                                            StepProgressIndicator(
-                                                          totalSteps: 5,
-                                                          currentStep: item[
-                                                                  'currentStep']
-                                                              as int,
-                                                          selectedColor:
-                                                              AppColors.blue,
-                                                          unselectedColor:
-                                                              AppColors
-                                                                  .linkWater,
-                                                        ),
-                                                      ),
-                                                    ],
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                const SizedBox(height: 8.0),
+                                                Text(
+                                                  item['title'].toString(),
+                                                  style: AppText.title_16_5
+                                                      .copyWith(
+                                                    color: AppColors.spaceCadet,
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                                const SizedBox(height: 8.0),
+                                                Container(
+                                                  width: 270.0,
+                                                  height: 6.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: AppColors.white),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  child: StepProgressIndicator(
+                                                    totalSteps: 5,
+                                                    currentStep:
+                                                        item['currentStep']
+                                                            as int,
+                                                    selectedColor:
+                                                        AppColors.blue,
+                                                    unselectedColor:
+                                                        AppColors.linkWater,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
-                                        ],
+                                          );
+                                        }).toList(),
                                       ),
-                                    ),
+                                    )
                                   ],
                                 ),
                               ),
