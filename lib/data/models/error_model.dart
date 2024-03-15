@@ -1,17 +1,20 @@
 class ErrorModel {
-  final String error;
-  final String errorcode;
-  final String stacktrace;
-  final String debuginfo;
-  final String reproductionlink;
+  String error;
+  String errorcode;
 
   ErrorModel(
     this.error,
     this.errorcode,
-    this.stacktrace,
-    this.debuginfo,
-    this.reproductionlink,
   );
+
+  ErrorModel.fromJSon(Map<String, dynamic> json)
+      : error = json['error'] as String,
+        errorcode = json['errorcode'] as String;
+
+  Map<String, dynamic> toJson() => {
+        'error': error,
+        'errorcode': errorcode,
+      };
 }
 
 // {
