@@ -5,6 +5,7 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:percent_indicator/percent_indicator.dart';
 export 'package:intl/intl.dart';
 export 'package:avatar_glow/avatar_glow.dart';
+export 'package:step_progress_indicator/step_progress_indicator.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -59,8 +60,10 @@ export 'package:hslms/data/providers/user_provider.dart';
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/course_module_sample_data.dart';
+export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
+export 'package:hslms/data/sample_data/course_review_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/user_api_service.dart';
@@ -87,6 +90,9 @@ export 'package:hslms/views/pages/main_page.dart';
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
 export 'package:hslms/views/pages/course/course_module.dart';
+export 'package:hslms/views/pages/course/course_overview.dart';
+export 'package:hslms/views/pages/course/course_review.dart';
+export 'package:hslms/views/pages/course/course_page_responsive.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -133,6 +139,11 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // course section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+export 'package:hslms/views/components/course/overview/learning_card.dart';
+export 'package:hslms/views/components/course/overview/about_the_course.dart';
+export 'package:hslms/views/components/course/overview/how_learning_happens.dart';
+export 'package:hslms/views/components/course/overview/certification.dart';
+export 'package:hslms/views/components/course/review/review_card.dart';
 
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';

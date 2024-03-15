@@ -46,8 +46,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
               vertical: 5,
             ),
             decoration: BoxDecoration(
-                color: AppColors.commonBlue,
-                borderRadius: BorderRadius.circular(30)),
+                color: AppColors.blue, borderRadius: BorderRadius.circular(30)),
             child: Center(
               child: InkWell(
                 onTap: () => {

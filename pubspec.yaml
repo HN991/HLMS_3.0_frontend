@@ -38,6 +38,7 @@ dependencies:
   http: ^1.2.0
   loading_indicator: ^3.1.1
   percent_indicator: ^4.2.3
+  step_progress_indicator: ^1.0.2
   provider: ^6.1.1
   intl: ^0.19.0
   avatar_glow: ^3.0.1
@@ -66,7 +67,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
-    - assets/images/sample_images/  #This should be removed once the api call is finished
+    - assets/images/sample_images/ #This should be removed once the api call is finished
     - assets/svg/
   #   - images/a_dot_ham.jpeg
 

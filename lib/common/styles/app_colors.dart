@@ -18,6 +18,7 @@ class AppColors {
   static const metallicSilver = Color(0xffAAA7B0);
   static const frenchGrey = Color(0xff9BA2B2);
   static const unselectedGrey = Color(0xff7C7CA0);
+  static const stormGrey = Color(0xff6e738a);
   static const bodyText = Color(0xff414859);
   static const spaceCadet = Color(0xff26263A);
   static const transparent = Color(0x00FFFFFF);

@@ -6,10 +6,15 @@ import 'package:hslms/common/config/app_packages.dart'
         Timer,
         MainTabBar,
         PercentIndicator,
-        AppText,
         AppString,
         AppColors,
-        CourseModule;
+        CourseModule,
+        CourseOverview,
+        courseOverviewSampleData,
+        CourseReview,
+        courseReviewSampleData,
+        AppCustomResponsive,
+        CoursePageResponsive;
 
 class CourseDetailsPage extends StatelessWidget {
   const CourseDetailsPage({
@@ -24,36 +29,47 @@ class CourseDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileLarge = AppCustomResponsive.isMobileLarge(context);
+    bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
+
+    final double mainContainerHeight =
+        CoursePageResponsive().getMainContainerHeight(context);
+    final TextStyle titleFontSize =
+        CoursePageResponsive().getTitleFontSize(context);
+    final TextStyle deadlineTitleFontSize =
+        CoursePageResponsive().getDeadlineTitleFontSize(context);
+
+    final double tabBarHeight = CoursePageResponsive().getTabBarHeight(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 1328,
-            height: 290,
+            width: double.infinity,
+            height: mainContainerHeight,
             color: AppColors.white,
             padding: const EdgeInsets.fromLTRB(30, 30, 0, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                TitleName(
-                  title: cousrseTitle,
-                  fontStyle: AppText.title_30_7,
-                ),
+                TitleName(title: cousrseTitle, fontStyle: titleFontSize),
                 const SizedBox(height: 16.0),
                 TitleName(
                   title: '${AppString.deadline} $deadlineDate',
-                  fontStyle: AppText.title_18_4,
+                  fontStyle: deadlineTitleFontSize,
                 ),
                 const SizedBox(height: 10),
                 const PercentIndicator(),
                 const SizedBox(height: 16),
-                const Timer(
-                    remainTime: '08 : 45 : 15',
-                    timerContainerWidth: 141,
-                    timerLinearGradient: AppColors.linearGradient5),
+                Timer(
+                  remainTime: '08 : 45 : 15',
+                  timerContainerWidth: 141,
+                  timerLinearGradient: AppColors.linearGradient5,
+                  timerContainerHeight: isLaptopLarge ? 32 : 28,
+                ),
                 const SizedBox(height: 16),
                 MainTabBar(
                   tabController: _tabController,
@@ -61,12 +77,14 @@ class CourseDetailsPage extends StatelessWidget {
                   tabTwoName: 'Course overview',
                   tabThreeName: 'Reviews',
                   tabFourName: 'Chat',
-                  tabContainerWidth: 482,
-                  tabOneNameWidth: 88,
-                  tabTwoNameWidth: 142,
-                  tabThreeNameWidth: 74,
-                  tabFourNameWidth: 48,
+                  tabContainerWidth: isMobileLarge ? 310 : 482,
+                  tabOneNameWidth: isMobileLarge ? 40 : 88,
+                  tabTwoNameWidth: isMobileLarge ? 80 : 142,
+                  tabThreeNameWidth: isMobileLarge ? 38 : 74,
+                  tabFourNameWidth: isMobileLarge ? 22 : 48,
                   unselectedLabelColor: AppColors.bodyText,
+                  tabBarHeight: tabBarHeight,
+                  tabFontSize: isMobileLarge ? 10.0 : 18.0,
                 ),
               ],
             ),
@@ -78,11 +96,25 @@ class CourseDetailsPage extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 400,
+            height: 800,
             child: TabBarView(
               controller: _tabController,
-              children: const [
-                CourseModule(),
+              children: [
+                const CourseModule(),
+                CourseOverview(
+                  noOfLessons: '68',
+                  courseOverviewDescription:
+                      'Databases are a type of system for storing data in an organized manner. Understanding the inner workings of databases and knowing about paradigms used in different types of databases is crucial for organizing information.',
+                  courseOverviewSampleData: courseOverviewSampleData,
+                ),
+                CourseReview(
+                  reviewRate: 5.0,
+                  noOfReviews: 329,
+                  courseReviewDescription:
+                      "Feel free to leave a review once you've successfully completed this course.",
+                  courseReviewSampleData: courseReviewSampleData,
+                ),
+                const Text('Chat')
               ],
             ),
           ),

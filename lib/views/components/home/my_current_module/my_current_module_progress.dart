@@ -22,7 +22,7 @@ class MyCurrentModuleProgress extends StatelessWidget {
         lineWidth: 5,
         percent: myCurrentModuleProgress,
         progressColor: AppColors.white,
-        backgroundColor: AppColors.commonBlue,
+        backgroundColor: AppColors.blue,
         centerContainerHeight: AppResponsive.isDesktop(context) ? 130 : 90,
         centerContainerWidth: AppResponsive.isDesktop(context) ? 130 : 90,
         centerChild: Text(

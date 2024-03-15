@@ -2,6 +2,10 @@
 
 class AppString {
   static const achievements = 'Achievements';
+  static const aboutTheCourse = 'About the course';
+  static const addAReview = 'Add a Review';
+
+  static const badgesToBeAchieved = 'Badges to be achieved:';
 
   static const completed = 'Completed';
   static const continues = 'Continue';
@@ -9,6 +13,8 @@ class AppString {
   static const courseOverview = 'Course overview';
   static const chat = 'Chat';
   static const current = 'Current';
+  static const certificate = 'Certificate';
+  static const certification = 'Certification';
 
   static const deadline = 'Deadline: ';
 
@@ -24,6 +30,7 @@ class AppString {
   static const globalRating = 'Global rating';
 
   static const home = 'Home';
+  static const howLearningHappens = 'How learning happens';
 
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
@@ -37,6 +44,7 @@ class AppString {
   static const modules = 'Modules';
   static const mostPopular = 'Most Popular';
   static const myCurrentModule = 'My current module';
+  static const mostRecent = 'Most Recent';
 
   static const password = 'Password';
   static const pathways = 'Pathways';
@@ -47,7 +55,8 @@ class AppString {
   static const recent = 'Recent';
   static const recommended = 'Recommended';
   static const rePass = 'Re-pass';
-  static const review = 'Reviews';
+  static const reviews = 'Reviews';
+  static const ratingChart = 'Rating Chart';
 
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
