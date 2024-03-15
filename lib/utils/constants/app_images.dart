@@ -19,6 +19,8 @@ class AppImages {
   static const certificateIcon = '${_images}certificateIcon.png';
   static const ellipse = '${_images}Ellipse.png';
   static const dropdown = '${_images}dropdown.png';
+  static const google = '${_images}google.png';
+  static const facebook = '${_images}facebook.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -41,6 +43,8 @@ class AppImages {
   static const badgeFour = '${_sampleImages}badge_04.png';
   static const badgeFive = '${_sampleImages}badge_05.png';
   static const badgeSix = '${_sampleImages}badge_06.png';
+  static const backgroundImg = '${_sampleImages}background_img.jpg';
+  static const backgroundImg_1 = '${_sampleImages}background_img_1.jpg';
   // users
   static const femaleUserOne = '${_sampleImages}female_user_01.png';
   static const femaleUserTwo = '${_sampleImages}female_user_02.png';
@@ -58,5 +62,9 @@ class AppImages {
   static const certificate = '${_sampleImages}certificate.png';
 
   //banner
+  // other
   static const banner = '${_sampleImages}banner.jpg';
+  static const narrationOne = '${_sampleImages}narration_01.png';
+  static const narrationTwo = '${_sampleImages}narration_02.png';
+  static const video = '${_sampleImages}sample_video.mp4';
 }

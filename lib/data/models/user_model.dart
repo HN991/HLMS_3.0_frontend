@@ -1,12 +1,12 @@
 class UserModel {
   final int id;
   final String username;
-  final String firstname;
-  final String lastname;
+  final String? firstname;
+  final String? lastname;
   final String fullname;
   final String email;
   final String department;
-  final String institution;
+  final String? institution;
   final int firstaccess;
   final int lastaccess;
   final String auth;
@@ -47,6 +47,29 @@ class UserModel {
     // required this.preferences,
   });
 
+  UserModel.fromJSon(Map<String, dynamic> json)
+      : id = json['id'] as int,
+        username = json['username'],
+        firstname = json['firstname'],
+        lastname = json['lastname'],
+        fullname = json['fullname'],
+        email = json['email'],
+        department = json['department'],
+        institution = json['institution'],
+        firstaccess = json['firstaccess'],
+        lastaccess = json['lastaccess'],
+        auth = json['auth'],
+        suspended = json['suspended'],
+        confirmed = json['confirmed'],
+        lang = json['lang'],
+        theme = json['theme'],
+        timezone = json['timezone'],
+        mailformat = json['mailformat'],
+        description = json['description'],
+        descriptionformat = json['descriptionformat'],
+        profileimageurlsmall = json['profileimageurlsmall'],
+        profileimageurl = json['profileimageurl'];
+
   // Named constructor
   UserModel.fromUserModel(UserModel userModel)
       : id = userModel.id,
@@ -70,7 +93,7 @@ class UserModel {
         descriptionformat = userModel.descriptionformat,
         profileimageurlsmall = userModel.profileimageurlsmall,
         profileimageurl = userModel.profileimageurl;
-        // preferences
+  // preferences
 }
 
 class CoreUserGetUsersModel extends UserModel {

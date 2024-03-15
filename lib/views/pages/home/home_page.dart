@@ -7,9 +7,10 @@ import 'package:hslms/common/config/app_packages.dart'
         EarnedBadges,
         GreetingWithName,
         MyCoursePage,
+        MyCurrentModulePage,
+        MyProgressBarPage,
         ProfileCard,
-        UpcomingDeadlinesPage,
-        MyCurrentModulePage;
+        UpcomingDeadlinesPage;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -105,22 +106,17 @@ class HomePage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        width: 20,
+                        width: 30,
                       ),
                       // My Progress chart
-                      // if (!AppResponsive.isMobile(context))
-                      //   Expanded(
-                      //     flex: 5,
-                      //     child: Container(
-                      //       color: const Color.fromRGBO(244, 246, 255, 1),
-                      //       child: Column(
-                      //         children: [
-                      //           const MyProgressHeader(),
-                      //           ProgressBarChart(),
-                      //         ],
-                      //       ),
-                      //     ),
-                      //   ),
+                      if (!AppResponsive.isMobile(context))
+                        Expanded(
+                          flex: 5,
+                          child: Container(
+                            color: AppColors.backgroundGrey,
+                            child: const MyProgressBarPage(),
+                          ),
+                        ),
                     ],
                   ),
                 ],

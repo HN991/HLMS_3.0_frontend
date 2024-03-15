@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppNumberFormats;
 
 class RoundedXpContainer extends StatelessWidget {
   final double xpContainerHeight;
@@ -40,7 +40,7 @@ class RoundedXpContainer extends StatelessWidget {
           ),
           const SizedBox(width: 3.0),
           Text(
-            '$xpValue',
+            AppNumberFormats.numberFormatMBTQ(xpValue),
             style: TextStyle(
               color: AppColors.white,
               fontSize: xpFontStyle.fontSize,

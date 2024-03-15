@@ -4,9 +4,9 @@ import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
 class DefaultButton extends StatelessWidget {
   final String txtName;
   final Color textColor;
-  final Color btnColor;
+  final dynamic btnColor;
   final double btnPadding;
-  final  void onPressed;
+  final VoidCallback onPressed;
   const DefaultButton({
     super.key,
     required this.txtName,
@@ -23,9 +23,7 @@ class DefaultButton extends StatelessWidget {
         top: btnPadding,
       ),
       child: ElevatedButton(
-        onPressed: () {
-          onPressed;
-        },
+        onPressed: onPressed,
         style: TextButton.styleFrom(
             backgroundColor: btnColor,
             elevation: 2,

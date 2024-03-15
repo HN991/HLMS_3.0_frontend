@@ -27,23 +27,25 @@ class DefaultTextField extends StatelessWidget {
           ),
           fillColor:
               AppColors.antiflashWhite, // Replace with your desired color
-          filled: true,
+          filled: false,
           enabledBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(30)),
+            borderRadius: BorderRadius.all(
+              Radius.circular(15),
+            ),
             borderSide: BorderSide(
-              color: AppColors.antiflashWhite,
-              width: 1,
+              color: AppColors.grey,
+              width: 0.5,
               style: BorderStyle.solid,
               strokeAlign: BorderSide.strokeAlignInside,
             ),
           ),
           focusedBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(30),
+              Radius.circular(15),
             ),
             borderSide: BorderSide(
-              color: AppColors.antiflashWhite,
-              width: 3,
+              color: AppColors.grey,
+              width: 0.8,
               style: BorderStyle.solid,
               strokeAlign: BorderSide.strokeAlignInside,
             ),

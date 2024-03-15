@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AppColors,
         AppImages,
         AppResponsive,
-        AppColors,
+        AppRoutes,
+        AppString,
         AppText,
-        UserAvatarLevel,
-        AppString;
+        SessionProvider,
+        UserAvatarLevel;
 
 class UserProfile extends StatelessWidget {
   final String username, userEmail;
@@ -16,6 +18,11 @@ class UserProfile extends StatelessWidget {
     required this.username,
     required this.userEmail,
   });
+
+  removeSession() async {
+    SessionProvider sessionController = SessionProvider();
+    sessionController.invalidateSession();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +35,14 @@ class UserProfile extends StatelessWidget {
         offset: const Offset(0, 50),
         itemBuilder: (context) {
           return [
-            const PopupMenuItem(
+            PopupMenuItem(
               value: 0,
-              child: Text(AppString.logout),
-            )
+              child: const Text(AppString.logout),
+              onTap: () {
+                removeSession();
+                Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+              },
+            ),
           ];
         },
         //
@@ -65,7 +76,8 @@ class UserProfile extends StatelessWidget {
                   children: [
                     FittedBox(
                       child: Text(
-                        'Jonathan Lawrence ',
+                        username,
+                        //'Jonathan Lawrence ',
                         maxLines: 1,
                         style: AppText.title_14_4.copyWith(
                           color: AppColors.spaceCadet,

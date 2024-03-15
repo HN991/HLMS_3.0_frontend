@@ -37,9 +37,10 @@ class Avatar extends StatelessWidget {
             : null,
         color: bgColor is Color ? bgColor : null,
         gradient: bgColor is Gradient ? bgColor : null,
-        image: DecorationImage(
-          image: AssetImage(imgUrl),
-        ),
+      ),
+      child: Image.asset(
+        imgUrl,
+        fit: BoxFit.cover,
       ),
     );
   }

@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
-        AppCustomResponsive,
         AppImages,
         AppString,
         AppText,
+        LeaderboardResponsive,
         UserAvatarLevel;
 
 class MeasureUpOpponent extends StatelessWidget {
@@ -14,8 +14,11 @@ class MeasureUpOpponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double height =
+        LeaderboardResponsive().getMeasureUpOpponentHeight(context);
+
     return SizedBox(
-      height: !AppCustomResponsive.isTabletSmall(context) ? 235.0 : 220.0,
+      height: height,
       child: Column(
         children: [
           Padding(

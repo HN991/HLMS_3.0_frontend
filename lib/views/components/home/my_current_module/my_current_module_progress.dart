@@ -25,10 +25,11 @@ class MyCurrentModuleProgress extends StatelessWidget {
         backgroundColor: AppColors.blue,
         centerContainerHeight: AppResponsive.isDesktop(context) ? 130 : 90,
         centerContainerWidth: AppResponsive.isDesktop(context) ? 130 : 90,
+        centerContainerColor: AppColors.white.withOpacity(0.1),
         centerChild: Text(
           '${(myCurrentModuleProgress * 100).toStringAsFixed(0)}%',
           style: AppText.title_26_7.copyWith(
-            color: AppColors.black,
+            color: AppColors.white,
           ),
         ),
       ),

@@ -18,6 +18,7 @@ class MyCompletedModuleProgress extends StatelessWidget {
         backgroundColor: AppColors.blue,
         centerContainerHeight: AppResponsive.isDesktop(context) ? 130 : 80,
         centerContainerWidth: AppResponsive.isDesktop(context) ? 130 : 80,
+        centerContainerColor: AppColors.mediumGreen,
         centerChild: const Icon(
           Icons.done,
           size: 50,

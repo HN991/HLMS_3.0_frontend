@@ -8,28 +8,35 @@ class AppColors {
   static const yellow = Color(0xffFFEB3B);
   static const black = Color(0xff000000);
   static const grey = Color(0xff9E9E9E);
+  static const pink = Color(0xffE91E63);
+  static const green = Color(0xff4CAF50);
 
   static const lavanderLight = Color(0xffDFE2EC);
   static const backgroundGrey = Color(0xffEEF2FF);
   static const titanWhite = Color(0xffF0EEFF);
   static const antiflashWhite = Color(0xffF5F6FA);
   static const twilightBlue = Color(0xffEEFDFF);
+  static const silverGray = Color(0xfff1f3f6);
   static const linkWater = Color(0xffC7CAD9);
   static const metallicSilver = Color(0xffAAA7B0);
   static const frenchGrey = Color(0xff9BA2B2);
   static const unselectedGrey = Color(0xff7C7CA0);
   static const stormGrey = Color(0xff6e738a);
   static const bodyText = Color(0xff414859);
+  static const darkGrey = Color(0xff404859);
   static const spaceCadet = Color(0xff26263A);
   static const transparent = Color(0x00FFFFFF);
+  static const mediumRedViolet = Color(0xffb63f82);
   static const cleanPurple = Color(0xffB93679);
+  static const pink200 = Color(0xffF48FB1);
   static const lightOrange = Color(0xffFF5C00);
   static const orangeAccent = Color(0xffFFAB40);
+  static const denimBlue = Color(0xff7DBBF5);
   static const dodgerBlue = Color(0xff448AFF);
   static const summerSkyBlue = Color(0xff459DF0);
   static const ceruleanBlue = Color(0xff3643B9);
   static const mediumGreen = Color(0xff48B936);
-  static const darkGrey = Color(0xFF404859);
+  static const celadonGreen = Color(0xffa8e3a7);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
@@ -94,7 +101,6 @@ class AppColors {
   );
 
   static const linearGradient9 = LinearGradient(
-    begin: AlignmentDirectional(0, 5),
     end: Alignment.topRight,
     colors: [
       Color(0xff176CEC),
