@@ -35,48 +35,46 @@ class ContentList extends StatelessWidget {
         child: Consumer<ContentListProvider>(
           builder: (context, moduleListState, _) {
             final modules = moduleListState.modules;
-            return Expanded(
-              child: ListView.builder(
-                itemCount: modules.length,
-                itemBuilder: (BuildContext context, int index) {
-                  final module = modules[index];
-                  final completedModules = module['modules']!
-                      .where((subModule) =>
-                          subModule['completiondata']['state'] == 1)
-                      .toList();
-                  return Container(
-                    width: 360,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.grey.withAlpha(200)),
-                    ),
-                    margin: AppResponsive.isDesktop(context)
-                        ? const EdgeInsets.symmetric(vertical: 5)
-                        : const EdgeInsets.symmetric(vertical: 3),
-                    child: ExpansionTile(
-                      collapsedIconColor: Colors.black,
-                      shape: const StarBorder(side: BorderSide.none),
-                      title: Row(
-                        children: [
-                          ContentModuleProgress(
-                              totalCompleted: completedModules.length,
-                              totalContent: module['modules'].length),
-                          const SizedBox(
-                            width: 30,
-                          ),
-                          CourseModuleName(
-                            moduleId: module['id'],
-                            moduleName: module['name'],
-                          ),
-                        ],
-                      ),
+            return ListView.builder(
+              itemCount: modules.length,
+              itemBuilder: (BuildContext context, int index) {
+                final module = modules[index];
+                final completedModules = module['modules']!
+                    .where((subModule) =>
+                        subModule['completiondata']['state'] == 1)
+                    .toList();
+                return Container(
+                  width: 360,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.grey.withAlpha(200)),
+                  ),
+                  margin: AppResponsive.isDesktop(context)
+                      ? const EdgeInsets.symmetric(vertical: 5)
+                      : const EdgeInsets.symmetric(vertical: 3),
+                  child: ExpansionTile(
+                    collapsedIconColor: Colors.black,
+                    shape: const StarBorder(side: BorderSide.none),
+                    title: Row(
                       children: [
-                        ContentTimelineTile(modules: module['modules']),
+                        ContentModuleProgress(
+                            totalCompleted: completedModules.length,
+                            totalContent: module['modules'].length),
+                        const SizedBox(
+                          width: 30,
+                        ),
+                        CourseModuleName(
+                          moduleId: module['id'],
+                          moduleName: module['name'],
+                        ),
                       ],
                     ),
-                  );
-                },
-              ),
+                    children: [
+                      ContentTimelineTile(modules: module['modules']),
+                    ],
+                  ),
+                );
+              },
             );
           },
         ),

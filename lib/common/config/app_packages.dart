@@ -2,6 +2,8 @@
 
 // Third-party package imports
 export 'package:avatar_glow/avatar_glow.dart';
+export 'package:step_progress_indicator/step_progress_indicator.dart';
+
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:intl/intl.dart';
 export 'package:percent_indicator/percent_indicator.dart';
@@ -76,15 +78,15 @@ export 'package:hslms/data/providers/session_provider.dart';
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/course_module_sample_data.dart';
+export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
+export 'package:hslms/data/sample_data/course_review_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_service.dart';
-
-
 
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
@@ -96,7 +98,6 @@ export 'package:hslms/utils/constants/app_api.dart';
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
-
 
 // --formatters sub folder--
 export 'package:hslms/utils/formatters/app_number_formats.dart';
@@ -115,6 +116,9 @@ export 'package:hslms/views/pages/main_page.dart';
 export 'package:hslms/views/pages/course/courses_page.dart';
 export 'package:hslms/views/pages/course/course_details_page.dart';
 export 'package:hslms/views/pages/course/course_module.dart';
+export 'package:hslms/views/pages/course/course_overview.dart';
+export 'package:hslms/views/pages/course/course_review.dart';
+export 'package:hslms/views/pages/course/course_page_responsive.dart';
 // content veiw section sub section
 export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_page.dart';
@@ -169,6 +173,13 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // module sub section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+// overview sub section
+export 'package:hslms/views/components/course/overview/learning_card.dart';
+export 'package:hslms/views/components/course/overview/about_the_course.dart';
+export 'package:hslms/views/components/course/overview/how_learning_happens.dart';
+export 'package:hslms/views/components/course/overview/certification.dart';
+// review sub section
+export 'package:hslms/views/components/course/review/review_card.dart';
 // content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
 export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';

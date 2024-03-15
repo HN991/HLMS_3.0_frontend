@@ -1,39 +1,53 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart' show AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show CoursePageResponsive;
 
-// ignore: must_be_immutable
 class ModuleDefaultButton extends StatelessWidget {
   final String commonButtonText;
-  Color? textColor;
-  Color? buttonColor;
-  Color borderColor;
+  final Color? textColor;
+  final Color? buttonColor;
+  final Color borderColor;
   final VoidCallback onPressed;
+  final double fontSize;
+  final TextStyle style;
 
-  ModuleDefaultButton({
+  const ModuleDefaultButton({
     required this.commonButtonText,
     this.textColor,
     this.buttonColor,
     required this.borderColor,
     required this.onPressed,
+    required this.fontSize,
+    required this.style,
     Key? key,
-    required TextStyle style,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final CoursePageResponsive responsive = CoursePageResponsive();
+    final double buttonHeight = responsive.getDefultButtonHeight(context);
+    final double buttonWidth = responsive.getDefultButtonWidth(context);
+
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         foregroundColor: textColor,
         backgroundColor: buttonColor,
         side: BorderSide(color: borderColor),
-        textStyle: AppText.title_16_5.copyWith(
-          color: textColor,
+        textStyle: style.copyWith(color: textColor, fontSize: fontSize),
+        minimumSize: Size(buttonWidth, buttonHeight),
+        padding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24.0),
         ),
-        fixedSize: const Size(240, 46),
         elevation: 0,
       ),
-      child: Text(commonButtonText),
+      child: Container(
+        width: buttonWidth,
+        height: buttonHeight,
+        alignment: Alignment.center,
+        child: Text(commonButtonText),
+      ),
     );
   }
 }

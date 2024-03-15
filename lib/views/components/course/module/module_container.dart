@@ -6,7 +6,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppImages,
         ModuleDefaultButton,
-        BadgePercentage;
+        BadgePercentage,
+        CoursePageResponsive,
+        AppCustomResponsive;
 
 class ModuleContainer extends StatelessWidget {
   final List<Map<String, dynamic>> courseModuleSampleData;
@@ -22,6 +24,15 @@ class ModuleContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileLarge = AppCustomResponsive.isMobileLarge(context);
+
+    final double height =
+        CoursePageResponsive().getModuleContainerHeight(context);
+    final double width =
+        CoursePageResponsive().getModuleContainerWidth(context);
+    final double badgeWidth =
+        CoursePageResponsive().getModuleBadgeWidth(context);
+
     return Column(
       children: courseModuleSampleData.map((item) {
         int completedModuleCount = item['completedModuleCount'] ?? 0;
@@ -77,30 +88,35 @@ class ModuleContainer extends StatelessWidget {
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
+          fontSize: isMobileLarge ? width * 0.008 : width * 0.010,
         );
         TextStyle moduleTitleTextStyle = AppText.title_18_7.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
+          fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
         );
         TextStyle moduleSubTitleTextStyle = AppText.title_16_5.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
+          fontSize: isMobileLarge ? width * 0.010 : width * 0.012,
         );
         TextStyle moduleDescriptionTextStyle = AppText.title_16_4.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
+          fontSize: isMobileLarge ? width * 0.011 : width * 0.013,
         );
         TextStyle moduleCountTextStyle = AppText.title_18_7.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
+          fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
         );
 
         double percentage = (completedModuleCount / totalModuleCount) * 100;
@@ -111,8 +127,8 @@ class ModuleContainer extends StatelessWidget {
             child: Column(
               children: [
                 Container(
-                  width: 1268,
-                  height: 226,
+                  width: width,
+                  height: height,
                   decoration: BoxDecoration(
                     color: moduleContainerColor,
                     borderRadius: BorderRadius.circular(10.0),
@@ -123,22 +139,26 @@ class ModuleContainer extends StatelessWidget {
                         child: Row(
                           children: [
                             Expanded(
-                              child: Center(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    BadgePercentage(
-                                      badgeProgress: percentage,
-                                      badgeImage: moduleImagePath,
-                                      badgeWidth: 186,
-                                    )
-                                  ],
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(40, 0, 12, 0),
+                                child: Center(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      BadgePercentage(
+                                        badgeProgress: percentage,
+                                        badgeImage: moduleImagePath,
+                                        badgeWidth: badgeWidth,
+                                      )
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                             Expanded(
                               child: Container(
-                                padding: const EdgeInsets.all(8),
+                                padding: const EdgeInsets.only(left: 24),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,23 +198,29 @@ class ModuleContainer extends StatelessWidget {
                         ),
                       ),
                       Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.only(right: 42),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              ModuleDefaultButton(
-                                commonButtonText: moduleDisplayText,
-                                textColor: moduleTextColor,
-                                buttonColor: moduleButtonColor,
-                                borderColor: moduleButtonBorderColor,
-                                onPressed: () {},
-                                style: AppText.title_16_5.copyWith(
-                                  color: AppColors.white,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Container(
+                            padding: const EdgeInsets.only(right: 42),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                ModuleDefaultButton(
+                                  commonButtonText: moduleDisplayText,
+                                  fontSize: isMobileLarge
+                                      ? width * 0.008
+                                      : width * 0.014,
+                                  textColor: moduleTextColor,
+                                  buttonColor: moduleButtonColor,
+                                  borderColor: moduleButtonBorderColor,
+                                  onPressed: () {},
+                                  style: AppText.title_16_5.copyWith(
+                                    color: AppColors.white,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
