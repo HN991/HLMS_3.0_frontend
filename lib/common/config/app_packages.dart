@@ -7,6 +7,7 @@ export 'package:intl/intl.dart';
 export 'package:percent_indicator/percent_indicator.dart';
 export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
+export 'package:shared_preferences/shared_preferences.dart';
 // Project-specific imports
 // -------------------common main folder-------------------
 // --components sub folder--
@@ -51,6 +52,7 @@ export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/upcoming_deadlines_model.dart';
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/token_model.dart';
+export 'package:hslms/data/models/site_info_model.dart';
 //content_view section
 export 'package:hslms/data/models/content_view/content.dart';
 export 'package:hslms/data/models/content_view/module.dart';
@@ -67,6 +69,8 @@ export 'package:hslms/data/providers/my_progress_bar_provider.dart';
 export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 export 'package:hslms/data/providers/video_player_provider.dart';
+export 'package:hslms/data/providers/auth_provider.dart';
+export 'package:hslms/data/providers/session_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -75,10 +79,15 @@ export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 
 // --services sub folder--
-export 'package:hslms/data/services/user_api_service.dart';
 export 'package:hslms/data/services/auth_api_service.dart';
+export 'package:hslms/data/services/site_info_service.dart';
+export 'package:hslms/data/services/user_service.dart';
 
-export 'package:hslms/data/services/auth_api_service_impl.dart';
+
+
+export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
+export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
+export 'package:hslms/data/services/implementation/user_service_impl.dart';
 
 // -------------------utils main folder--------------------
 // --constants sub folder--
@@ -87,8 +96,7 @@ export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
 
-// --controller sub folder--
-export 'package:hslms/data/controllers/auth_controller.dart';
+
 // --formatters sub folder--
 export 'package:hslms/utils/formatters/app_number_formats.dart';
 export 'package:hslms/utils/formatters/app_date_time_formats.dart';
@@ -100,6 +108,7 @@ export 'package:hslms/utils/helper/app_responsive.dart';
 
 // -------------------views main folder--------------------
 // --pages sub folder--
+export 'package:hslms/session_wrapper.dart';
 export 'package:hslms/views/pages/main_page.dart';
 // course section
 export 'package:hslms/views/pages/course/courses_page.dart';

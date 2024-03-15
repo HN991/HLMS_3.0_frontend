@@ -18,19 +18,10 @@ class AuthApiServiceImpl implements AuthApiService {
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      if (data is Map && data.containsKey("token")) {
-        return TokenModel(
-          data['token'],
-          data['privatetoken'],
-        );
+      if (data.containsKey("token")) {
+        return TokenModel.fromJSon(data);
       } else {
-        return ErrorModel(
-          data['error'],
-          data['errorcode'],
-          data['stacktrace'],
-          data['debuginfo'],
-          data['reproductionlink'],
-        );
+        return ErrorModel.fromJSon(data);
       }
     } else {
       throw Exception("Failed to get data: ${response.statusCode}");

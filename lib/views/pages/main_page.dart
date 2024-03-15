@@ -23,7 +23,8 @@ import 'package:hslms/common/config/app_packages.dart'
         SvgPicture,
         ToolBar,
         UserProfile,
-        UserProvider;
+        UserProvider,
+        UserServiceImpl;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -67,8 +68,7 @@ class _MainPageState extends State<MainPage> {
               ],
             ),
           ChangeNotifierProvider<UserProvider>(
-            create: (_) =>
-                UserProvider(AppApi.coreUserGetUsers), //Define API endpoint
+            create: (_) => UserProvider(UserServiceImpl()), //Define API endpoint
             child: Consumer<UserProvider>(
               builder: (context, userDataProvider, _) {
                 return AppFutureBuilder(
