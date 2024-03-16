@@ -17,7 +17,6 @@ class AuthProvider {
 
   Future<dynamic> checkAuthentication(String username, String password) async {
     const String loginEndpoint = 'login/token.php';
-    const String getSiteInfoEndpoint = 'webservice/rest/server.php?';
     final data = <String, dynamic>{};
     data['username'] = username;
     data['password'] = password;
@@ -26,7 +25,10 @@ class AuthProvider {
 
     if (loginResponse.runtimeType == TokenModel) {
       var siteInfo = await siteInfoService.getSiteInfo(
-          getSiteInfoEndpoint, (loginResponse as TokenModel).token);
+        (loginResponse as TokenModel).token,
+        'core_webservice_get_site_info',
+        null, //parameter is null
+      );
 
       if (siteInfo.runtimeType == SiteInfoModel) {
         await SessionProvider.storeSession(loginResponse, siteInfo);

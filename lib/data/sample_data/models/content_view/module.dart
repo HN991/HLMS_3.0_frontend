@@ -1,4 +1,4 @@
-import 'package:hslms/data/models/content_view/content.dart';
+import 'package:hslms/data/sample_data/models/content_view/content.dart';
 
 class Module {
   int id;

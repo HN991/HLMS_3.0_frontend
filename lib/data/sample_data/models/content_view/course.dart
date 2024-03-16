@@ -1,4 +1,4 @@
-import 'package:hslms/data/models/content_view/module.dart';
+import 'package:hslms/data/sample_data/models/content_view/module.dart';
 
 class Course {
   String id;

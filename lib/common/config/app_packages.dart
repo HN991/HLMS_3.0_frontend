@@ -40,6 +40,7 @@ export 'package:hslms/common/components/user_progress_bar.dart';
 export 'package:hslms/common/components/round_button.dart';
 
 // --config sub folder--
+export 'package:hslms/common/config/app_providers.dart';
 export 'package:hslms/common/config/app_routes.dart';
 
 // --styles sub folder--
@@ -48,32 +49,18 @@ export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
 // --models sub folder--
-export 'package:hslms/data/models/badge_data.dart';
-export 'package:hslms/data/models/my_course_data.dart';
-export 'package:hslms/data/models/my_current_module_data.dart';
-export 'package:hslms/data/models/user_model.dart';
-export 'package:hslms/data/models/upcoming_deadlines_model.dart';
+export 'package:hslms/data/models/enrolled_course_model.dart';
 export 'package:hslms/data/models/error_model.dart';
-export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
-//content_view section
-export 'package:hslms/data/models/content_view/content.dart';
-export 'package:hslms/data/models/content_view/module.dart';
-//my_progress_bar_data section
-export 'package:hslms/data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
-export 'package:hslms/data/models/my_progress_bar_data/my_progress_bar_data.dart';
+export 'package:hslms/data/models/token_model.dart';
+export 'package:hslms/data/models/user_model.dart';
 
 // --provider sub folder--
-export 'package:hslms/data/providers/contetn_list_provider.dart';
-export 'package:hslms/data/providers/earned_badge_provider.dart';
-export 'package:hslms/data/providers/my_course_provider.dart';
-export 'package:hslms/data/providers/my_current_module_provider.dart';
-export 'package:hslms/data/providers/my_progress_bar_provider.dart';
-export 'package:hslms/data/providers/upcoming_deadline_provider.dart';
-export 'package:hslms/data/providers/user_provider.dart';
-export 'package:hslms/data/providers/video_player_provider.dart';
 export 'package:hslms/data/providers/auth_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
+// users section
+export 'package:hslms/data/providers/users/core_user_get_course_user_profiles_provider.dart';
+export 'package:hslms/data/providers/users/core_user_get_users_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -82,6 +69,26 @@ export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
+// models section
+export 'package:hslms/data/sample_data/models/badge_data.dart';
+export 'package:hslms/data/sample_data/models/my_course_data.dart';
+export 'package:hslms/data/sample_data/models/my_current_module_data.dart';
+export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
+//content_view sub section
+export 'package:hslms/data/sample_data/models/content_view/content.dart';
+export 'package:hslms/data/sample_data/models/content_view/module.dart';
+//my_progress_bar_data sub section
+export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
+export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';
+
+// providers section
+export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
+export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
+export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
+export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
+export 'package:hslms/data/sample_data/providers/my_progress_bar_provider.dart';
+export 'package:hslms/data/sample_data/providers/upcoming_deadline_provider.dart';
+export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';

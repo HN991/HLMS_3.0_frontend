@@ -1,15 +1,13 @@
 import 'dart:convert';
 
-import 'package:hslms/common/config/app_packages.dart'
-    show AuthApiService, ErrorModel, TokenModel;
 import 'package:http/http.dart' as http;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppApi, AuthApiService, ErrorModel, TokenModel;
 
 class AuthApiServiceImpl implements AuthApiService {
-  final String domain = "https://hslmsnew.headstartcloud.com";
-
   @override
   Future<dynamic> login(String endpoint, Map<String, dynamic> data) async {
-    final url = Uri.parse("$domain/$endpoint");
+    final url = Uri.parse("${AppApi.domain}/$endpoint");
     final response = await http.post(
       url,
       headers: {"Content-Type": "application/x-www-form-urlencoded"},
