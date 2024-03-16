@@ -1,18 +1,23 @@
 import 'dart:convert';
 
-import 'package:hslms/common/config/app_packages.dart'
-    show ErrorModel, SiteInfoModel, SiteInfoService;
-
 import 'package:http/http.dart' as http;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppApi, ErrorModel, SiteInfoModel, SiteInfoService;
+
 
 class SiteInfoServiceImpl implements SiteInfoService {
-  final String domain = "https://hslmsnew.headstartcloud.com";
-
   @override
-  Future<dynamic> getSiteInfo(String endpoint, String token) async {
-    String param =
-        'wstoken=$token&moodlewsrestformat=json&wsfunction=core_webservice_get_site_info';
-    final url = Uri.parse("$domain/$endpoint$param");
+  Future<dynamic> getSiteInfo(
+    String token,
+    String wsFunction,
+    Map<String, dynamic>? parameters,
+  ) async {
+    final uri = AppApi.getUrl(
+      token: token,
+      wsFunction: wsFunction,
+      parameters: parameters,
+    );
+    final url = Uri.parse(uri);
     final response = await http.get(
       url,
     );
