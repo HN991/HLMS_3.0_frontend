@@ -1,19 +1,17 @@
-
 import 'package:provider/provider.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show CoreUserGetCourseUserProfilesProvider, CoreUserGetUsersProvider, UserServiceImpl;
+import 'package:hslms/common/config/app_packages.dart'
+    show EnrolProvider, EnrolServiceImpl, UserProvider, UserServiceImpl;
 
 class AppProviders {
   static List<ChangeNotifierProvider> getAppProviders() {
     return [
-      // user related
-      ChangeNotifierProvider<CoreUserGetCourseUserProfilesProvider>(
-        create: (_) => CoreUserGetCourseUserProfilesProvider(UserServiceImpl()),
+      ChangeNotifierProvider<UserProvider>(
+        create: (_) => UserProvider(UserServiceImpl()),
       ),
-      ChangeNotifierProvider<CoreUserGetUsersProvider>(
-        create: (_) => CoreUserGetUsersProvider(UserServiceImpl()),
+      ChangeNotifierProvider<EnrolProvider>(
+        create: (_) => EnrolProvider(EnrolServiceImpl()),
       ),
-      // Add more providers as needed
     ];
   }
 }

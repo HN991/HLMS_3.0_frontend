@@ -12,18 +12,18 @@ import 'package:hslms/common/config/app_packages.dart'
         AppText,
         Coins,
         ContentViewPage,
-        CoreUserGetUsersProvider,
         CoursesPage,
         EventsPage,
         HomePage,
         LeaderboardPage,
         Notifications,
-        PathwaysPage,
         RewardCenter,
+        SampleAllCoursesPage,
         SocialWallPage,
         SvgPicture,
         ToolBar,
-        UserProfile;
+        UserProfile,
+        UserProvider;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -37,7 +37,8 @@ class _MainPageState extends State<MainPage> {
     const HomePage(),
     const SocialWallPage(),
     const CoursesPage(),
-    const PathwaysPage(),
+    const SampleAllCoursesPage(),
+    // const PathwaysPage(),
     const EventsPage(),
     const LeaderboardPage(),
     // const GradebookPage(),
@@ -70,20 +71,13 @@ class _MainPageState extends State<MainPage> {
               ),
             Builder(
               builder: (context) {
-                final userProvider =
-                    Provider.of<CoreUserGetUsersProvider>(context);
+                final userProvider = Provider.of<UserProvider>(context);
                 return AppFutureBuilder(
-                  fetchData: () async {
-                    await userProvider.fetchUserData('');
-                  },
+                  fetchData: () => userProvider.fetchUserData(),
                   successBuilder: () {
                     return UserProfile(
-                      username: userProvider.fullName.isNotEmpty
-                          ? userProvider.fullName
-                          : '',
-                      userEmail: userProvider.email.isNotEmpty
-                          ? userProvider.email
-                          : '',
+                      username: userProvider.fullName,
+                      userEmail: userProvider.email,
                     );
                   },
                   errorBuilder: (error) => Text('Error: $error'),

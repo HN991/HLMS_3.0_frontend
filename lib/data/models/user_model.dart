@@ -1,5 +1,3 @@
-import 'package:hslms/common/config/app_packages.dart' show Enrolledcourse;
-
 class UserModel {
   final int id;
   final String username;
@@ -71,10 +69,22 @@ class UserModel {
         profileimageurlsmall = json['profileimageurlsmall'],
         profileimageurl = json['profileimageurl'],
         enrolledcourses = (json['enrolledcourses'] as List<dynamic>?)
-            ?.map((course) => Enrolledcourse(
-                  id: course['id'] as int,
-                  fullname: course['fullname'],
-                  shortname: course['shortname'],
+            ?.map((enrolledcourse) => Enrolledcourse(
+                  id: enrolledcourse['id'] as int,
+                  fullname: enrolledcourse['fullname'],
+                  shortname: enrolledcourse['shortname'],
                 ))
             .toList();
+}
+
+class Enrolledcourse {
+  final int id;
+  final String fullname;
+  final String shortname;
+
+  Enrolledcourse({
+    required this.id,
+    required this.fullname,
+    required this.shortname,
+  });
 }
