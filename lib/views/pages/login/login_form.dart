@@ -11,6 +11,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AuthProvider,
         DefaultButton,
         DefaultTextField,
+        ErrorCodeManager,
         ErrorModel,
         RoundButton,
         SiteInfoServiceImpl;
@@ -25,9 +26,17 @@ class LoginForm extends StatefulWidget {
 class _LoginFormState extends State<LoginForm> {
   final TextEditingController _controllerUsername = TextEditingController();
   final TextEditingController _controllerPassword = TextEditingController();
-  bool? isCheck = false;
+  String _errorMessage = '';
+  bool _isVisible = false;
   final AuthProvider _authProvider =
       AuthProvider(AuthApiServiceImpl(), SiteInfoServiceImpl());
+
+  void _changeErrorMessage(String errorCode) {
+    setState(() {
+      _errorMessage = ErrorCodeManager.authErrorDecoder(errorCode);
+      _isVisible = true;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +77,21 @@ class _LoginFormState extends State<LoginForm> {
             ],
           ),
         ),
+        Visibility(
+          visible: _isVisible,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  _errorMessage,
+                  style: AppText.title_15_6.copyWith(color: AppColors.red),
+                ),
+              ],
+            ),
+          ),
+        ),
         DefaultButton(
           txtName: AppString.login,
           btnPadding: 25,
@@ -79,10 +103,14 @@ class _LoginFormState extends State<LoginForm> {
                 _controllerPassword.text.toString(),
               );
 
-              auth == true
-                  ? Navigator.of(context).pushReplacementNamed(AppRoutes.main)
-                  : print((auth as ErrorModel).errorcode);
-              // Handle successful login (e.g., navigate to another page)
+              if (auth == true) {
+                setState(() {
+                  _isVisible = false;
+                });
+                Navigator.of(context).pushReplacementNamed(AppRoutes.main);
+              } else {
+                _changeErrorMessage((auth as ErrorModel).errorcode);
+              }
             } on Exception catch (ex) {
               // Handle login errors (e.g., display error message)
             }

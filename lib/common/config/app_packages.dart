@@ -105,6 +105,7 @@ export 'package:hslms/utils/constants/app_api.dart';
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
 export 'package:hslms/utils/constants/app_string.dart';
+export 'package:hslms/utils/helper/error_code_manager.dart';
 
 // --formatters sub folder--
 export 'package:hslms/utils/formatters/app_number_formats.dart';
