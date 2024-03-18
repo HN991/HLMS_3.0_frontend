@@ -3,13 +3,13 @@
 // Third-party package imports
 export 'package:avatar_glow/avatar_glow.dart';
 export 'package:step_progress_indicator/step_progress_indicator.dart';
-
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:intl/intl.dart';
 export 'package:percent_indicator/percent_indicator.dart';
 export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
+
 // Project-specific imports
 // -------------------common main folder-------------------
 // --components sub folder--
@@ -49,7 +49,7 @@ export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
 // --models sub folder--
-export 'package:hslms/data/models/enrolled_course_model.dart';
+export 'package:hslms/data/models/enrol_model.dart';
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -57,10 +57,9 @@ export 'package:hslms/data/models/user_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/auth_provider.dart';
+export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
-// users section
-export 'package:hslms/data/providers/users/core_user_get_course_user_profiles_provider.dart';
-export 'package:hslms/data/providers/users/core_user_get_users_provider.dart';
+export 'package:hslms/data/providers/user_provider.dart';
 
 // --sample data sub folder
 export 'package:hslms/data/sample_data/badge_sample_data.dart';
@@ -80,7 +79,6 @@ export 'package:hslms/data/sample_data/models/content_view/module.dart';
 //my_progress_bar_data sub section
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';
-
 // providers section
 export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
 export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
@@ -92,10 +90,12 @@ export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';
+export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_service.dart';
-
+// implementation section
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
+export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
 
@@ -120,18 +120,21 @@ export 'package:hslms/utils/helper/app_responsive.dart';
 export 'package:hslms/session_wrapper.dart';
 export 'package:hslms/views/pages/main_page.dart';
 // course section
-export 'package:hslms/views/pages/course/courses_page.dart';
-export 'package:hslms/views/pages/course/course_details_page.dart';
-export 'package:hslms/views/pages/course/course_module.dart';
-export 'package:hslms/views/pages/course/course_overview.dart';
-export 'package:hslms/views/pages/course/course_review.dart';
+export 'package:hslms/views/pages/course/all_courses_page.dart';
 export 'package:hslms/views/pages/course/course_page_responsive.dart';
-// content veiw section sub section
+export 'package:hslms/views/pages/course/sample_all_courses_page.dart';
+// content view section sub section
 export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_section_page.dart';
 export 'package:hslms/views/pages/course/content_view/go_to_previous_module_page.dart';
 export 'package:hslms/views/pages/course/content_view/go_to_next_module_page.dart';
+// single course sub section
+export 'package:hslms/views/pages/course/single_course/courses_page.dart';
+export 'package:hslms/views/pages/course/single_course/course_details_page.dart';
+export 'package:hslms/views/pages/course/single_course/course_module.dart';
+export 'package:hslms/views/pages/course/single_course/course_overview.dart';
+export 'package:hslms/views/pages/course/single_course/course_review.dart';
 
 // event section
 export 'package:hslms/views/pages/event/events_page.dart';
@@ -227,7 +230,6 @@ export 'package:hslms/views/components/home/my_current_module/my_current_module_
 export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
-
 //  my_progress_bar_chart sub section
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_header.dart';
