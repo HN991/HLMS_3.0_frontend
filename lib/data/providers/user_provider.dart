@@ -13,8 +13,9 @@ class UserProvider extends ChangeNotifier {
 
   UserProvider(this.userService);
 
-  late String fullName = 'Name'; // Initialize a default value
+  late String fullName = 'Full Name'; // Initialize a default value
   late String email = 'Email'; // Initialize a default value
+  late String firstName; // Variable to store first name
   List<Enrolledcourse> enrolledCourses = []; // List to hold enrolled courses
 
   bool _isDataLoaded = false;
@@ -28,6 +29,8 @@ class UserProvider extends ChangeNotifier {
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();
+        firstName = (await SessionProvider.getFirstname()) ?? '';
+        fullName = (await SessionProvider.getFullname()) ?? '';
 
         late Map<String, String> parameters;
 
@@ -55,7 +58,6 @@ class UserProvider extends ChangeNotifier {
 
         //index 0 user
         if (users.isNotEmpty) {
-          fullName = users[0].fullname;
           email = users[0].email;
           enrolledCourses = api == UserApi.coreUserGetCourseUserProfiles
               ? users[0].enrolledcourses ?? []
