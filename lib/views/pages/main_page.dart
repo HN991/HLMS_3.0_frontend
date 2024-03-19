@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AllCoursesPage,
         AppColors,
         AppFutureBuilder,
         AppImages,
@@ -36,11 +37,12 @@ class _MainPageState extends State<MainPage> {
   final List<Widget> _screens = [
     const HomePage(),
     const SocialWallPage(),
+    const AllCoursesPage(),
     const CoursesPage(),
     const SampleAllCoursesPage(),
+    const LeaderboardPage(),
     // const PathwaysPage(),
     const EventsPage(),
-    const LeaderboardPage(),
     // const GradebookPage(),
     const ContentViewPage(),
   ];

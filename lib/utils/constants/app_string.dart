@@ -4,6 +4,7 @@ class AppString {
   static const achievements = 'Achievements';
   static const aboutTheCourse = 'About the course';
   static const addAReview = 'Add a Review';
+  static const allCourses = 'All courses';
 
   static const badgesToBeAchieved = 'Badges to be achieved:';
 
@@ -27,6 +28,7 @@ class AppString {
   static const events = 'Events';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
+  static const getStarted = 'Get started';
   static const gradebook = 'Gradebook';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
@@ -70,8 +72,10 @@ class AppString {
 
   static const review = 'Reviews';
   static const sat = 'Sat';
+  static const search = 'Search';
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
+  static const selectYourBestProgramme = 'Select Your Best Programme';
   static const startLearning = 'Start learning';
   static const sun = 'Sun';
   static const testing = 'Testing';

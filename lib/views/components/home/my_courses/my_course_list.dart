@@ -12,7 +12,7 @@ class MyCourseList extends StatelessWidget {
     final myCourseProvider = Provider.of<MyCourseProvider>(context);
     List<MyCourseData> myCourses = myCourseProvider.myCourses;
     return SizedBox(
-      height: 360,
+      height: 365,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: myCourses.length,
