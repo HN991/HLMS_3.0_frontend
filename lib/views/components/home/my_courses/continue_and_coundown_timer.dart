@@ -33,7 +33,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
                 warningTime: 24,
                 timerFontStyle: AppText.title_16_7,
                 timerHorizontalPadding: 15,
-                timerVerticalPadding: 5,
+                timerVerticalPadding: 4,
                 warningImageURL: AppImages.fire,
                 warningImageSize: 24,
               ),

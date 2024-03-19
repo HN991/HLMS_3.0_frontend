@@ -73,6 +73,9 @@ export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
 export 'package:hslms/data/sample_data/models/my_current_module_data.dart';
 export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
+//all_course_data sub section
+export 'package:hslms/data/sample_data/models/all_course_data/category.dart';
+export 'package:hslms/data/sample_data/models/all_course_data/all_course_data.dart';
 //content_view sub section
 export 'package:hslms/data/sample_data/models/content_view/content.dart';
 export 'package:hslms/data/sample_data/models/content_view/module.dart';
@@ -80,7 +83,9 @@ export 'package:hslms/data/sample_data/models/content_view/module.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';
 // providers section
+export 'package:hslms/data/sample_data/providers/category_provider.dart';
 export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
+export 'package:hslms/data/sample_data/providers/course_provider.dart';
 export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
@@ -121,9 +126,11 @@ export 'package:hslms/utils/helper/app_responsive.dart';
 export 'package:hslms/session_wrapper.dart';
 export 'package:hslms/views/pages/main_page.dart';
 // course section
-export 'package:hslms/views/pages/course/all_courses_page.dart';
 export 'package:hslms/views/pages/course/course_page_responsive.dart';
 export 'package:hslms/views/pages/course/sample_all_courses_page.dart';
+// all_course sub section
+export 'package:hslms/views/pages/course/all_course/all_courses_page.dart';
+export 'package:hslms/views/pages/course/all_course/course_list_page.dart';
 // content view section sub section
 export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_page.dart';
@@ -204,6 +211,11 @@ export 'package:hslms/views/components/course/content_view/module_with_content_l
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_progress.dart';
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_name.dart';
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_time_line_tile.dart';
+// all_course sub section
+export 'package:hslms/views/components/course/all_course/all_course_banner.dart';
+export 'package:hslms/views/components/course/all_course/all_course_widget.dart';
+export 'package:hslms/views/components/course/all_course/category_tile_widget.dart';
+export 'package:hslms/views/components/course/all_course/course_list.dart';
 
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';
