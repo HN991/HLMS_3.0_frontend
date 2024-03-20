@@ -1,31 +1,39 @@
+import 'dart:html';
+
 class SiteInfoModel {
-  int userid;
+  int userId;
   String sitename;
   String username;
   String firstname;
   String lastname;
   String fullname;
   String lang;
-  String siteurl;
+  String siteUrl;
+  int companyId;
+  String userPictureUrl;
 
   SiteInfoModel.fromJSon(Map<String, dynamic> json)
-      : userid = json['userid'],
+      : userId = json['userid'],
         sitename = json['sitename'],
         username = json['username'],
         firstname = json['firstname'],
         lastname = json['lastname'],
         fullname = json['fullname'],
         lang = json['lang'],
-        siteurl = json['siteurl'];
+        siteUrl = json['siteurl'],
+        companyId = json['companyid'],
+        userPictureUrl = json['userpictureurl'];
 
   Map<String, dynamic> toJson() => {
-        'userid': userid,
+        'userid': userId,
         'sitename': sitename,
         'username': username,
         'firstname': firstname,
         'lastname': lastname,
         'fullname': fullname,
         'lang': lang,
-        'siteurl': siteurl,
+        'siteurl': siteUrl,
+        'companyid': companyId,
+        'userpictureurl': userPictureUrl
       };
 }
