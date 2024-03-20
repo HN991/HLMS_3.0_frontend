@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show AllCourseWidget, CourseProvider;
+
+class CourseList extends StatelessWidget {
+  const CourseList({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final courseProvider = Provider.of<CourseProvider>(context);
+
+    return Column(
+      children: [
+        Expanded(
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: 10.0,
+              crossAxisSpacing: 10.0,
+              childAspectRatio: 1.3,
+            ),
+            itemCount: courseProvider.filteredCourses.length,
+            itemBuilder: (BuildContext context, int index) {
+              return AllCourseWidget(
+                courseData: courseProvider.filteredCourses[index],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}

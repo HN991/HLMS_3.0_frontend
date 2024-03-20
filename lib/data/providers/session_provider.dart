@@ -2,7 +2,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show SharedPreferences, SiteInfoModel, TokenModel;
 
 class SessionProvider {
-   static storeSession(
+  static storeSession(
       TokenModel tokenModel, SiteInfoModel siteInfoModel) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     await sharedPreferences.setString('token', tokenModel.token);
@@ -27,9 +27,19 @@ class SessionProvider {
     return sharedPreferences.getString('token').toString();
   }
 
-   static Future<String> getuserId() async {
+  static Future<String> getuserId() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.getInt('userid').toString();
+  }
+
+  static Future<String?> getFirstname() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('firstname');
+  }
+
+  static Future<String?> getFullname() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('fullname');
   }
 
   static Future<bool> checkSessionAvailability() async {

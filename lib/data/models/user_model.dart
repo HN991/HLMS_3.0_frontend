@@ -1,12 +1,9 @@
 class UserModel {
   final int id;
   final String username;
-  final String? firstname;
-  final String? lastname;
   final String fullname;
   final String email;
   final String department;
-  final String? institution;
   final int firstaccess;
   final int lastaccess;
   final String auth;
@@ -18,19 +15,20 @@ class UserModel {
   final int mailformat;
   final String description;
   final int descriptionformat;
+  final String city;
+  final String country;
   final String profileimageurlsmall;
   final String profileimageurl;
   // final List<PreferenceModel> preferences;
+  // final List<Role>? roles; // Optional
+  final List<Enrolledcourse>? enrolledcourses; // Optional
 
   UserModel({
     required this.id,
     required this.username,
-    required this.firstname,
-    required this.lastname,
     required this.fullname,
     required this.email,
     required this.department,
-    required this.institution,
     required this.firstaccess,
     required this.lastaccess,
     required this.auth,
@@ -42,20 +40,19 @@ class UserModel {
     required this.mailformat,
     required this.description,
     required this.descriptionformat,
+    required this.city,
+    required this.country,
     required this.profileimageurlsmall,
     required this.profileimageurl,
-    // required this.preferences,
+    this.enrolledcourses,
   });
 
-  UserModel.fromJSon(Map<String, dynamic> json)
+  UserModel.fromJson(Map<String, dynamic> json)
       : id = json['id'] as int,
         username = json['username'],
-        firstname = json['firstname'],
-        lastname = json['lastname'],
         fullname = json['fullname'],
         email = json['email'],
         department = json['department'],
-        institution = json['institution'],
         firstaccess = json['firstaccess'],
         lastaccess = json['lastaccess'],
         auth = json['auth'],
@@ -67,45 +64,27 @@ class UserModel {
         mailformat = json['mailformat'],
         description = json['description'],
         descriptionformat = json['descriptionformat'],
+        city = json['city'],
+        country = json['country'],
         profileimageurlsmall = json['profileimageurlsmall'],
-        profileimageurl = json['profileimageurl'];
-
-  // Named constructor
-  UserModel.fromUserModel(UserModel userModel)
-      : id = userModel.id,
-        username = userModel.username,
-        firstname = userModel.firstname,
-        lastname = userModel.lastname,
-        fullname = userModel.fullname,
-        email = userModel.email,
-        department = userModel.department,
-        institution = userModel.institution,
-        firstaccess = userModel.firstaccess,
-        lastaccess = userModel.lastaccess,
-        auth = userModel.auth,
-        suspended = userModel.suspended,
-        confirmed = userModel.confirmed,
-        lang = userModel.lang,
-        theme = userModel.theme,
-        timezone = userModel.timezone,
-        mailformat = userModel.mailformat,
-        description = userModel.description,
-        descriptionformat = userModel.descriptionformat,
-        profileimageurlsmall = userModel.profileimageurlsmall,
-        profileimageurl = userModel.profileimageurl;
-  // preferences
+        profileimageurl = json['profileimageurl'],
+        enrolledcourses = (json['enrolledcourses'] as List<dynamic>?)
+            ?.map((enrolledcourse) => Enrolledcourse(
+                  id: enrolledcourse['id'] as int,
+                  fullname: enrolledcourse['fullname'],
+                  shortname: enrolledcourse['shortname'],
+                ))
+            .toList();
 }
 
-class CoreUserGetUsersModel extends UserModel {
-  CoreUserGetUsersModel(UserModel userModel) : super.fromUserModel(userModel);
-}
+class Enrolledcourse {
+  final int id;
+  final String fullname;
+  final String shortname;
 
-class CoreUserGetCourseUserProfilesUserlistModel extends UserModel {
-  final List<dynamic> roles;
-  // final List<Enrolledcourse> enrolledcourses;
-  CoreUserGetCourseUserProfilesUserlistModel({
-    required this.roles,
-    // required this.enrolledcourses,
-    required UserModel userModel,
-  }) : super.fromUserModel(userModel);
+  Enrolledcourse({
+    required this.id,
+    required this.fullname,
+    required this.shortname,
+  });
 }

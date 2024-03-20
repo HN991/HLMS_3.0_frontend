@@ -1,3 +1,7 @@
-abstract class SiteInfoService{
-  Future<dynamic> getSiteInfo(String endpoint, String token);
+abstract class SiteInfoService {
+  Future<dynamic> getSiteInfo(
+    String token,
+    String wsFunction,
+    Map<String, dynamic>? parameters,
+  );
 }

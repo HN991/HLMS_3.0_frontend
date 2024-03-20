@@ -2,24 +2,27 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:hslms/common/config/app_packages.dart'
-    show UserModel, UserService;
+    show AppApi, UserModel, UserService;
 
 class UserServiceImpl implements UserService {
-  final String domain = "https://hslmsnew.headstartcloud.com";
-
   @override
-  Future<List<UserModel>> fetchUser(
-      String endpoint, String userId, String token) async {
-    String param =
-        'wstoken=$token&moodlewsrestformat=json&wsfunction=core_user_get_users&criteria[0][key]=id&criteria[0][value]=$userId';
-    final url = Uri.parse("$domain/$endpoint$param");
-    final response = await http.get(
-      url,
+  Future<List<UserModel>> fetchUser({
+    required String userId,
+    required String token,
+    required String wsFunction,
+    Map<String, dynamic>? parameters,
+  }) async {
+    final uri = AppApi.getUrl(
+      token: token,
+      wsFunction: wsFunction,
+      parameters: parameters,
     );
+    final url = Uri.parse(uri);
+    final response = await http.get(url);
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       // Handle logic based on API response structure
-      if (json is List<dynamic>) {
+      if (data is List<dynamic>) {
         return parseUserList(data);
       } else if (data.containsKey('users')) {
         final usersJson = data['users'] as List<dynamic>;
@@ -28,19 +31,17 @@ class UserServiceImpl implements UserService {
         throw Exception('Invalid API response format');
       }
     } else {
-      throw Exception(
-          'API request failed with status code: ${response.statusCode}');
+      throw Exception("Failed to get data: ${response.statusCode}");
     }
   }
 
   List<UserModel> parseUserList(List<dynamic> usersJson) {
     if (usersJson.isNotEmpty) {
-      //UserModel.fromJSon(usersJson);
       return usersJson
-          .map<UserModel>((user) => UserModel.fromJSon(user))
+          .map<UserModel>((user) => UserModel.fromJson(user))
           .toList();
     } else {
-      throw Exception('No users in the API response');
+      throw Exception('No data in the API response');
     }
   }
 }

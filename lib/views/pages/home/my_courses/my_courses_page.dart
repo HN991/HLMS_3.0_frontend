@@ -72,9 +72,9 @@ class _MyCoursePageState extends State<MyCoursePage>
           ),
           child: Container(
             margin: const EdgeInsets.only(top: 20),
-            padding: const EdgeInsets.all(0),
-            color: AppColors.white,
-            height: 335,
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            // color: AppColors.white,
+            height: 350,
             child: TabBarView(
               controller: _tabController,
               children: const [

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppApi,
+        AllCoursesPage,
         AppColors,
         AppFutureBuilder,
         AppImages,
+        AppProviders,
         AppResponsive,
         AppString,
         AppText,
@@ -17,14 +18,13 @@ import 'package:hslms/common/config/app_packages.dart'
         HomePage,
         LeaderboardPage,
         Notifications,
-        PathwaysPage,
         RewardCenter,
+        SampleAllCoursesPage,
         SocialWallPage,
         SvgPicture,
         ToolBar,
         UserProfile,
-        UserProvider,
-        UserServiceImpl;
+        UserProvider;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -37,50 +37,49 @@ class _MainPageState extends State<MainPage> {
   final List<Widget> _screens = [
     const HomePage(),
     const SocialWallPage(),
+    const AllCoursesPage(),
     const CoursesPage(),
-    const PathwaysPage(),
-    const EventsPage(),
+    const SampleAllCoursesPage(),
     const LeaderboardPage(),
+    // const PathwaysPage(),
+    const EventsPage(),
     // const GradebookPage(),
     const ContentViewPage(),
   ];
   int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: ToolBar(
-        logoUrl: AppImages.appLogo,
-        actions: [
-          //This screen width part should removed once the UI design is completed
-          Text(
-            ' (Screen Width: ${MediaQuery.of(context).size.width})',
-            style: const TextStyle(fontSize: 10),
-          ),
-          if (!AppResponsive.isMobile(context))
-            const Row(
-              children: [
-                Coins(coins: '253'),
-                SizedBox(width: 24),
-                RewardCenter(),
-                SizedBox(width: 24),
-                Notifications(notificationsCount: '1'),
-                SizedBox(width: 24),
-              ],
+    return MultiProvider(
+      providers: AppProviders.getAppProviders(),
+      child: Scaffold(
+        appBar: ToolBar(
+          logoUrl: AppImages.appLogo,
+          actions: [
+            //This screen width part should removed once the UI design is completed
+            Text(
+              ' (Screen Width: ${MediaQuery.of(context).size.width})',
+              style: const TextStyle(fontSize: 10),
             ),
-          ChangeNotifierProvider<UserProvider>(
-            create: (_) => UserProvider(UserServiceImpl()), //Define API endpoint
-            child: Consumer<UserProvider>(
-              builder: (context, userDataProvider, _) {
+            if (!AppResponsive.isMobile(context))
+              const Row(
+                children: [
+                  Coins(coins: '253'),
+                  SizedBox(width: 24),
+                  RewardCenter(),
+                  SizedBox(width: 24),
+                  Notifications(notificationsCount: '1'),
+                  SizedBox(width: 24),
+                ],
+              ),
+            Builder(
+              builder: (context) {
+                final userProvider = Provider.of<UserProvider>(context);
                 return AppFutureBuilder(
-                  fetchData: () => userDataProvider.fetchUserData(),
+                  fetchData: () => userProvider.fetchUserData(),
                   successBuilder: () {
                     return UserProfile(
-                      username: userDataProvider.fullName.isNotEmpty
-                          ? userDataProvider.fullName
-                          : '',
-                      userEmail: userDataProvider.email.isNotEmpty
-                          ? userDataProvider.email
-                          : '',
+                      username: userProvider.fullName,
+                      userEmail: userProvider.email,
                     );
                   },
                   errorBuilder: (error) => Text('Error: $error'),
@@ -88,18 +87,18 @@ class _MainPageState extends State<MainPage> {
                 );
               },
             ),
-          ),
-        ],
-      ),
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.only(left: 15),
-            child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
-          ),
-          Expanded(child: _screens[_selectedIndex]),
-        ],
+          ],
+        ),
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.only(left: 15),
+              child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
+            ),
+            Expanded(child: _screens[_selectedIndex]),
+          ],
+        ),
       ),
     );
   }
