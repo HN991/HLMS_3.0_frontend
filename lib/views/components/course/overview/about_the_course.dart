@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppString,
         AppText,
-        AppImages;
+        AppImages,
+        TitleName;
 
 class AboutTheCourse extends StatelessWidget {
   const AboutTheCourse({
@@ -28,9 +29,7 @@ class AboutTheCourse extends StatelessWidget {
         CoursePageResponsive().getOverviewAboutCourseHeight(context);
 
     return Container(
-      // width: 659.0,
       width: width,
-      // height: 249.0,
       height: height,
       padding: const EdgeInsets.all(15.0),
       decoration: BoxDecoration(
@@ -41,9 +40,9 @@ class AboutTheCourse extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 8.0),
-          Text(
-            AppString.aboutTheCourse,
-            style: isLaptopLarge
+          TitleName(
+            title: AppString.aboutTheCourse,
+            fontStyle: isLaptopLarge
                 ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
                 : AppText.title_18_7.copyWith(
                     color: AppColors.spaceCadet,

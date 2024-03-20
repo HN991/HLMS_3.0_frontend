@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursePageResponsive,
         AppString,
         AppText,
-        LearningCard;
+        LearningCard,
+        TitleName;
 
 class HowLearningHapeens extends StatelessWidget {
   const HowLearningHapeens({
@@ -36,14 +37,13 @@ class HowLearningHapeens extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 8.0),
-          Text(
-            AppString.howLearningHappens,
-            style: isLaptopLarge
-                ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
-                : AppText.title_18_7.copyWith(
-                    color: AppColors.spaceCadet,
-                  ),
-          ),
+          TitleName(
+              title: AppString.howLearningHappens,
+              fontStyle: isLaptopLarge
+                  ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
+                  : AppText.title_18_7.copyWith(
+                      color: AppColors.spaceCadet,
+                    )),
           const SizedBox(height: 20.0),
           Expanded(
             child: ListView.builder(

@@ -303,4 +303,155 @@ class CoursePageResponsive {
       return 135.0;
     }
   }
+
+  double getReviewRatingWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 900.0;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return 600.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 300.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 420.0;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 450.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 600.0;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 500.0;
+    } else {
+      // Default for other screen sizes
+      return 420.0;
+    }
+  }
+
+  double getReviewRatingHeight(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 544.0;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 612.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 720.0;
+    } else {
+      // Default for other screen sizes
+      return 420.0;
+    }
+  }
+
+  double getReviewStarSize(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 32.0;
+    } else if (AppCustomResponsive.isLaptopLarge(context)) {
+      return 36.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 26.0;
+    } else {
+      // Default for other screen sizes
+      return 20.0;
+    }
+  }
+
+  TextStyle getReviewsFontSize(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_18_4;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_14_4;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_16_4;
+    }
+  }
+
+  TextStyle getReviewsButtonTextFontSize(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_18_5;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_12_4;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_16_5;
+    }
+  }
+
+  double getReviewReviewWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 1300.0;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return 1200.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 1100.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 1100.0;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 900.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 600.0;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 500.0;
+    } else {
+      // Default for other screen sizes
+      return 420.0;
+    }
+  }
+
+  double getReviewReviewHeight(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 700.0;
+    } else {
+      // Default for other screen sizes
+      return 420.0;
+    }
+  }
+
+  double getReviewCardHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileLarge(context)) {
+      return 140.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 145.0;
+    } else {
+      // Default for other screen sizes
+      return 133.0;
+    }
+  }
+
+  double getReviewCardReviewBioWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileLarge(context)) {
+      return 415.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 444.0;
+    } else {
+      // Default for other screen sizes
+      return 585.0;
+    }
+  }
+
+  double getReviewCardReviewBioHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileLarge(context)) {
+      return 68.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 66.0;
+    } else {
+      // Default for other screen sizes
+      return 48.0;
+    }
+  }
 }

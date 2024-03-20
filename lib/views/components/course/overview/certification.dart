@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursePageResponsive,
         AppString,
         AppText,
-        AppImages;
+        AppImages,
+        TitleName;
 
 class Certification extends StatelessWidget {
   const Certification({
@@ -36,14 +37,13 @@ class Certification extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           const SizedBox(height: 8.0),
-          Text(
-            AppString.certification,
-            style: isLaptopLarge
-                ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
-                : AppText.title_18_7.copyWith(
-                    color: AppColors.spaceCadet,
-                  ),
-          ),
+          TitleName(
+              title: AppString.certification,
+              fontStyle: isLaptopLarge
+                  ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
+                  : AppText.title_18_7.copyWith(
+                      color: AppColors.spaceCadet,
+                    )),
           const SizedBox(width: 20.0),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
