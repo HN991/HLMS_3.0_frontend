@@ -10,6 +10,7 @@ class AppColors {
   static const grey = Color(0xff9E9E9E);
   static const pink = Color(0xffE91E63);
   static const green = Color(0xff4CAF50);
+  static const transparent = Color(0x00FFFFFF);
 
   static const lavanderLight = Color(0xffDFE2EC);
   static const backgroundGrey = Color(0xffEEF2FF);
@@ -25,7 +26,7 @@ class AppColors {
   static const bodyText = Color(0xff414859);
   static const darkGrey = Color(0xff404859);
   static const spaceCadet = Color(0xff26263A);
-  static const transparent = Color(0x00FFFFFF);
+  static const midnightExpress = Color(0xff1F2335);
   static const mediumRedViolet = Color(0xffb63f82);
   static const cleanPurple = Color(0xffB93679);
   static const pink200 = Color(0xffF48FB1);

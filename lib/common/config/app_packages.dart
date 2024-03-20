@@ -82,6 +82,7 @@ export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
+export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';
@@ -180,6 +181,9 @@ export 'package:hslms/views/components/course/overview/how_learning_happens.dart
 export 'package:hslms/views/components/course/overview/certification.dart';
 // review sub section
 export 'package:hslms/views/components/course/review/review_card.dart';
+export 'package:hslms/views/components/course/review/reviews.dart';
+export 'package:hslms/views/components/course/review/rating_chart.dart';
+
 // content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
 export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';

@@ -18,7 +18,6 @@ class AppImages {
   static const lessons = '${_images}lessons.png';
   static const certificateIcon = '${_images}certificateIcon.png';
   static const ellipse = '${_images}Ellipse.png';
-  static const dropdown = '${_images}dropdown.png';
   static const google = '${_images}google.png';
   static const facebook = '${_images}facebook.png';
 
