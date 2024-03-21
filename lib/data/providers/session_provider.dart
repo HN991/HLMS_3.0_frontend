@@ -7,14 +7,17 @@ class SessionProvider {
     final sharedPreferences = await SharedPreferences.getInstance();
     await sharedPreferences.setString('token', tokenModel.token);
     await sharedPreferences.setString('privatetoken', tokenModel.privatetoken);
-    await sharedPreferences.setInt('userid', siteInfoModel.userid);
+    await sharedPreferences.setInt('userid', siteInfoModel.userId);
     await sharedPreferences.setString('sitename', siteInfoModel.sitename);
     await sharedPreferences.setString('username', siteInfoModel.username);
     await sharedPreferences.setString('firstname', siteInfoModel.firstname);
     await sharedPreferences.setString('lastname', siteInfoModel.lastname);
     await sharedPreferences.setString('fullname', siteInfoModel.fullname);
     await sharedPreferences.setString('lang', siteInfoModel.lang);
-    await sharedPreferences.setString('siteurl', siteInfoModel.siteurl);
+    await sharedPreferences.setString('siteurl', siteInfoModel.siteUrl);
+    await sharedPreferences.setInt('companyid', siteInfoModel.companyId);
+    await sharedPreferences.setString(
+        'userpictureurl', siteInfoModel.userPictureUrl);
   }
 
   invalidateSession() async {

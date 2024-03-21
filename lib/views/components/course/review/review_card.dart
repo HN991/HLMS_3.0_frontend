@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppText;
+    show
+        AppColors,
+        AppImages,
+        AppText,
+        AppCustomResponsive,
+        CoursePageResponsive;
 
 class ReviewCard extends StatelessWidget {
   final String reviewImage;
@@ -20,9 +25,18 @@ class ReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
+
+    final double cardHeight =
+        CoursePageResponsive().getReviewCardHeight(context);
+    final double bioWidth =
+        CoursePageResponsive().getReviewCardReviewBioWidth(context);
+    final double bioHeight =
+        CoursePageResponsive().getReviewCardReviewBioHeight(context);
+
     return Container(
       width: 877.0,
-      height: 133.0,
+      height: cardHeight,
       color: AppColors.white,
       child: Column(
         children: [
@@ -39,25 +53,35 @@ class ReviewCard extends StatelessWidget {
               ),
               const SizedBox(width: 8.0),
               Container(
-                width: 252.0,
-                height: 49.0,
+                width: 280.0,
+                height: 53.0,
                 color: AppColors.white,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
                           reviewUserName,
-                          style: AppText.title_16_7.copyWith(
-                            color: AppColors.spaceCadet,
-                          ),
+                          style: isLaptopLarge
+                              ? AppText.title_18_7.copyWith(
+                                  color: AppColors.spaceCadet,
+                                )
+                              : AppText.title_16_7.copyWith(
+                                  color: AppColors.spaceCadet,
+                                ),
+                        ),
+                        const SizedBox(
+                          width: 16,
                         ),
                         Image.asset(
                           AppImages.ellipse,
                           width: 12.0,
                           height: 12.0,
+                        ),
+                        const SizedBox(
+                          width: 16,
                         ),
                         Text(
                           reviewDuration,
@@ -71,29 +95,33 @@ class ReviewCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         for (int i = 0; i < reviewRating.floor(); i++)
-                          const Icon(
+                          Icon(
                             Icons.star,
                             color: AppColors.lightOrange,
-                            size: 18.0,
+                            size: isLaptopLarge ? 20.0 : 18.0,
                           ),
                         if (reviewRating - reviewRating.floor() > 0)
-                          const Icon(
+                          Icon(
                             Icons.star_half,
                             color: AppColors.lightOrange,
-                            size: 18.0,
+                            size: isLaptopLarge ? 20.0 : 18.0,
                           ),
                         for (int i = 0; i < 5 - reviewRating.ceil(); i++)
-                          const Icon(
+                          Icon(
                             Icons.star_border,
                             color: AppColors.lightOrange,
-                            size: 18.0,
+                            size: isLaptopLarge ? 20.0 : 18.0,
                           ),
                         const SizedBox(width: 4.0),
                         Text(
                           reviewRating.toString(),
-                          style: AppText.title_16_5.copyWith(
-                            color: AppColors.spaceCadet,
-                          ),
+                          style: isLaptopLarge
+                              ? AppText.title_18_5.copyWith(
+                                  color: AppColors.spaceCadet,
+                                )
+                              : AppText.title_16_5.copyWith(
+                                  color: AppColors.spaceCadet,
+                                ),
                         ),
                       ],
                     ),
@@ -107,14 +135,18 @@ class ReviewCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Container(
-                width: 595.0,
-                height: 48.0,
+                width: bioWidth,
+                height: bioHeight,
                 color: AppColors.white,
                 child: Text(
                   reviewBio,
-                  style: AppText.title_16_4.copyWith(
-                    color: AppColors.bodyText,
-                  ),
+                  style: isLaptopLarge
+                      ? AppText.title_18_4.copyWith(
+                          color: AppColors.bodyText,
+                        )
+                      : AppText.title_16_4.copyWith(
+                          color: AppColors.bodyText,
+                        ),
                 ),
               ),
             ],

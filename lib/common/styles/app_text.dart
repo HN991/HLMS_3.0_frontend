@@ -66,9 +66,9 @@ class AppText {
     fontSize: 18,
     fontWeight: FontWeight.w400,
   );
-  static const title_18_9 = TextStyle(
+  static const title_18_5 = TextStyle(
     fontSize: 18,
-    fontWeight: FontWeight.w900,
+    fontWeight: FontWeight.w500,
   );
   static const title_18_7 = TextStyle(
     fontSize: 18,
@@ -78,6 +78,11 @@ class AppText {
     fontSize: 18,
     fontWeight: FontWeight.w800,
   );
+  static const title_18_9 = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w900,
+  );
+
   static const title_20_7 = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w700,
@@ -85,6 +90,10 @@ class AppText {
   static const title_20_9 = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w900,
+  );
+  static const title_22_7 = TextStyle(
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
   );
   static const title_24_4 = TextStyle(
     fontSize: 24,
@@ -112,6 +121,10 @@ class AppText {
   );
   static const title_44_7 = TextStyle(
     fontSize: 44,
+    fontWeight: FontWeight.w700,
+  );
+  static const title_46_7 = TextStyle(
+    fontSize: 46,
     fontWeight: FontWeight.w700,
   );
 }
