@@ -50,7 +50,6 @@ class ProfileCard extends StatelessWidget {
                 );
               },
               errorBuilder: (error) => Text('Error: $error'),
-              loadingIndicatorHeight: 43.0,
             );
           }),
           // //user Rank custom widget

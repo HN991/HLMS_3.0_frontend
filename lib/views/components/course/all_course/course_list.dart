@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AllCourseWidget, CourseProvider;
+    show AllCourseWidget, CourseSampleProvider;
 
 class CourseList extends StatelessWidget {
   const CourseList({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final courseProvider = Provider.of<CourseProvider>(context);
+    final courseProvider = Provider.of<CourseSampleProvider>(context);
 
     return Column(
       children: [

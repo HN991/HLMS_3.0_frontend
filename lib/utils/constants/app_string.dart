@@ -5,9 +5,7 @@ class AppString {
   static const aboutTheCourse = 'About the course';
   static const addAReview = 'Add a Review';
   static const allCourses = 'All courses';
-
   static const badgesToBeAchieved = 'Badges to be achieved:';
-
   static const achievementPoints = 'Achievement points';
   static const coins = 'Coins';
   static const compareAgain = 'Compare Again';
@@ -21,7 +19,6 @@ class AppString {
   static const current = 'Current';
   static const certificate = 'Certificate';
   static const certification = 'Certification';
-
   static const completedLessons = 'completed lessons';
   static const deadline = 'Deadline: ';
   static const earnedBadges = 'Earned badges';
@@ -36,7 +33,7 @@ class AppString {
   static const globalRating = 'Global rating';
   static const home = 'Home';
   static const howLearningHappens = 'How learning happens';
-
+  static const invalidLoginPleaseTryAgain = 'Invalid login, please try again';
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
   static const login_ = 'Log In';
@@ -51,13 +48,13 @@ class AppString {
   static const mostPopular = 'Most Popular';
   static const myCurrentModule = 'My current module';
   static const mostRecent = 'Most Recent';
-
   static const myProgress = 'My Progress';
   static const narration = 'Narration';
   static const next = 'Next';
   static const or = 'or';
   static const password = 'Password';
   static const pathways = 'Pathways';
+    static const pleaseTryAgainLater = 'Please try again later';
   static const previous = 'Previous';
   static const profile = 'profile';
   static const questRewards = 'Quest Rewards';
@@ -69,7 +66,6 @@ class AppString {
   static const rePass = 'Re-pass';
   static const reviews = 'Reviews';
   static const ratingChart = 'Rating Chart';
-
   static const review = 'Reviews';
   static const sat = 'Sat';
   static const search = 'Search';
