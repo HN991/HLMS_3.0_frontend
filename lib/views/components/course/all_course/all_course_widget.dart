@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AllCourseData,
-        AppImages,
-        CourseBanner,
-        CoursesPage,
-        AppColors,
-        AppText,
-        AppString;
+    show AllCourseData, AppImages, CourseBanner, AppColors, AppText, AppString;
 
 class AllCourseWidget extends StatelessWidget {
   final AllCourseData courseData;
+  final VoidCallback onPressed;
 
-  const AllCourseWidget({Key? key, required this.courseData}) : super(key: key);
+  const AllCourseWidget(
+      {Key? key, required this.courseData, required this.onPressed})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -86,13 +82,7 @@ class AllCourseWidget extends StatelessWidget {
                               color: AppColors.white,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => const CoursesPage()),
-                              );
-                            },
+                            onTap: onPressed,
                             child: Center(
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(

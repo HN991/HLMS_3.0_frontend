@@ -5,7 +5,8 @@ import 'package:hslms/common/config/app_packages.dart'
     show CourseList, CourseProvider;
 
 class CouserListPage extends StatelessWidget {
-  const CouserListPage({super.key});
+  final VoidCallback onPressed;
+  const CouserListPage({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,7 @@ class CouserListPage extends StatelessWidget {
           create: (BuildContext context) {
             return CourseProvider(); // Return the instance of CourseProvider
           },
-          child: const CourseList()),
+          child: CourseList(onPressed: onPressed)),
     );
   }
 }

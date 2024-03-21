@@ -11,6 +11,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppCustomResponsive;
 
 class ModuleContainer extends StatelessWidget {
+  final VoidCallback onPressed;
   final List<Map<String, dynamic>> courseModuleSampleData;
   final int totalModuleCount;
   final int noOfLockLessons;
@@ -20,6 +21,7 @@ class ModuleContainer extends StatelessWidget {
     required this.courseModuleSampleData,
     required this.totalModuleCount,
     required this.noOfLockLessons,
+    required this.onPressed,
   }) : super(key: key);
 
   @override
@@ -214,7 +216,7 @@ class ModuleContainer extends StatelessWidget {
                                   textColor: moduleTextColor,
                                   buttonColor: moduleButtonColor,
                                   borderColor: moduleButtonBorderColor,
-                                  onPressed: () {},
+                                  onPressed: onPressed,
                                   style: AppText.title_16_5.copyWith(
                                     color: AppColors.white,
                                   ),
