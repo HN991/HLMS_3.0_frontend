@@ -17,9 +17,11 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursePageResponsive;
 
 class CourseDetailsPage extends StatelessWidget {
+  final VoidCallback onPressed;
   const CourseDetailsPage({
     super.key,
     required TabController tabController,
+    required this.onPressed,
   }) : _tabController = tabController;
 
   final TabController _tabController;
@@ -100,7 +102,7 @@ class CourseDetailsPage extends StatelessWidget {
             child: TabBarView(
               controller: _tabController,
               children: [
-                const CourseModule(),
+                CourseModule(onPressed: onPressed),
                 CourseOverview(
                   noOfLessons: '68',
                   courseOverviewDescription:

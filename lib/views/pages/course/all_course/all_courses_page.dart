@@ -10,8 +10,7 @@ import 'package:hslms/common/config/app_packages.dart'
         CategoryProvider,
         CategoryTileWidget,
         CoursesPage,
-        CouserListPage,
-        DefaultButton;
+        CouserListPage;
 
 class AllCoursesPage extends StatefulWidget {
   const AllCoursesPage({super.key});
@@ -21,18 +20,18 @@ class AllCoursesPage extends StatefulWidget {
 }
 
 class _AllCoursesPageState extends State<AllCoursesPage> {
-  bool showSecondWidow = false;
+  bool showSecondWindow = false;
 
-  void _testFunction(bool bVal) {
+  void toggleShowSecondWindow() {
     setState(() {
-      showSecondWidow = bVal;
+      showSecondWindow = !showSecondWindow;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: !showSecondWidow
+      body: !showSecondWindow
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -119,13 +118,15 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                           child: Column(
                             children: [
                               const AllCourseBanner(),
-                              DefaultButton(
-                                  txtName: 'Get Start -- Test',
-                                  btnPadding: 10,
-                                  onPressed: () {
-                                    _testFunction(true);
-                                  }),
-                              const Expanded(child: CouserListPage())
+                              // DefaultButton(
+                              //     txtName: 'Get Start -- Test',
+                              //     btnPadding: 10,
+                              //     onPressed: () {
+                              //       _testFunction(true);
+                              //     }),
+                              Expanded(
+                                  child: CouserListPage(
+                                      onPressed: toggleShowSecondWindow))
                             ],
                           ),
                         ),
@@ -139,4 +140,3 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
     );
   }
 }
-

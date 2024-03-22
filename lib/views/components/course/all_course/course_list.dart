@@ -5,7 +5,8 @@ import 'package:hslms/common/config/app_packages.dart'
     show AllCourseWidget, CourseSampleProvider;
 
 class CourseList extends StatelessWidget {
-  const CourseList({Key? key}) : super(key: key);
+  final VoidCallback onPressed;
+  const CourseList({Key? key, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,7 @@ class CourseList extends StatelessWidget {
             itemCount: courseProvider.filteredCourses.length,
             itemBuilder: (BuildContext context, int index) {
               return AllCourseWidget(
+                onPressed: onPressed,
                 courseData: courseProvider.filteredCourses[index],
               );
             },

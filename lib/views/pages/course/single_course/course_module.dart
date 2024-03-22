@@ -7,7 +7,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursePageResponsive;
 
 class CourseModule extends StatelessWidget {
-  const CourseModule({Key? key}) : super(key: key);
+  final VoidCallback onPressed;
+  const CourseModule({Key? key, required this.onPressed}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +25,7 @@ class CourseModule extends StatelessWidget {
             itemCount: 1,
             itemBuilder: (BuildContext context, int index) {
               return ModuleContainer(
+                onPressed: onPressed,
                 courseModuleSampleData: courseModuleSampleData,
                 totalModuleCount: 5,
                 noOfLockLessons: 1,
