@@ -1,16 +1,30 @@
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show EnrolProvider, EnrolServiceImpl, UserProvider, UserServiceImpl;
+    show
+        CompanyProvider,
+        CompanyServiceImpl,
+        CourseProvider,
+        CourseServiceImpl,
+        EnrolProvider,
+        EnrolServiceImpl,
+        UserProvider,
+        UserServiceImpl;
 
 class AppProviders {
   static List<ChangeNotifierProvider> getAppProviders() {
     return [
-      ChangeNotifierProvider<UserProvider>(
-        create: (_) => UserProvider(UserServiceImpl()),
+      ChangeNotifierProvider<CompanyProvider>(
+        create: (_) => CompanyProvider(CompanyServiceImpl()),
+      ),
+      ChangeNotifierProvider<CourseProvider>(
+        create: (_) => CourseProvider(CourseServiceImpl()),
       ),
       ChangeNotifierProvider<EnrolProvider>(
         create: (_) => EnrolProvider(EnrolServiceImpl()),
+      ),
+      ChangeNotifierProvider<UserProvider>(
+        create: (_) => UserProvider(UserServiceImpl()),
       ),
     ];
   }

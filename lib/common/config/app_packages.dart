@@ -49,6 +49,8 @@ export 'package:hslms/common/styles/app_text.dart';
 
 // -------------------data main folder--------------------
 // --models sub folder--
+export 'package:hslms/data/models/company_model.dart';
+export 'package:hslms/data/models/course_model.dart';
 export 'package:hslms/data/models/enrol_model.dart';
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
@@ -57,6 +59,8 @@ export 'package:hslms/data/models/user_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/auth_provider.dart';
+export 'package:hslms/data/providers/company_provider.dart';
+export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
@@ -86,7 +90,7 @@ export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_b
 // providers section
 export 'package:hslms/data/sample_data/providers/category_provider.dart';
 export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
-export 'package:hslms/data/sample_data/providers/course_provider.dart';
+export 'package:hslms/data/sample_data/providers/course_sample_provider.dart';
 export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
@@ -96,11 +100,15 @@ export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';
+export 'package:hslms/data/services/company_service.dart';
+export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_service.dart';
 // implementation section
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
+export 'package:hslms/data/services/implementation/company_service_impl.dart';
+export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';

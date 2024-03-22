@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:hslms/common/config/app_packages.dart'
-    show AppApi, UserModel, UserService;
+    show AppApi, ErrorModel, UserModel, UserService;
 
 class UserServiceImpl implements UserService {
   @override
@@ -28,7 +28,7 @@ class UserServiceImpl implements UserService {
         final usersJson = data['users'] as List<dynamic>;
         return parseUserList(usersJson);
       } else {
-        throw Exception('Invalid API response format');
+        throw ErrorModel.fromJSon(data);
       }
     } else {
       throw Exception("Failed to get data: ${response.statusCode}");

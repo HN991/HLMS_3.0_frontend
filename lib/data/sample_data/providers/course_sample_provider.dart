@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/data/sample_data/models/all_course_data/all_course_data.dart';
 
-class CourseProvider extends ChangeNotifier {
+class CourseSampleProvider extends ChangeNotifier {
   final List<AllCourseData> _allCourses = [
     AllCourseData(
       imageUrl: 'assets/banner.jpg',
@@ -92,7 +92,7 @@ class CourseProvider extends ChangeNotifier {
 
   List<AllCourseData> get filteredCourses => _filteredCourses;
 
-  CourseProvider() {
+  CourseSampleProvider() {
     _filteredCourses = _allCourses;
   }
 

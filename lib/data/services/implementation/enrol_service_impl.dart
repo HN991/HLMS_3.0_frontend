@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:hslms/common/config/app_packages.dart'
-    show AppApi, EnrolModel, EnrolService;
+    show AppApi, EnrolModel, EnrolService, ErrorModel;
 
 class EnrolServiceImpl implements EnrolService {
   @override
@@ -25,7 +25,7 @@ class EnrolServiceImpl implements EnrolService {
       if (data is List<dynamic>) {
         return parseEnrolsList(data);
       } else {
-        throw Exception('Invalid API response format');
+        throw ErrorModel.fromJSon(data);
       }
     } else {
       throw Exception("Failed to get data: ${response.statusCode}");

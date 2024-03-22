@@ -83,7 +83,6 @@ class _MainPageState extends State<MainPage> {
                     );
                   },
                   errorBuilder: (error) => Text('Error: $error'),
-                  loadingIndicatorHeight: 42.0,
                 );
               },
             ),
