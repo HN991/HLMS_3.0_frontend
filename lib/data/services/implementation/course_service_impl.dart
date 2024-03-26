@@ -12,23 +12,28 @@ class CourseServiceImpl implements CourseService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   }) async {
-    final uri = AppApi.getUrl(
-      token: token,
-      wsFunction: wsFunction,
-      parameters: parameters,
-    );
-    final url = Uri.parse(uri);
-    final response = await http.get(url);
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      // Handle logic based on API response structure
-      if (data is List<dynamic>) {
-        return parseCourseList(data);
+    try {
+      final uri = AppApi.getUrl(
+        token: token,
+        wsFunction: wsFunction,
+        parameters: parameters,
+      );
+      final url = Uri.parse(uri);
+      final response = await http.get(url);
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        // Handle logic based on API response structure
+        if (data is List<dynamic>) {
+          return parseCourseList(data);
+        } else {
+          throw ErrorModel.fromJSon(data);
+        }
       } else {
-        throw ErrorModel.fromJSon(data);
+        throw Exception("Failed to get data: ${response.statusCode}");
       }
-    } else {
-      throw Exception("Failed to get data: ${response.statusCode}");
+    } catch (e) {
+      print('Error in fetchCourse: $e');
+      rethrow;
     }
   }
 

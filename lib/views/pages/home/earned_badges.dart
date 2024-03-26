@@ -20,7 +20,7 @@ class EarnedBadges extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
         padding: const EdgeInsets.all(20.0),
-        margin: const EdgeInsets.all(20.0),
+        margin: const EdgeInsets.only(right: 20, bottom: 23),
         height: 280,
         child: Column(
           children: [
