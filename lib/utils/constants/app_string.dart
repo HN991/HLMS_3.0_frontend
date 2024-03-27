@@ -5,6 +5,7 @@ class AppString {
   static const aboutTheCourse = 'About the course';
   static const addAReview = 'Add a Review';
   static const allCourses = 'All courses';
+  static const all = 'All';
   static const badgesToBeAchieved = 'Badges to be achieved:';
   static const achievementPoints = 'Achievement points';
   static const coins = 'Coins';
@@ -20,9 +21,10 @@ class AppString {
   static const certificate = 'Certificate';
   static const certification = 'Certification';
   static const completedLessons = 'completed lessons';
-  static const deadline = 'Deadline: ';
+  static const deadline = 'Deadline';
   static const earnedBadges = 'Earned badges';
   static const events = 'Events';
+  static const findCourse = 'Find course';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
   static const getStarted = 'Get started';
@@ -54,7 +56,7 @@ class AppString {
   static const or = 'or';
   static const password = 'Password';
   static const pathways = 'Pathways';
-    static const pleaseTryAgainLater = 'Please try again later';
+  static const pleaseTryAgainLater = 'Please try again later';
   static const previous = 'Previous';
   static const profile = 'profile';
   static const questRewards = 'Quest Rewards';

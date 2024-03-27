@@ -213,8 +213,8 @@ class CategoryTestTileWidget extends StatelessWidget {
   Widget _buildTile(
       BuildContext context, CourseModel entry, int indentationLevel) {
     List<CourseModel>? children = entry.children;
-    String title = entry.name;
-    int courseCount = entry.coursecount;
+    String? title = entry.name;
+    int? courseCount = entry.coursecount;
 
     if (children != null && children.isNotEmpty) {
       return ExpansionTile(
@@ -227,7 +227,7 @@ class CategoryTestTileWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text(
-                title,
+                title!,
               ),
               Text(
                 courseCount.toString(),
@@ -253,7 +253,7 @@ class CategoryTestTileWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              Text(title),
+              Text(title!),
               Text(
                 courseCount.toString(),
                 style: AppText.title_12_3,

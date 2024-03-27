@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 class CourseBanner extends StatelessWidget {
+  final String imageUrl;
+  final double imageHeight;
   const CourseBanner({
     super.key,
     required this.imageUrl,
+    required this.imageHeight,
   });
-
-  final String imageUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class CourseBanner extends StatelessWidget {
             topLeft: Radius.circular(10), topRight: Radius.circular(10)),
         child: Image.asset(
           imageUrl,
-          height: 150, // Adjust the height as needed
+          height: imageHeight, // Adjust the height as needed
           width: double.infinity,
           fit: BoxFit.fitWidth,
         ),
