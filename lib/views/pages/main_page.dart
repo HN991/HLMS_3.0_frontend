@@ -24,7 +24,8 @@ import 'package:hslms/common/config/app_packages.dart'
         SvgPicture,
         ToolBar,
         UserProfile,
-        UserProvider;
+        UserProvider,
+        GradebookPage;
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -42,8 +43,9 @@ class _MainPageState extends State<MainPage> {
     const SampleAllCoursesPage(),
     const LeaderboardPage(),
     // const PathwaysPage(),
+    const GradebookPage(),
     const EventsPage(),
-    // const GradebookPage(),
+
     const ContentViewPage(),
   ];
   int _selectedIndex = 0;
