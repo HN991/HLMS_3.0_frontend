@@ -30,7 +30,7 @@ class CourseTitleAndCategory extends StatelessWidget {
             padding: const EdgeInsets.all(5),
             margin: const EdgeInsets.symmetric(horizontal: 15),
             decoration: const BoxDecoration(
-              color: AppColors.backgroundGrey,
+              color: AppColors.stoicWhite,
               borderRadius: BorderRadius.horizontal(
                 left: Radius.circular(25),
                 right: Radius.circular(25),

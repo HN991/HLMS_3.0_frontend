@@ -81,15 +81,18 @@ class MyCurrentModuleWidget extends StatelessWidget {
                           : AppColors.black,
                     ),
                   ),
-                  Text(
-                    title,
-                    style: AppText.title_16_5.copyWith(
-                      color: totalModuleCount != completedModuleCount
-                          ? AppColors.white
-                          : AppColors.black,
+                  Tooltip(
+                    message: title,
+                    child: Text(
+                      title,
+                      style: AppText.title_16_5.copyWith(
+                        color: totalModuleCount != completedModuleCount
+                            ? AppColors.white
+                            : AppColors.black,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                   Text(
                     subtitle,

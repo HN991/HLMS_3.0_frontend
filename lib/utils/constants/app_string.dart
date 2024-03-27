@@ -5,6 +5,7 @@ class AppString {
   static const aboutTheCourse = 'About the course';
   static const addAReview = 'Add a Review';
   static const allCourses = 'All courses';
+  static const all = 'All';
   static const badgesToBeAchieved = 'Badges to be achieved:';
   static const achievementPoints = 'Achievement points';
   static const coins = 'Coins';
@@ -26,6 +27,7 @@ class AppString {
   static const events = 'Events';
   static const exams = 'Exams';
   static const examName = 'Exam name';
+  static const findCourse = 'Find course';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
   static const getStarted = 'Get started';

@@ -1,16 +1,17 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show CourseModel, CourseService, SessionProvider;
 
-enum CourseApi { coreCourseGetCategories }
+enum CourseApi { coreCourseGetCategories, coreCourseGetRecentCourses }
 
 class CourseProvider extends ChangeNotifier {
   final CourseService courseService;
 
   CourseProvider(this.courseService);
-
   List<CourseModel> courses = []; // List to hold courses
+
   List<CourseModel> allCategories = []; // List to hold categories
 
   bool _isDataLoaded = false;
@@ -32,6 +33,11 @@ class CourseProvider extends ChangeNotifier {
               'addsubcategories': '1',
             };
             break;
+          case CourseApi.coreCourseGetRecentCourses:
+            parameters = {
+              'userid': userId,
+            };
+            break;
         }
 
         courses = await courseService.fetchCourse(
@@ -40,11 +46,18 @@ class CourseProvider extends ChangeNotifier {
           wsFunction: _getWSFunction(api),
           parameters: parameters,
         );
-
+        if (kDebugMode) {
+          print(courses[0]);
+        }
         // Organize categories
+        // courses = courses
+        //     .map((json) => CourseModel.fromJson(json as Map<String, dynamic>))
+        //     .toList();
         allCategories = _buildCategoryTree(courses);
       } catch (error) {
-        // Handle error
+        if (kDebugMode) {
+          print(error);
+        }
       } finally {
         _isDataLoaded = true;
       }
@@ -78,6 +91,8 @@ class CourseProvider extends ChangeNotifier {
     switch (api) {
       case CourseApi.coreCourseGetCategories:
         return 'core_course_get_categories';
+      case CourseApi.coreCourseGetRecentCourses:
+        return 'core_course_get_recent_courses';
     }
   }
 }

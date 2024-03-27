@@ -48,7 +48,7 @@ class CourseWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CourseBanner(imageUrl: imageUrl),
+            CourseBanner(imageUrl: imageUrl, imageHeight: 150),
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,

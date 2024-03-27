@@ -15,7 +15,10 @@ class ContentVideoPlayer extends StatelessWidget {
       body: ChangeNotifierProvider(
         create: (context) => VideoPlayerProvider(videoURL),
         child: Container(
-          color: AppColors.black,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: AppColors.black,
+          ),
           // height: 150,
           width: double.infinity,
           child: Center(
