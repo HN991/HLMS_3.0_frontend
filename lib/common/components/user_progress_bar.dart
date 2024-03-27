@@ -15,12 +15,13 @@ class UserProgressBar extends StatelessWidget {
       child: Column(
         children: [
           ProgressBarFlash(
-              progressBarWidth: AppResponsive.isMobile(context)
+              progressBarWidth: 
+              AppResponsive.isMobile(context)
                   ? 378
                   : AppResponsive.isTablet(context)
                       ? 350
                       : AppResponsive.isDesktop(context)
-                          ? 370
+                          ? (MediaQuery.of(context).size.width) * 0.213
                           : 410,
               progressBarHeight: 25,
               percentage: 90,
