@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppImages,
         AppProviders,
+        CourseApi,
         CourseProvider,
         CourseWidget;
 
@@ -22,7 +23,9 @@ class MyRecommendedCoursePage extends StatelessWidget {
             final courseProvider = Provider.of<CourseProvider>(context);
             print(courseProvider.courses);
             return AppFutureBuilder(
-              fetchData: () => courseProvider.fetchCourseData(),
+              fetchData: () => courseProvider.fetchCourseData(
+                api: CourseApi.coreCourseGetRecentCourses,
+              ),
               successBuilder: () {
                 if (courseProvider.courses.isNotEmpty) {
                   return ListView.builder(
@@ -39,10 +42,10 @@ class MyRecommendedCoursePage extends StatelessWidget {
                       return CourseWidget(
                         imageUrl: AppImages.banner,
                         title: course.fullname!,
-                        category: 'Cross Platform',
+                        category: course.coursecategory!,
                         deadline: '2024-04-10',
                         // // percentage: course.percentage,
-                        progress: 95,
+                        progress: course.progress!.toDouble(),
                         durationToEnd: durationToEnd,
                       );
                     },

@@ -18,7 +18,7 @@ class CourseProvider extends ChangeNotifier {
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchCourseData({
-    CourseApi api = CourseApi.coreCourseGetRecentCourses,
+    CourseApi api = CourseApi.coreCourseGetCategories,
   }) async {
     if (!_isDataLoaded) {
       try {
