@@ -71,7 +71,7 @@ class HomePage extends StatelessWidget {
                                       child: SizedBox(
                                         height: AppResponsive.isDesktop(context)
                                             ? 375
-                                            : 520,
+                                            : 610,
                                         // user profile card
                                         child: const ProfileCard(),
                                       ),
@@ -87,19 +87,19 @@ class HomePage extends StatelessWidget {
                               width: 10,
                             ),
                             //Upcomming Course
-                            // if (!Responsive.isMobile(context))
-                            Expanded(
-                              flex: 2,
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  // color: const Color.fromRGBO(243, 246, 255, 1),
+                            if (!AppResponsive.isMobile(context))
+                              Expanded(
+                                flex: 2,
+                                child: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    // color: const Color.fromRGBO(243, 246, 255, 1),
+                                  ),
+                                  height: 390,
+                                  child: const UpcomingDeadlinesPage(),
                                 ),
-                                height: 390,
-                                child: const UpcomingDeadlinesPage(),
                               ),
-                            ),
                           ],
                         ),
                       ),

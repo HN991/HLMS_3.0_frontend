@@ -8,6 +8,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppProviders,
         AppResponsive,
         AppText,
+        EarnedBadges,
         UserAvatarLevel,
         UserFullName,
         UserProgressBar,
@@ -57,7 +58,7 @@ class ProfileCard extends StatelessWidget {
           // //user progress bar
           const UserProgressBar(),
           // //show earned badges for mobile
-          // if (Responsive.isMobile(context)) const EarnedBadges()
+          if (AppResponsive.isMobile(context)) const EarnedBadges()
         ],
       ),
     );

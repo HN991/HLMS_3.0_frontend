@@ -14,8 +14,14 @@ class UserProgressBar extends StatelessWidget {
           : const EdgeInsets.all(16.0),
       child: Column(
         children: [
-          const ProgressBarFlash(
-              progressBarWidth: 422,
+          ProgressBarFlash(
+              progressBarWidth: AppResponsive.isMobile(context)
+                  ? 378
+                  : AppResponsive.isTablet(context)
+                      ? 350
+                      : AppResponsive.isDesktop(context)
+                          ? 370
+                          : 410,
               progressBarHeight: 25,
               percentage: 90,
               progressColor: AppColors.mediumGreen,
