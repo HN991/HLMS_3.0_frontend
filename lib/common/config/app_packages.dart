@@ -9,6 +9,7 @@ export 'package:percent_indicator/percent_indicator.dart';
 export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
+export 'package:group_button/group_button.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -73,6 +74,7 @@ export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
 export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
+export 'package:hslms/data/sample_data/first_course_sample_data.dart';
 // models section
 export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
@@ -158,6 +160,7 @@ export 'package:hslms/views/pages/event/events_page.dart';
 
 // gradebook section
 export 'package:hslms/views/pages/gradebook/gradebook_page.dart';
+export 'package:hslms/views/pages/gradebook/gradebook_page_responsive.dart';
 
 // home section
 export 'package:hslms/views/pages/home/earned_badges.dart';
@@ -272,3 +275,6 @@ export 'package:hslms/views/components/leaderboard/top_winner.dart';
 export 'package:hslms/views/components/leaderboard/user_achievement_comparison.dart';
 export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';
+
+// gradebook section
+export 'package:hslms/views/components/gradebook/all/courseCard.dart';

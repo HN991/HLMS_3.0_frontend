@@ -21,9 +21,12 @@ class AppString {
   static const certificate = 'Certificate';
   static const certification = 'Certification';
   static const completedLessons = 'completed lessons';
-  static const deadline = 'Deadline';
+  static const courseCertificate = 'Course Certificate';
+  static const deadline = 'Deadline: ';
   static const earnedBadges = 'Earned badges';
   static const events = 'Events';
+  static const exams = 'Exams';
+  static const examName = 'Exam name';
   static const findCourse = 'Find course';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
@@ -33,6 +36,7 @@ class AppString {
   static const goodEvening = 'Good evening';
   static const goodMorning = 'Good morning';
   static const globalRating = 'Global rating';
+  static const getCertificate = 'Get Certificate';
   static const home = 'Home';
   static const howLearningHappens = 'How learning happens';
   static const invalidLoginPleaseTryAgain = 'Invalid login, please try again';
@@ -51,6 +55,7 @@ class AppString {
   static const myCurrentModule = 'My current module';
   static const mostRecent = 'Most Recent';
   static const myProgress = 'My Progress';
+  static const marks = 'Marks';
   static const narration = 'Narration';
   static const next = 'Next';
   static const or = 'or';
@@ -76,6 +81,7 @@ class AppString {
   static const selectYourBestProgramme = 'Select Your Best Programme';
   static const startLearning = 'Start learning';
   static const sun = 'Sun';
+  static const share = 'Share:';
   static const testing = 'Testing';
   static const thu = 'Thu';
   static const timeRemaining = 'Time remaining';
@@ -83,6 +89,7 @@ class AppString {
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
   static const tue = 'Tue';
+  static const totalTimeSpent = 'Total Time Spent:';
   static const upcomingEvent =
       'Upcoming Event'; //this related to upcoming deadline
   static const unlock = 'Unlock';
