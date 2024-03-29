@@ -24,13 +24,14 @@ class CompanyProvider extends ChangeNotifier {
       try {
         final userId = await SessionProvider.getuserId();
         const token = '0461c4f8dd1f94f353a77e03fd21bbb3'; // Admin token
+        final companyId = await SessionProvider.getCompanyId();
 
         late Map<String, String> parameters;
 
         switch (api) {
           case CompanyApi.blockIomadCompanyAdminGetCompanyCourses:
             parameters = {
-              'criteria[0][companyid]': '10', // Company ID
+              'criteria[0][companyid]': companyId.toString(),
               'criteria[0][shared]': '0',
             };
             break;

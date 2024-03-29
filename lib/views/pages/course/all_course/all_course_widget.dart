@@ -1,18 +1,32 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AllCourseData, AppImages, CourseBanner, AppColors, AppText, AppString;
+    show
+        AppColors,
+        AppImages,
+        AppString,
+        AppText,
+        Course,
+        CourseBanner,
+        CourseModel;
 
 class AllCourseWidget extends StatelessWidget {
-  final AllCourseData courseData;
+  final dynamic courseData;
   final VoidCallback onPressed;
 
-  const AllCourseWidget(
-      {Key? key, required this.courseData, required this.onPressed})
-      : super(key: key);
+  const AllCourseWidget({
+    super.key,
+    required this.courseData,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final String? fullname = _getFullName(courseData);
+    // final int courseId = _getCourseId(courseData);
+
+    // print('Course ID: $courseId');
+
     return Container(
       padding: const EdgeInsets.all(8.0),
       child: Card(
@@ -35,7 +49,7 @@ class AllCourseWidget extends StatelessWidget {
                       SizedBox(
                         height: 50,
                         child: Text(
-                          courseData.title,
+                          fullname ?? '',
                           style: AppText.title_18_8,
                           maxLines: 2,
                         ),
@@ -47,25 +61,26 @@ class AllCourseWidget extends StatelessWidget {
                             AppImages.lessons,
                           ),
                           const SizedBox(width: 5.0),
-                          Text(
-                            '${courseData.lessonsCount} ${AppString.lessons}',
-                            style: const TextStyle(color: AppColors.frenchGrey),
+                          const Text(
+                            '7 ${AppString.lessons}',
+                            //  '${courseData.lessonsCount} ${AppString.lessons}',
+                            style: TextStyle(color: AppColors.frenchGrey),
                           ),
-                          // Text('categoryID: ${courseData.categoryID}'),
+
                           const SizedBox(width: 15.0),
-                          if (courseData.isCertificateAvailable)
-                            Row(
-                              children: [
-                                Image.asset(
-                                  AppImages.certificateIcon,
-                                ),
-                                const SizedBox(width: 5.0),
-                                const Text(
-                                  AppString.certificate,
-                                  style: TextStyle(color: AppColors.frenchGrey),
-                                ),
-                              ],
-                            ),
+                          // if (courseData.isCertificateAvailable)
+                          Row(
+                            children: [
+                              Image.asset(
+                                AppImages.certificateIcon,
+                              ),
+                              const SizedBox(width: 5.0),
+                              const Text(
+                                AppString.certificate,
+                                style: TextStyle(color: AppColors.frenchGrey),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10.0),
@@ -83,14 +98,14 @@ class AllCourseWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
                             onTap: onPressed,
-                            child: Center(
+                            child: const Center(
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 20.0),
+                                padding: EdgeInsets.symmetric(horizontal: 20.0),
                                 child: Text(
-                                  courseData.isStarted
-                                      ? AppString.continues
-                                      : AppString.getStarted,
+                                  AppString.getStarted,
+                                  // courseData.isStarted
+                                  //     ? AppString.continues
+                                  //     : AppString.getStarted,
                                   style: AppText.title_14_4,
                                 ),
                               ),
@@ -108,4 +123,22 @@ class AllCourseWidget extends StatelessWidget {
       ),
     );
   }
+
+  String? _getFullName(dynamic data) {
+    if (data is CourseModel) {
+      return data.fullname;
+    } else if (data is Course) {
+      return data.fullname;
+    }
+    return null;
+  }
+
+  // int _getCourseId(dynamic data) {
+  //   if (data is CourseModel) {
+  //     return data.id;
+  //   } else if (data is Course) {
+  //     return data.id;
+  //   }
+  //   return 0;
+  // }
 }

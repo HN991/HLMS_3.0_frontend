@@ -24,6 +24,9 @@ class CourseServiceImpl implements CourseService {
       // Handle logic based on API response structure
       if (data is List<dynamic>) {
         return parseCourseList(data);
+      } else if (data.containsKey('courses')) {
+        final coursesJson = data['courses'] as List<dynamic>;
+        return parseCourseList(coursesJson);
       } else {
         throw ErrorModel.fromJSon(data);
       }

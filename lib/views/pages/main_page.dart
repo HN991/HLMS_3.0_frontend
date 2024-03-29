@@ -19,7 +19,6 @@ import 'package:hslms/common/config/app_packages.dart'
         LeaderboardPage,
         Notifications,
         RewardCenter,
-        SampleAllCoursesPage,
         SocialWallPage,
         SvgPicture,
         ToolBar,
@@ -39,10 +38,9 @@ class _MainPageState extends State<MainPage> {
     const SocialWallPage(),
     const AllCoursesPage(),
     const CoursesPage(),
-    const SampleAllCoursesPage(),
+    const EventsPage(),
     const LeaderboardPage(),
     // const PathwaysPage(),
-    const EventsPage(),
     // const GradebookPage(),
     const ContentViewPage(),
   ];
@@ -80,6 +78,7 @@ class _MainPageState extends State<MainPage> {
                     return UserProfile(
                       username: userProvider.fullName,
                       userEmail: userProvider.email,
+                      profilePicUrl: userProvider.userPictureUrl,
                     );
                   },
                   errorBuilder: (error) => Text('Error: $error'),

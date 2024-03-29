@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
-        AppImages,
         AppResponsive,
         AppRoutes,
         AppString,
@@ -12,11 +11,12 @@ import 'package:hslms/common/config/app_packages.dart'
         UserAvatarLevel;
 
 class UserProfile extends StatelessWidget {
-  final String username, userEmail;
+  final String username, userEmail, profilePicUrl;
   const UserProfile({
     super.key,
     required this.username,
     required this.userEmail,
+    required this.profilePicUrl,
   });
 
   removeSession() async {
@@ -53,7 +53,7 @@ class UserProfile extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(1.0),
                   child: UserAvatarLevel(
-                    profilePicUrl: AppImages.defaultFemaleUser,
+                    profilePicUrl: profilePicUrl,
                     profilePicSize: 41,
                     userLevelSides: 6,
                     userLevel: '7',
@@ -69,7 +69,7 @@ class UserProfile extends StatelessWidget {
             if (!AppResponsive.isMobile(context))
               SizedBox(
                 width: 115,
-                height: 37,
+                height: 38,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
