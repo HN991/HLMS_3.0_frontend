@@ -44,14 +44,17 @@ class UpcomingDeadline extends StatelessWidget {
               children: [
                 const Text(AppString.timeRemaining),
                 //call common countdown timer
-                CountdownTimer(
-                  duration: durationToEnd,
-                  warningTime: 24,
-                  timerFontStyle: AppText.title_20_9,
-                  timerHorizontalPadding: 15,
-                  timerVerticalPadding: 5,
-                  warningImageURL: AppImages.fire,
-                  warningImageSize: 24,
+                SizedBox(
+                  width: 250,
+                  child: CountdownTimer(
+                    duration: durationToEnd,
+                    warningTime: 24,
+                    timerFontStyle: AppText.title_20_9,
+                    timerHorizontalPadding: 15,
+                    timerVerticalPadding: 5,
+                    warningImageURL: AppImages.fire,
+                    warningImageSize: 24,
+                  ),
                 ),
               ],
             ),

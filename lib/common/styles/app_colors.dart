@@ -39,6 +39,8 @@ class AppColors {
   static const ceruleanBlue = Color(0xff3643B9);
   static const mediumGreen = Color(0xff48B936);
   static const celadonGreen = Color(0xffa8e3a7);
+  static const stoicWhite = Color(0xffe4eaff);
+  static const ghostWhite = Color(0xfff4f6ff);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(

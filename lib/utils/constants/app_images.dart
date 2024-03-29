@@ -20,6 +20,8 @@ class AppImages {
   static const ellipse = '${_images}Ellipse.png';
   static const google = '${_images}google.png';
   static const facebook = '${_images}facebook.png';
+  static const linkedIn = '${_images}linkedIn.png';
+  static const download = '${_images}download.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -63,4 +65,9 @@ class AppImages {
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';
   static const video = '${_sampleImages}sample_video.mp4';
+  //gradebook
+  static const gradebookArea1 = '${_sampleImages}Gradebookarea1.png';
+  static const gradebookArea2 = '${_sampleImages}Gradebookarea2.png';
+  static const gradebookArea3 = '${_sampleImages}Gradebookarea3.png';
+  static const gradebookArea4 = '${_sampleImages}Gradebookarea4.png';
 }

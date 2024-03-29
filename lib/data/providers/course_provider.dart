@@ -1,31 +1,45 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show CourseModel, CourseService, SessionProvider;
 
-enum CourseApi { coreCourseGetCategories, coreCourseGetCoursesByField }
+enum CourseApi {
+  coreCourseGetCategories,
+  coreCourseGetCoursesByField,
+  coreCourseGetRecentCourses
+}
 
 class CourseProvider extends ChangeNotifier {
   final CourseService courseService;
 
-  CourseProvider(this.courseService);
-
+  CourseProvider(
+    this.courseService,
+  );
   List<CourseModel> courses = []; // List to hold courses
+
   List<CourseModel> allCategories = []; // List to hold categories
   int? _storedCategoryId; // Stores the previously fetched category ID
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
 
-  Future<void> fetchCourseData(
-      {CourseApi api = CourseApi.coreCourseGetCategories,
-      int? categoryId}) async {
+  Future<void> fetchCourseData({
+    CourseApi api = CourseApi.coreCourseGetCategories,
+    int? categoryId,
+    // String? userId,
+  }) async {
     if (!_isDataLoaded ||
         (api == CourseApi.coreCourseGetCoursesByField &&
             categoryId != _storedCategoryId)) {
+      final userId = await SessionProvider.getuserId();
       final Map<String, String> parameters =
-          _getParameters(api, categoryId: categoryId);
-      await _fetchData(api, parameters);
+          _getParameters(api, categoryId: categoryId, userId: userId);
+
+      await _fetchData(
+        api,
+        parameters,
+      );
     }
   }
 
@@ -57,12 +71,18 @@ class CourseProvider extends ChangeNotifier {
     }
   }
 
-  Map<String, String> _getParameters(CourseApi api, {int? categoryId}) {
+  Map<String, String> _getParameters(CourseApi api,
+      {int? categoryId, String? userId}) {
     switch (api) {
       case CourseApi.coreCourseGetCategories:
         return {'addsubcategories': '1'};
       case CourseApi.coreCourseGetCoursesByField:
         return {'field': 'category', 'value': categoryId.toString()};
+      case CourseApi.coreCourseGetRecentCourses:
+        // print(userId);
+        return {
+          'userid': userId!,
+        };
     }
   }
 
@@ -72,6 +92,8 @@ class CourseProvider extends ChangeNotifier {
         return 'core_course_get_categories';
       case CourseApi.coreCourseGetCoursesByField:
         return 'core_course_get_courses_by_field';
+      case CourseApi.coreCourseGetRecentCourses:
+        return 'core_course_get_recent_courses';
     }
   }
 

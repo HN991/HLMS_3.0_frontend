@@ -18,4 +18,9 @@ class AppDateTimeFormats {
   static String formatDateEDMM(String dateString) {
     return formatDate(dateString, dateEDMM);
   }
+
+  static String formatTimestampToReadableDate(int timestamp) {
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+    return formatDate(dateTime.toString(), dateEDMM);
+  }
 }

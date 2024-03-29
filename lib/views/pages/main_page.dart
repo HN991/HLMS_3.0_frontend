@@ -12,12 +12,12 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
-        ContentViewPage,
-        CoursesPage,
         EventsPage,
+        GradebookPage,
         HomePage,
         LeaderboardPage,
         Notifications,
+        PathwaysPage,
         RewardCenter,
         SocialWallPage,
         SvgPicture,
@@ -35,14 +35,14 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   final List<Widget> _screens = [
     const HomePage(),
-    const SocialWallPage(),
     const AllCoursesPage(),
-    const CoursesPage(),
-    const EventsPage(),
+    const GradebookPage(),
     const LeaderboardPage(),
-    // const PathwaysPage(),
-    // const GradebookPage(),
-    const ContentViewPage(),
+    const PathwaysPage(),
+    const EventsPage(),
+    const SocialWallPage(),
+    // const CoursesPage(),
+    // const ContentViewPage(),
   ];
   int _selectedIndex = 0;
   @override
@@ -117,33 +117,33 @@ class _MainPageState extends State<MainPage> {
             ),
             _listTile(
               1,
-              AppImages.socialWall,
-              AppString.socialWall,
-            ),
-            _listTile(
-              2,
               AppImages.courses,
               AppString.courses,
             ),
             _listTile(
+              2,
+              AppImages.gradebook,
+              AppString.gradebook,
+            ),
+            _listTile(
               3,
-              AppImages.pathways,
-              AppString.pathways,
-            ),
-            _listTile(
-              4,
-              AppImages.events,
-              AppString.events,
-            ),
-            _listTile(
-              5,
               AppImages.leaderboard,
               AppString.leaderboard,
             ),
             _listTile(
+              4,
+              AppImages.pathways,
+              AppString.pathways,
+            ),
+            _listTile(
+              5,
+              AppImages.events,
+              AppString.events,
+            ),
+            _listTile(
               6,
-              AppImages.gradebook,
-              AppString.gradebook,
+              AppImages.socialWall,
+              AppString.socialWall,
             ),
           ],
         ),

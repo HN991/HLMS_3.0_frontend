@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppImages,
         AppString,
         AppText,
@@ -30,6 +31,7 @@ class AllCourseWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8.0),
       child: Card(
+        surfaceTintColor: AppColors.white,
         color: AppColors.white,
         child: Padding(
           padding: const EdgeInsets.all(0.0),
@@ -37,7 +39,12 @@ class AllCourseWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CourseBanner(
+                CourseBanner(
+                  imageHeight: AppCustomResponsive.isLaptopSmall(context)
+                      ? 75
+                      : AppCustomResponsive.isTabletLarge(context)
+                          ? 100
+                          : 100,
                   imageUrl: AppImages.banner,
                 ),
                 const SizedBox(height: 8.0),
@@ -50,7 +57,11 @@ class AllCourseWidget extends StatelessWidget {
                         height: 50,
                         child: Text(
                           fullname ?? '',
-                          style: AppText.title_18_8,
+                          style: AppCustomResponsive.isLaptopSmall(context)
+                              ? AppText.title_12_4
+                              : AppCustomResponsive.isTabletLarge(context)
+                                  ? AppText.title_14_8
+                                  : AppText.title_18_8,
                           maxLines: 2,
                         ),
                       ),
@@ -94,7 +105,7 @@ class AllCourseWidget extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                              color: AppColors.white,
+                              color: AppColors.antiflashWhite,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
                             onTap: onPressed,

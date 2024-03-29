@@ -17,7 +17,7 @@ class AppImageUrlModifier {
     String baseUrl = uri.origin;
     String filePath = uri.path;
 
-    String modifiedUrl = '$baseUrl//webservice$filePath?token=$token';
+    String modifiedUrl = '$baseUrl/webservice$filePath?token=$token';
 
     return modifiedUrl;
   }
