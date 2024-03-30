@@ -4,73 +4,103 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show CourseModel, CourseService, SessionProvider;
 
-enum CourseApi { coreCourseGetCategories, coreCourseGetRecentCourses }
+enum CourseApi {
+  coreCourseGetCategories,
+  coreCourseGetCoursesByField,
+  coreCourseGetRecentCourses
+}
 
 class CourseProvider extends ChangeNotifier {
   final CourseService courseService;
 
-  CourseProvider(this.courseService);
+  CourseProvider(
+    this.courseService,
+  );
   List<CourseModel> courses = []; // List to hold courses
 
   List<CourseModel> allCategories = []; // List to hold categories
+  int? _storedCategoryId; // Stores the previously fetched category ID
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchCourseData({
     CourseApi api = CourseApi.coreCourseGetCategories,
+    int? categoryId,
+    // String? userId,
   }) async {
-    if (!_isDataLoaded) {
-      try {
-        final userId = await SessionProvider.getuserId();
-        final token = await SessionProvider.getToken();
+    if (!_isDataLoaded ||
+        (api == CourseApi.coreCourseGetCoursesByField &&
+            categoryId != _storedCategoryId)) {
+      final userId = await SessionProvider.getuserId();
+      final Map<String, String> parameters =
+          _getParameters(api, categoryId: categoryId, userId: userId);
 
-        late Map<String, String> parameters;
+      await _fetchData(
+        api,
+        parameters,
+      );
+    }
+  }
 
-        switch (api) {
-          case CourseApi.coreCourseGetCategories:
-            parameters = {
-              'addsubcategories': '1',
-            };
-            break;
-          case CourseApi.coreCourseGetRecentCourses:
-            parameters = {
-              'userid': userId,
-            };
-            break;
-        }
+  Future<void> _fetchData(CourseApi api, Map<String, String> parameters) async {
+    try {
+      final userId = await SessionProvider.getuserId();
+      final token = await SessionProvider.getToken();
 
-        courses = await courseService.fetchCourse(
-          userId: userId,
-          token: token,
-          wsFunction: _getWSFunction(api),
-          parameters: parameters,
-        );
-        if (kDebugMode) {
-          print(courses[0]);
-        }
-        // Organize categories
-        // courses = courses
-        //     .map((json) => CourseModel.fromJson(json as Map<String, dynamic>))
-        //     .toList();
+      courses = await courseService.fetchCourse(
+        userId: userId,
+        token: token,
+        wsFunction: _getWSFunction(api),
+        parameters: parameters,
+      );
+
+      if (api == CourseApi.coreCourseGetCategories) {
         allCategories = _buildCategoryTree(courses);
-      } catch (error) {
-        if (kDebugMode) {
-          print(error);
-        }
-      } finally {
-        _isDataLoaded = true;
       }
+    } catch (error) {
+      // Handle error
+    } finally {
+      if (api == CourseApi.coreCourseGetCoursesByField) {
+        _storedCategoryId = parameters['value'] != null
+            ? int.parse(parameters['value']!)
+            : null;
+      }
+      _isDataLoaded = true;
       notifyListeners();
     }
   }
 
+  Map<String, String> _getParameters(CourseApi api,
+      {int? categoryId, String? userId}) {
+    switch (api) {
+      case CourseApi.coreCourseGetCategories:
+        return {'addsubcategories': '1'};
+      case CourseApi.coreCourseGetCoursesByField:
+        return {'field': 'category', 'value': categoryId.toString()};
+      case CourseApi.coreCourseGetRecentCourses:
+        // print(userId);
+        return {
+          'userid': userId!,
+        };
+    }
+  }
+
+  String _getWSFunction(CourseApi api) {
+    switch (api) {
+      case CourseApi.coreCourseGetCategories:
+        return 'core_course_get_categories';
+      case CourseApi.coreCourseGetCoursesByField:
+        return 'core_course_get_courses_by_field';
+      case CourseApi.coreCourseGetRecentCourses:
+        return 'core_course_get_recent_courses';
+    }
+  }
+
+  // Category tree
   List<CourseModel> _buildCategoryTree(List<CourseModel> courses) {
-    // Find the parent category
     CourseModel? parentCategory =
         courses.firstWhere((category) => category.name == 'Headstart(Pvt)Ltd');
-
-    // Build the tree structure
     parentCategory.children = _findSubcategories(courses, parentCategory.id);
     return [parentCategory];
   }
@@ -85,14 +115,5 @@ class CourseProvider extends ChangeNotifier {
       }
     }
     return subcategories;
-  }
-
-  String _getWSFunction(CourseApi api) {
-    switch (api) {
-      case CourseApi.coreCourseGetCategories:
-        return 'core_course_get_categories';
-      case CourseApi.coreCourseGetRecentCourses:
-        return 'core_course_get_recent_courses';
-    }
   }
 }

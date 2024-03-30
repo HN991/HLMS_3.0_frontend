@@ -23,9 +23,11 @@ class MostPopularCoursesPage extends StatelessWidget {
             final courseProvider = Provider.of<CourseProvider>(context);
             // print(courseProvider.courses);
             return AppFutureBuilder(
-              fetchData: () => courseProvider.fetchCourseData(
-                api: CourseApi.coreCourseGetRecentCourses,
-              ),
+              fetchData: () async {
+                await courseProvider.fetchCourseData(
+                  api: CourseApi.coreCourseGetRecentCourses,
+                );
+              },
               successBuilder: () {
                 if (courseProvider.courses.isNotEmpty) {
                   return ListView.builder(

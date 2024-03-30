@@ -22,7 +22,7 @@ class MyCurrentCouresPage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final courseProvider = Provider.of<CourseProvider>(context);
-            print(courseProvider.courses);
+            // print(courseProvider.courses);
             return AppFutureBuilder(
               fetchData: () => courseProvider.fetchCourseData(
                 api: CourseApi.coreCourseGetRecentCourses,
