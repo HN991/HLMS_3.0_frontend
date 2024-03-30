@@ -20,7 +20,7 @@ class CourseModel {
   final bool? showcompletionconditions;
   final String? fullnamedisplay;
   final String? viewurl;
-  final String? courseimage;
+  String? courseimage;
   final int? progress;
   final bool? hasprogress;
   final bool? isfavourite;
