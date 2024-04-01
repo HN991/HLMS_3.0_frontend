@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppProviders,
         BadgeApi,
         BadgeProvider,
-        EarnedBadgeWidget;
+        EarnedBadgeWidget,
+        AppImages;
 
 class HorizontalScrollBadges extends StatelessWidget {
   const HorizontalScrollBadges({super.key});
@@ -43,9 +44,16 @@ class HorizontalScrollBadges extends StatelessWidget {
                     },
                   );
                 } else {
-                  return const Center(
-                    child: Text(
-                        'No data available'), // Not added to the AppString because this is a sample page
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: 5,
+                    itemBuilder: (context, index) {
+                      return const EarnedBadgeWidget(
+                        badgeImage: AppImages.defaultBadge,
+                        title: 'No badge',
+                        subtitle: 'No badge available',
+                      );
+                    },
                   );
                 }
               },
