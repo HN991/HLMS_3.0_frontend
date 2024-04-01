@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show CourseModel, CourseService, SessionProvider;
+    show AppImageUrlModifier, CourseModel, CourseService, SessionProvider;
 
 enum CourseApi {
   coreCourseGetCategories,
@@ -16,8 +16,8 @@ class CourseProvider extends ChangeNotifier {
   CourseProvider(
     this.courseService,
   );
-  List<CourseModel> courses = []; // List to hold courses
 
+  List<CourseModel> courses = []; // List to hold courses
   List<CourseModel> allCategories = []; // List to hold categories
   int? _storedCategoryId; // Stores the previously fetched category ID
 
@@ -27,7 +27,6 @@ class CourseProvider extends ChangeNotifier {
   Future<void> fetchCourseData({
     CourseApi api = CourseApi.coreCourseGetCategories,
     int? categoryId,
-    // String? userId,
   }) async {
     if (!_isDataLoaded ||
         (api == CourseApi.coreCourseGetCoursesByField &&
@@ -36,10 +35,7 @@ class CourseProvider extends ChangeNotifier {
       final Map<String, String> parameters =
           _getParameters(api, categoryId: categoryId, userId: userId);
 
-      await _fetchData(
-        api,
-        parameters,
-      );
+      await _fetchData(api, parameters);
     }
   }
 
@@ -57,6 +53,11 @@ class CourseProvider extends ChangeNotifier {
 
       if (api == CourseApi.coreCourseGetCategories) {
         allCategories = _buildCategoryTree(courses);
+      }
+
+      for (var course in courses) {
+        course.courseimage =
+            AppImageUrlModifier.modifyUrl(course.courseimage!, token);
       }
     } catch (error) {
       // Handle error
@@ -79,10 +80,7 @@ class CourseProvider extends ChangeNotifier {
       case CourseApi.coreCourseGetCoursesByField:
         return {'field': 'category', 'value': categoryId.toString()};
       case CourseApi.coreCourseGetRecentCourses:
-        // print(userId);
-        return {
-          'userid': userId!,
-        };
+        return {'userid': userId!};
     }
   }
 

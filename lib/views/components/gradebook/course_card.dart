@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppImages, AppString, AppText, ProgressBar;
+    show
+        AppColors,
+        AppFonts,
+        AppImages,
+        AppString,
+        AppText,
+        GradebookPageResponsive,
+        ProgressBar,
+        firstCourseSampleData;
 
 class CourseCard extends StatelessWidget {
   final String courseModules;
@@ -9,7 +17,7 @@ class CourseCard extends StatelessWidget {
   final String timeSpent;
   final String exams;
   final String courseImage;
-  final String courseExamText;
+  final String? courseExamText;
 
   const CourseCard({
     Key? key,
@@ -19,28 +27,33 @@ class CourseCard extends StatelessWidget {
     required this.timeSpent,
     required this.exams,
     required this.courseImage,
-    required this.courseExamText,
+    this.courseExamText,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    // final double width = GradebookPageResponsive()
-    //     .getGradebookAllCourseWidth(context);
-    // final double widthDetails = GradebookPageResponsive()
-    //     .getGradebookCourseDetailsWidth(context);
-    // final double widthCertificate = GradebookPageResponsive()
-    //     .getGradebookCourseCertificateDetailsWidth(context);
-    // final double widthExam =
-    //     GradebookPageResponsive().getGradebookCourseExamDetailsWidth(context);
-    // final double progressBarWidth = GradebookPageResponsive()
-    //     .getGradebookCourseProgressBarWidth(context);
+    final double width =
+        GradebookPageResponsive().getGradebookCourseCardWidth(context);
+    final double widthDetails =
+        GradebookPageResponsive().getGradebookCourseCardDetailsWidth(context);
+    final double widthCertificate =
+        GradebookPageResponsive().GradebookCourseCardCertificateWidth(context);
+    final double widthExam =
+        GradebookPageResponsive().getGradebookCourseCardExamWidth(context);
+    final double progressBarWidth = GradebookPageResponsive()
+        .getGradebookCourseCardProgressBarWidth(context);
+    final double heightDetails =
+        GradebookPageResponsive().getGradebookCourseCardDetailsHeight(context);
 
     double completionPercentage =
         (double.parse(completeModules) / double.parse(courseModules)) * 100;
 
     return Container(
-      width: 1260,
-      height: 364.0,
+      // width: 1260,
+      width: width,
+      // height: 364.0,
+      height: exams == '0' ? 380 : (exams == '12' ? 635 : 336),
+
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.white,
@@ -58,8 +71,10 @@ class CourseCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 734,
-                    height: 210.0,
+                    // width: 734,
+                    width: widthDetails,
+                    // height: 210.0,
+                    height: heightDetails,
                     color: AppColors.white,
                     child: Row(
                       children: [
@@ -154,7 +169,8 @@ class CourseCard extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 16.0),
                                 ProgressBar(
-                                  progressBarWidth: 474,
+                                  // progressBarWidth: 474,
+                                  progressBarWidth: progressBarWidth,
                                   progressBarHeight: 12,
                                   percentage: completionPercentage,
                                   progressColor: AppColors.green,
@@ -241,7 +257,8 @@ class CourseCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 320,
+                    // width: 320,
+                    width: widthCertificate,
                     height: 186.0,
                     padding: const EdgeInsets.all(8),
                     color: AppColors.white,
@@ -311,9 +328,10 @@ class CourseCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          if (exams != '0' || exams == '0')
+          if (exams == '0')
             Container(
-              width: 1212,
+              // width: 1212,
+              width: widthExam,
               height: 100.0,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
@@ -337,14 +355,14 @@ class CourseCard extends StatelessWidget {
                       children: [
                         TableRow(
                           decoration: const BoxDecoration(
-                              color: AppColors.antiflashWhite),
+                            color: AppColors.antiflashWhite,
+                          ),
                           children: [
                             Padding(
-                              padding: const EdgeInsets.all(12.0),
+                              padding: const EdgeInsets.all(13.0),
                               child: Center(
                                 child: Text(
-                                  // '📚 No Exams to this course',
-                                  courseExamText,
+                                  courseExamText!,
                                   style: AppText.title_16_7
                                       .copyWith(color: AppColors.spaceCadet),
                                 ),
@@ -356,6 +374,120 @@ class CourseCard extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            )
+          else if (exams == '12')
+            Container(
+              // width: 1212.0,
+              width: widthExam,
+              height: 355.0,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.lavanderLight),
+              ),
+              child: SingleChildScrollView(
+                child: ExpansionTile(
+                  initiallyExpanded: true,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  backgroundColor: AppColors.white,
+                  title: Text(
+                    '${AppString.exams} ($exams)',
+                    style: AppText.title_18_5
+                        .copyWith(color: AppColors.spaceCadet),
+                  ),
+                  children: [
+                    Center(
+                      child: Table(
+                        children: [
+                          TableRow(
+                            decoration: const BoxDecoration(
+                              color: AppColors.antiflashWhite,
+                            ),
+                            children: [
+                              TableCell(
+                                child: SizedBox(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Text(
+                                      AppString.examName,
+                                      style: AppText.title_16_7.copyWith(
+                                          color: AppColors.spaceCadet),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              TableCell(
+                                child: SizedBox(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Text(
+                                      AppString.marks,
+                                      style: AppText.title_16_7.copyWith(
+                                          color: AppColors.spaceCadet),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          // Use ListView.builder to generate the rows dynamically
+                          ...firstCourseSampleData.map((exam) => TableRow(
+                                children: [
+                                  TableCell(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: Text(
+                                        exam['examName'],
+                                        style: AppText.title_16_1.copyWith(
+                                            color: AppColors.spaceCadet),
+                                      ),
+                                    ),
+                                  ),
+                                  TableCell(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                          48, 10, 0, 10),
+                                      child: Text(
+                                        exam['marks'],
+                                        style: AppText.title_16_7.copyWith(
+                                            color: exam['marks'] == 'Completed'
+                                                ? AppColors.mediumGreen
+                                                : AppColors.spaceCadet),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            Container(
+              // width: 1212,
+              width: widthExam,
+              height: 56.0,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.lavanderLight),
+              ),
+              child: ExpansionTile(
+                initiallyExpanded: true,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                backgroundColor: AppColors.white,
+                title: Text(
+                  '${AppString.exams} ($exams)',
+                  style: AppText.title_18_5.copyWith(
+                    color: AppColors.spaceCadet,
+                  ),
+                ),
               ),
             ),
         ],
