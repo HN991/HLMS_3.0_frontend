@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppResponsive,
         AppString,
         AppText,
         BadgeDetails,
@@ -42,11 +43,13 @@ class AchievementPage extends StatelessWidget {
           alignment: Alignment.topLeft,
           child: Column(
             children: [
-              const Row(
+              Row(
                 children: [
                   TitleName(
                     title: AppString.achievements,
-                    fontStyle: AppText.title_24_7,
+                    fontStyle: !AppResponsive.isMobile(context)
+                        ? AppText.title_24_7
+                        : AppText.title_20_7,
                   ),
                 ],
               ),

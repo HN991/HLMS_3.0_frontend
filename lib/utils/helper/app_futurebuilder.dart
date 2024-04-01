@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
 
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:hslms/common/config/app_packages.dart' show AppColors;
 
 class AppFutureBuilder extends StatelessWidget {
   final Future<void> Function() fetchData;
   final Widget Function() successBuilder;
   final Widget Function(dynamic) errorBuilder;
-  final double loadingIndicatorHeight;
+  final double? loadingIndicatorHeight;
+  final Color? loadingIndicatorColor;
 
   const AppFutureBuilder({
     Key? key,
     required this.fetchData,
     required this.successBuilder,
     required this.errorBuilder,
-    required this.loadingIndicatorHeight,
+    this.loadingIndicatorHeight,
+    this.loadingIndicatorColor,
   }) : super(key: key);
 
   @override
@@ -25,10 +28,12 @@ class AppFutureBuilder extends StatelessWidget {
             (snapshot.connectionState == ConnectionState.done &&
                 snapshot.hasData)) {
           return SizedBox(
-            height: loadingIndicatorHeight,
-            child: const LoadingIndicator(
-              indicatorType: Indicator.ballRotateChase,
-              colors: [Colors.blue],
+            height: loadingIndicatorHeight ?? 42.0,
+            child: LoadingIndicator(
+              indicatorType: Indicator.ballPulse,
+              colors: loadingIndicatorColor != null
+                  ? [loadingIndicatorColor!]
+                  : [AppColors.linkWater],
             ),
           );
         } else if (snapshot.hasError) {

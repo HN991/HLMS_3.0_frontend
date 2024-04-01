@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppFonts, AppRoutes, AppString, AppColors;
+    show AppColors, AppFonts, AppString, SessionWrapper;
 
 void main() {
-  runApp(const MyApp());
+  runApp(const SessionWrapper());
 }
 
 class MyApp extends StatelessWidget {
@@ -19,8 +19,9 @@ class MyApp extends StatelessWidget {
         fontFamily: AppFonts.satoshiFontFamily,
         scaffoldBackgroundColor: AppColors.antiflashWhite,
       ),
-      initialRoute: AppRoutes.login,
-      routes: AppRoutes.pages,
+      //home: const SessionWrapper(),
+      //initialRoute: hasSession ? AppRoutes.main : AppRoutes.login,
+      //routes: AppRoutes.pages,
     );
   }
 }

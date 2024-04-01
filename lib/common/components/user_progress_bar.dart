@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppResponsive, AppString, AppText, LinearPercentIndicator;
+    show AppColors, AppResponsive, AppString, AppText, ProgressBarFlash;
 
 class UserProgressBar extends StatelessWidget {
   const UserProgressBar({super.key});
@@ -14,16 +14,20 @@ class UserProgressBar extends StatelessWidget {
           : const EdgeInsets.all(16.0),
       child: Column(
         children: [
-          LinearPercentIndicator(
-            animation: true,
-            lineHeight: 25.0,
-            animationDuration: 2000,
-            percent: 0.9,
-            center: const Text("90.0%"),
-            barRadius: const Radius.elliptical(20, 20),
-            progressColor: const Color.fromRGBO(72, 185, 54, 1),
-            backgroundColor: Colors.white,
-          ),
+          ProgressBarFlash(
+              progressBarWidth: 
+              AppResponsive.isMobile(context)
+                  ? 378
+                  : AppResponsive.isTablet(context)
+                      ? 350
+                      : AppResponsive.isDesktop(context)
+                          ? (MediaQuery.of(context).size.width) * 0.213
+                          : 410,
+              progressBarHeight: 25,
+              percentage: 90,
+              progressColor: AppColors.mediumGreen,
+              progressBackgroundColor: AppColors.lavanderLight,
+              flashSize: 30),
           Padding(
             padding: AppResponsive.isMobile(context)
                 ? const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0)

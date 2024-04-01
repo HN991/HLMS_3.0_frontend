@@ -36,8 +36,8 @@ class GlobalRatingPage extends StatelessWidget {
           Container(
             color: AppColors.white,
             height: 70.0,
-            child: const Padding(
-              padding: EdgeInsets.fromLTRB(28.0, 18.0, 3.0, 0.0),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28.0, 18.0, 3.0, 0.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
@@ -45,7 +45,9 @@ class GlobalRatingPage extends StatelessWidget {
                     children: [
                       TitleName(
                         title: AppString.globalRating,
-                        fontStyle: AppText.title_24_7,
+                        fontStyle: !AppResponsive.isMobile(context)
+                            ? AppText.title_24_7
+                            : AppText.title_20_7,
                       )
                     ],
                   ),
@@ -57,12 +59,12 @@ class GlobalRatingPage extends StatelessWidget {
           // Global rating user list
           Container(
             color: AppColors.white,
-            height: 730.0,
+            height: AppResponsive.isDesktop(context) ? 730.0 : 370.0,
             child: Scrollbar(
               child: SingleChildScrollView(
                 scrollDirection: Axis.vertical,
                 child: SizedBox(
-                  height: 730.0,
+                  height: AppResponsive.isDesktop(context) ? 730.0 : 370.0,
                   child: ListView.builder(
                     shrinkWrap: true,
                     itemCount: 20,
@@ -74,10 +76,16 @@ class GlobalRatingPage extends StatelessWidget {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(bottom: 15.0),
-                            child: Text(
-                              '$itemNumber', // Display the item number
-                              style: AppText.title_14_7.copyWith(
-                                color: AppColors.spaceCadet,
+                            child: SizedBox(
+                              width: 30.0,
+                              height: 20.0,
+                              child: FittedBox(
+                                child: Text(
+                                  '$itemNumber', // Display the item number
+                                  style: AppText.title_14_7.copyWith(
+                                    color: AppColors.spaceCadet,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -140,10 +148,16 @@ class GlobalRatingPage extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(bottom: 15.0),
-                      child: Text(
-                        '${isLoggedUserIndex + 1}',
-                        style: AppText.title_14_7.copyWith(
-                          color: AppColors.spaceCadet,
+                      child: SizedBox(
+                        width: 30.0,
+                        height: 20.0,
+                        child: FittedBox(
+                          child: Text(
+                            '${isLoggedUserIndex + 1}',
+                            style: AppText.title_14_7.copyWith(
+                              color: AppColors.spaceCadet,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -151,7 +165,7 @@ class GlobalRatingPage extends StatelessWidget {
                       roundedUserContainerWidth: roundedUserContainerWidth,
                       fullName: usersSampleData[isLoggedUserIndex]['fullName'],
                       showArrow: true,
-                      xpContainerLeftPosition: 400.0,
+                      xpContainerLeftPosition: xpContainerLeftPosition,
                       roundedUserContainerBottomPadding: 0.0,
                       xpValue: usersSampleData[isLoggedUserIndex]['xp'],
                       userImageURL: usersSampleData[isLoggedUserIndex]

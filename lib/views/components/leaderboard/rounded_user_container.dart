@@ -126,14 +126,19 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
               bgColor: AppColors.titanWhite,
             ),
           Positioned(
-              top: isLoggedUser ? 10.0 : 16.0,
-              left: 65.0,
+            top: isLoggedUser ? 10.0 : 16.0,
+            left: 65.0,
+            child: SizedBox(
+              width: LeaderboardResponsive().getUserFullNameWidth(context),
               child: UserFullName(
                 userFullName: widget.fullName,
                 fullNameColor: AppColors.spaceCadet,
                 fontStyle:
                     isLoggedUser ? AppText.title_14_8 : AppText.title_16_8,
-              )),
+                textAlignment: TextAlign.start,
+              ),
+            ),
+          ),
           if (isLoggedUser)
             Positioned(
               top: 30.0,
@@ -154,10 +159,10 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
                 left: widget.xpContainerLeftPosition,
                 child: RoundedXpContainer(
                   xpContainerHeight: 32.0,
-                  xpContainerWidth: 82.0,
+                  xpContainerWidth: 84.0,
                   xpValue: widget.xpValue,
                   flashIconUrl: AppImages.flashGradient,
-                  xpFontStyle: AppText.title_15_6,
+                  xpFontStyle: AppText.title_14_6,
                   xpContainerColor: AppColors.spaceCadet,
                 )),
           if (!(AppCustomResponsive.isTabletSmall(context) ||

@@ -7,7 +7,6 @@ class CountdownTimer extends StatelessWidget {
   final double timerHorizontalPadding;
   final double timerVerticalPadding;
   final String warningImageURL;
-
   final double warningImageSize;
   final TextStyle timerFontStyle;
 
@@ -28,7 +27,8 @@ class CountdownTimer extends StatelessWidget {
       duration: duration,
       tween: Tween(begin: duration, end: Duration.zero),
       builder: (BuildContext context, Duration value, Widget? child) {
-        final hours = value.inHours;
+        final days = value.inDays;
+        final hours = value.inHours.remainder(24);
         final minutes = value.inMinutes.remainder(60);
         final seconds = value.inSeconds.remainder(60);
 
@@ -36,9 +36,10 @@ class CountdownTimer extends StatelessWidget {
             value.inHours < warningTime ? AppColors.red : AppColors.black;
 
         return Padding(
-          padding: const EdgeInsets.only(left: 20),
+          padding: const EdgeInsets.only(left: 5),
           child: _buildTimerWidget(
             timerColor,
+            days,
             hours,
             minutes,
             seconds,
@@ -53,9 +54,9 @@ class CountdownTimer extends StatelessWidget {
     );
   }
 
-// time widget
   Widget _buildTimerWidget(
     Color timerColor,
+    int days,
     int hours,
     int minutes,
     int seconds,
@@ -88,9 +89,11 @@ class CountdownTimer extends StatelessWidget {
                   color: timerColor,
                 ),
           const SizedBox(width: 10),
-          Text('$hours : $minutes : $seconds ',
-              textAlign: TextAlign.center,
-              style: timerFontStyle.copyWith(color: timerColor)),
+          Text(
+            '$days : $hours : $minutes : $seconds ',
+            textAlign: TextAlign.center,
+            style: timerFontStyle.copyWith(color: timerColor),
+          ),
         ],
       ),
     );

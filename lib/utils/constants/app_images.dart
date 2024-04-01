@@ -15,6 +15,13 @@ class AppImages {
   static const crown = '${_images}crown.png';
   static const upArrow = '${_images}up_arrow.png';
   static const downArrow = '${_images}down_arrow.png';
+  static const lessons = '${_images}lessons.png';
+  static const certificateIcon = '${_images}certificateIcon.png';
+  static const ellipse = '${_images}Ellipse.png';
+  static const google = '${_images}google.png';
+  static const facebook = '${_images}facebook.png';
+  static const linkedIn = '${_images}linkedIn.png';
+  static const download = '${_images}download.png';
 
   // svg default path
   static const _svg = 'assets/svg/';
@@ -35,6 +42,10 @@ class AppImages {
   static const badgeTwo = '${_sampleImages}badge_02.png';
   static const badgeThree = '${_sampleImages}badge_03.png';
   static const badgeFour = '${_sampleImages}badge_04.png';
+  static const badgeFive = '${_sampleImages}badge_05.png';
+  static const badgeSix = '${_sampleImages}badge_06.png';
+  static const backgroundImg = '${_sampleImages}background_img.jpg';
+  static const backgroundImg_1 = '${_sampleImages}background_img_1.jpg';
   // users
   static const femaleUserOne = '${_sampleImages}female_user_01.png';
   static const femaleUserTwo = '${_sampleImages}female_user_02.png';
@@ -42,6 +53,21 @@ class AppImages {
   static const femaleUserFour = '${_sampleImages}female_user_04.png';
   static const femaleUserFive = '${_sampleImages}female_user_05.png';
   static const femaleUserSix = '${_sampleImages}female_user_06.png';
+  static const femaleUserSeven = '${_sampleImages}female_user_07.png';
+  static const femaleUserEight = '${_sampleImages}female_user_08.png';
   static const maleUserOne = '${_sampleImages}male_user_01.png';
   static const maleUserTwo = '${_sampleImages}male_user_02.png';
+  static const maleUserThree = '${_sampleImages}male_user_03.png';
+  static const maleUserFour = '${_sampleImages}male_user_04.png';
+  // other
+  static const certificate = '${_sampleImages}certificate.png';
+  static const banner = '${_sampleImages}banner.jpg';
+  static const narrationOne = '${_sampleImages}narration_01.png';
+  static const narrationTwo = '${_sampleImages}narration_02.png';
+  static const video = '${_sampleImages}sample_video.mp4';
+  //gradebook
+  static const gradebookArea1 = '${_sampleImages}Gradebookarea1.png';
+  static const gradebookArea2 = '${_sampleImages}Gradebookarea2.png';
+  static const gradebookArea3 = '${_sampleImages}Gradebookarea3.png';
+  static const gradebookArea4 = '${_sampleImages}Gradebookarea4.png';
 }

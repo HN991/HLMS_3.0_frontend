@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppApi,
+        AllCoursesPage,
         AppColors,
         AppFutureBuilder,
         AppImages,
+        AppProviders,
         AppResponsive,
         AppString,
         AppText,
         Coins,
-        CoursesPage,
         EventsPage,
         GradebookPage,
         HomePage,
@@ -35,70 +35,68 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   final List<Widget> _screens = [
     const HomePage(),
-    const SocialWallPage(),
-    const CoursesPage(),
+    const AllCoursesPage(),
+    const GradebookPage(),
+    const LeaderboardPage(),
     const PathwaysPage(),
     const EventsPage(),
-    const LeaderboardPage(),
-    const GradebookPage()
+    const SocialWallPage(),
+    // const CoursesPage(),
+    // const ContentViewPage(),
   ];
   int _selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: ToolBar(
-        logoUrl: AppImages.appLogo,
-        actions: [
-          //This screen width part should removed once the UI design is completed
-          Text(
-            ' (Screen Width: ${MediaQuery.of(context).size.width})',
-            style: const TextStyle(fontSize: 10),
-          ),
-          if (!AppResponsive.isMobile(context))
-            const Row(
-              children: [
-                Coins(coins: '253'),
-                SizedBox(width: 24),
-                RewardCenter(),
-                SizedBox(width: 24),
-                Notifications(notificationsCount: '1'),
-                SizedBox(width: 24),
-              ],
+    return MultiProvider(
+      providers: AppProviders.getAppProviders(),
+      child: Scaffold(
+        appBar: ToolBar(
+          logoUrl: AppImages.appLogo,
+          actions: [
+            //This screen width part should removed once the UI design is completed
+            Text(
+              ' (Screen Width: ${MediaQuery.of(context).size.width})',
+              style: const TextStyle(fontSize: 10),
             ),
-          ChangeNotifierProvider<UserProvider>(
-            create: (_) =>
-                UserProvider(AppApi.coreUserGetUsers), //Define API endpoint
-            child: Consumer<UserProvider>(
-              builder: (context, userDataProvider, _) {
+            if (!AppResponsive.isMobile(context))
+              const Row(
+                children: [
+                  Coins(coins: '253'),
+                  SizedBox(width: 24),
+                  RewardCenter(),
+                  SizedBox(width: 24),
+                  Notifications(notificationsCount: '1'),
+                  SizedBox(width: 24),
+                ],
+              ),
+            Builder(
+              builder: (context) {
+                final userProvider = Provider.of<UserProvider>(context);
                 return AppFutureBuilder(
-                  fetchData: () => userDataProvider.fetchUserData(),
+                  fetchData: () => userProvider.fetchUserData(),
                   successBuilder: () {
                     return UserProfile(
-                      username: userDataProvider.fullName.isNotEmpty
-                          ? userDataProvider.fullName
-                          : '',
-                      userEmail: userDataProvider.email.isNotEmpty
-                          ? userDataProvider.email
-                          : '',
+                      username: userProvider.fullName,
+                      userEmail: userProvider.email,
+                      profilePicUrl: userProvider.userPictureUrl,
                     );
                   },
                   errorBuilder: (error) => Text('Error: $error'),
-                  loadingIndicatorHeight: 42.0,
                 );
               },
             ),
-          ),
-        ],
-      ),
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.only(left: 15),
-            child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
-          ),
-          Expanded(child: _screens[_selectedIndex]),
-        ],
+          ],
+        ),
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.only(left: 15),
+              child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
+            ),
+            Expanded(child: _screens[_selectedIndex]),
+          ],
+        ),
       ),
     );
   }
@@ -119,33 +117,33 @@ class _MainPageState extends State<MainPage> {
             ),
             _listTile(
               1,
-              AppImages.socialWall,
-              AppString.socialWall,
-            ),
-            _listTile(
-              2,
               AppImages.courses,
               AppString.courses,
             ),
             _listTile(
+              2,
+              AppImages.gradebook,
+              AppString.gradebook,
+            ),
+            _listTile(
               3,
-              AppImages.pathways,
-              AppString.pathways,
-            ),
-            _listTile(
-              4,
-              AppImages.events,
-              AppString.events,
-            ),
-            _listTile(
-              5,
               AppImages.leaderboard,
               AppString.leaderboard,
             ),
             _listTile(
+              4,
+              AppImages.pathways,
+              AppString.pathways,
+            ),
+            _listTile(
+              5,
+              AppImages.events,
+              AppString.events,
+            ),
+            _listTile(
               6,
-              AppImages.gradebook,
-              AppString.gradebook,
+              AppImages.socialWall,
+              AppString.socialWall,
             ),
           ],
         ),
@@ -176,14 +174,13 @@ class _MainPageState extends State<MainPage> {
                 width: 30,
                 height: 30,
                 // ignore: deprecated_member_use
-                color:
-                    _selectedIndex == tileIndex ? AppColors.commonBlue : null,
+                color: _selectedIndex == tileIndex ? AppColors.blue : null,
               ),
               Text(
                 tileTitle,
                 style: _selectedIndex == tileIndex
                     ? AppText.title_12_7.copyWith(
-                        color: AppColors.commonBlue,
+                        color: AppColors.blue,
                       )
                     : AppText.title_12_4.copyWith(
                         color: AppColors.unselectedGrey,

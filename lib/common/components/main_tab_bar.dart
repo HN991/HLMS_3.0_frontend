@@ -2,20 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart' show AppText, AppColors;
 
 class MainTabBar extends StatelessWidget {
-  const MainTabBar({
-    super.key,
-    required TabController tabController,
-    required this.tabOneName,
-    required this.tabTwoName,
-    required this.tabThreeName,
-    required this.tabFourName,
-    required this.tabOneNameWidth,
-    required this.tabTwoNameWidth,
-    required this.tabThreeNameWidth,
-    required this.tabFourNameWidth,
-    required this.tabContainerWidth,
-    required this.unselectedLabelColor,
-  }) : _tabController = tabController;
+  const MainTabBar(
+      {super.key,
+      required TabController tabController,
+      required this.tabOneName,
+      required this.tabTwoName,
+      required this.tabThreeName,
+      required this.tabFourName,
+      required this.tabOneNameWidth,
+      required this.tabTwoNameWidth,
+      required this.tabThreeNameWidth,
+      required this.tabFourNameWidth,
+      required this.tabContainerWidth,
+      required this.unselectedLabelColor,
+      this.tabBarHeight,
+      this.tabFontSize})
+      : _tabController = tabController;
 
   final TabController _tabController;
 
@@ -29,6 +31,8 @@ class MainTabBar extends StatelessWidget {
   final double tabFourNameWidth;
   final double tabContainerWidth;
   final Color unselectedLabelColor;
+  final double? tabBarHeight;
+  final double? tabFontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class MainTabBar extends StatelessWidget {
       children: [
         Container(
           width: tabContainerWidth,
-          height: 48,
+          height: tabBarHeight,
           decoration: BoxDecoration(
             color: AppColors.antiflashWhite,
             borderRadius: BorderRadius.circular(100.0),
@@ -55,53 +59,57 @@ class MainTabBar extends StatelessWidget {
               indicatorSize: TabBarIndicatorSize.tab,
               indicator: BoxDecoration(
                 borderRadius: BorderRadius.circular(100),
-                color: AppColors.commonBlue,
+                color: AppColors.blue,
               ),
               tabs: [
                 SizedBox(
                   width: tabOneNameWidth,
-                  height: 48,
+                  height: tabBarHeight,
                   child: Tab(
                     child: Center(
                       child: Text(
                         tabOneName,
-                        style: AppText.title_18_4,
+                        style:
+                            AppText.title_18_4.copyWith(fontSize: tabFontSize),
                       ),
                     ),
                   ),
                 ),
                 SizedBox(
                   width: tabTwoNameWidth,
-                  height: 48,
+                  height: tabBarHeight,
                   child: Tab(
                     child: Center(
                       child: Text(
                         tabTwoName,
-                        style: AppText.title_18_4,
+                        style:
+                            AppText.title_18_4.copyWith(fontSize: tabFontSize),
                       ),
                     ),
                   ),
                 ),
                 SizedBox(
                   width: tabThreeNameWidth,
-                  height: 48,
+                  height: tabBarHeight,
                   child: Tab(
                     child: Center(
                       child: Text(
                         tabThreeName,
-                        style: AppText.title_18_4,
+                        style:
+                            AppText.title_18_4.copyWith(fontSize: tabFontSize),
                       ),
                     ),
                   ),
                 ),
                 SizedBox(
                   width: tabFourNameWidth,
-                  height: 48,
+                  height: tabBarHeight,
                   child: Tab(
                     child: Center(
                       child: Text(
                         tabFourName,
-                        style: AppText.title_18_4,
+                        style:
+                            AppText.title_18_4.copyWith(fontSize: tabFontSize),
                       ),
                     ),
                   ),
