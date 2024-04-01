@@ -15,12 +15,12 @@ class CourseModel {
   final int? summaryformat;
   final int? startdate;
   final int? enddate;
-  final bool? visible;
+  final dynamic visible; 
   final bool? showactivitydates;
   final bool? showcompletionconditions;
   final String? fullnamedisplay;
   final String? viewurl;
-  final String? courseimage;
+  String? courseimage;
   final int? progress;
   final bool? hasprogress;
   final bool? isfavourite;
@@ -28,47 +28,77 @@ class CourseModel {
   final int? timeaccess;
   final bool? showshortname;
   final String? coursecategory;
-
+  final String? displayname;
+  final int? categoryid;
+  final String? categoryname;
+  // final List<dynamic>? summaryfiles;
+  // final List<dynamic>? overviewfiles;
+  // final List<dynamic>? contacts;
+  // final List<String>? enrollmentmethods;
+  final String? format;
+  final int? showgrades;
+  // final int? newsitems;
+  // final int? maxbytes;
+  // final int? showreports;
+  // final int? groupmode;
+  // final int? groupmodeforce;
+  // final int? defaultgroupingid;
+  // final int? enablecompletion;
+  // final int? completionnotify;
+  // final String? lang;
+  // final String? theme;
+  // final int? marker;
+  // final List<Filter>? filters;
+  // final List<Courseformatoption>? courseformatoptions;
   List<CourseModel>? children; // Add children property for categories
 
   CourseModel({
     required this.id,
-    required this.name,
-    required this.description,
-    required this.descriptionformat,
-    required this.parent,
-    required this.sortorder,
-    required this.coursecount,
-    required this.depth,
-    required this.path,
-    required this.children,
-    required this.fullname,
-    required this.idnumber,
-    required this.summary,
-    required this.startdate,
-    required this.shortname,
-    required this.summaryformat,
-    required this.enddate,
-    required this.visible,
-    required this.showactivitydates,
-    required this.showcompletionconditions,
-    required this.fullnamedisplay,
-    required this.viewurl,
-    required this.courseimage,
-    required this.progress,
-    required this.hasprogress,
-    required this.isfavourite,
-    required this.hidden,
-    required this.timeaccess,
-    required this.showshortname,
-    required this.coursecategory,
+    this.name,
+    this.description,
+    this.descriptionformat,
+    this.parent,
+    this.sortorder,
+    this.coursecount,
+    this.depth,
+    this.path,
+    this.children,
+    this.fullname,
+    this.idnumber,
+    this.summary,
+    this.startdate,
+    this.shortname,
+    this.summaryformat,
+    this.enddate,
+    this.visible,
+    this.showactivitydates,
+    this.showcompletionconditions,
+    this.fullnamedisplay,
+    this.viewurl,
+    this.courseimage,
+    this.progress,
+    this.hasprogress,
+    this.isfavourite,
+    this.hidden,
+    this.timeaccess,
+    this.showshortname,
+    this.coursecategory,
+    this.displayname,
+    this.categoryid,
+    this.categoryname,
+    this.format,
+    this.showgrades,
   });
 
-  CourseModel.fromJson(Map<String, dynamic> json)
-      : id = json['id'] as int,
+  bool get isVisible {
+    return visible is bool ? visible : visible == 1;
+  }
+  CourseModel.fromJson(
+    Map<String, dynamic> json,
+  )   : id = json['id'] as int,
         name = json["name"],
         description = json["description"],
-        descriptionformat = json["descriptionformat"] as int? ?? 0,
+        descriptionformat = json["descriptionformat"],
         parent = json["parent"],
         sortorder = json["sortorder"],
         coursecount = json["coursecount"],
@@ -79,10 +109,10 @@ class CourseModel {
         shortname = json["shortname"],
         idnumber = json["idnumber"],
         summary = json["summary"],
-        summaryformat = json["summaryformat"] as int? ?? 0,
-        startdate = json["startdate"] as int? ?? 0,
-        enddate = json["enddate"] as int? ?? 0,
-        visible = json["visible"],
+        summaryformat = json["summaryformat"],
+        startdate = json["startdate"],
+        enddate = json["enddate"],
+         visible = json["visible"],
         showactivitydates = json["showactivitydates"],
         showcompletionconditions = json["showcompletionconditions"],
         fullnamedisplay = json["fullnamedisplay"],
@@ -92,7 +122,12 @@ class CourseModel {
         hasprogress = json["hasprogress"],
         isfavourite = json["isfavourite"],
         hidden = json["hidden"],
-        timeaccess = json["timeaccess"] as int? ?? 0,
+        timeaccess = json["timeaccess"],
         showshortname = json["showshortname"],
-        coursecategory = json["coursecategory"];
+        coursecategory = json["coursecategory"],
+        displayname = json["displayname"],
+        categoryid = json["categoryid"],
+        categoryname = json["categoryname"],
+        format = json["format"],
+        showgrades = json["showgrades"];
 }

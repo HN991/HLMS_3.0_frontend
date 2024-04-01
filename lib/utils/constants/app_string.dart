@@ -60,6 +60,7 @@ class AppString {
   static const myProgress = 'My Progress';
   static const narration = 'Narration';
   static const next = 'Next';
+  static const noDataAvailable = 'No data available';
   static const or = 'or';
   static const password = 'Password';
   static const pathways = 'Pathways';

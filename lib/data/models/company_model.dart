@@ -26,7 +26,7 @@ class CompanyModel {
     // required this.custom1,
     // required this.custom2,
     // required this.custom3,
-    required this.courses,
+    this.courses,
   });
 
   CompanyModel.fromJson(Map<String, dynamic> json)

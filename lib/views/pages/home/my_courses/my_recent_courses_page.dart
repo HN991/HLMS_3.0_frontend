@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
-        AppImages,
         AppProviders,
+        AppString,
         CourseApi,
         CourseProvider,
         CourseWidget;
@@ -21,7 +21,7 @@ class MyRecentCoursesPage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final courseProvider = Provider.of<CourseProvider>(context);
-            print(courseProvider.courses);
+            // print(courseProvider.courses);
             return AppFutureBuilder(
               fetchData: () => courseProvider.fetchCourseData(
                 api: CourseApi.coreCourseGetRecentCourses,
@@ -40,7 +40,7 @@ class MyRecentCoursesPage extends StatelessWidget {
                       final durationToEnd = DateTime.parse('2024-04-10')
                           .difference(DateTime.now());
                       return CourseWidget(
-                        imageUrl: AppImages.banner,
+                        imageUrl: course.courseimage!,
                         title: course.fullname!,
                         category: course.coursecategory!,
                         deadline: '2024-04-10',
@@ -52,8 +52,7 @@ class MyRecentCoursesPage extends StatelessWidget {
                   );
                 } else {
                   return const Center(
-                    child: Text(
-                        'No data available'), // Not added to the AppString because this is a sample page
+                    child: Text(AppString.noDataAvailable),
                   );
                 }
               },

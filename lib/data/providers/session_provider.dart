@@ -45,6 +45,16 @@ class SessionProvider {
     return sharedPreferences.getString('fullname');
   }
 
+  static Future<int?> getCompanyId() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getInt('companyid');
+  }
+
+  static Future<String?> getUserPictureUrl() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('userpictureurl');
+  }
+
   static Future<bool> checkSessionAvailability() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.containsKey('token') &&

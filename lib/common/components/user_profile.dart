@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
-        AppImages,
         AppResponsive,
         AppRoutes,
         AppString,
@@ -12,11 +11,12 @@ import 'package:hslms/common/config/app_packages.dart'
         UserAvatarLevel;
 
 class UserProfile extends StatelessWidget {
-  final String username, userEmail;
+  final String username, userEmail, profilePicUrl;
   const UserProfile({
     super.key,
     required this.username,
     required this.userEmail,
+    required this.profilePicUrl,
   });
 
   removeSession() async {
@@ -31,6 +31,7 @@ class UserProfile extends StatelessWidget {
         right: AppResponsive.isMobile(context) ? 10 : 30,
       ),
       child: PopupMenuButton(
+        enabled: !AppResponsive.isMobile(context),
         tooltip: AppString.profile,
         offset: const Offset(0, 50),
         itemBuilder: (context) {
@@ -53,7 +54,7 @@ class UserProfile extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(1.0),
                   child: UserAvatarLevel(
-                    profilePicUrl: AppImages.defaultFemaleUser,
+                    profilePicUrl: profilePicUrl,
                     profilePicSize: 41,
                     userLevelSides: 6,
                     userLevel: '7',
@@ -65,38 +66,37 @@ class UserProfile extends StatelessWidget {
                 )
               ],
             ),
-            if (!AppResponsive.isMobile(context)) const SizedBox(width: 4),
-            if (!AppResponsive.isMobile(context))
-              SizedBox(
-                width: 115,
-                height: 37,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FittedBox(
-                      child: Text(
-                        username,
-                        //'Jonathan Lawrence ',
-                        maxLines: 1,
-                        style: AppText.title_14_4.copyWith(
-                          color: AppColors.spaceCadet,
-                        ),
+            const SizedBox(width: 4),
+            SizedBox(
+              width: 115,
+              height: 38,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FittedBox(
+                    child: Text(
+                      username,
+                      //'Jonathan Lawrence ',
+                      maxLines: 1,
+                      style: AppText.title_14_4.copyWith(
+                        color: AppColors.spaceCadet,
                       ),
                     ),
-                    FittedBox(
-                      child: Text(
-                        userEmail,
-                        maxLines: 1,
-                        style: AppText.title_12_4.copyWith(
-                          color: AppColors.frenchGrey,
-                        ),
+                  ),
+                  FittedBox(
+                    child: Text(
+                      userEmail,
+                      maxLines: 1,
+                      style: AppText.title_12_4.copyWith(
+                        color: AppColors.frenchGrey,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            if (!AppResponsive.isMobile(context)) const SizedBox(width: 8),
+            ),
+            const SizedBox(width: 8),
             if (!AppResponsive.isMobile(context))
               Container(
                 width: 24,
