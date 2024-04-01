@@ -3,8 +3,10 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppImages,
+        AppString,
         AppText,
         CourseCard,
+        GradebookPageResponsive,
         GroupButton,
         GroupButtonController,
         GroupButtonOptions,
@@ -24,11 +26,14 @@ class _GradeBookState extends State<GradebookPage> {
 
   @override
   Widget build(BuildContext context) {
+    final double width =
+        GradebookPageResponsive().getGradebookContainerWidth(context);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.antiflashWhite,
         title: Text(
-          'Grade Book',
+          AppString.gradebook,
           style: AppText.title_30_7.copyWith(color: AppColors.spaceCadet),
         ),
         actions: [
@@ -36,8 +41,7 @@ class _GradeBookState extends State<GradebookPage> {
             width: 230.0,
             height: 38.0,
             child: Padding(
-              padding: const EdgeInsets.only(
-                  right: 16.0), // Adjust the padding values as needed
+              padding: const EdgeInsets.only(right: 16.0),
               child: ElevatedButton(
                 onPressed: () {
                   // Handle button press
@@ -49,7 +53,7 @@ class _GradeBookState extends State<GradebookPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Download Report',
+                      AppString.downloadReport,
                       style:
                           AppText.title_16_5.copyWith(color: AppColors.white),
                     ),
@@ -79,7 +83,12 @@ class _GradeBookState extends State<GradebookPage> {
                   padding: const EdgeInsets.only(right: 10.0),
                   child: GroupButton(
                     controller: _controller,
-                    buttons: const ['All 35', 'In Progress 15', 'Completed 8'],
+                    // buttons: const ['All 35', 'In Progress 15', 'Completed 8'],
+                    buttons: const [
+                      AppString.all,
+                      AppString.inProgress,
+                      AppString.completed
+                    ],
                     isRadio: true,
                     onSelected: (value, index, isSelected) {
                       setState(() {
@@ -113,8 +122,8 @@ class _GradeBookState extends State<GradebookPage> {
                 const SizedBox(height: 20),
                 Container(
                   //  width: 1360.0,
-                  width: 1360.0,
-                  height: 1550.0,
+                  width: width,
+                  height: 1760.0,
                   // height: height,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.0),
@@ -132,7 +141,6 @@ class _GradeBookState extends State<GradebookPage> {
                           timeSpent: '28 : 32 : 00',
                           exams: '12',
                           courseImage: AppImages.gradebookArea1,
-                          courseExamText: '',
                         ),
                       const SizedBox(
                         height: 16,
@@ -159,7 +167,6 @@ class _GradeBookState extends State<GradebookPage> {
                           timeSpent: '13 : 45 : 22',
                           exams: '29',
                           courseImage: AppImages.gradebookArea3,
-                          courseExamText: '',
                         ),
                       const SizedBox(
                         height: 16,
@@ -173,7 +180,6 @@ class _GradeBookState extends State<GradebookPage> {
                           timeSpent: '00 : 00 : 00',
                           exams: '5',
                           courseImage: AppImages.gradebookArea4,
-                          courseExamText: '',
                         ),
                     ],
                   ),

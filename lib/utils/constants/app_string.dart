@@ -23,6 +23,7 @@ class AppString {
   static const completedLessons = 'completed lessons';
   static const courseCertificate = 'Course Certificate';
   static const deadline = 'Deadline: ';
+  static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
   static const events = 'Events';
   static const exams = 'Exams';
@@ -31,15 +32,16 @@ class AppString {
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
   static const getStarted = 'Get started';
+  static const getCertificate = 'Get Certificate';
   static const gradebook = 'Gradebook';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
   static const goodMorning = 'Good morning';
   static const globalRating = 'Global rating';
-  static const getCertificate = 'Get Certificate';
   static const home = 'Home';
   static const howLearningHappens = 'How learning happens';
   static const invalidLoginPleaseTryAgain = 'Invalid login, please try again';
+  static const inProgress = 'In Progress';
   static const leaderboard = 'Leaderboard';
   static const login = 'Log in';
   static const login_ = 'Log In';
@@ -47,6 +49,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const markAsDone = 'Mark as done';
+  static const marks = 'Marks';
   static const measureUp = 'Measure Up';
   static const module = 'Module';
   static const modules = 'Modules';
@@ -55,7 +58,6 @@ class AppString {
   static const myCurrentModule = 'My current module';
   static const mostRecent = 'Most Recent';
   static const myProgress = 'My Progress';
-  static const marks = 'Marks';
   static const narration = 'Narration';
   static const next = 'Next';
   static const or = 'or';
@@ -79,17 +81,17 @@ class AppString {
   static const socialWall = 'Social wall';
   static const selectOpponent = 'Select opponent';
   static const selectYourBestProgramme = 'Select Your Best Programme';
+  static const share = 'Share:';
   static const startLearning = 'Start learning';
   static const sun = 'Sun';
-  static const share = 'Share:';
   static const testing = 'Testing';
   static const thu = 'Thu';
   static const timeRemaining = 'Time remaining';
   static const title = 'HS | LMS';
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
-  static const tue = 'Tue';
   static const totalTimeSpent = 'Total Time Spent:';
+  static const tue = 'Tue';
   static const upcomingEvent =
       'Upcoming Event'; //this related to upcoming deadline
   static const unlock = 'Unlock';
