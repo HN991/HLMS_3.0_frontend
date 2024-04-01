@@ -36,7 +36,7 @@ class HorizontalScrollBadges extends StatelessWidget {
                       final badge = badgeProvider.badges[index];
 
                       return EarnedBadgeWidget(
-                        badgeImage: badge.badgeurl,
+                        badgeImage: badge.badgeurl!,
                         title: badge.name,
                         subtitle: '',
                       );

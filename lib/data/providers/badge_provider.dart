@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show BadgeModel, BadgeService, SessionProvider;
+    show AppImageUrlModifier, BadgeModel, BadgeService, SessionProvider;
 
 enum BadgeApi { coreBadgesGetUserBadges }
 
@@ -21,7 +21,7 @@ class BadgeProvider extends ChangeNotifier {
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchBadgeData({
-    BadgeApi api = BadgeApi.coreBadgesGetUserBadges,
+    api = BadgeApi.coreBadgesGetUserBadges,
   }) async {
     if (!_isDataLoaded) {
       try {
@@ -49,6 +49,11 @@ class BadgeProvider extends ChangeNotifier {
           wsFunction: _getWSFunction(api),
           parameters: parameters,
         );
+
+        for (var badge in badges) {
+          badge.badgeurl =
+              AppImageUrlModifier.modifyUrl(badge.badgeurl!, token);
+        }
       } catch (error) {
         // Handle error
       } finally {

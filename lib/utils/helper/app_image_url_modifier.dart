@@ -17,8 +17,14 @@ class AppImageUrlModifier {
     String baseUrl = uri.origin;
     String filePath = uri.path;
 
-    String modifiedUrl = '$baseUrl/webservice$filePath?token=$token';
-
-    return modifiedUrl;
+    if (filePath.startsWith('/webservice')) {
+      // URL already contains '/webservice', just append token
+      String modifiedUrl = '$baseUrl$filePath?token=$token';
+      return modifiedUrl;
+    } else {
+      // URL doesn't contain '/webservice', append it along with token
+      String modifiedUrl = '$baseUrl/webservice$filePath?token=$token';
+      return modifiedUrl;
+    }
   }
 }

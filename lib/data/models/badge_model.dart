@@ -31,7 +31,7 @@ class BadgeModel {
   final String imageauthoremail;
   final String imageauthorurl;
   final String imagecaption;
-  final String badgeurl;
+  String? badgeurl;
   final List<dynamic> alignment;
   final List<dynamic> relatedbadges;
 
@@ -68,7 +68,7 @@ class BadgeModel {
     required this.imageauthoremail,
     required this.imageauthorurl,
     required this.imagecaption,
-    required this.badgeurl,
+    this.badgeurl,
     required this.alignment,
     required this.relatedbadges,
   });
