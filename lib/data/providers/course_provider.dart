@@ -12,10 +12,15 @@ enum CourseApi {
 
 class CourseProvider extends ChangeNotifier {
   final CourseService courseService;
+  String? _token;
 
   CourseProvider(
     this.courseService,
   );
+
+  String? getToken() {
+    return _token;
+  }
 
   List<CourseModel> courses = []; // List to hold courses
   List<CourseModel> allCategories = []; // List to hold categories
@@ -43,6 +48,8 @@ class CourseProvider extends ChangeNotifier {
     try {
       final userId = await SessionProvider.getuserId();
       final token = await SessionProvider.getToken();
+
+      _token = token;
 
       courses = await courseService.fetchCourse(
         userId: userId,
