@@ -14,7 +14,7 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class AllCourseWidget extends StatelessWidget {
   final dynamic courseData;
-  final VoidCallback onPressed;
+  final void Function(int, String?) onPressed;
   final String? token;
 
   const AllCourseWidget({
@@ -27,6 +27,7 @@ class AllCourseWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? fullname = _getFullName(courseData);
+    final int courseId = _getCourseId(courseData);
     // final int courseId = _getCourseId(courseData);
     final String? overviewfileUrl = _getOverviewFileUrl(courseData);
 
@@ -48,7 +49,7 @@ class AllCourseWidget extends StatelessWidget {
                       ? 75
                       : AppCustomResponsive.isTabletLarge(context)
                           ? 100
-                          : 100,
+                          : 135,
                   imageUrl: overviewfileUrl ?? AppImages.courseBanner,
                 ),
                 const SizedBox(height: 8.0),
@@ -112,7 +113,9 @@ class AllCourseWidget extends StatelessWidget {
                               color: AppColors.antiflashWhite,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
-                            onTap: onPressed,
+                            onTap: () {
+                              onPressed(courseId, fullname);
+                            },
                             child: const Center(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -148,14 +151,14 @@ class AllCourseWidget extends StatelessWidget {
     return null;
   }
 
-  // int _getCourseId(dynamic data) {
-  //   if (data is CourseModel) {
-  //     return data.id;
-  //   } else if (data is Course) {
-  //     return data.id;
-  //   }
-  //   return 0;
-  // }
+  int _getCourseId(dynamic data) {
+    if (data is CourseModel) {
+      return data.id;
+    } else if (data is Course) {
+      return data.id;
+    }
+    return 0;
+  }
 
   String? _getOverviewFileUrl(dynamic courseData) {
     String? overviewfileUrl;
