@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, HorizontalScrollBadges, BadgeHeader, AppColors;
+    show AppColors, AppResponsive, BadgeHeader, HorizontalScrollBadgesPage;
 
-class EarnedBadges extends StatelessWidget {
-  const EarnedBadges({super.key});
+class EarnedBadgesPage extends StatelessWidget {
+  const EarnedBadgesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class EarnedBadges extends StatelessWidget {
             //badge head text and all view text only visible for web
             if (!AppResponsive.isMobile(context)) const BadgeHeader(),
             //call all earned badges in horazontal Widget
-            const HorizontalScrollBadges()
+            const HorizontalScrollBadgesPage()
           ],
         ),
       ),

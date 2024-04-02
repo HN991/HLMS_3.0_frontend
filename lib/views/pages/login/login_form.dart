@@ -111,7 +111,7 @@ class _LoginFormState extends State<LoginForm> {
               } else {
                 _changeErrorMessage((auth as ErrorModel).errorcode);
               }
-            } on Exception catch (ex) {
+            } on Exception {
               // Handle login errors (e.g., display error message)
             }
           },

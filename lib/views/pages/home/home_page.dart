@@ -7,7 +7,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppProviders,
         AppResponsive,
-        EarnedBadges,
+        EarnedBadgesPage,
         GreetingWithName,
         MyCoursePage,
         MyCurrentModulePage,
@@ -78,7 +78,7 @@ class HomePage extends StatelessWidget {
                                     ),
                                     //user earned badges only show in web
                                     if (!AppResponsive.isMobile(context))
-                                      const EarnedBadges()
+                                      const EarnedBadgesPage()
                                   ],
                                 ),
                               ),
