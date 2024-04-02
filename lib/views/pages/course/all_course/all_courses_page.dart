@@ -34,10 +34,14 @@ class AllCoursesPage extends StatefulWidget {
 
 class _AllCoursesPageState extends State<AllCoursesPage> {
   bool showSecondWindow = false;
+  int? courseId;
+  String? fullName;
 
-  void toggleShowSecondWindow() {
+  void toggleShowSecondWindow(int courseId, String? fullName) {
     setState(() {
       showSecondWindow = !showSecondWindow;
+      this.courseId = courseId;
+      this.fullName = fullName;
     });
   }
 
@@ -279,7 +283,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                           int index) {
                                                     return AllCourseWidget(
                                                       onPressed:
-                                                          toggleShowSecondWindow,
+                                                          (courseId, fullName) {
+                                                        toggleShowSecondWindow(
+                                                            courseId, fullName);
+                                                      },
                                                       courseData: courseProvider
                                                           .courses[index],
                                                     );
@@ -313,7 +320,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                           int index) {
                                                     return AllCourseWidget(
                                                       onPressed:
-                                                          toggleShowSecondWindow,
+                                                          (courseId, fullName) {
+                                                        toggleShowSecondWindow(
+                                                            courseId, fullName);
+                                                      },
                                                       courseData:
                                                           companyProvider
                                                                   .allCourses[
@@ -344,7 +354,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                     ),
                   ],
                 ))
-            : const CoursesPage(),
+            : CoursesPage(
+                courseId: courseId ?? 0,
+                fullName: fullName,
+              ),
       ),
     );
   }

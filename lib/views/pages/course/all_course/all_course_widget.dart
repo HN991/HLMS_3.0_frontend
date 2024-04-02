@@ -13,7 +13,7 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class AllCourseWidget extends StatelessWidget {
   final dynamic courseData;
-  final VoidCallback onPressed;
+  final void Function(int, String?) onPressed;
 
   const AllCourseWidget({
     super.key,
@@ -24,7 +24,7 @@ class AllCourseWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? fullname = _getFullName(courseData);
-    // final int courseId = _getCourseId(courseData);
+    final int courseId = _getCourseId(courseData);
 
     // print('Course ID: $courseId');
 
@@ -108,7 +108,9 @@ class AllCourseWidget extends StatelessWidget {
                               color: AppColors.antiflashWhite,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
-                            onTap: onPressed,
+                            onTap: () {
+                              onPressed(courseId, fullname);
+                            },
                             child: const Center(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 20.0),
@@ -144,12 +146,12 @@ class AllCourseWidget extends StatelessWidget {
     return null;
   }
 
-  // int _getCourseId(dynamic data) {
-  //   if (data is CourseModel) {
-  //     return data.id;
-  //   } else if (data is Course) {
-  //     return data.id;
-  //   }
-  //   return 0;
-  // }
+  int _getCourseId(dynamic data) {
+    if (data is CourseModel) {
+      return data.id;
+    } else if (data is Course) {
+      return data.id;
+    }
+    return 0;
+  }
 }
