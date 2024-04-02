@@ -4,6 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
+        AppImageUrlModifier,
         AppImages,
         AppString,
         AppText,
@@ -14,17 +15,20 @@ import 'package:hslms/common/config/app_packages.dart'
 class AllCourseWidget extends StatelessWidget {
   final dynamic courseData;
   final VoidCallback onPressed;
+  final String? token;
 
   const AllCourseWidget({
     super.key,
     required this.courseData,
     required this.onPressed,
+    this.token,
   });
 
   @override
   Widget build(BuildContext context) {
     final String? fullname = _getFullName(courseData);
     // final int courseId = _getCourseId(courseData);
+    final String? overviewfileUrl = _getOverviewFileUrl(courseData);
 
     // print('Course ID: $courseId');
 
@@ -45,7 +49,7 @@ class AllCourseWidget extends StatelessWidget {
                       : AppCustomResponsive.isTabletLarge(context)
                           ? 100
                           : 100,
-                  imageUrl: AppImages.banner,
+                  imageUrl: overviewfileUrl ?? AppImages.courseBanner,
                 ),
                 const SizedBox(height: 8.0),
                 Padding(
@@ -56,7 +60,7 @@ class AllCourseWidget extends StatelessWidget {
                       SizedBox(
                         height: 50,
                         child: Text(
-                          fullname ?? '',
+                          fullname ?? 'Course Name',
                           style: AppCustomResponsive.isLaptopSmall(context)
                               ? AppText.title_12_4
                               : AppCustomResponsive.isTabletLarge(context)
@@ -152,4 +156,27 @@ class AllCourseWidget extends StatelessWidget {
   //   }
   //   return 0;
   // }
+
+  String? _getOverviewFileUrl(dynamic courseData) {
+    String? overviewfileUrl;
+
+    if (courseData is CourseModel) {
+      if (courseData.overviewfiles != null &&
+          courseData.overviewfiles!.isNotEmpty) {
+        overviewfileUrl = AppImageUrlModifier.modifyUrl(
+          courseData.overviewfiles!.first.fileurl,
+          token ?? '',
+        );
+      } else {
+        overviewfileUrl = null;
+      }
+    } else if (courseData is Course) {
+      overviewfileUrl = AppImages.courseBanner;
+    } else {
+      overviewfileUrl = null;
+    }
+
+    // Return the overviewfileUrl
+    return overviewfileUrl;
+  }
 }

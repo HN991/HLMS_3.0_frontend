@@ -1,7 +1,8 @@
 class AppImageUrlModifier {
   static String modifyUrl(String originalUrl, String token) {
     if (_isFromPlugin(originalUrl)) {
-      return _modifyUrl(originalUrl, token);
+      final modifiedUrl = _modifyUrl(originalUrl, token);
+      return modifiedUrl;
     } else {
       return originalUrl;
     }
@@ -17,14 +18,14 @@ class AppImageUrlModifier {
     String baseUrl = uri.origin;
     String filePath = uri.path;
 
-    if (filePath.startsWith('/webservice')) {
-      // URL already contains '/webservice', just append token
-      String modifiedUrl = '$baseUrl$filePath?token=$token';
-      return modifiedUrl;
+    String modifiedUrl;
+
+    if (filePath.contains('/webservice/')) {
+      modifiedUrl = '$baseUrl$filePath?token=$token';
     } else {
-      // URL doesn't contain '/webservice', append it along with token
-      String modifiedUrl = '$baseUrl/webservice$filePath?token=$token';
-      return modifiedUrl;
+      modifiedUrl = '$baseUrl/webservice$filePath?token=$token';
     }
+
+    return modifiedUrl;
   }
 }
