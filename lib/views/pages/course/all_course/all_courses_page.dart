@@ -219,10 +219,20 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                           "${AppString.all} ${AppString.courses}",
                                           style: AppText.title_32_bold,
                                         ),
-                                        Text(
-                                          ' - 907',
-                                          style: AppText.title_32_0.copyWith(
-                                              color: AppColors.frenchGrey),
+                                        Consumer<CompanyProvider>(
+                                          builder:
+                                              (context, companyProvider, _) {
+                                            int allCoursesCount =
+                                                companyProvider
+                                                    .allCourses.length;
+                                            return Text(
+                                              ' - $allCoursesCount',
+                                              style: AppText.title_32_0
+                                                  .copyWith(
+                                                      color:
+                                                          AppColors.frenchGrey),
+                                            );
+                                          },
                                         ),
                                       ],
                                     ),
@@ -281,6 +291,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
+                                                    final token = courseProvider
+                                                        .getToken();
                                                     return AllCourseWidget(
                                                       onPressed:
                                                           (courseId, fullName) {
@@ -289,6 +301,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                       },
                                                       courseData: courseProvider
                                                           .courses[index],
+                                                      token: token,
                                                     );
                                                   },
                                                 );

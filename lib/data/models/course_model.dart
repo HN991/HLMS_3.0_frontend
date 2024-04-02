@@ -15,7 +15,7 @@ class CourseModel {
   final int? summaryformat;
   final int? startdate;
   final int? enddate;
-  final dynamic visible; 
+  final dynamic visible;
   final bool? showactivitydates;
   final bool? showcompletionconditions;
   final String? fullnamedisplay;
@@ -32,7 +32,6 @@ class CourseModel {
   final int? categoryid;
   final String? categoryname;
   // final List<dynamic>? summaryfiles;
-  // final List<dynamic>? overviewfiles;
   // final List<dynamic>? contacts;
   // final List<String>? enrollmentmethods;
   final String? format;
@@ -50,6 +49,7 @@ class CourseModel {
   // final int? marker;
   // final List<Filter>? filters;
   // final List<Courseformatoption>? courseformatoptions;
+  final List<Overviewfile>? overviewfiles;
   List<CourseModel>? children; // Add children property for categories
 
   CourseModel({
@@ -62,13 +62,12 @@ class CourseModel {
     this.coursecount,
     this.depth,
     this.path,
-    this.children,
     this.fullname,
+    this.shortname,
     this.idnumber,
     this.summary,
-    this.startdate,
-    this.shortname,
     this.summaryformat,
+    this.startdate,
     this.enddate,
     this.visible,
     this.showactivitydates,
@@ -88,11 +87,14 @@ class CourseModel {
     this.categoryname,
     this.format,
     this.showgrades,
+    this.overviewfiles,
+    this.children,
   });
 
   bool get isVisible {
     return visible is bool ? visible : visible == 1;
   }
+
   CourseModel.fromJson(
     Map<String, dynamic> json,
   )   : id = json['id'] as int,
@@ -104,7 +106,6 @@ class CourseModel {
         coursecount = json["coursecount"],
         depth = json["depth"],
         path = json["path"],
-        children = [],
         fullname = json["fullname"],
         shortname = json["shortname"],
         idnumber = json["idnumber"],
@@ -112,7 +113,7 @@ class CourseModel {
         summaryformat = json["summaryformat"],
         startdate = json["startdate"],
         enddate = json["enddate"],
-         visible = json["visible"],
+        visible = json["visible"],
         showactivitydates = json["showactivitydates"],
         showcompletionconditions = json["showcompletionconditions"],
         fullnamedisplay = json["fullnamedisplay"],
@@ -129,5 +130,34 @@ class CourseModel {
         categoryid = json["categoryid"],
         categoryname = json["categoryname"],
         format = json["format"],
-        showgrades = json["showgrades"];
+        showgrades = json["showgrades"],
+        overviewfiles = (json['overviewfiles'] as List<dynamic>?)
+            ?.map((overviewfiles) => Overviewfile(
+                  filename: overviewfiles["filename"],
+                  filepath: overviewfiles["filepath"],
+                  filesize: overviewfiles["filesize"],
+                  fileurl: overviewfiles["fileurl"],
+                  timemodified: overviewfiles["timemodified"],
+                  mimetype: overviewfiles["mimetype"],
+                ))
+            .toList(),
+        children = [];
+}
+
+class Overviewfile {
+  String filename;
+  String filepath;
+  int filesize;
+  String fileurl;
+  int timemodified;
+  String mimetype;
+
+  Overviewfile({
+    required this.filename,
+    required this.filepath,
+    required this.filesize,
+    required this.fileurl,
+    required this.timemodified,
+    required this.mimetype,
+  });
 }
