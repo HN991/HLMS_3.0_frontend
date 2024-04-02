@@ -32,8 +32,8 @@ class BadgeModel {
   final String imageauthorurl;
   final String imagecaption;
   String? badgeurl;
-  final List<dynamic> alignment;
-  final List<dynamic> relatedbadges;
+  final List<Alignment> alignment;
+  final List<Relatedbadges> relatedbadges;
 
   BadgeModel({
     required this.id,
@@ -73,41 +73,96 @@ class BadgeModel {
     required this.relatedbadges,
   });
 
-  factory BadgeModel.fromJson(Map<String, dynamic> json) => BadgeModel(
-        id: json["id"],
-        name: json["name"],
-        description: json["description"],
-        timecreated: json["timecreated"],
-        timemodified: json["timemodified"],
-        usercreated: json["usercreated"],
-        usermodified: json["usermodified"],
-        issuername: json["issuername"],
-        issuerurl: json["issuerurl"],
-        issuercontact: json["issuercontact"],
-        expiredate: json["expiredate"],
-        expireperiod: json["expireperiod"],
-        type: json["type"],
-        courseid: json["courseid"],
-        message: json["message"],
-        messagesubject: json["messagesubject"],
-        attachment: json["attachment"],
-        notification: json["notification"],
-        nextcron: json["nextcron"],
-        status: json["status"],
-        issuedid: json["issuedid"],
-        uniquehash: json["uniquehash"],
-        dateissued: json["dateissued"],
-        dateexpire: json["dateexpire"],
-        visible: json["visible"],
-        email: json["email"],
-        version: json["version"],
-        language: json["language"],
-        imageauthorname: json["imageauthorname"],
-        imageauthoremail: json["imageauthoremail"],
-        imageauthorurl: json["imageauthorurl"],
-        imagecaption: json["imagecaption"],
-        badgeurl: json["badgeurl"],
-        alignment: List<dynamic>.from(json["alignment"].map((x) => x)),
-        relatedbadges: List<dynamic>.from(json["relatedbadges"].map((x) => x)),
-      );
+  BadgeModel.fromJson(Map<String, dynamic> json)
+      : id = json["id"] as int,
+        name = json["name"],
+        description = json["description"],
+        timecreated = json["timecreated"],
+        timemodified = json["timemodified"],
+        usercreated = json["usercreated"],
+        usermodified = json["usermodified"],
+        issuername = json["issuername"],
+        issuerurl = json["issuerurl"],
+        issuercontact = json["issuercontact"],
+        expiredate = json["expiredate"],
+        expireperiod = json["expireperiod"],
+        type = json["type"],
+        courseid = json["courseid"],
+        message = json["message"],
+        messagesubject = json["messagesubject"],
+        attachment = json["attachment"],
+        notification = json["notification"],
+        nextcron = json["nextcron"],
+        status = json["status"],
+        issuedid = json["issuedid"],
+        uniquehash = json["uniquehash"],
+        dateissued = json["dateissued"],
+        dateexpire = json["dateexpire"],
+        visible = json["visible"],
+        email = json["email"],
+        version = json["version"],
+        language = json["language"],
+        imageauthorname = json["imageauthorname"],
+        imageauthoremail = json["imageauthoremail"],
+        imageauthorurl = json["imageauthorurl"],
+        imagecaption = json["imagecaption"],
+        badgeurl = json["badgeurl"],
+        alignment = (json['alignment'] as List<dynamic>)
+            .map(
+              (alignment) => Alignment(
+                id: alignment['id'] as int,
+                badgeid: alignment['badgeid'],
+                targetName: alignment['targetName'],
+                targetUrl: alignment['targetUrl'],
+                targetDescription: alignment['targetDescription'],
+                targetFramework: alignment['targetFramework'],
+                targetCode: alignment['targetCode'],
+              ),
+            )
+            .toList(),
+        relatedbadges = (json['relatedbadges'] as List<dynamic>)
+            .map((relatedbadges) => Relatedbadges(
+                  id: relatedbadges['id'] as int,
+                  name: relatedbadges['name'],
+                  version: relatedbadges['version'],
+                  language: relatedbadges['language'],
+                  type: relatedbadges['type'],
+                ))
+            .toList();
+}
+
+class Alignment {
+  final int id;
+  final int badgeid;
+  final String targetName;
+  final String targetUrl;
+  final String targetDescription;
+  final String targetFramework;
+  final String targetCode;
+
+  Alignment({
+    required this.id,
+    required this.badgeid,
+    required this.targetName,
+    required this.targetUrl,
+    required this.targetDescription,
+    required this.targetFramework,
+    required this.targetCode,
+  });
+}
+
+class Relatedbadges {
+  final int id;
+  final String name;
+  final String version;
+  final String language;
+  final int type;
+
+  Relatedbadges({
+    required this.id,
+    required this.name,
+    required this.version,
+    required this.language,
+    required this.type,
+  });
 }

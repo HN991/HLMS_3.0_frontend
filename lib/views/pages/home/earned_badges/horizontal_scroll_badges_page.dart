@@ -4,13 +4,12 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
         AppProviders,
-        BadgeApi,
         BadgeProvider,
         EarnedBadgeWidget,
         AppImages;
 
-class HorizontalScrollBadges extends StatelessWidget {
-  const HorizontalScrollBadges({super.key});
+class HorizontalScrollBadgesPage extends StatelessWidget {
+  const HorizontalScrollBadgesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +23,7 @@ class HorizontalScrollBadges extends StatelessWidget {
             // print(courseProvider.courses);
             return AppFutureBuilder(
               fetchData: () async {
-                await badgeProvider.fetchBadgeData(
-                  api: BadgeApi.coreBadgesGetUserBadges,
-                );
+                await badgeProvider.fetchBadgeData();
               },
               successBuilder: () {
                 if (badgeProvider.badges.isNotEmpty) {
