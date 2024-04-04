@@ -11,11 +11,6 @@ class BadgeProvider extends ChangeNotifier {
   BadgeProvider(this.badgeService);
 
   List<BadgeModel> badges = [];
-  // late String badgeName = 'Chef'; // Initialize a default value
-  // late String email = 'Email'; // Initialize a default value
-  // late String firstName; // Variable to store first name
-  // List<Enrolledcourse> enrolledCourses = []; // List to hold enrolled courses
-  // late String badgePictureUrl = AppImages.badgeOne;
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -27,11 +22,6 @@ class BadgeProvider extends ChangeNotifier {
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();
-        // firstName = (await SessionProvider.getFirstname()) ?? '';
-        // fullName = (await SessionProvider.getFullname()) ?? '';
-        // badgePictureUrl = (await SessionProvider.getUserPictureUrl()) ?? '';
-
-        // badgePictureUrl = AppImageUrlModifier.modifyUrl(badgePictureUrl, token);
 
         late Map<String, String> parameters;
 

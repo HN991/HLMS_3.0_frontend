@@ -43,6 +43,7 @@ class CompanyModel {
             ?.map((course) => Course(
                   id: course['id'] as int,
                   fullname: course['fullname'],
+                  courseimage: course['courseimage'],
                 ))
             .toList();
 }
@@ -50,11 +51,15 @@ class CompanyModel {
 class Course {
   final int id;
   final String fullname;
+  final String? courseimage;
+  // final List<Test> test;
   // final List<dynamic> customfields;
 
   Course({
     required this.id,
     required this.fullname,
+    this.courseimage,
+    // required this.test,
     // required this.customfields,
   });
 }
