@@ -53,7 +53,8 @@ export 'package:hslms/common/styles/app_text.dart';
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
 export 'package:hslms/data/models/course_model.dart';
-export 'package:hslms/data/models/enrol_model.dart' hide Overviewfile; // since both course model & enrol model contain
+export 'package:hslms/data/models/enrol_model.dart'
+    hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -86,8 +87,8 @@ export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
 export 'package:hslms/data/sample_data/models/all_course_data/category.dart';
 export 'package:hslms/data/sample_data/models/all_course_data/all_course_data.dart';
 //content_view sub section
-export 'package:hslms/data/sample_data/models/content_view/content.dart';
-export 'package:hslms/data/sample_data/models/content_view/module.dart';
+// export 'package:hslms/data/sample_data/models/content_view/content.dart';
+// export 'package:hslms/data/sample_data/models/content_view/module.dart';
 //my_progress_bar_data sub section
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';

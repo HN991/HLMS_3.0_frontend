@@ -51,6 +51,11 @@ class CourseModel {
   // final List<Courseformatoption>? courseformatoptions;
   final List<Overviewfile>? overviewfiles;
   List<CourseModel>? children; // Add children property for categories
+  final int? summaryFormat;
+  final int? section;
+  final int? hiddenByNumSections;
+  final bool? userVisible;
+  final List<Module>? modules;
 
   CourseModel({
     required this.id,
@@ -89,68 +94,87 @@ class CourseModel {
     this.showgrades,
     this.overviewfiles,
     this.children,
+    this.summaryFormat,
+    this.section,
+    this.hiddenByNumSections,
+    this.userVisible,
+    this.modules,
   });
 
-  bool get isVisible {
-    return visible is bool ? visible : visible == 1;
-  }
+  factory CourseModel.fromJson(Map<String, dynamic> json) {
+    List<Overviewfile>? overviewfiles = [];
+    List<Module> modules = [];
 
-  CourseModel.fromJson(
-    Map<String, dynamic> json,
-  )   : id = json['id'] as int,
-        name = json["name"],
-        description = json["description"],
-        descriptionformat = json["descriptionformat"],
-        parent = json["parent"],
-        sortorder = json["sortorder"],
-        coursecount = json["coursecount"],
-        depth = json["depth"],
-        path = json["path"],
-        fullname = json["fullname"],
-        shortname = json["shortname"],
-        idnumber = json["idnumber"],
-        summary = json["summary"],
-        summaryformat = json["summaryformat"],
-        startdate = json["startdate"],
-        enddate = json["enddate"],
-        visible = json["visible"],
-        showactivitydates = json["showactivitydates"],
-        showcompletionconditions = json["showcompletionconditions"],
-        fullnamedisplay = json["fullnamedisplay"],
-        viewurl = json["viewurl"],
-        courseimage = json["courseimage"],
-        progress = json["progress"] as int? ?? 0,
-        hasprogress = json["hasprogress"],
-        isfavourite = json["isfavourite"],
-        hidden = json["hidden"],
-        timeaccess = json["timeaccess"],
-        showshortname = json["showshortname"],
-        coursecategory = json["coursecategory"],
-        displayname = json["displayname"],
-        categoryid = json["categoryid"],
-        categoryname = json["categoryname"],
-        format = json["format"],
-        showgrades = json["showgrades"],
-        overviewfiles = (json['overviewfiles'] as List<dynamic>?)
-            ?.map((overviewfiles) => Overviewfile(
-                  filename: overviewfiles["filename"],
-                  filepath: overviewfiles["filepath"],
-                  filesize: overviewfiles["filesize"],
-                  fileurl: overviewfiles["fileurl"],
-                  timemodified: overviewfiles["timemodified"],
-                  mimetype: overviewfiles["mimetype"],
-                ))
-            .toList(),
-        children = [];
+    if (json['overviewfiles'] != null) {
+      overviewfiles = List<Overviewfile>.from(json['overviewfiles']
+          .map((overviewfile) => Overviewfile.fromJson(overviewfile)));
+    }
+    if (json['modules'] != null) {
+      modules = List<Module>.from(
+          json['modules'].map((module) => Module.fromJson(module)));
+    }
+    return CourseModel(
+      id: json['id'] ?? 0,
+      name: json['name'],
+      description: json['description'],
+      descriptionformat: json['descriptionformat'],
+      parent: json['parent'],
+      sortorder: json['sortorder'],
+      coursecount: json['coursecount'],
+      depth: json['depth'],
+      path: json['path'],
+      fullname: json['fullname'],
+      shortname: json['shortname'],
+      idnumber: json['idnumber'],
+      summary: json['summary'],
+      summaryformat: json['summaryformat'],
+      startdate: json['startdate'],
+      enddate: json['enddate'],
+      visible: json['visible'],
+      showactivitydates: _parseBool(json['showactivitydates']),
+      showcompletionconditions: _parseBool(json['showcompletionconditions']),
+      fullnamedisplay: json['fullnamedisplay'],
+      viewurl: json['viewurl'],
+      courseimage: json['courseimage'],
+      progress: json['progress'] as int? ?? 0,
+      hasprogress: _parseBool(json['hasprogress']),
+      isfavourite: _parseBool(json['isfavourite']),
+      hidden: _parseBool(json['hidden']),
+      timeaccess: json['timeaccess'],
+      showshortname: json['showshortname'],
+      coursecategory: json['coursecategory'],
+      displayname: json['displayname'],
+      categoryid: json['categoryid'],
+      categoryname: json['categoryname'],
+      format: json['format'],
+      showgrades: json['showgrades'],
+      overviewfiles: overviewfiles,
+      children: [],
+      summaryFormat: json['summaryformat'] ?? 0,
+      section: json['section'] ?? 0,
+      hiddenByNumSections: json['hiddenbynumsections'] ?? 0,
+      userVisible: _parseBool(json['uservisible']),
+      modules: modules,
+    );
+  }
+  static bool _parseBool(dynamic value) {
+    if (value is bool) {
+      return value;
+    } else if (value is int) {
+      return value == 1; // Assuming 1 represents true and 0 represents false
+    } else {
+      return false; // Return false for any other type
+    }
+  }
 }
 
 class Overviewfile {
-  String filename;
-  String filepath;
-  int filesize;
-  String fileurl;
-  int timemodified;
-  String mimetype;
+  final String filename;
+  final String filepath;
+  final int filesize;
+  final String fileurl;
+  final int timemodified;
+  final String mimetype;
 
   Overviewfile({
     required this.filename,
@@ -160,4 +184,232 @@ class Overviewfile {
     required this.timemodified,
     required this.mimetype,
   });
+
+  factory Overviewfile.fromJson(Map<String, dynamic> json) {
+    return Overviewfile(
+      filename: json['filename'] ?? '',
+      filepath: json['filepath'] ?? '',
+      filesize: json['filesize'] ?? 0,
+      fileurl: json['fileurl'] ?? '',
+      timemodified: json['timemodified'] ?? 0,
+      mimetype: json['mimetype'] ?? '',
+    );
+  }
+}
+
+class Module {
+  final int id;
+  final String url;
+  final String name;
+  final int instance;
+  final int contextId;
+  final bool visible;
+  final bool userVisible;
+  final int visibleOnCoursePage;
+  final String modIcon;
+  final String modName;
+  final String modPlural;
+  final Map<String, dynamic>? availability;
+  final int indent;
+  final String? onClick;
+  final dynamic afterLink;
+  final String customData;
+  final bool noViewLink;
+  final int completion;
+  final CompletionData completionData;
+  final int downloadContent;
+  final List<dynamic> dates;
+  final List<Content> contents;
+  final ContentsInfo contentsInfo;
+
+  Module({
+    required this.id,
+    required this.url,
+    required this.name,
+    required this.instance,
+    required this.contextId,
+    required this.visible,
+    required this.userVisible,
+    required this.visibleOnCoursePage,
+    required this.modIcon,
+    required this.modName,
+    required this.modPlural,
+    required this.availability,
+    required this.indent,
+    required this.onClick,
+    required this.afterLink,
+    required this.customData,
+    required this.noViewLink,
+    required this.completion,
+    required this.completionData,
+    required this.downloadContent,
+    required this.dates,
+    required this.contents,
+    required this.contentsInfo,
+  });
+
+  factory Module.fromJson(Map<String, dynamic> json) {
+    List<Content> contents = [];
+    if (json['contents'] != null) {
+      contents = List<Content>.from(
+          json['contents'].map((content) => Content.fromJson(content)));
+    }
+    return Module(
+      id: json['id'] ?? 0,
+      url: json['url'] ?? '',
+      name: json['name'] ?? '',
+      instance: json['instance'] ?? 0,
+      contextId: json['contextid'] ?? 0,
+      visible: _parseBool(json['visible']),
+      userVisible: _parseBool(json['uservisible']),
+      visibleOnCoursePage: json['visibleoncoursepage'] ?? 0,
+      modIcon: json['modicon'] ?? '',
+      modName: json['modname'] ?? '',
+      modPlural: json['modplural'] ?? '',
+      availability: json['availability'],
+      indent: json['indent'] ?? 0,
+      onClick: json['onclick'],
+      afterLink: json['afterlink'],
+      customData: json['customdata'] ?? '',
+      noViewLink: _parseBool(json['noviewlink']),
+      completion: json['completion'] ?? 0,
+      completionData: CompletionData.fromJson(json['completiondata'] ?? {}),
+      downloadContent: json['downloadcontent'] ?? 0,
+      dates: json['dates'] ?? [],
+      contents: contents,
+      contentsInfo: ContentsInfo.fromJson(json['contentsinfo'] ?? {}),
+    );
+  }
+
+  static bool _parseBool(dynamic value) {
+    if (value is bool) {
+      return value;
+    } else if (value is int) {
+      return value == 1; // Assuming 1 represents true and 0 represents false
+    } else {
+      return false; // Return false for any other type
+    }
+  }
+}
+
+class CompletionData {
+  final int state;
+  final int timeCompleted;
+  final dynamic overrideBy;
+  final bool valueUsed;
+  final bool hasCompletion;
+  final bool isAutomatic;
+  final bool isTrackedUser;
+  final bool userVisible;
+  final List<dynamic> details;
+
+  CompletionData({
+    required this.state,
+    required this.timeCompleted,
+    required this.overrideBy,
+    required this.valueUsed,
+    required this.hasCompletion,
+    required this.isAutomatic,
+    required this.isTrackedUser,
+    required this.userVisible,
+    required this.details,
+  });
+
+  factory CompletionData.fromJson(Map<String, dynamic> json) {
+    List<dynamic> details = [];
+    if (json['details'] != null) {
+      details = List<dynamic>.from(json['details']);
+    }
+    return CompletionData(
+      state: json['state'] ?? 0,
+      timeCompleted: json['timecompleted'] ?? 0,
+      overrideBy: json['overrideby'],
+      valueUsed: json['valueused'] ?? false,
+      hasCompletion: json['hascompletion'] ?? false,
+      isAutomatic: json['isautomatic'] ?? false,
+      isTrackedUser: json['istrackeduser'] ?? false,
+      userVisible: json['uservisible'] ?? false,
+      details: details,
+    );
+  }
+}
+
+class Content {
+  final String type;
+  final String filename;
+  final String filepath;
+  final int fileSize;
+  final String fileUrl;
+  final int timeCreated;
+  final int timeModified;
+  final int sortOrder;
+  final String mimeType;
+  final bool isExternalFile;
+  final int userId;
+  final String author;
+  final String license;
+
+  Content({
+    required this.type,
+    required this.filename,
+    required this.filepath,
+    required this.fileSize,
+    required this.fileUrl,
+    required this.timeCreated,
+    required this.timeModified,
+    required this.sortOrder,
+    required this.mimeType,
+    required this.isExternalFile,
+    required this.userId,
+    required this.author,
+    required this.license,
+  });
+
+  factory Content.fromJson(Map<String, dynamic> json) {
+    return Content(
+      type: json['type'] ?? '',
+      filename: json['filename'] ?? '',
+      filepath: json['filepath'] ?? '',
+      fileSize: json['filesize'] ?? 0,
+      fileUrl: json['fileurl'] ?? '',
+      timeCreated: json['timecreated'] ?? 0,
+      timeModified: json['timemodified'] ?? 0,
+      sortOrder: json['sortorder'] ?? 0,
+      mimeType: json['mimetype'] ?? '',
+      isExternalFile: json['isexternalfile'] ?? false,
+      userId: json['userid'] ?? 0,
+      author: json['author'] ?? '',
+      license: json['license'] ?? '',
+    );
+  }
+}
+
+class ContentsInfo {
+  final int filesCount;
+  final int filesSize;
+  final int lastModified;
+  final List<String> mimeTypes;
+  final String repositoryType;
+
+  ContentsInfo({
+    required this.filesCount,
+    required this.filesSize,
+    required this.lastModified,
+    required this.mimeTypes,
+    required this.repositoryType,
+  });
+
+  factory ContentsInfo.fromJson(Map<String, dynamic> json) {
+    List<String> mimeTypes = [];
+    if (json['mimetypes'] != null) {
+      mimeTypes = List<String>.from(json['mimetypes']);
+    }
+    return ContentsInfo(
+      filesCount: json['filescount'] ?? 0,
+      filesSize: json['filessize'] ?? 0,
+      lastModified: json['lastmodified'] ?? 0,
+      mimeTypes: mimeTypes,
+      repositoryType: json['repositorytype'] ?? '',
+    );
+  }
 }
