@@ -53,7 +53,7 @@ export 'package:hslms/common/styles/app_text.dart';
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
 export 'package:hslms/data/models/course_model.dart';
-export 'package:hslms/data/models/enrol_model.dart';
+export 'package:hslms/data/models/enrol_model.dart' hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -77,7 +77,6 @@ export 'package:hslms/data/sample_data/first_course_sample_data.dart';
 export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
-
 // models section
 export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
@@ -105,7 +104,6 @@ export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
 // --services sub folder--
 export 'package:hslms/data/services/auth_api_service.dart';
-
 export 'package:hslms/data/services/badge_service.dart';
 export 'package:hslms/data/services/company_service.dart';
 export 'package:hslms/data/services/course_service.dart';
@@ -147,7 +145,7 @@ export 'package:hslms/views/pages/main_page.dart';
 export 'package:hslms/views/pages/course/course_page_responsive.dart';
 // all_course sub section
 export 'package:hslms/views/pages/course/all_course/all_courses_page.dart';
-export 'package:hslms/views/pages/course/all_course/all_course_widget.dart';
+export 'package:hslms/views/pages/course/all_course/course_card_page.dart';
 export 'package:hslms/views/pages/course/all_course/category_widget.dart.dart';
 // content view section sub section
 export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
@@ -221,7 +219,6 @@ export 'package:hslms/views/components/course/overview/certification.dart';
 export 'package:hslms/views/components/course/review/review_card.dart';
 export 'package:hslms/views/components/course/review/reviews.dart';
 export 'package:hslms/views/components/course/review/rating_chart.dart';
-
 // content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
 export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';
@@ -237,6 +234,7 @@ export 'package:hslms/views/components/course/content_view/module_with_content_l
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_time_line_tile.dart';
 // all_course sub section
 export 'package:hslms/views/components/course/all_course/all_course_banner.dart';
+export 'package:hslms/views/components/course/all_course/all_course_card.dart';
 export 'package:hslms/views/components/course/all_course/category_tile_widget.dart';
 
 // home section

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AllCourseWidget,
         AppColors,
         AppFutureBuilder,
         AppProviders,
@@ -12,8 +11,10 @@ import 'package:hslms/common/config/app_packages.dart'
         CategoryWidget,
         CompanyProvider,
         CourseApi,
+        CourseCardPage,
         CourseProvider,
-        CoursesPage;
+        CoursesPage,
+        EnrolProvider;
 
 // To hold the selected category ID
 class SelectedCategoryNotifier with ChangeNotifier {
@@ -249,6 +250,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     SelectedCategoryNotifier>(
                                                 context,
                                                 listen: false);
+                                        final enrolProvider =
+                                            Provider.of<EnrolProvider>(context,
+                                                listen: false);
+                                        enrolProvider.fetchEnrolData();
                                         return AppFutureBuilder(
                                           fetchData: () async {
                                             if (selectedCategoryNotifier
@@ -293,7 +298,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                           int index) {
                                                     final token = courseProvider
                                                         .getToken();
-                                                    return AllCourseWidget(
+                                                    return CourseCardPage(
                                                       onPressed:
                                                           (courseId, fullName) {
                                                         toggleShowSecondWindow(
@@ -302,6 +307,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                       courseData: courseProvider
                                                           .courses[index],
                                                       token: token,
+                                                      enrolProvider:
+                                                          enrolProvider,
                                                     );
                                                   },
                                                 );
@@ -331,7 +338,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
-                                                    return AllCourseWidget(
+                                                    final token =
+                                                        companyProvider
+                                                            .getToken();
+                                                    return CourseCardPage(
                                                       onPressed:
                                                           (courseId, fullName) {
                                                         toggleShowSecondWindow(
@@ -341,6 +351,11 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                           companyProvider
                                                                   .allCourses[
                                                               index],
+                                                      token: token,
+                                                      enrolProvider:
+                                                          enrolProvider,
+                                                      // courseProvider:
+                                                      //     courseProvider,
                                                     );
                                                   },
                                                 );

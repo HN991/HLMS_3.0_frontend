@@ -13,6 +13,7 @@ class CompanyServiceImpl implements CompanyService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   }) async {
+    try {
     final uri = AppApi.getUrl(
       token: token,
       wsFunction: wsFunction,
@@ -34,6 +35,9 @@ class CompanyServiceImpl implements CompanyService {
     } else {
       throw Exception("Failed to get data: ${response.statusCode}");
     }
+        } catch (e) {
+      print('Error in fetchCourse: $e');
+      rethrow;}
   }
 
   List<CompanyModel> parseCompanyList(List<dynamic> companyJson) {

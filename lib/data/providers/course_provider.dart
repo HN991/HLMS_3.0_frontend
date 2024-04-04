@@ -32,6 +32,7 @@ class CourseProvider extends ChangeNotifier {
   Future<void> fetchCourseData({
     CourseApi api = CourseApi.coreCourseGetCategories,
     int? categoryId,
+    int? courseId,
   }) async {
     if (!_isDataLoaded ||
         (api == CourseApi.coreCourseGetCoursesByField &&
@@ -79,8 +80,12 @@ class CourseProvider extends ChangeNotifier {
     }
   }
 
-  Map<String, String> _getParameters(CourseApi api,
-      {int? categoryId, String? userId}) {
+  Map<String, String> _getParameters(
+    CourseApi api, {
+    int? categoryId,
+    String? userId,
+    int? courseId,
+  }) {
     switch (api) {
       case CourseApi.coreCourseGetCategories:
         return {'addsubcategories': '1'};

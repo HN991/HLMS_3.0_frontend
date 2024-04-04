@@ -4,35 +4,30 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
-        AppImageUrlModifier,
         AppImages,
         AppString,
         AppText,
-        Course,
-        CourseBanner,
-        CourseModel;
+        CourseBanner;
 
-class AllCourseWidget extends StatelessWidget {
-  final dynamic courseData;
-  final void Function(int, String?) onPressed;
-  final String? token;
-
-  const AllCourseWidget({
+class AllCourseCard extends StatelessWidget {
+  final String fullname;
+  final String imageUrl;
+  final String buttonTextValue;
+  final Color buttonBackground;
+  final Color buttonTextFontColor;
+  final void Function()? onPressed;
+  const AllCourseCard({
     super.key,
-    required this.courseData,
-    required this.onPressed,
-    this.token,
+    required this.fullname,
+    required this.imageUrl,
+    this.onPressed,
+    required this.buttonTextValue,
+    required this.buttonBackground,
+    required this.buttonTextFontColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final String? fullname = _getFullName(courseData);
-    final int courseId = _getCourseId(courseData);
-    // final int courseId = _getCourseId(courseData);
-    final String? overviewfileUrl = _getOverviewFileUrl(courseData);
-
-    // print('Course ID: $courseId');
-
     return Container(
       padding: const EdgeInsets.all(8.0),
       child: Card(
@@ -50,7 +45,7 @@ class AllCourseWidget extends StatelessWidget {
                       : AppCustomResponsive.isTabletLarge(context)
                           ? 100
                           : 135,
-                  imageUrl: overviewfileUrl ?? AppImages.courseBanner,
+                  imageUrl: imageUrl,
                 ),
                 const SizedBox(height: 8.0),
                 Padding(
@@ -61,7 +56,7 @@ class AllCourseWidget extends StatelessWidget {
                       SizedBox(
                         height: 50,
                         child: Text(
-                          fullname ?? 'Course Name',
+                          fullname,
                           style: AppCustomResponsive.isLaptopSmall(context)
                               ? AppText.title_12_4
                               : AppCustomResponsive.isTabletLarge(context)
@@ -82,7 +77,6 @@ class AllCourseWidget extends StatelessWidget {
                             //  '${courseData.lessonsCount} ${AppString.lessons}',
                             style: TextStyle(color: AppColors.frenchGrey),
                           ),
-
                           const SizedBox(width: 15.0),
                           // if (courseData.isCertificateAvailable)
                           Row(
@@ -110,21 +104,18 @@ class AllCourseWidget extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                              color: AppColors.antiflashWhite,
+                              color: buttonBackground,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
-                            onTap: () {
-                              onPressed(courseId, fullname);
-                            },
-                            child: const Center(
+                            onTap: onPressed,
+                            child: Center(
                               child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0),
                                 child: Text(
-                                  AppString.getStarted,
-                                  // courseData.isStarted
-                                  //     ? AppString.continues
-                                  //     : AppString.getStarted,
-                                  style: AppText.title_14_4,
+                                  buttonTextValue,
+                                  style: AppText.title_14_4
+                                      .copyWith(color: buttonTextFontColor),
                                 ),
                               ),
                             ),
@@ -140,46 +131,5 @@ class AllCourseWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String? _getFullName(dynamic data) {
-    if (data is CourseModel) {
-      return data.fullname;
-    } else if (data is Course) {
-      return data.fullname;
-    }
-    return null;
-  }
-
-  int _getCourseId(dynamic data) {
-    if (data is CourseModel) {
-      return data.id;
-    } else if (data is Course) {
-      return data.id;
-    }
-    return 0;
-  }
-
-  String? _getOverviewFileUrl(dynamic courseData) {
-    String? overviewfileUrl;
-
-    if (courseData is CourseModel) {
-      if (courseData.overviewfiles != null &&
-          courseData.overviewfiles!.isNotEmpty) {
-        overviewfileUrl = AppImageUrlModifier.modifyUrl(
-          courseData.overviewfiles!.first.fileurl,
-          token ?? '',
-        );
-      } else {
-        overviewfileUrl = null;
-      }
-    } else if (courseData is Course) {
-      overviewfileUrl = AppImages.courseBanner;
-    } else {
-      overviewfileUrl = null;
-    }
-
-    // Return the overviewfileUrl
-    return overviewfileUrl;
   }
 }

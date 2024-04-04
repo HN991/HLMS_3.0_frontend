@@ -23,7 +23,7 @@ class EnrolModel {
   final dynamic lastaccess;
   final bool isfavourite;
   final bool hidden;
-  // final List<dynamic> overviewfiles;
+  final List<Overviewfile> overviewfiles;
   final bool showactivitydates;
   final bool showcompletionconditions;
   final int timemodified;
@@ -53,6 +53,7 @@ class EnrolModel {
     required this.lastaccess,
     required this.isfavourite,
     required this.hidden,
+    required this.overviewfiles,
     required this.showactivitydates,
     required this.showcompletionconditions,
     required this.timemodified,
@@ -83,7 +84,35 @@ class EnrolModel {
         lastaccess = json["lastaccess"],
         isfavourite = json["isfavourite"],
         hidden = json["hidden"],
+        overviewfiles = (json['overviewfiles'] as List<dynamic>)
+            .map((overviewfiles) => Overviewfile(
+                  filename: overviewfiles["filename"],
+                  filepath: overviewfiles["filepath"],
+                  filesize: overviewfiles["filesize"],
+                  fileurl: overviewfiles["fileurl"],
+                  timemodified: overviewfiles["timemodified"],
+                  mimetype: overviewfiles["mimetype"],
+                ))
+            .toList(),
         showactivitydates = json["showactivitydates"],
         showcompletionconditions = json["showcompletionconditions"],
         timemodified = json["timemodified"];
+}
+
+class Overviewfile {
+  String filename;
+  String filepath;
+  int filesize;
+  String fileurl;
+  int timemodified;
+  String mimetype;
+
+  Overviewfile({
+    required this.filename,
+    required this.filepath,
+    required this.filesize,
+    required this.fileurl,
+    required this.timemodified,
+    required this.mimetype,
+  });
 }
