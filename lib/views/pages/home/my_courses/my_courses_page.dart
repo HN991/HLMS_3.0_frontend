@@ -42,16 +42,16 @@ class _MyCoursePageState extends State<MyCoursePage>
             if (!AppResponsive.isMobile(context))
               Expanded(
                 child: MainTabBar(
-                  tabContainerWidth: 566,
+                  tabContainerWidth: 665,
                   tabController: _tabController,
-                  tabOneName: AppString.current,
-                  tabTwoName: AppString.recommended,
+                  tabOneName: AppString.recent,
+                  tabTwoName: AppString.current,
                   tabThreeName: AppString.mostPopular,
-                  tabFourName: AppString.recent,
+                  tabFourName: AppString.recommended,
                   tabOneNameWidth: 101,
                   tabTwoNameWidth: 125,
                   tabThreeNameWidth: 150,
-                  tabFourNameWidth: 60,
+                  tabFourNameWidth: 150,
                   unselectedLabelColor: AppColors.bodyText,
                 ),
               ),
@@ -78,10 +78,10 @@ class _MyCoursePageState extends State<MyCoursePage>
             child: TabBarView(
               controller: _tabController,
               children: const [
+                MyRecentCoursesPage(),
                 MyCurrentCouresPage(),
                 MyRecommendedCoursePage(),
                 MostPopularCoursesPage(),
-                MyRecentCoursesPage()
               ],
             ),
           ),

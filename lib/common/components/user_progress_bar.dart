@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppResponsive, AppString, AppText, ProgressBarFlash;
+import 'package:hslms/views/pages/home/home_responsive.dart';
 
 class UserProgressBar extends StatelessWidget {
   const UserProgressBar({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final double profileCardProgressBarWidth =
+        HomeResponsive().profileCardProgressBarWidth(context);
     return Padding(
       padding: AppResponsive.isMobile(context)
           ? const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0)
@@ -15,14 +18,7 @@ class UserProgressBar extends StatelessWidget {
       child: Column(
         children: [
           ProgressBarFlash(
-              progressBarWidth: 
-              AppResponsive.isMobile(context)
-                  ? 378
-                  : AppResponsive.isTablet(context)
-                      ? 350
-                      : AppResponsive.isDesktop(context)
-                          ? (MediaQuery.of(context).size.width) * 0.213
-                          : 410,
+              progressBarWidth: profileCardProgressBarWidth,
               progressBarHeight: 25,
               percentage: 90,
               progressColor: AppColors.mediumGreen,
