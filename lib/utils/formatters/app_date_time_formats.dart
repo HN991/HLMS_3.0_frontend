@@ -4,6 +4,7 @@ class AppDateTimeFormats {
   // Date formats
   static const String dateEDMMMM = 'E d MMMM';
   static const String dateEDMM = 'E d MM';
+  static const String dateYYYYMMDD = 'yyyy-MM-dd';
 
   static String formatDate(String dateString, String format) {
     final dateConvert = DateTime.parse(dateString);
@@ -19,8 +20,14 @@ class AppDateTimeFormats {
     return formatDate(dateString, dateEDMM);
   }
 
+  static String formatdateYYYYMMDD(String dateString) {
+    return formatDate(dateString, dateYYYYMMDD);
+  }
+
   static String formatTimestampToReadableDate(int timestamp) {
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
-    return formatDate(dateTime.toString(), dateEDMM);
+    return formatdateYYYYMMDD(
+      dateTime.toString(),
+    );
   }
 }

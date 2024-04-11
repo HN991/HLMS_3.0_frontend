@@ -27,6 +27,7 @@ class EnrolModel {
   final bool showactivitydates;
   final bool showcompletionconditions;
   final int timemodified;
+  final int deadline;
 
   EnrolModel({
     required this.id,
@@ -57,6 +58,7 @@ class EnrolModel {
     required this.showactivitydates,
     required this.showcompletionconditions,
     required this.timemodified,
+    required this.deadline,
   });
 
   EnrolModel.fromJson(Map<String, dynamic> json)
@@ -96,6 +98,7 @@ class EnrolModel {
             .toList(),
         showactivitydates = json["showactivitydates"],
         showcompletionconditions = json["showcompletionconditions"],
+        deadline = json["deadline"],
         timemodified = json["timemodified"];
 }
 
