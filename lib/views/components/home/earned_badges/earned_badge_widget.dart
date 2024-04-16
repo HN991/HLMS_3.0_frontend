@@ -35,6 +35,7 @@ class EarnedBadgeWidget extends StatelessWidget {
               showBorder: true,
             ),
             BadgeDetails(
+              enableGesture: true,
               badgeDetailsTopPadding: 10,
               badgeTitle: title,
               badgeSubTitle: subtitle,

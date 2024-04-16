@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppResponsive, AppString, AppText, ProgressBarFlash;
-import 'package:hslms/views/pages/home/home_responsive.dart';
+    show
+        AppColors,
+        AppResponsive,
+        AppString,
+        AppText,
+        ProgressBarFlash,
+        HomeResponsive;
 
 class UserProgressBar extends StatelessWidget {
   const UserProgressBar({super.key});
@@ -34,7 +39,7 @@ class UserProgressBar extends StatelessWidget {
                 RichText(
                   text: TextSpan(children: [
                     const TextSpan(
-                      text: 'XP 768/',
+                      text: '${AppString.xp} 768/',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -53,7 +58,7 @@ class UserProgressBar extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       const TextSpan(
-                        text: '242 XP',
+                        text: '242 ${AppString.xp}',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, ProgressCircularPercentIndicator;
-import 'package:hslms/views/pages/home/home_responsive.dart';
+    show AppColors, ProgressCircularPercentIndicator, HomeResponsive;
 
 class MyCompletedModuleProgress extends StatelessWidget {
   const MyCompletedModuleProgress({Key? key}) : super(key: key);

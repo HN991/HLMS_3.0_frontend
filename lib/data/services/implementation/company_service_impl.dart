@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 import 'package:http/http.dart' as http;
 import 'package:hslms/common/config/app_packages.dart'
     show AppApi, CompanyModel, CompanyService, ErrorModel;
@@ -14,30 +13,31 @@ class CompanyServiceImpl implements CompanyService {
     Map<String, dynamic>? parameters,
   }) async {
     try {
-    final uri = AppApi.getUrl(
-      token: token,
-      wsFunction: wsFunction,
-      parameters: parameters,
-    );
-    final url = Uri.parse(uri);
-    final response = await http.get(url);
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      // Handle logic based on API response structure
-      if (data is List<dynamic>) {
-        return parseCompanyList(data);
-      } else if (data.containsKey('companies')) {
-        final companyJson = data['companies'] as List<dynamic>;
-        return parseCompanyList(companyJson);
+      final uri = AppApi.getUrl(
+        token: token,
+        wsFunction: wsFunction,
+        parameters: parameters,
+      );
+      final url = Uri.parse(uri);
+      final response = await http.get(url);
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        // Handle logic based on API response structure
+        if (data is List<dynamic>) {
+          return parseCompanyList(data);
+        } else if (data.containsKey('companies')) {
+          final companyJson = data['companies'] as List<dynamic>;
+          return parseCompanyList(companyJson);
+        } else {
+          throw ErrorModel.fromJSon(data);
+        }
       } else {
-        throw ErrorModel.fromJSon(data);
+        throw Exception("Failed to get data: ${response.statusCode}");
       }
-    } else {
-      throw Exception("Failed to get data: ${response.statusCode}");
-    }
-        } catch (e) {
+    } catch (e) {
       print('Error in fetchCourse: $e');
-      rethrow;}
+      rethrow;
+    }
   }
 
   List<CompanyModel> parseCompanyList(List<dynamic> companyJson) {

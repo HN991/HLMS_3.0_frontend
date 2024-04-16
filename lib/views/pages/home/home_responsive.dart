@@ -24,7 +24,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 320;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
-      return 420;
+      return 405;
     } else if (AppCustomResponsive.isMonitor(context)) {
       return 100;
     } else {
