@@ -20,24 +20,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(left: 10, bottom: 5),
-                child: Text(
-                  AppString.timeRemaining,
-                  style: TextStyle(color: AppColors.frenchGrey),
-                ),
-              ),
-              CountdownTimer(
-                duration: durationToEnd,
-                warningTime: 24,
-                timerFontStyle: AppText.title_16_7,
-                timerHorizontalPadding: 15,
-                timerVerticalPadding: 4,
-                warningImageURL: AppImages.fire,
-                warningImageSize: 24,
-              ),
-            ],
+            children: [_buildCountdownTimer(durationToEnd)],
           ),
           Container(
             margin: const EdgeInsets.only(top: 15),
@@ -80,5 +63,30 @@ class ContinueAndCoundownTimer extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildCountdownTimer(Duration durationToEnd) {
+    if (durationToEnd.inSeconds >= 0) {
+      return Padding(
+        padding: const EdgeInsets.only(left: 10, bottom: 5),
+        child: CountdownTimer(
+          duration: durationToEnd,
+          warningTime: 24,
+          timerFontStyle: AppText.title_16_7,
+          timerHorizontalPadding: 15,
+          timerVerticalPadding: 4,
+          warningImageURL: AppImages.fire,
+          warningImageSize: 24,
+        ),
+      );
+    } else {
+      return const Padding(
+        padding: EdgeInsets.only(left: 25),
+        child: Text(
+          '${AppString.timeRemaining} : N/A',
+          style: TextStyle(color: AppColors.black),
+        ),
+      );
+    }
   }
 }

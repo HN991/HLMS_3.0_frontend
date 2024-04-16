@@ -142,6 +142,7 @@ export 'package:hslms/utils/helper/app_image_url_modifier.dart';
 // --pages sub folder--
 export 'package:hslms/session_wrapper.dart';
 export 'package:hslms/views/pages/main_page.dart';
+
 // course section
 export 'package:hslms/views/pages/course/course_page_responsive.dart';
 // all_course sub section
@@ -174,6 +175,7 @@ export 'package:hslms/views/pages/home/my_current_module_page.dart';
 export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
+export 'package:hslms/views/pages/home/home_responsive.dart';
 // my cousrse sub section
 export 'package:hslms/views/pages/home/my_courses/most_popular_courses_page.dart';
 export 'package:hslms/views/pages/home/my_courses/my_courses_page.dart';
