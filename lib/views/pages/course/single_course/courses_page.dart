@@ -48,7 +48,10 @@ class _CoursesPageState extends State<CoursesPage>
                 ),
               ),
             )
-          : const ContentViewPage(),
+          : ContentViewPage(
+              courseId: widget.courseId,
+              fullName: widget.fullName,
+            ),
     );
   }
 

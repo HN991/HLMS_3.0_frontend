@@ -5,7 +5,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppImages,
         AppResponsive,
-        ContentList,
         ContentTheory,
         ContentVideoPlayer,
         ContentViewHeader;
@@ -59,7 +58,7 @@ class ContentViewSectionPage extends StatelessWidget {
                     SizedBox(
                       height: 10,
                     ),
-                    ContentList(),
+                    // ContentList(), //commented out for now, will change later
                     ContentTheory(),
                   ],
                 )

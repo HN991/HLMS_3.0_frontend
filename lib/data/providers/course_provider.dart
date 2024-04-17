@@ -7,7 +7,8 @@ import 'package:hslms/common/config/app_packages.dart'
 enum CourseApi {
   coreCourseGetCategories,
   coreCourseGetCoursesByField,
-  coreCourseGetRecentCourses
+  coreCourseGetRecentCourses,
+  coreCourseGetContents
 }
 
 class CourseProvider extends ChangeNotifier {
@@ -38,8 +39,8 @@ class CourseProvider extends ChangeNotifier {
         (api == CourseApi.coreCourseGetCoursesByField &&
             categoryId != _storedCategoryId)) {
       final userId = await SessionProvider.getuserId();
-      final Map<String, String> parameters =
-          _getParameters(api, categoryId: categoryId, userId: userId);
+      final Map<String, String> parameters = _getParameters(api,
+          categoryId: categoryId, userId: userId, courseId: courseId);
 
       await _fetchData(api, parameters);
     }
@@ -59,8 +60,19 @@ class CourseProvider extends ChangeNotifier {
         parameters: parameters,
       );
 
-      if (api == CourseApi.coreCourseGetCategories) {
-        allCategories = _buildCategoryTree(courses);
+      switch (api) {
+        case CourseApi.coreCourseGetCategories:
+          allCategories = _buildCategoryTree(courses);
+          break;
+        case CourseApi.coreCourseGetContents:
+          if (courses.isNotEmpty) {
+            courses.removeAt(0); // Remove 'General' section
+          }
+          courses = courses;
+          break;
+        default:
+          courses = courses;
+          break;
       }
 
       for (var course in courses) {
@@ -93,6 +105,8 @@ class CourseProvider extends ChangeNotifier {
         return {'field': 'category', 'value': categoryId.toString()};
       case CourseApi.coreCourseGetRecentCourses:
         return {'userid': userId!};
+      case CourseApi.coreCourseGetContents:
+        return {'courseid': courseId.toString()};
     }
   }
 
@@ -104,6 +118,8 @@ class CourseProvider extends ChangeNotifier {
         return 'core_course_get_courses_by_field';
       case CourseApi.coreCourseGetRecentCourses:
         return 'core_course_get_recent_courses';
+      case CourseApi.coreCourseGetContents:
+        return 'core_course_get_contents';
     }
   }
 

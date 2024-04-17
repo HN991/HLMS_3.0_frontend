@@ -9,7 +9,10 @@ import 'package:hslms/common/config/app_packages.dart'
         GoToPreviousModulePage;
 
 class ContentViewPage extends StatelessWidget {
-  const ContentViewPage({super.key});
+  final int courseId;
+  final String? fullName;
+
+  const ContentViewPage({super.key, required this.courseId, this.fullName});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,7 @@ class ContentViewPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const ContentListPage(),
+                  ContentListPage(courseId: courseId, fullName: fullName),
                   if (!AppResponsive.isMobile(context))
                     const SizedBox(
                       width: 16,

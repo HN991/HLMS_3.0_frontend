@@ -150,6 +150,7 @@ export 'package:hslms/views/pages/course/all_course/all_courses_page.dart';
 export 'package:hslms/views/pages/course/all_course/course_card_page.dart';
 export 'package:hslms/views/pages/course/all_course/category_widget.dart.dart';
 // content view section sub section
+export 'package:hslms/views/pages/course/content_view/content_list_with_tiles_page.dart';
 export 'package:hslms/views/pages/course/content_view/contetn_list_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_page.dart';
 export 'package:hslms/views/pages/course/content_view/content_view_section_page.dart';
