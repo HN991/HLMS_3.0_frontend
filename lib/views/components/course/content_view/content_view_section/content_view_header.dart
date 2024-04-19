@@ -4,7 +4,8 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppResponsive, AppColors, AppText;
 
 class ContentViewHeader extends StatelessWidget {
-  const ContentViewHeader({super.key});
+  final String activityName;
+  const ContentViewHeader({super.key, required this.activityName});
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +14,13 @@ class ContentViewHeader extends StatelessWidget {
           ? const EdgeInsets.only(bottom: 10)
           : const EdgeInsets.all(0),
       color: AppColors.white,
-      child: const Row(
+      child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         mainAxisSize: MainAxisSize.min,
         children: [
           //header
           Expanded(
-            child: Text('Paxos and Raft', style: AppText.title_30_7),
+            child: Text(activityName, style: AppText.title_30_7),
           ),
           //toggle buttons
         ],
