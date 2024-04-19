@@ -15,17 +15,18 @@ import 'package:hslms/common/config/app_packages.dart'
 class ContentListPage extends StatelessWidget {
   final int courseId;
   final String? fullName;
+  final void Function(int, int, int, String, String, String, String, String)
+      onPressed;
 
   const ContentListPage({
     super.key,
     required this.courseId,
     this.fullName,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    // print(courseId);
-
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Row(
@@ -71,6 +72,7 @@ class ContentListPage extends StatelessWidget {
                                   _calculateTotalContent(courseModule.modules);
                               final totalCompleted = _calculateTotalCompleted(
                                   courseModule.modules);
+                              final token = courseProvider.getToken();
 
                               return ContentListWithTilesPage(
                                 moduleId: courseModule.id,
@@ -78,6 +80,9 @@ class ContentListPage extends StatelessWidget {
                                 totalContent: totalContent,
                                 totalCompleted: totalCompleted,
                                 modules: courseModule.modules!,
+                                onPressed: onPressed,
+                                courseId: courseId,
+                                token: token,
                               );
                             },
                           );

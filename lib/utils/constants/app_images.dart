@@ -65,6 +65,7 @@ class AppImages {
   static const courseBanner = '${_sampleImages}course_banner.jpeg';
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';
+  static const trailerImage = '${_sampleImages}trailer_image.jpg';
   static const video = '${_sampleImages}sample_video.mp4';
   //gradebook
   static const gradebookArea1 = '${_sampleImages}Gradebookarea1.png';

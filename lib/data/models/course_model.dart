@@ -219,6 +219,7 @@ class Module {
   final CompletionData? completionData;
   final int downloadContent;
   final List<dynamic> dates;
+  String? description;
   final List<Content> contents;
   final ContentsInfo contentsInfo;
 
@@ -244,6 +245,7 @@ class Module {
     this.completionData,
     required this.downloadContent,
     required this.dates,
+    this.description,
     required this.contents,
     required this.contentsInfo,
   });
@@ -276,6 +278,7 @@ class Module {
       completionData: CompletionData.fromJson(json['completiondata'] ?? {}),
       downloadContent: json['downloadcontent'] ?? 0,
       dates: json['dates'] ?? [],
+      description: json["description"],
       contents: contents,
       contentsInfo: ContentsInfo.fromJson(json['contentsinfo'] ?? {}),
     );

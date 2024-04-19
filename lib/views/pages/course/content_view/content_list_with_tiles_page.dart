@@ -4,6 +4,7 @@ import 'package:timeline_tile/timeline_tile.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppImageUrlModifier,
         AppResponsive,
         AppText,
         ContentModuleProgress,
@@ -12,11 +13,15 @@ import 'package:hslms/common/config/app_packages.dart'
         Module;
 
 class ContentListWithTilesPage extends StatelessWidget {
+  final int courseId;
   final int moduleId;
   final String moduleName;
   final int totalContent;
   final int totalCompleted;
   final List<Module> modules;
+  final void Function(int, int, int, String, String, String, String, String)
+      onPressed;
+  final String? token;
 
   const ContentListWithTilesPage({
     super.key,
@@ -25,6 +30,9 @@ class ContentListWithTilesPage extends StatelessWidget {
     required this.totalContent,
     required this.totalCompleted,
     required this.modules,
+    required this.onPressed,
+    required this.courseId,
+    this.token,
   });
 
   @override
@@ -69,7 +77,12 @@ class ContentListWithTilesPage extends StatelessWidget {
     return modules.map<Widget>((module) {
       final isLastModule = modules.indexOf(module) == modules.length - 1;
       final activityName = _getActivityName([module]);
+      final activityId = _getActivityId([module]);
       final completionState = _getCompletionState([module]);
+      final activityDescription = _getActivityDescription([module]);
+      final activityIdentification = _getActivityIdentification([module]);
+      final activityMimetype = _getActivityMimetype([module]);
+      final activityUrl = _getActivityUrl([module], token);
 
       return SizedBox(
         height: 50,
@@ -104,7 +117,16 @@ class ContentListWithTilesPage extends StatelessWidget {
             child: ContentName(
               name: TextButton(
                 onPressed: () {
-                  // Your onPressed logic here
+                  onPressed(
+                    moduleId,
+                    activityId,
+                    courseId,
+                    activityName ?? '',
+                    activityDescription ?? '',
+                    activityIdentification ?? '',
+                    activityMimetype ?? '',
+                    activityUrl ?? '',
+                  );
                 },
                 child: Text(
                   activityName ?? '',
@@ -144,5 +166,86 @@ int _getCompletionState(modules) {
     return completionState;
   } else {
     return 0;
+  }
+}
+
+int _getActivityId(modules) {
+  if (modules != null) {
+    int activityId = 0;
+    for (var module in modules) {
+      if (module.id != null) {
+        activityId = module.id;
+      }
+    }
+    // print('activity Id: $activityId');
+    return activityId;
+  } else {
+    return 0;
+  }
+}
+
+String? _getActivityDescription(modules) {
+  if (modules != null) {
+    String activityDescription = '';
+    for (var module in modules) {
+      if (module.description != null) {
+        activityDescription = module.description;
+      }
+    }
+    return activityDescription;
+  } else {
+    return null;
+  }
+}
+
+String? _getActivityIdentification(modules) {
+  if (modules != null) {
+    String activityIdentification = '';
+    for (var module in modules) {
+      if (module.modName != null) {
+        activityIdentification = module.modName;
+      }
+    }
+    return activityIdentification;
+  } else {
+    return null;
+  }
+}
+
+String? _getActivityMimetype(modules) {
+  if (modules != null) {
+    String activityMimetype = '';
+    for (var module in modules) {
+      if (module.contents != null &&
+          module.contents!.isNotEmpty &&
+          module.contents!.first.mimeType != null) {
+        activityMimetype = module.contents!.first.mimeType;
+      }
+    }
+    return activityMimetype;
+  } else {
+    return null;
+  }
+}
+
+String? _getActivityUrl(
+  modules,
+  String? token,
+) {
+  if (modules != null) {
+    String activityUrl = '';
+    for (var module in modules) {
+      if (module.contents != null &&
+          module.contents!.isNotEmpty &&
+          module.contents!.first.fileUrl != null) {
+        activityUrl = AppImageUrlModifier.modifyUrl(
+          module.contents!.first.fileUrl,
+          token ?? '',
+        );
+      }
+    }
+    return activityUrl;
+  } else {
+    return null;
   }
 }

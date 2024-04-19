@@ -10,6 +10,7 @@ export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:group_button/group_button.dart';
+export 'package:flutter_html/flutter_html.dart' hide Content; // since both course model & this package contain
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -226,10 +227,14 @@ export 'package:hslms/views/components/course/review/rating_chart.dart';
 // content view sub section
 export 'package:hslms/views/components/course/content_view/go_to_next_module.dart';
 export 'package:hslms/views/components/course/content_view/go_to_previous_module.dart';
+// activity types part
+export 'package:hslms/views/components/course/content_view/activity_types/activity_pdf.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_video.dart';
 // content_view_section part
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_video_player.dart';
+export 'package:hslms/views/components/course/content_view/content_view_section/intro_content_view_section_page.dart';
 // module_with_content_list_section part
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_list.dart';
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_module_name.dart';

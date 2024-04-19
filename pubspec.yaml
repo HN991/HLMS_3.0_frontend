@@ -49,6 +49,9 @@ dependencies:
   video_player: ^2.8.2
   shared_preferences: ^2.2.2
   group_button: ^5.3.4
+  flutter_html: ^3.0.0-beta.2
+  webview_flutter_web: ^0.2.2+4
+  webview_flutter: ^4.5.0
 
 dev_dependencies:
   flutter_test:
