@@ -216,7 +216,7 @@ class Module {
   final String customData;
   final bool noViewLink;
   final int completion;
-  final CompletionData completionData;
+  final CompletionData? completionData;
   final int downloadContent;
   final List<dynamic> dates;
   final List<Content> contents;
@@ -241,7 +241,7 @@ class Module {
     required this.customData,
     required this.noViewLink,
     required this.completion,
-    required this.completionData,
+    this.completionData,
     required this.downloadContent,
     required this.dates,
     required this.contents,
