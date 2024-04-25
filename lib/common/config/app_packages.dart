@@ -10,7 +10,8 @@ export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:group_button/group_button.dart';
-export 'package:flutter_html/flutter_html.dart' hide Content; // since both course model & this package contain
+export 'package:flutter_html/flutter_html.dart'
+    hide Content; // since both course model & this package contain
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -290,4 +291,4 @@ export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';
 
 // gradebook section
-export 'package:hslms/views/components/gradebook/all/course_card.dart';
+export 'package:hslms/views/components/gradebook/course_card.dart';
