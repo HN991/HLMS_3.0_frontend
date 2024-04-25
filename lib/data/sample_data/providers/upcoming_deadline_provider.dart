@@ -6,11 +6,11 @@ class UpcomingDeadlineProvider extends ChangeNotifier {
   List<UpcomingDeadlinesModel> deadlines = [
     UpcomingDeadlinesModel(
       deadlineName: 'Database Internals Assessment',
-      deadlineDate: '2024-04-10',
+      deadlineDate: '2024-05-31',
     ),
     UpcomingDeadlinesModel(
       deadlineName: 'Problem Solving in Java',
-      deadlineDate: '2024-04-16',
+      deadlineDate: '2024-05-31',
     ),
   ];
 

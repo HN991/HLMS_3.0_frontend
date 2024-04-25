@@ -37,6 +37,7 @@ class AppColors {
   static const summerSkyBlue = Color(0xff459DF0);
   static const tealishBlue = Color(0xff176CEC); 
   static const ceruleanBlue = Color(0xff3643B9);
+  static const greenTeal = Color(0xff05B757);
   static const mediumGreen = Color(0xff48B936);
   static const celadonGreen = Color(0xffa8e3a7);
   static const stoicWhite = Color(0xffe4eaff);

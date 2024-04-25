@@ -3,12 +3,12 @@ import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
     show
+        AppDateTimeFormats,
         AppFutureBuilder,
         AppProviders,
         AppString,
-        CourseApi,
-        CourseProvider,
-        CourseWidget;
+        CourseWidget,
+        EnrolProvider;
 
 class MyCurrentCouresPage extends StatelessWidget {
   const MyCurrentCouresPage({super.key});
@@ -21,32 +21,34 @@ class MyCurrentCouresPage extends StatelessWidget {
         height: 365,
         child: Builder(
           builder: (context) {
-            final courseProvider = Provider.of<CourseProvider>(context);
+            final enrolProvider = Provider.of<EnrolProvider>(context);
             // print(courseProvider.courses);
             return AppFutureBuilder(
-              fetchData: () => courseProvider.fetchCourseData(
-                api: CourseApi.coreCourseGetRecentCourses,
-              ),
+              fetchData: () => enrolProvider.fetchEnrolData(),
               successBuilder: () {
-                if (courseProvider.courses.isNotEmpty) {
+                if (enrolProvider.enrols.isNotEmpty) {
                   return ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: courseProvider.courses.length,
+                    itemCount: enrolProvider.enrols.length,
                     itemBuilder: (context, index) {
-                      final course = courseProvider.courses[index];
-                      // final courseDueDate = course.enddate;
-                      // final deadline =
-                      //     _convertTimestampToReadableDate(courseDueDate);
+                      final enrol = enrolProvider.enrols[index];
+                      final enrolDueDate = enrol.deadline;
+                      final overviewFiles = enrol.overviewfiles[0];
+                      final deadline =
+                          AppDateTimeFormats.formatTimestampToReadableDate(
+                              enrolDueDate);
+                      final durationToEnd =
+                          DateTime.parse(deadline).difference(DateTime.now());
+                      String imageUrl;
 
-                      final durationToEnd = DateTime.parse('2024-04-10')
-                          .difference(DateTime.now());
+                      imageUrl = overviewFiles.fileurl;
+
                       return CourseWidget(
-                        imageUrl: course.courseimage!,
-                        title: course.fullname!,
-                        category: course.coursecategory!,
-                        deadline: '2024-04-10',
-                        // // percentage: course.percentage,
-                        progress: course.progress!.toDouble(),
+                        imageUrl: imageUrl,
+                        title: enrol.fullname,
+                        category: enrol.category.toString(),
+                        deadline: deadline,
+                        progress: enrol.progress.toDouble(),
                         durationToEnd: durationToEnd,
                       );
                     },

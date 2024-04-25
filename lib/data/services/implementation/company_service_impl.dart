@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-
 import 'package:http/http.dart' as http;
 import 'package:hslms/common/config/app_packages.dart'
     show AppApi, CompanyModel, CompanyService, ErrorModel;

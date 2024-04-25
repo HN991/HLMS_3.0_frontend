@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AllCourseWidget,
         AppColors,
         AppFutureBuilder,
         AppProviders,
@@ -12,8 +11,10 @@ import 'package:hslms/common/config/app_packages.dart'
         CategoryWidget,
         CompanyProvider,
         CourseApi,
+        CourseCardPage,
         CourseProvider,
-        CoursesPage;
+        CoursesPage,
+        EnrolProvider;
 
 // To hold the selected category ID
 class SelectedCategoryNotifier with ChangeNotifier {
@@ -34,10 +35,14 @@ class AllCoursesPage extends StatefulWidget {
 
 class _AllCoursesPageState extends State<AllCoursesPage> {
   bool showSecondWindow = false;
+  int? courseId;
+  String? fullName;
 
-  void toggleShowSecondWindow() {
+  void toggleShowSecondWindow(int courseId, String? fullName) {
     setState(() {
       showSecondWindow = !showSecondWindow;
+      this.courseId = courseId;
+      this.fullName = fullName;
     });
   }
 
@@ -215,10 +220,20 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                           "${AppString.all} ${AppString.courses}",
                                           style: AppText.title_32_bold,
                                         ),
-                                        Text(
-                                          ' - 907',
-                                          style: AppText.title_32_0.copyWith(
-                                              color: AppColors.frenchGrey),
+                                        Consumer<CompanyProvider>(
+                                          builder:
+                                              (context, companyProvider, _) {
+                                            int allCoursesCount =
+                                                companyProvider
+                                                    .allCourses.length;
+                                            return Text(
+                                              ' - $allCoursesCount',
+                                              style: AppText.title_32_0
+                                                  .copyWith(
+                                                      color:
+                                                          AppColors.frenchGrey),
+                                            );
+                                          },
                                         ),
                                       ],
                                     ),
@@ -235,6 +250,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     SelectedCategoryNotifier>(
                                                 context,
                                                 listen: false);
+                                        final enrolProvider =
+                                            Provider.of<EnrolProvider>(context,
+                                                listen: false);
+                                        enrolProvider.fetchEnrolData();
                                         return AppFutureBuilder(
                                           fetchData: () async {
                                             if (selectedCategoryNotifier
@@ -277,11 +296,19 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
-                                                    return AllCourseWidget(
+                                                    final token = courseProvider
+                                                        .getToken();
+                                                    return CourseCardPage(
                                                       onPressed:
-                                                          toggleShowSecondWindow,
+                                                          (courseId, fullName) {
+                                                        toggleShowSecondWindow(
+                                                            courseId, fullName);
+                                                      },
                                                       courseData: courseProvider
                                                           .courses[index],
+                                                      token: token,
+                                                      enrolProvider:
+                                                          enrolProvider,
                                                     );
                                                   },
                                                 );
@@ -311,13 +338,24 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
-                                                    return AllCourseWidget(
+                                                    final token =
+                                                        companyProvider
+                                                            .getToken();
+                                                    return CourseCardPage(
                                                       onPressed:
-                                                          toggleShowSecondWindow,
+                                                          (courseId, fullName) {
+                                                        toggleShowSecondWindow(
+                                                            courseId, fullName);
+                                                      },
                                                       courseData:
                                                           companyProvider
                                                                   .allCourses[
                                                               index],
+                                                      token: token,
+                                                      enrolProvider:
+                                                          enrolProvider,
+                                                      // courseProvider:
+                                                      //     courseProvider,
                                                     );
                                                   },
                                                 );
@@ -344,7 +382,10 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                     ),
                   ],
                 ))
-            : const CoursesPage(),
+            : CoursesPage(
+                courseId: courseId ?? 0,
+                fullName: fullName,
+              ),
       ),
     );
   }

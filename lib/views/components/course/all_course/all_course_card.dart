@@ -7,27 +7,27 @@ import 'package:hslms/common/config/app_packages.dart'
         AppImages,
         AppString,
         AppText,
-        Course,
-        CourseBanner,
-        CourseModel;
+        CourseBanner;
 
-class AllCourseWidget extends StatelessWidget {
-  final dynamic courseData;
-  final VoidCallback onPressed;
-
-  const AllCourseWidget({
+class AllCourseCard extends StatelessWidget {
+  final String fullname;
+  final String imageUrl;
+  final String buttonTextValue;
+  final Color buttonBackground;
+  final Color buttonTextFontColor;
+  final void Function()? onPressed;
+  const AllCourseCard({
     super.key,
-    required this.courseData,
-    required this.onPressed,
+    required this.fullname,
+    required this.imageUrl,
+    this.onPressed,
+    required this.buttonTextValue,
+    required this.buttonBackground,
+    required this.buttonTextFontColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    final String? fullname = _getFullName(courseData);
-    // final int courseId = _getCourseId(courseData);
-
-    // print('Course ID: $courseId');
-
     return Container(
       padding: const EdgeInsets.all(8.0),
       child: Card(
@@ -44,8 +44,8 @@ class AllCourseWidget extends StatelessWidget {
                       ? 75
                       : AppCustomResponsive.isTabletLarge(context)
                           ? 100
-                          : 100,
-                  imageUrl: AppImages.banner,
+                          : 135,
+                  imageUrl: imageUrl,
                 ),
                 const SizedBox(height: 8.0),
                 Padding(
@@ -56,7 +56,7 @@ class AllCourseWidget extends StatelessWidget {
                       SizedBox(
                         height: 50,
                         child: Text(
-                          fullname ?? '',
+                          fullname,
                           style: AppCustomResponsive.isLaptopSmall(context)
                               ? AppText.title_12_4
                               : AppCustomResponsive.isTabletLarge(context)
@@ -77,7 +77,6 @@ class AllCourseWidget extends StatelessWidget {
                             //  '${courseData.lessonsCount} ${AppString.lessons}',
                             style: TextStyle(color: AppColors.frenchGrey),
                           ),
-
                           const SizedBox(width: 15.0),
                           // if (courseData.isCertificateAvailable)
                           Row(
@@ -105,19 +104,18 @@ class AllCourseWidget extends StatelessWidget {
                             vertical: 5,
                           ),
                           decoration: BoxDecoration(
-                              color: AppColors.antiflashWhite,
+                              color: buttonBackground,
                               borderRadius: BorderRadius.circular(30)),
                           child: InkWell(
                             onTap: onPressed,
-                            child: const Center(
+                            child: Center(
                               child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0),
                                 child: Text(
-                                  AppString.getStarted,
-                                  // courseData.isStarted
-                                  //     ? AppString.continues
-                                  //     : AppString.getStarted,
-                                  style: AppText.title_14_4,
+                                  buttonTextValue,
+                                  style: AppText.title_14_4
+                                      .copyWith(color: buttonTextFontColor),
                                 ),
                               ),
                             ),
@@ -134,22 +132,4 @@ class AllCourseWidget extends StatelessWidget {
       ),
     );
   }
-
-  String? _getFullName(dynamic data) {
-    if (data is CourseModel) {
-      return data.fullname;
-    } else if (data is Course) {
-      return data.fullname;
-    }
-    return null;
-  }
-
-  // int _getCourseId(dynamic data) {
-  //   if (data is CourseModel) {
-  //     return data.id;
-  //   } else if (data is Course) {
-  //     return data.id;
-  //   }
-  //   return 0;
-  // }
 }
