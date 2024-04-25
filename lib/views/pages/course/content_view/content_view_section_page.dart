@@ -119,6 +119,7 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                           );
                         },
                         errorBuilder: (error) => Text('Error: $error'),
+                        loadingIndicatorHeight: AppResponsive.isDesktop(context) ? 630 : 200,
                       );
                     },
                   )
