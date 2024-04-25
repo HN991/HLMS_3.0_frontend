@@ -17,10 +17,9 @@ class AppImages {
   static const flashGradient = '${_images}flash_gradient.png';
   static const flashWhite = '${_images}flash_white.png';
   static const google = '${_images}google.png';
+  static const lessons = '${_images}lessons.png';
   static const linkedInGrey = '${_images}linkedInGrey.png';
   static const linkedInBlue = '${_images}linkedInBlue.png';
-  static const lessons = '${_images}lessons.png';
-  static const linkedIn = '${_images}linkedIn.png';
   static const rocket = '${_images}rocket.png';
   static const trophy = '${_images}trophy.png';
   static const upArrow = '${_images}up_arrow.png';

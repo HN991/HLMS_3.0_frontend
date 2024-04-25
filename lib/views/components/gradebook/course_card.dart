@@ -32,8 +32,7 @@ class CourseCard extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  // ignore: library_private_types_in_public_api
-  _CourseCardState createState() => _CourseCardState();
+  State<CourseCard> createState() => _CourseCardState();
 }
 
 class _CourseCardState extends State<CourseCard> {
@@ -387,7 +386,7 @@ class _CourseCardState extends State<CourseCard> {
                                     padding: const EdgeInsets.all(13.0),
                                     child: Center(
                                       child: Text(
-                                        '📚 No Exams to this course',
+                                        AppString.noExamsToThisCourse,
                                         style: AppText.title_16_7.copyWith(
                                             color: AppColors.spaceCadet),
                                       ),

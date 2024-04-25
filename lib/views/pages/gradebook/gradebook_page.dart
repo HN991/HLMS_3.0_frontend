@@ -52,7 +52,7 @@ class _GradebookPageState extends State<GradebookPage> {
       appBar: AppBar(
         backgroundColor: AppColors.antiflashWhite,
         title: Text(
-          'Gradebook',
+          AppString.gradebook,
           style: isMobile
               ? AppText.title_24_7.copyWith(color: AppColors.spaceCadet)
               : AppText.title_30_7.copyWith(color: AppColors.spaceCadet),
@@ -74,7 +74,7 @@ class _GradebookPageState extends State<GradebookPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      isMobile ? 'Report' : 'Download Report',
+                      isMobile ? AppString.report : AppString.downloadReport,
                       style: isMobile
                           ? AppText.title_14_5.copyWith(color: AppColors.white)
                           : AppText.title_16_5.copyWith(color: AppColors.white),

@@ -64,6 +64,7 @@ class AppString {
   static const narration = 'Narration';
   static const next = 'Next';
   static const noDataAvailable = 'No data available';
+  static const noExamsToThisCourse = '📚 No Exams to this course';
   static const or = 'or';
   static const password = 'Password';
   static const pathways = 'Pathways';
@@ -77,6 +78,7 @@ class AppString {
   static const recent = 'Recent';
   static const recommended = 'Recommended';
   static const rePass = 'Re-pass';
+  static const report = 'Report';
   static const reviews = 'Reviews';
   static const ratingChart = 'Rating Chart';
   static const review = 'Reviews';
