@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        ActivityPdf,
+        ActivityVideo,
+        AppColors,
+        AppResponsive,
+        ContentTheory,
+        ContentViewHeader;
+
+class ContentViewSectionPage extends StatefulWidget {
+  final int courseId;
+  final String? fullName;
+  final int moduleId;
+  final int activityId;
+  final String? activityName;
+  final String? activityDescription;
+  final String? activityIdentification;
+  final String? activityMimetype;
+  final String? activityUrl;
+
+  const ContentViewSectionPage({
+    super.key,
+    required this.courseId,
+    this.fullName,
+    required this.moduleId,
+    required this.activityId,
+    this.activityName,
+    this.activityDescription,
+    this.activityIdentification,
+    this.activityMimetype,
+    this.activityUrl,
+  });
+
+  @override
+  State<ContentViewSectionPage> createState() => _ContentViewSectionPageState();
+}
+
+class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
+  bool loadActivityWindow = true;
+
+  void toggleLoadActivityWindow() {
+    setState(() {
+      loadActivityWindow = !loadActivityWindow;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // print('course: ${widget.courseId}');
+    // print('Module ID: ${widget.moduleId}, Activity ID: ${widget.activityId}');
+    // print('Activity Identification: ${widget.activityIdentification}');
+    // print('Activity mimetype: ${widget.activityMimetype}');
+
+    return Expanded(
+      flex: 3,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 500),
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 20),
+          padding: AppResponsive.isDesktop(context)
+              ? const EdgeInsets.all(16)
+              : const EdgeInsets.all(0),
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: 2,
+              color: AppColors.white,
+            ),
+            borderRadius: BorderRadius.circular(20),
+            color: AppColors.white,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ContentViewHeader(
+                activityName: widget.activityName ?? 'Activity',
+              ),
+
+              // Activity Types
+              if (widget.activityIdentification == 'resource' &&
+                  widget.activityMimetype == 'video/mp4')
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 400 : 200,
+                  color: AppColors.white,
+                  child: ActivityVideo(videoURL: widget.activityUrl ?? ''),
+                )
+              else if (widget.activityIdentification == 'resource' &&
+                  widget.activityMimetype == 'application/pdf')
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 630 : 200,
+                  color: AppColors.white,
+                  child: ActivityPdf(pdfURL: widget.activityUrl ?? ''),
+                )
+              else if (widget.activityIdentification == 'url')
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 400 : 200,
+                  color: AppColors.celadonGreen,
+                )
+              else if (widget.activityIdentification == 'quiz')
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 400 : 200,
+                  color: AppColors.pink200,
+                )
+              else
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 400 : 200,
+                  color: AppColors.backgroundGrey,
+                ),
+
+              //theory
+              if (!AppResponsive.isMobile(context))
+                ContentTheory(
+                    activityDescription: widget.activityDescription ??
+                        'No description available'),
+              //mobile view
+              if (AppResponsive.isMobile(context))
+                Column(
+                  children: [
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    ContentTheory(
+                        activityDescription: widget.activityDescription ??
+                            'No description available'),
+                  ],
+                )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppFonts, AppString, SessionWrapper;
+
 void main() {
-  runApp(const MyApp());
+  runApp(const SessionWrapper());
 }
 
 class MyApp extends StatelessWidget {
@@ -9,6 +12,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return MaterialApp(
+      title: AppString.title,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        fontFamily: AppFonts.satoshiFontFamily,
+        scaffoldBackgroundColor: AppColors.antiflashWhite,
+      ),
+      //home: const SessionWrapper(),
+      //initialRoute: hasSession ? AppRoutes.main : AppRoutes.login,
+      //routes: AppRoutes.pages,
+    );
   }
 }

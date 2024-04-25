@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppColors,
+        AppResponsive,
+        AppString,
+        AppText,
+        ProgressBarFlash,
+        HomeResponsive;
+
+class UserProgressBar extends StatelessWidget {
+  const UserProgressBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final double profileCardProgressBarWidth =
+        HomeResponsive().profileCardProgressBarWidth(context);
+    return Padding(
+      padding: AppResponsive.isMobile(context)
+          ? const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0)
+          : const EdgeInsets.all(16.0),
+      child: Column(
+        children: [
+          ProgressBarFlash(
+              progressBarWidth: profileCardProgressBarWidth,
+              progressBarHeight: 25,
+              percentage: 90,
+              progressColor: AppColors.mediumGreen,
+              progressBackgroundColor: AppColors.lavanderLight,
+              flashSize: 30),
+          Padding(
+            padding: AppResponsive.isMobile(context)
+                ? const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0)
+                : const EdgeInsets.all(16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                RichText(
+                  text: TextSpan(children: [
+                    const TextSpan(
+                      text: '${AppString.xp} 768/',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '1000',
+                      style: AppText.title_14_7.copyWith(
+                        color: AppColors.white.withOpacity(.38),
+                      ),
+                    ),
+                  ]),
+                ),
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      const TextSpan(
+                        text: '242 ${AppString.xp}',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                      TextSpan(
+                        text: AppString.toLevelUp,
+                        style: AppText.title_14_7.copyWith(
+                          color: AppColors.white.withOpacity(.38),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+
+import 'package:provider/provider.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AllCoursesPage,
+        AppColors,
+        AppFutureBuilder,
+        AppImages,
+        AppProviders,
+        AppResponsive,
+        AppString,
+        AppText,
+        Coins,
+        EventsPage,
+        GradebookPage,
+        HomePage,
+        LeaderboardPage,
+        Notifications,
+        PathwaysPage,
+        RewardCenter,
+        SocialWallPage,
+        SvgPicture,
+        ToolBar,
+        UserProfile,
+        UserProvider;
+
+class MainPage extends StatefulWidget {
+  const MainPage({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  final List<Widget> _screens = [
+    const HomePage(),
+    const AllCoursesPage(),
+    const GradebookPage(),
+    const LeaderboardPage(),
+    const PathwaysPage(),
+    const EventsPage(),
+    const SocialWallPage(),
+    // const CoursesPage(),
+    // const ContentViewPage(),
+  ];
+  int _selectedIndex = 0;
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: AppProviders.getAppProviders(),
+      child: Scaffold(
+        appBar: ToolBar(
+          logoUrl: AppImages.appLogo,
+          actions: [
+            //This screen width part should removed once the UI design is completed
+            Text(
+              ' (Screen Width: ${MediaQuery.of(context).size.width})',
+              style: const TextStyle(fontSize: 10),
+            ),
+            if (!AppResponsive.isMobile(context))
+              const Row(
+                children: [
+                  Coins(coins: '253'),
+                  SizedBox(width: 24),
+                  RewardCenter(),
+                  SizedBox(width: 24),
+                  Notifications(notificationsCount: '1'),
+                  SizedBox(width: 24),
+                ],
+              ),
+            Builder(
+              builder: (context) {
+                final userProvider = Provider.of<UserProvider>(context);
+                return AppFutureBuilder(
+                  fetchData: () => userProvider.fetchUserData(),
+                  successBuilder: () {
+                    return UserProfile(
+                      username: userProvider.fullName,
+                      userEmail: userProvider.email,
+                      profilePicUrl: userProvider.userPictureUrl,
+                    );
+                  },
+                  errorBuilder: (error) => Text('Error: $error'),
+                );
+              },
+            ),
+          ],
+        ),
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.only(left: 15),
+              child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
+            ),
+            Expanded(child: _screens[_selectedIndex]),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Drawer _sideMenu() {
+    return Drawer(
+      backgroundColor: AppColors.antiflashWhite,
+      elevation: 0,
+      width: 112,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
+            _listTile(
+              0,
+              AppImages.home,
+              AppString.home,
+            ),
+            _listTile(
+              1,
+              AppImages.courses,
+              AppString.courses,
+            ),
+            _listTile(
+              2,
+              AppImages.gradebook,
+              AppString.gradebook,
+            ),
+            _listTile(
+              3,
+              AppImages.leaderboard,
+              AppString.leaderboard,
+            ),
+            _listTile(
+              4,
+              AppImages.pathways,
+              AppString.pathways,
+            ),
+            _listTile(
+              5,
+              AppImages.events,
+              AppString.events,
+            ),
+            _listTile(
+              6,
+              AppImages.socialWall,
+              AppString.socialWall,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _listTile(int tileIndex, String iconUrl, String tileTitle) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      splashColor: Colors.transparent,
+      hoverColor: Colors.transparent,
+      onTap: () {
+        _onItemTaped(tileIndex);
+      },
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 1000),
+          width: 92,
+          height: 74,
+          color: _selectedIndex == tileIndex ? AppColors.backgroundGrey : null,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                iconUrl,
+                width: 30,
+                height: 30,
+                // ignore: deprecated_member_use
+                color: _selectedIndex == tileIndex ? AppColors.blue : null,
+              ),
+              Text(
+                tileTitle,
+                style: _selectedIndex == tileIndex
+                    ? AppText.title_12_7.copyWith(
+                        color: AppColors.blue,
+                      )
+                    : AppText.title_12_4.copyWith(
+                        color: AppColors.unselectedGrey,
+                      ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onItemTaped(int selectedIndex) {
+    setState(() {
+      _selectedIndex = selectedIndex;
+    });
+  }
+}
