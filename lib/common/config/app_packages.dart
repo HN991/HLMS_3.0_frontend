@@ -71,7 +71,7 @@ export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
-export 'package:hslms/data/sample_data/first_course_sample_data.dart';
+export 'package:hslms/data/sample_data/gradebook_courses_sample_data.dart';
 export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';

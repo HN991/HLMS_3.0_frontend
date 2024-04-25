@@ -53,7 +53,7 @@ class GradebookPageResponsive {
   double getGradebookCourseCardDetailsWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
         AppCustomResponsive.isLaptopLarge(context)) {
-      return 1134.0;
+      return 934.0;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 834.0;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
@@ -102,7 +102,7 @@ class GradebookPageResponsive {
   double GradebookCourseCardCertificateWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
         AppCustomResponsive.isLaptopLarge(context)) {
-      return 520.0;
+      return 420.0;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 420.0;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
@@ -162,9 +162,9 @@ class GradebookPageResponsive {
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 250.0;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 474.0;
+      return 334.0;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
-      return 800.0;
+      return 334.0;
     } else {
       // Default for other screen sizes
       return 520.0;

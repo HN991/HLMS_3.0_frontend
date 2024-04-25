@@ -20,7 +20,8 @@ class AppImages {
   static const ellipse = '${_images}Ellipse.png';
   static const google = '${_images}google.png';
   static const facebook = '${_images}facebook.png';
-  static const linkedIn = '${_images}linkedIn.png';
+  static const linkedInGrey = '${_images}linkedInGrey.png';
+  static const linkedInBlue = '${_images}linkedInBlue.png';
   static const download = '${_images}download.png';
 
   // svg default path
