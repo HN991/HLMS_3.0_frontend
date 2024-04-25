@@ -18,15 +18,19 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class CourseDetailsPage extends StatelessWidget {
   final VoidCallback onPressed;
+  final int courseId;
+  final String? fullName;
   const CourseDetailsPage({
     super.key,
     required TabController tabController,
     required this.onPressed,
+    required this.courseId,
+    this.fullName,
   }) : _tabController = tabController;
 
   final TabController _tabController;
 
-  final String cousrseTitle = 'Deep Dive into the Internals of the Database';
+  // final String cousrseTitle = 'Deep Dive into the Internals of the Database';
   final String deadlineDate = 'Mon 16 October';
 
   @override
@@ -57,7 +61,7 @@ class CourseDetailsPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                TitleName(title: cousrseTitle, fontStyle: titleFontSize),
+                TitleName(title: fullName ?? '', fontStyle: titleFontSize),
                 const SizedBox(height: 16.0),
                 TitleName(
                   title: '${AppString.deadline} $deadlineDate',
@@ -102,7 +106,11 @@ class CourseDetailsPage extends StatelessWidget {
             child: TabBarView(
               controller: _tabController,
               children: [
-                CourseModule(onPressed: onPressed),
+                CourseModule(
+                  onPressed: onPressed,
+                  courseId: courseId,
+                  fullName: fullName,
+                ),
                 CourseOverview(
                   noOfLessons: '68',
                   courseOverviewDescription:

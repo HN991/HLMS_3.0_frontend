@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppResponsive, AppString, AppText, ProgressBarFlash;
+    show
+        AppColors,
+        AppResponsive,
+        AppString,
+        AppText,
+        ProgressBarFlash,
+        HomeResponsive;
 
 class UserProgressBar extends StatelessWidget {
   const UserProgressBar({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final double profileCardProgressBarWidth =
+        HomeResponsive().profileCardProgressBarWidth(context);
     return Padding(
       padding: AppResponsive.isMobile(context)
           ? const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0)
@@ -15,14 +23,7 @@ class UserProgressBar extends StatelessWidget {
       child: Column(
         children: [
           ProgressBarFlash(
-              progressBarWidth: 
-              AppResponsive.isMobile(context)
-                  ? 378
-                  : AppResponsive.isTablet(context)
-                      ? 350
-                      : AppResponsive.isDesktop(context)
-                          ? (MediaQuery.of(context).size.width) * 0.213
-                          : 410,
+              progressBarWidth: profileCardProgressBarWidth,
               progressBarHeight: 25,
               percentage: 90,
               progressColor: AppColors.mediumGreen,
@@ -38,7 +39,7 @@ class UserProgressBar extends StatelessWidget {
                 RichText(
                   text: TextSpan(children: [
                     const TextSpan(
-                      text: 'XP 768/',
+                      text: '${AppString.xp} 768/',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -57,7 +58,7 @@ class UserProgressBar extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       const TextSpan(
-                        text: '242 XP',
+                        text: '242 ${AppString.xp}',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,

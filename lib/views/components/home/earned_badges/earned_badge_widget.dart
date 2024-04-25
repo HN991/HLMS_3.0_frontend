@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, BadgeData, BadgeDetails, BadgeImage;
+    show AppColors, BadgeDetails, BadgeImage;
 
 class EarnedBadgeWidget extends StatelessWidget {
-  final BadgeData badgeData;
+  final String badgeImage;
+  final String title;
+  final String subtitle;
 
-  const EarnedBadgeWidget({
-    Key? key,
-    required this.badgeData,
-  }) : super(key: key);
+  const EarnedBadgeWidget(
+      {super.key,
+      required this.badgeImage,
+      required this.title,
+      required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -26,15 +29,16 @@ class EarnedBadgeWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             BadgeImage(
-              badgeImage: badgeData.imageUrl,
+              badgeImage: badgeImage,
               badgeProgress: 100,
               badgeWidth: 100,
               showBorder: true,
             ),
             BadgeDetails(
+              enableGesture: true,
               badgeDetailsTopPadding: 10,
-              badgeSubTitle: badgeData.title,
-              badgeTitle: badgeData.subtitle,
+              badgeTitle: title,
+              badgeSubTitle: subtitle,
               badgeSubTitleColor: AppColors.white.withOpacity(.71),
               badgeTitleColor: AppColors.white,
             ),

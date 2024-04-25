@@ -3,7 +3,14 @@ import 'package:hslms/common/config/app_packages.dart'
     show ContentViewPage, CourseDetailsPage;
 
 class CoursesPage extends StatefulWidget {
-  const CoursesPage({Key? key}) : super(key: key);
+  final int courseId;
+  final String? fullName;
+
+  const CoursesPage({
+    super.key,
+    required this.courseId,
+    this.fullName,
+  });
 
   @override
   State<CoursesPage> createState() => _CoursesPageState();
@@ -34,11 +41,17 @@ class _CoursesPageState extends State<CoursesPage>
           ? SingleChildScrollView(
               child: SizedBox(
                 child: CourseDetailsPage(
-                    tabController: _tabController,
-                    onPressed: toggleShowSecondWindow),
+                  tabController: _tabController,
+                  onPressed: toggleShowSecondWindow,
+                  courseId: widget.courseId,
+                  fullName: widget.fullName,
+                ),
               ),
             )
-          : const ContentViewPage(),
+          : ContentViewPage(
+              courseId: widget.courseId,
+              fullName: widget.fullName,
+            ),
     );
   }
 

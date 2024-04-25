@@ -9,8 +9,13 @@ enum CompanyApi {
 
 class CompanyProvider extends ChangeNotifier {
   final CompanyService companyService;
+  String? _token;
 
   CompanyProvider(this.companyService);
+
+  String? getToken() {
+    return _token;
+  }
 
   List<Course> allCourses = []; // List to hold all company courses
 
@@ -25,6 +30,8 @@ class CompanyProvider extends ChangeNotifier {
         final userId = await SessionProvider.getuserId();
         const token = '0461c4f8dd1f94f353a77e03fd21bbb3'; // Admin token
         final companyId = await SessionProvider.getCompanyId();
+
+        _token = token;
 
         late Map<String, String> parameters;
 

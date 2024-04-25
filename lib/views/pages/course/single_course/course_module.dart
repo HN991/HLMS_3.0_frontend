@@ -8,7 +8,14 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class CourseModule extends StatelessWidget {
   final VoidCallback onPressed;
-  const CourseModule({Key? key, required this.onPressed}) : super(key: key);
+  final int courseId;
+  final String? fullName;
+  const CourseModule(
+      {Key? key,
+      required this.onPressed,
+      required this.courseId,
+      this.fullName})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

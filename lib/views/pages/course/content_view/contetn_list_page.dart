@@ -2,23 +2,102 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, ContentList, ContentListProvider, modules;
+    show
+        AppColors,
+        AppFutureBuilder,
+        AppProviders,
+        AppResponsive,
+        AppString,
+        ContentListWithTilesPage,
+        CourseApi,
+        CourseProvider;
 
 class ContentListPage extends StatelessWidget {
+  final int courseId;
+  final String? fullName;
+  final void Function(int, int, int, String, String, String, String, String)
+      onPressed;
+
   const ContentListPage({
     super.key,
+    required this.courseId,
+    this.fullName,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => ContentListProvider(modules),
+    return MultiProvider(
+      providers: AppProviders.getAppProviders(),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           //content list section
-          if (!AppResponsive.isMobile(context)) const ContentList(),
+          if (!AppResponsive.isMobile(context))
+            Container(
+              padding: AppResponsive.isDesktop(context)
+                  ? const EdgeInsets.all(16)
+                  : null,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  width: 2,
+                  color: AppColors.white,
+                ),
+                borderRadius: AppResponsive.isDesktop(context)
+                    ? BorderRadius.circular(20)
+                    : null,
+                color: AppColors.white,
+              ),
+              height: AppResponsive.isDesktop(context) ? 1000 : 400,
+              width: 400,
+              child: SizedBox(
+                child: Consumer<CourseProvider>(
+                  builder: (context, courseProvider, _) {
+                    return AppFutureBuilder(
+                      fetchData: () async {
+                        await courseProvider.fetchCourseData(
+                          courseId: courseId,
+                          api: CourseApi.coreCourseGetContents,
+                        );
+                      },
+                      successBuilder: () {
+                        if (courseProvider.courses.isNotEmpty) {
+                          return ListView.builder(
+                            itemCount: courseProvider.courses.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              final courseModule =
+                                  courseProvider.courses[index];
+                              final totalContent =
+                                  _calculateTotalContent(courseModule.modules);
+                              final totalCompleted = _calculateTotalCompleted(
+                                  courseModule.modules);
+                              final token = courseProvider.getToken();
+
+                              return ContentListWithTilesPage(
+                                moduleId: courseModule.id,
+                                moduleName: courseModule.name!,
+                                totalContent: totalContent,
+                                totalCompleted: totalCompleted,
+                                modules: courseModule.modules!,
+                                onPressed: onPressed,
+                                courseId: courseId,
+                                token: token,
+                              );
+                            },
+                          );
+                        } else {
+                          return const Center(
+                            child: Text(AppString.noDataAvailable),
+                          );
+                        }
+                      },
+                      errorBuilder: (error) => Text('Error: $error'),
+                    );
+                  },
+                ),
+              ),
+            ),
           if (!AppResponsive.isMobile(context))
             const SizedBox(
               width: 16,
@@ -26,5 +105,27 @@ class ContentListPage extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+int _calculateTotalContent(List<dynamic>? modules) {
+  if (modules != null && modules.isNotEmpty) {
+    return modules.length;
+  } else {
+    return 0;
+  }
+}
+
+int _calculateTotalCompleted(List<dynamic>? modules) {
+  if (modules != null && modules.isNotEmpty) {
+    int totalCompleted = 0;
+    for (var module in modules) {
+      if (module.completion == 1 && module.completionData?.state == 1) {
+        totalCompleted++;
+      }
+    }
+    return totalCompleted;
+  } else {
+    return 0;
   }
 }

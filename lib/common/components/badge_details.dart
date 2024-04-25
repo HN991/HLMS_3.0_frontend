@@ -46,9 +46,9 @@ class BadgeDetails extends StatelessWidget {
         ),
         Text(
           badgeSubTitle,
-          maxLines: 1,
-          overflow: TextOverflow.clip,
           style: AppText.title_12_4.copyWith(color: badgeSubTitleColor),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );

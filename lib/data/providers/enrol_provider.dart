@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show EnrolModel, EnrolService, SessionProvider;
+    show AppImageUrlModifier, EnrolModel, EnrolService, SessionProvider;
 
 enum EnrolApi { coreEnrolGetUsersCourses }
 
@@ -39,6 +39,13 @@ class EnrolProvider extends ChangeNotifier {
           wsFunction: _getWSFunction(api),
           parameters: parameters,
         );
+
+        for (var enrol in enrols) {
+          for (var overviewfiles in enrol.overviewfiles) {
+            overviewfiles.fileurl =
+                AppImageUrlModifier.modifyUrl(overviewfiles.fileurl, token);
+          }
+        }
       } catch (error) {
         // Handle error
       } finally {

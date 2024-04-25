@@ -1,5 +1,3 @@
-import 'dart:html';
-
 class SiteInfoModel {
   int userId;
   String sitename;
