@@ -16,6 +16,7 @@ class AppColors {
   static const backgroundGrey = Color(0xffEEF2FF);
   static const titanWhite = Color(0xffF0EEFF);
   static const antiflashWhite = Color(0xffF5F6FA);
+  static const aliceBlue = Color(0xffECF6FF);
   static const twilightBlue = Color(0xffEEFDFF);
   static const silverGray = Color(0xfff1f3f6);
   static const linkWater = Color(0xffC7CAD9);
@@ -35,7 +36,7 @@ class AppColors {
   static const denimBlue = Color(0xff7DBBF5);
   static const dodgerBlue = Color(0xff448AFF);
   static const summerSkyBlue = Color(0xff459DF0);
-  static const tealishBlue = Color(0xff176CEC); 
+  static const tealishBlue = Color(0xff176CEC);
   static const ceruleanBlue = Color(0xff3643B9);
   static const greenTeal = Color(0xff05B757);
   static const mediumGreen = Color(0xff48B936);
