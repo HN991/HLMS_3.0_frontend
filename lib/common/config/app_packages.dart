@@ -10,7 +10,8 @@ export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:group_button/group_button.dart';
-export 'package:flutter_html/flutter_html.dart' hide Content; // since both course model & this package contain
+export 'package:flutter_html/flutter_html.dart'
+    hide Content; // since both course model & this package contain
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -77,7 +78,7 @@ export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
-export 'package:hslms/data/sample_data/first_course_sample_data.dart';
+export 'package:hslms/data/sample_data/gradebook_courses_sample_data.dart';
 export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
@@ -294,4 +295,4 @@ export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';
 
 // gradebook section
-export 'package:hslms/views/components/gradebook/all/course_card.dart';
+export 'package:hslms/views/components/gradebook/course_card.dart';
