@@ -54,6 +54,7 @@ export 'package:hslms/common/styles/app_text.dart';
 // --models sub folder--
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
+export 'package:hslms/data/models/completion_model.dart';
 export 'package:hslms/data/models/course_model.dart';
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
@@ -66,6 +67,7 @@ export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/providers/auth_provider.dart';
 export 'package:hslms/data/providers/badge_provider.dart';
 export 'package:hslms/data/providers/company_provider.dart';
+export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -109,6 +111,7 @@ export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 export 'package:hslms/data/services/auth_api_service.dart';
 export 'package:hslms/data/services/badge_service.dart';
 export 'package:hslms/data/services/company_service.dart';
+export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
@@ -117,6 +120,7 @@ export 'package:hslms/data/services/user_service.dart';
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
 export 'package:hslms/data/services/implementation/badge_service_impl.dart';
 export 'package:hslms/data/services/implementation/company_service_impl.dart';
+export 'package:hslms/data/services/implementation/completion_service_impl.dart';
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
