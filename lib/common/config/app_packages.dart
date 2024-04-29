@@ -216,6 +216,7 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // module sub section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+export 'package:hslms/views/components/course/module/module_progress_icon.dart';
 // overview sub section
 export 'package:hslms/views/components/course/overview/learning_card.dart';
 export 'package:hslms/views/components/course/overview/about_the_course.dart';
