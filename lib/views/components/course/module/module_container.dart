@@ -4,11 +4,12 @@ import 'package:hslms/common/config/app_packages.dart'
         AppText,
         AppColors,
         AppString,
-        AppImages,
         ModuleDefaultButton,
-        BadgePercentage,
         CoursePageResponsive,
-        AppCustomResponsive;
+        AppCustomResponsive,
+        MyCompletedModuleProgress,
+        MyCurrentModuleProgress,
+        ModuleProgressIcon;
 
 class ModuleContainer extends StatelessWidget {
   final VoidCallback onPressed;
@@ -32,8 +33,6 @@ class ModuleContainer extends StatelessWidget {
         CoursePageResponsive().getModuleContainerHeight(context);
     final double width =
         CoursePageResponsive().getModuleContainerWidth(context);
-    final double badgeWidth =
-        CoursePageResponsive().getModuleBadgeWidth(context);
 
     return Column(
       children: courseModuleSampleData.map((item) {
@@ -43,7 +42,8 @@ class ModuleContainer extends StatelessWidget {
         Color moduleButtonColor;
         Color moduleButtonBorderColor;
         Color moduleContainerColor;
-        String moduleImagePath;
+
+        Widget badgeWidget;
 
         if (completedModuleCount == totalModuleCount) {
           moduleDisplayText = AppString.rePass;
@@ -51,7 +51,7 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.ceruleanBlue;
           moduleContainerColor = AppColors.white;
-          moduleImagePath = AppImages.badgeFour;
+          badgeWidget = const MyCompletedModuleProgress();
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
           moduleDisplayText = AppString.continues;
@@ -59,7 +59,9 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.blue;
           moduleContainerColor = AppColors.blue;
-          moduleImagePath = AppImages.defaultBadge;
+          badgeWidget = MyCurrentModuleProgress(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount);
         } else if (completedModuleCount == 0) {
           if (item['moduleId'] == AppString.testing) {
             moduleDisplayText = AppString.unlock;
@@ -67,14 +69,26 @@ class ModuleContainer extends StatelessWidget {
             moduleButtonColor = AppColors.summerSkyBlue;
             moduleButtonBorderColor = AppColors.blue;
             moduleContainerColor = AppColors.blue;
-            moduleImagePath = AppImages.defaultBadge;
+            badgeWidget = ModuleProgressIcon(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount,
+              backgroundColor: AppColors.white,
+              iconColor: AppColors.white,
+              centerContainerColor: AppColors.white.withOpacity(0.1),
+            );
           } else {
             moduleDisplayText = AppString.startLearning;
             moduleTextColor = AppColors.bodyText;
             moduleButtonColor = AppColors.white;
             moduleButtonBorderColor = AppColors.frenchGrey;
             moduleContainerColor = AppColors.white;
-            moduleImagePath = AppImages.defaultBadge;
+            badgeWidget = ModuleProgressIcon(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount,
+              backgroundColor: AppColors.grey,
+              iconColor: AppColors.grey,
+              centerContainerColor: AppColors.grey.withOpacity(0.2),
+            );
           }
         } else {
           moduleDisplayText = AppString.unlock;
@@ -82,7 +96,13 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.blue;
           moduleContainerColor = AppColors.blue;
-          moduleImagePath = AppImages.defaultBadge;
+          badgeWidget = ModuleProgressIcon(
+            totalModuleCount: totalModuleCount,
+            completedModuleCount: completedModuleCount,
+            backgroundColor: AppColors.white,
+            iconColor: AppColors.white,
+            centerContainerColor: AppColors.white.withOpacity(0.1),
+          );
         }
 
         TextStyle moduleIdTextStyle = AppText.title_14_4.copyWith(
@@ -121,8 +141,6 @@ class ModuleContainer extends StatelessWidget {
           fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
         );
 
-        double percentage = (completedModuleCount / totalModuleCount) * 100;
-
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
           child: Center(
@@ -145,16 +163,7 @@ class ModuleContainer extends StatelessWidget {
                                 padding:
                                     const EdgeInsets.fromLTRB(40, 0, 12, 0),
                                 child: Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      BadgePercentage(
-                                        badgeProgress: percentage,
-                                        badgeImage: moduleImagePath,
-                                        badgeWidth: badgeWidth,
-                                      )
-                                    ],
-                                  ),
+                                  child: badgeWidget,
                                 ),
                               ),
                             ),
