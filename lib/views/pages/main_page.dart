@@ -278,7 +278,9 @@ class _MainPageState extends State<MainPage> {
 
   void _onItemTaped(int selectedIndex) {
     setState(() {
-      Navigator.pop(context);
+      if (AppResponsive.isMobile(context)) {
+        Navigator.pop(context);
+      }
       _selectedIndex = selectedIndex;
       if (selectedIndex != 1) {
         _coursesPageLoaded = false;
