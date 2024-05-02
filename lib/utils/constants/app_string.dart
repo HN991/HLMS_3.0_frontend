@@ -19,11 +19,13 @@ class AppString {
   static const chat = 'Chat';
   static const current = 'Current';
   static const certificate = 'Certificate';
+  static const certificatePending = 'Certificate Pending';
   static const certification = 'Certification';
   static const completedLessons = 'completed lessons';
   static const courseCertificate = 'Course Certificate';
   static const deadline = 'Deadline: ';
   static const downloadReport = 'Download Report';
+  static const downloadCertificate = 'Download Certificate';
   static const earnedBadges = 'Earned badges';
   static const events = 'Events';
   static const exams = 'Exams';
@@ -34,6 +36,7 @@ class AppString {
   static const getStarted = 'Get started';
   static const getCertificate = 'Get Certificate';
   static const gradebook = 'Gradebook';
+  static const gotIt = 'Got it';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
   static const goodMorning = 'Good morning';
@@ -61,6 +64,8 @@ class AppString {
   static const narration = 'Narration';
   static const next = 'Next';
   static const noDataAvailable = 'No data available';
+  static const noDescriptionAvailable = 'No description available';
+  static const noExamsToThisCourse = '📚 No Exams to this course';
   static const or = 'or';
   static const password = 'Password';
   static const pathways = 'Pathways';
@@ -74,6 +79,7 @@ class AppString {
   static const recent = 'Recent';
   static const recommended = 'Recommended';
   static const rePass = 'Re-pass';
+  static const report = 'Report';
   static const reviews = 'Reviews';
   static const ratingChart = 'Rating Chart';
   static const review = 'Reviews';

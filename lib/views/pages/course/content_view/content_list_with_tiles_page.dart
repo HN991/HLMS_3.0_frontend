@@ -159,7 +159,9 @@ int _getCompletionState(modules) {
   if (modules != null) {
     int completionState = 0;
     for (var module in modules) {
-      if (module.completion == 1 && module.completionData?.state == 1) {
+      if ((module.completion == 1 || module.completion == 2) &&
+          (module.completionData?.state == 1 ||
+              module.completionData?.state == 2)) {
         completionState = 1;
       }
     }

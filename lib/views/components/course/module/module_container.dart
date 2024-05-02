@@ -1,28 +1,40 @@
 import 'package:flutter/material.dart';
+
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppText,
         AppColors,
+        AppCustomResponsive,
         AppString,
-        AppImages,
-        ModuleDefaultButton,
-        BadgePercentage,
+        AppText,
         CoursePageResponsive,
-        AppCustomResponsive;
+        ModuleDefaultButton,
+        ModuleProgressIcon,
+        MyCompletedModuleProgress,
+        MyCurrentModuleProgress;
 
 class ModuleContainer extends StatelessWidget {
   final VoidCallback onPressed;
-  final List<Map<String, dynamic>> courseModuleSampleData;
+  final List<dynamic> modules;
   final int totalModuleCount;
+  final int totalCompleted;
   final int noOfLockLessons;
+  final String moduleTitle;
+  final int modulesWithoutActivityStatus;
+  final String? summary;
+  final int moduleId;
 
   const ModuleContainer({
-    Key? key,
-    required this.courseModuleSampleData,
+    super.key,
     required this.totalModuleCount,
     required this.noOfLockLessons,
     required this.onPressed,
-  }) : super(key: key);
+    required this.moduleTitle,
+    required this.modules,
+    required this.totalCompleted,
+    required this.modulesWithoutActivityStatus,
+    this.summary,
+    required this.moduleId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,26 +44,26 @@ class ModuleContainer extends StatelessWidget {
         CoursePageResponsive().getModuleContainerHeight(context);
     final double width =
         CoursePageResponsive().getModuleContainerWidth(context);
-    final double badgeWidth =
-        CoursePageResponsive().getModuleBadgeWidth(context);
 
     return Column(
-      children: courseModuleSampleData.map((item) {
-        int completedModuleCount = item['completedModuleCount'] ?? 0;
+      children: modules.map((item) {
+        int completedModuleCount = totalCompleted;
         String moduleDisplayText;
         Color moduleTextColor;
         Color moduleButtonColor;
         Color moduleButtonBorderColor;
         Color moduleContainerColor;
-        String moduleImagePath;
 
-        if (completedModuleCount == totalModuleCount) {
+        Widget badgeWidget;
+
+        if (completedModuleCount == totalModuleCount &&
+            modulesWithoutActivityStatus == 1) {
           moduleDisplayText = AppString.rePass;
           moduleTextColor = AppColors.black;
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.ceruleanBlue;
           moduleContainerColor = AppColors.white;
-          moduleImagePath = AppImages.badgeFour;
+          badgeWidget = const MyCompletedModuleProgress();
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
           moduleDisplayText = AppString.continues;
@@ -59,22 +71,37 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.blue;
           moduleContainerColor = AppColors.blue;
-          moduleImagePath = AppImages.defaultBadge;
+          badgeWidget = MyCurrentModuleProgress(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount);
         } else if (completedModuleCount == 0) {
-          if (item['moduleId'] == AppString.testing) {
+          if (modulesWithoutActivityStatus == 0) {
             moduleDisplayText = AppString.unlock;
             moduleTextColor = AppColors.white;
             moduleButtonColor = AppColors.summerSkyBlue;
             moduleButtonBorderColor = AppColors.blue;
             moduleContainerColor = AppColors.blue;
-            moduleImagePath = AppImages.defaultBadge;
+            badgeWidget = ModuleProgressIcon(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount,
+              backgroundColor: AppColors.white,
+              iconColor: AppColors.white,
+              centerContainerColor: AppColors.white.withOpacity(0.1),
+              iconUsage: 'unlock',
+            );
           } else {
             moduleDisplayText = AppString.startLearning;
             moduleTextColor = AppColors.bodyText;
             moduleButtonColor = AppColors.white;
             moduleButtonBorderColor = AppColors.frenchGrey;
             moduleContainerColor = AppColors.white;
-            moduleImagePath = AppImages.defaultBadge;
+            badgeWidget = ModuleProgressIcon(
+              totalModuleCount: totalModuleCount,
+              completedModuleCount: completedModuleCount,
+              backgroundColor: AppColors.grey,
+              iconColor: AppColors.grey,
+              centerContainerColor: AppColors.grey.withOpacity(0.2),
+            );
           }
         } else {
           moduleDisplayText = AppString.unlock;
@@ -82,7 +109,13 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.blue;
           moduleContainerColor = AppColors.blue;
-          moduleImagePath = AppImages.defaultBadge;
+          badgeWidget = ModuleProgressIcon(
+            totalModuleCount: totalModuleCount,
+            completedModuleCount: completedModuleCount,
+            backgroundColor: AppColors.white,
+            iconColor: AppColors.white,
+            centerContainerColor: AppColors.white.withOpacity(0.1),
+          );
         }
 
         TextStyle moduleIdTextStyle = AppText.title_14_4.copyWith(
@@ -106,13 +139,6 @@ class ModuleContainer extends StatelessWidget {
               : AppColors.bodyText,
           fontSize: isMobileLarge ? width * 0.010 : width * 0.012,
         );
-        TextStyle moduleDescriptionTextStyle = AppText.title_16_4.copyWith(
-          color: (moduleDisplayText == AppString.continues ||
-                  moduleDisplayText == AppString.unlock)
-              ? AppColors.white
-              : AppColors.bodyText,
-          fontSize: isMobileLarge ? width * 0.011 : width * 0.013,
-        );
         TextStyle moduleCountTextStyle = AppText.title_18_7.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
@@ -120,8 +146,6 @@ class ModuleContainer extends StatelessWidget {
               : AppColors.bodyText,
           fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
         );
-
-        double percentage = (completedModuleCount / totalModuleCount) * 100;
 
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
@@ -138,65 +162,55 @@ class ModuleContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.fromLTRB(40, 0, 12, 0),
-                                child: Center(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      BadgePercentage(
-                                        badgeProgress: percentage,
-                                        badgeImage: moduleImagePath,
-                                        badgeWidth: badgeWidth,
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(40, 0, 12, 0),
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [badgeWidget],
                             ),
-                            Expanded(
-                              child: Container(
-                                padding: const EdgeInsets.only(left: 24),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.only(left: 24),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('${AppString.module} $moduleId',
+                                  style: moduleIdTextStyle),
+                              const SizedBox(height: 6),
+                              Text(moduleTitle, style: moduleTitleTextStyle),
+                              const SizedBox(height: 6),
+                              Text(
+                                summary != null && summary!.isNotEmpty
+                                    ? stripHtmlTags(summary!)
+                                    : AppString.noDescriptionAvailable,
+                                style: moduleSubTitleTextStyle,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 6),
+                              const SizedBox(height: 6),
+                              if (modulesWithoutActivityStatus == 1)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(item['moduleId'],
-                                        style: moduleIdTextStyle),
-                                    const SizedBox(height: 6),
-                                    Text(item['moduleTitle'],
-                                        style: moduleTitleTextStyle),
-                                    const SizedBox(height: 6),
-                                    Text(item['moduleSubTitle'],
-                                        style: moduleSubTitleTextStyle),
-                                    const SizedBox(height: 6),
-                                    Text(item['moduleDescription'],
-                                        style: moduleDescriptionTextStyle),
-                                    const SizedBox(height: 6),
-                                    if (item['moduleId'] != AppString.testing)
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          (completedModuleCount == 0)
-                                              ? const Icon(Icons.lock)
-                                              : const SizedBox.shrink(),
-                                          Text(
-                                            (completedModuleCount != 0)
-                                                ? '$completedModuleCount/$totalModuleCount'
-                                                : '$noOfLockLessons ${noOfLockLessons == 1 ? AppString.lesson : AppString.lessons}',
-                                            style: moduleCountTextStyle,
-                                          ),
-                                        ],
-                                      ),
+                                    (completedModuleCount == 0)
+                                        ? const Icon(Icons.lock)
+                                        : const SizedBox.shrink(),
+                                    Text(
+                                      (completedModuleCount != 0)
+                                          ? '$completedModuleCount/$totalModuleCount'
+                                          : '$noOfLockLessons ${noOfLockLessons == 1 ? AppString.lesson : AppString.lessons}',
+                                      style: moduleCountTextStyle,
+                                    ),
                                   ],
                                 ),
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       Expanded(
@@ -235,5 +249,10 @@ class ModuleContainer extends StatelessWidget {
         );
       }).toList(),
     );
+  }
+
+  String stripHtmlTags(String htmlText) {
+    RegExp exp = RegExp(r"<[^>]*>", multiLine: true, caseSensitive: true);
+    return htmlText.replaceAll(exp, '');
   }
 }

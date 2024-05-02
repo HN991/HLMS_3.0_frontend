@@ -10,7 +10,8 @@ export 'package:sliver_tools/sliver_tools.dart';
 export 'package:video_player/video_player.dart';
 export 'package:shared_preferences/shared_preferences.dart';
 export 'package:group_button/group_button.dart';
-export 'package:flutter_html/flutter_html.dart' hide Content; // since both course model & this package contain
+export 'package:flutter_html/flutter_html.dart'
+    hide Content; // since both course model & this package contain
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -53,6 +54,7 @@ export 'package:hslms/common/styles/app_text.dart';
 // --models sub folder--
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
+export 'package:hslms/data/models/completion_model.dart';
 export 'package:hslms/data/models/course_model.dart';
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
@@ -65,6 +67,7 @@ export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/providers/auth_provider.dart';
 export 'package:hslms/data/providers/badge_provider.dart';
 export 'package:hslms/data/providers/company_provider.dart';
+export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -75,7 +78,7 @@ export 'package:hslms/data/sample_data/badge_sample_data.dart';
 export 'package:hslms/data/sample_data/course_module_sample_data.dart';
 export 'package:hslms/data/sample_data/course_overview_sample_data.dart';
 export 'package:hslms/data/sample_data/course_review_sample_data.dart';
-export 'package:hslms/data/sample_data/first_course_sample_data.dart';
+export 'package:hslms/data/sample_data/gradebook_courses_sample_data.dart';
 export 'package:hslms/data/sample_data/rating_chart_sample_data.dart';
 export 'package:hslms/data/sample_data/top_employees_sample_data_widget.dart';
 export 'package:hslms/data/sample_data/users_sample_data.dart';
@@ -108,6 +111,7 @@ export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 export 'package:hslms/data/services/auth_api_service.dart';
 export 'package:hslms/data/services/badge_service.dart';
 export 'package:hslms/data/services/company_service.dart';
+export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
@@ -116,6 +120,7 @@ export 'package:hslms/data/services/user_service.dart';
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
 export 'package:hslms/data/services/implementation/badge_service_impl.dart';
 export 'package:hslms/data/services/implementation/company_service_impl.dart';
+export 'package:hslms/data/services/implementation/completion_service_impl.dart';
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
@@ -215,6 +220,7 @@ export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 // module sub section
 export 'package:hslms/views/components/course/module/module_container.dart';
 export 'package:hslms/views/components/course/module/module_default_button.dart';
+export 'package:hslms/views/components/course/module/module_progress_icon.dart';
 // overview sub section
 export 'package:hslms/views/components/course/overview/learning_card.dart';
 export 'package:hslms/views/components/course/overview/about_the_course.dart';
@@ -290,4 +296,4 @@ export 'package:hslms/views/components/leaderboard/vs.dart';
 export 'package:hslms/views/components/leaderboard/winner_circle.dart';
 
 // gradebook section
-export 'package:hslms/views/components/gradebook/all/course_card.dart';
+export 'package:hslms/views/components/gradebook/course_card.dart';
