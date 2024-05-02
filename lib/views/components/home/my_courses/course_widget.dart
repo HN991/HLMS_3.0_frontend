@@ -19,6 +19,7 @@ class CourseWidget extends StatelessWidget {
   // final String percentage;
   final double progress;
   final Duration durationToEnd;
+  final void Function() onTapped;
 
   const CourseWidget({
     super.key,
@@ -29,6 +30,7 @@ class CourseWidget extends StatelessWidget {
     // required this.percentage,
     required this.progress,
     required this.durationToEnd,
+    required this.onTapped,
   });
 
   @override
@@ -71,8 +73,14 @@ class CourseWidget extends StatelessWidget {
               ],
             ),
             if (progress != 100)
-              ContinueAndCoundownTimer(durationToEnd: durationToEnd),
-            if (progress == 100) const CompletedAndRepass(),
+              ContinueAndCoundownTimer(
+                durationToEnd: durationToEnd,
+                onTapped: onTapped,
+              ),
+            if (progress == 100)
+              CompletedAndRepass(
+                onTapped: onTapped,
+              ),
           ],
         ),
       ),

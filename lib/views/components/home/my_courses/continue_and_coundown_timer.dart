@@ -3,9 +3,12 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppImages, AppString, AppText, CountdownTimer;
 
 class ContinueAndCoundownTimer extends StatelessWidget {
+  final void Function() onTapped;
+
   const ContinueAndCoundownTimer({
     super.key,
     required this.durationToEnd,
+    required this.onTapped,
   });
 
   final Duration durationToEnd;
@@ -32,12 +35,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
                 color: AppColors.blue, borderRadius: BorderRadius.circular(30)),
             child: Center(
               child: InkWell(
-                onTap: () => {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(builder: (context) => ContentPageLayout()),
-                  // )
-                },
+                onTap: onTapped,
                 child: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.0),
                   child: Row(
