@@ -121,7 +121,8 @@ int _calculateTotalCompleted(List<dynamic>? modules) {
     int totalCompleted = 0;
     for (var module in modules) {
       if ((module.completion == 1 || module.completion == 2) &&
-          module.completionData?.state == 1) {
+          (module.completionData?.state == 1 ||
+              module.completionData?.state == 2)) {
         totalCompleted++;
       }
     }

@@ -64,6 +64,7 @@ class AppString {
   static const narration = 'Narration';
   static const next = 'Next';
   static const noDataAvailable = 'No data available';
+  static const noDescriptionAvailable = 'No description available';
   static const noExamsToThisCourse = '📚 No Exams to this course';
   static const or = 'or';
   static const password = 'Password';
