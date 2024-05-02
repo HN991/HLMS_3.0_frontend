@@ -12,6 +12,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
+        CoursesPage,
         EventsPage,
         GradebookPage,
         HomePage,
@@ -33,18 +34,41 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
-  final List<Widget> _screens = [
-    const HomePage(),
-    const AllCoursesPage(),
-    const GradebookPage(),
-    const LeaderboardPage(),
-    const PathwaysPage(),
-    const EventsPage(),
-    const SocialWallPage(),
-    // const CoursesPage(),
-    // const ContentViewPage(),
-  ];
+  late List<Widget> _screens;
   int _selectedIndex = 0;
+  int? _courseId;
+  String? _fullName;
+  bool _coursesPageLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateScreens();
+  }
+
+  void _updateScreens() {
+    _screens = [
+      HomePage(
+        updateSelectedIndex: updateSelectedIndex,
+        courseId: _courseId,
+        fullName: _fullName,
+        onCourseIdChanged: _handleCourseIdChanged,
+      ),
+      if (_selectedIndex == 1 && _coursesPageLoaded)
+        CoursesPage(
+          courseId: _courseId!,
+          fullName: _fullName,
+        )
+      else
+        const AllCoursesPage(),
+      const GradebookPage(),
+      const LeaderboardPage(),
+      const PathwaysPage(),
+      const EventsPage(),
+      const SocialWallPage(),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -53,11 +77,10 @@ class _MainPageState extends State<MainPage> {
         appBar: ToolBar(
           logoUrl: AppImages.appLogo,
           actions: [
-            //This screen width part should removed once the UI design is completed
-            Text(
-              ' (Screen Width: ${MediaQuery.of(context).size.width})',
-              style: const TextStyle(fontSize: 10),
-            ),
+            // Text(
+            //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
+            //   style: const TextStyle(fontSize: 10),
+            // ),
             if (!AppResponsive.isMobile(context))
               const Row(
                 children: [
@@ -196,6 +219,25 @@ class _MainPageState extends State<MainPage> {
   void _onItemTaped(int selectedIndex) {
     setState(() {
       _selectedIndex = selectedIndex;
+      if (selectedIndex != 1) {
+        _coursesPageLoaded = false;
+        _updateScreens();
+      }
+    });
+  }
+
+  void updateSelectedIndex(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  void _handleCourseIdChanged(int? courseId, String? fullName) {
+    setState(() {
+      _courseId = courseId;
+      _fullName = fullName;
+      _coursesPageLoaded = true;
+      _updateScreens();
     });
   }
 }

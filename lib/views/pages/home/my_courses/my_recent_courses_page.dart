@@ -10,7 +10,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseWidget;
 
 class MyRecentCoursesPage extends StatelessWidget {
-  const MyRecentCoursesPage({super.key});
+  final void Function(int, String?) onTapped;
+  const MyRecentCoursesPage({super.key, required this.onTapped});
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +34,8 @@ class MyRecentCoursesPage extends StatelessWidget {
                     itemCount: courseProvider.courses.length,
                     itemBuilder: (context, index) {
                       final course = courseProvider.courses[index];
+                      final int courseId = course.id;
+                      final String? fullName = course.fullname;
                       // final courseDueDate = course.enddate;
                       // final deadline =
                       //     _convertTimestampToReadableDate(courseDueDate);
@@ -47,6 +50,10 @@ class MyRecentCoursesPage extends StatelessWidget {
                         // // percentage: course.percentage,
                         progress: course.progress!.toDouble(),
                         durationToEnd: durationToEnd,
+                        onTapped: () => onTapped(
+                          courseId,
+                          fullName,
+                        ),
                       );
                     },
                   );
