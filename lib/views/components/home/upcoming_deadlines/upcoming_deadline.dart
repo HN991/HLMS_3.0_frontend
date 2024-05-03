@@ -39,25 +39,50 @@ class UpcomingDeadline extends StatelessWidget {
           height: AppResponsive.isDesktop(context) ? 60 : 100,
           child: ListTile(
             // title: Text(deadlineName),
-            subtitle: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(AppString.timeRemaining),
-                //call common countdown timer
-                SizedBox(
-                  width: 250,
-                  child: CountdownTimer(
-                    duration: durationToEnd,
-                    warningTime: 24,
-                    timerFontStyle: AppText.title_20_9,
-                    timerHorizontalPadding: 15,
-                    timerVerticalPadding: 5,
-                    warningImageURL: AppImages.fire,
-                    warningImageSize: 24,
+            subtitle: AppResponsive.isMobile(context)
+                ? // Check if mobile
+                Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(AppString.timeRemaining),
+                      //call common countdown timer
+                      const SizedBox(
+                        height: 20,
+                      ),
+
+                      SizedBox(
+                        width: 250,
+                        child: CountdownTimer(
+                          duration: durationToEnd,
+                          warningTime: 24,
+                          timerFontStyle: AppText.title_20_9,
+                          timerHorizontalPadding: 15,
+                          timerVerticalPadding: 5,
+                          warningImageURL: AppImages.fire,
+                          warningImageSize: 24,
+                        ),
+                      ),
+                    ],
+                  )
+                : // If not mobile, use Row
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(AppString.timeRemaining),
+                      SizedBox(
+                        width: 250,
+                        child: CountdownTimer(
+                          duration: durationToEnd,
+                          warningTime: 24,
+                          timerFontStyle: AppText.title_20_9,
+                          timerHorizontalPadding: 15,
+                          timerVerticalPadding: 5,
+                          warningImageURL: AppImages.fire,
+                          warningImageSize: 24,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
             trailing: isPastDeadline
                 ? const Icon(Icons.timer_off, color: AppColors.red)
                 : null,

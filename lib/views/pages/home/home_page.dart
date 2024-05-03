@@ -79,7 +79,9 @@ class _HomePageState extends State<HomePage> {
                 ? Container(
                     color: AppColors.antiflashWhite,
                     child: Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: !AppResponsive.isMobile(context)
+                          ? const EdgeInsets.all(16.0)
+                          : const EdgeInsets.only(top: 10),
                       child: CustomScrollView(
                         slivers: [
                           SliverFillRemaining(
@@ -103,7 +105,9 @@ class _HomePageState extends State<HomePage> {
                                   );
                                 }),
                                 Container(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: !AppResponsive.isMobile(context)
+                                      ? const EdgeInsets.all(16.0)
+                                      : const EdgeInsets.only(bottom: 16),
                                   decoration: BoxDecoration(
                                       color: AppColors.backgroundGrey,
                                       borderRadius: BorderRadius.circular(10)),
@@ -166,6 +170,19 @@ class _HomePageState extends State<HomePage> {
                                     ],
                                   ),
                                 ),
+                                if (AppResponsive.isMobile(context))
+                                  Expanded(
+                                    flex: 1,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        // color: const Color.fromRGBO(243, 246, 255, 1),
+                                      ),
+                                      height: 390,
+                                      child: const UpcomingDeadlinesPage(),
+                                    ),
+                                  ),
                                 //current course list
                                 Expanded(
                                   child: Container(
@@ -185,14 +202,18 @@ class _HomePageState extends State<HomePage> {
 
                                 //My Current module and my progress
                                 Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Expanded(
                                       flex: 2,
                                       child: Container(
                                         // height: 750,
                                         // margin: const EdgeInsets.symmetric(horizontal: 10),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 10),
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal:
+                                                AppResponsive.isMobile(context)
+                                                    ? 2
+                                                    : 10),
                                         // color: Colors.pink,
                                         child: const MyCurrentModulePage(),
                                       ),
@@ -211,6 +232,8 @@ class _HomePageState extends State<HomePage> {
                                       ),
                                   ],
                                 ),
+                                if (AppResponsive.isMobile(context))
+                                  const MyProgressBarPage(),
                               ],
                             ),
                           )
