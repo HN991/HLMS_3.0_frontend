@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppString, AppText, CountdownTimer;
+    show
+        AppColors,
+        AppImages,
+        AppResponsive,
+        AppString,
+        AppText,
+        CountdownTimer;
 
 class ContinueAndCoundownTimer extends StatelessWidget {
   final void Function() onTapped;
@@ -16,7 +22,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsets.only(right: 8, top: 15),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -26,7 +32,8 @@ class ContinueAndCoundownTimer extends StatelessWidget {
             children: [_buildCountdownTimer(durationToEnd)],
           ),
           Container(
-            margin: const EdgeInsets.only(top: 15),
+            margin:
+                EdgeInsets.only(top: AppResponsive.isMobile(context) ? 0 : 15),
             padding: const EdgeInsets.symmetric(
               horizontal: 5,
               vertical: 5,
@@ -36,9 +43,10 @@ class ContinueAndCoundownTimer extends StatelessWidget {
             child: Center(
               child: InkWell(
                 onTap: onTapped,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Row(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: AppResponsive.isMobile(context) ? 10.0 : 20),
+                  child: const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Icon(
