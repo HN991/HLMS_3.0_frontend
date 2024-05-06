@@ -297,3 +297,5 @@ export 'package:hslms/views/components/leaderboard/winner_circle.dart';
 
 // gradebook section
 export 'package:hslms/views/components/gradebook/course_card.dart';
+export 'package:hslms/views/components/gradebook/course_card_examDetailsScreen.dart';
+export 'package:hslms/views/components/gradebook/course_card_getCertificateScreen.dart';

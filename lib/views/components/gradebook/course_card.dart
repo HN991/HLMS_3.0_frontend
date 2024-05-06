@@ -8,7 +8,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         GradebookPageResponsive,
-        ProgressBar;
+        ProgressBar,
+        CourseCardExamDetailsScreen,
+        CourseCardGetCertificateScreen;
 
 class CourseCard extends StatefulWidget {
   final String courseModules;
@@ -517,7 +519,7 @@ class _CourseCardState extends State<CourseCard> {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
-                                      child: ExamDetailsScreen(
+                                      child: CourseCardExamDetailsScreen(
                                         courseTitle: widget.courseTitle,
                                         exams: widget.exams,
                                         courseExamSampleData:
@@ -678,11 +680,9 @@ class _CourseCardState extends State<CourseCard> {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
-                                      child: GetCertificateScreen(
-                                        exams: widget.exams,
+                                      child: CourseCardGetCertificateScreen(
                                         isCertificatePending:
                                             widget.exams == '0',
-                                        courseTitle: widget.courseTitle,
                                       ),
                                     ),
                                   ),
@@ -737,224 +737,6 @@ class _CourseCardState extends State<CourseCard> {
               ),
             ),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class ExamDetailsScreen extends StatelessWidget {
-  final String courseTitle;
-  final String exams;
-  final List<dynamic> courseExamSampleData;
-
-  const ExamDetailsScreen({
-    Key? key,
-    required this.courseTitle,
-    required this.exams,
-    required this.courseExamSampleData,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 490,
-      height: exams == '0' ? 266 : 600,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Text(
-                  courseTitle,
-                  style:
-                      AppText.title_18_7.copyWith(color: AppColors.spaceCadet),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              IconButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.close),
-                color: AppColors.spaceCadet,
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Text(
-                '${AppString.exams} ($exams)',
-                style: AppText.title_16_7.copyWith(color: AppColors.spaceCadet),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          exams == '0'
-              ? Container(
-                  width: 480.0,
-                  height: 100.0,
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.lavanderLight),
-                    color: AppColors.lavanderLight,
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        // '📚 No Exams for this course',
-                        AppString.noExamsToThisCourse,
-                        style: AppText.title_16_7
-                            .copyWith(color: AppColors.spaceCadet),
-                      ),
-                    ],
-                  ),
-                )
-              : Container(
-                  width: 480.0,
-                  height: 450.0,
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        // 'Exam results',
-                        AppString.examResults,
-                        style: AppText.title_14_8
-                            .copyWith(color: AppColors.spaceCadet),
-                      ),
-                      const SizedBox(height: 16),
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: courseExamSampleData.length,
-                          itemBuilder: (context, index) {
-                            final exam = courseExamSampleData[index];
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  exam['examName'],
-                                  style: AppText.title_16_4
-                                      .copyWith(color: AppColors.spaceCadet),
-                                ),
-                                const SizedBox(height: 16),
-                                Text(
-                                  exam['marks'],
-                                  style: AppText.title_16_7.copyWith(
-                                    color: exam['marks'] == 'Completed'
-                                        ? AppColors.mediumGreen
-                                        : AppColors.spaceCadet,
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                const Divider(
-                                  height: 2,
-                                  color: AppColors.lavanderLight,
-                                ),
-                                const SizedBox(height: 8),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-        ],
-      ),
-    );
-  }
-}
-
-class GetCertificateScreen extends StatelessWidget {
-  final String exams;
-  final bool isCertificatePending;
-  final String courseTitle;
-  const GetCertificateScreen(
-      {Key? key,
-      required this.exams,
-      required this.isCertificatePending,
-      required this.courseTitle})
-      : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      // width: 390,
-      width: 480,
-      height: 218,
-      decoration: BoxDecoration(
-        color: AppColors.antiflashWhite,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                // 'Get Certificate',
-                // AppString.getCertificate,
-                isCertificatePending
-                    ? AppString.certificatePending
-                    : AppString.getCertificate,
-                style: AppText.title_18_7.copyWith(color: AppColors.spaceCadet),
-              ),
-              IconButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.close),
-                color: AppColors.spaceCadet,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-              // 'Unlock your certificate upon completion of all lessons. Keep learning to earn your certificate!',
-              AppString.unlockYourCertificate,
-              style: AppText.title_16_4.copyWith(color: AppColors.bodyText)),
-          const SizedBox(height: 24),
-          Container(
-            width: 342.0,
-            height: 48.0,
-            color: AppColors.antiflashWhite,
-            child: ElevatedButton(
-              onPressed: () {
-                // Handle button press
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.antiflashWhite,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(100),
-                  side: const BorderSide(color: AppColors.lavanderLight),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    // 'Got it',
-                    AppString.gotIt,
-                    style: AppText.title_14_5
-                        .copyWith(color: AppColors.spaceCadet),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ],
       ),
     );
