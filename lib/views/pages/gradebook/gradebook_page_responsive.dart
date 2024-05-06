@@ -162,7 +162,7 @@ class GradebookPageResponsive {
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 250.0;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 334.0;
+      return 430.0;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 334.0;
     } else {
