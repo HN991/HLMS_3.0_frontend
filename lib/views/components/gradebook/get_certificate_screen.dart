@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, AppText;
 
-class CourseCardGetCertificateScreen extends StatelessWidget {
+class GetCertificateScreen extends StatelessWidget {
   final bool isCertificatePending;
-  const CourseCardGetCertificateScreen({
+  const GetCertificateScreen({
     Key? key,
     required this.isCertificatePending,
   }) : super(key: key);

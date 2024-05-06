@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, AppText;
 
-class CourseCardExamDetailsScreen extends StatelessWidget {
+class ExamDetailsScreen extends StatelessWidget {
   final String courseTitle;
   final String exams;
   final List<dynamic> courseExamSampleData;
 
-  const CourseCardExamDetailsScreen({
+  const ExamDetailsScreen({
     Key? key,
     required this.courseTitle,
     required this.exams,

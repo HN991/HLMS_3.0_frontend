@@ -9,8 +9,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppText,
         GradebookPageResponsive,
         ProgressBar,
-        CourseCardExamDetailsScreen,
-        CourseCardGetCertificateScreen;
+        ExamDetailsScreen,
+        GetCertificateScreen;
 
 class CourseCard extends StatefulWidget {
   final String courseModules;
@@ -519,7 +519,7 @@ class _CourseCardState extends State<CourseCard> {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
-                                      child: CourseCardExamDetailsScreen(
+                                      child: ExamDetailsScreen(
                                         courseTitle: widget.courseTitle,
                                         exams: widget.exams,
                                         courseExamSampleData:
@@ -680,7 +680,7 @@ class _CourseCardState extends State<CourseCard> {
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
-                                      child: CourseCardGetCertificateScreen(
+                                      child: GetCertificateScreen(
                                         isCertificatePending:
                                             widget.exams == '0',
                                       ),
