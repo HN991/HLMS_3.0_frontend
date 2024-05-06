@@ -13,7 +13,11 @@ import 'package:hslms/common/config/app_packages.dart'
         TitleName;
 
 class MyCoursePage extends StatefulWidget {
-  const MyCoursePage({super.key});
+  final void Function() onPressed;
+  final void Function(int, String?) onTapped;
+
+  const MyCoursePage(
+      {super.key, required this.onPressed, required this.onTapped});
 
   @override
   State<MyCoursePage> createState() => _MyCoursePageState();
@@ -34,6 +38,7 @@ class _MyCoursePageState extends State<MyCoursePage>
     return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             //title
             const TitleName(
@@ -55,15 +60,47 @@ class _MyCoursePageState extends State<MyCoursePage>
                   unselectedLabelColor: AppColors.bodyText,
                 ),
               ),
-            //viwe all
-            Text(
-              AppString.viewAll,
-              style: AppText.title_16_5.copyWith(
-                color: AppColors.blue,
+            //view all
+            MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: widget.onPressed,
+                child: Text(
+                  AppString.viewAll,
+                  style: AppText.title_16_5.copyWith(
+                    color: AppColors.blue,
+                  ),
+                ),
               ),
             ),
           ],
         ),
+        //tooglebutton for mobile
+        const SizedBox(height: 20),
+        if (AppResponsive.isMobile(context))
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                MainTabBar(
+                  tabContainerWidth: 430,
+                  tabController: _tabController,
+                  tabOneName: AppString.recent,
+                  tabTwoName: AppString.current,
+                  tabThreeName: AppString.mostPopular,
+                  tabFourName: AppString.recommended,
+                  tabOneNameWidth: 50,
+                  tabTwoNameWidth: 50,
+                  tabThreeNameWidth: 90,
+                  tabFourNameWidth: 100,
+                  unselectedLabelColor: AppColors.bodyText,
+                  tabFontSize: 14,
+                  tabBarHeight: 30,
+                ),
+              ],
+            ),
+          ),
+
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
@@ -77,11 +114,11 @@ class _MyCoursePageState extends State<MyCoursePage>
             height: 350,
             child: TabBarView(
               controller: _tabController,
-              children: const [
-                MyRecentCoursesPage(),
-                MyCurrentCouresPage(),
-                MyRecommendedCoursePage(),
-                MostPopularCoursesPage(),
+              children: [
+                MyRecentCoursesPage(onTapped: widget.onTapped),
+                MyCurrentCouresPage(onTapped: widget.onTapped),
+                MyRecommendedCoursePage(onTapped: widget.onTapped),
+                MostPopularCoursesPage(onTapped: widget.onTapped),
               ],
             ),
           ),

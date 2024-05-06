@@ -8,6 +8,8 @@ class ModuleProgressIcon extends StatelessWidget {
   final Color backgroundColor;
   final Color iconColor;
   final Color centerContainerColor;
+  final String? iconUsage;
+
   const ModuleProgressIcon({
     Key? key,
     required this.totalModuleCount,
@@ -15,11 +17,19 @@ class ModuleProgressIcon extends StatelessWidget {
     required this.backgroundColor,
     required this.iconColor,
     required this.centerContainerColor,
+    this.iconUsage,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    double myCurrentModuleProgress = completedModuleCount / totalModuleCount;
+    double myCurrentModuleProgress;
+
+    if (iconUsage == 'unlock') {
+      myCurrentModuleProgress = 0.0;
+    } else {
+      myCurrentModuleProgress = completedModuleCount / totalModuleCount;
+    }
+
     final double radius = HomeResponsive().getRadius(context);
     final double centerContainerSize =
         HomeResponsive().centerContainerSize(context);
