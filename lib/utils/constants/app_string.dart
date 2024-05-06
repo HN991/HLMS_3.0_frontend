@@ -30,6 +30,7 @@ class AppString {
   static const events = 'Events';
   static const exams = 'Exams';
   static const examName = 'Exam name';
+  static const examResults = 'Exam results';
   static const findCourse = 'Find course';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
@@ -102,6 +103,8 @@ class AppString {
   static const upcomingEvent =
       'Upcoming Event'; //this related to upcoming deadline
   static const unlock = 'Unlock';
+  static const unlockYourCertificate =
+      'Unlock your certificate upon completion of all lessons. Keep learning to earn your certificate!';
   static const username = 'Username';
   static const viewAll = 'View all';
   static const vs = 'VS';
