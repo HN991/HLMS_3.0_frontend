@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show CourseModel;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, CourseModel;
 
 class CategoryWidget extends StatefulWidget {
   final CourseModel category;
@@ -23,6 +24,12 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
   bool _isExpanded = false;
 
   @override
+  void initState() {
+    super.initState();
+    _isExpanded = widget.indentationLevel == 0;
+  }
+
+  @override
   Widget build(BuildContext context) {
     List<CourseModel>? children = widget.category.children;
     String? title = widget.category.name;
@@ -31,6 +38,7 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
     bool showExpansionIcon =
         children != null && children.isNotEmpty && widget.indentationLevel == 0;
     bool isLastItem = children == null || children.isEmpty;
+    bool isSelected = categoryId == widget.selectedCategoryId;
 
     return GestureDetector(
       onTap: () {
@@ -52,15 +60,35 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text('($categoryId) $title'),
-                  Text(courseCount.toString()),
+                  Expanded(
+                    child: Text(
+                      '$title',
+                      style: TextStyle(
+                          color:
+                              isSelected ? AppColors.blue : AppColors.bodyText),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                    ),
+                  ),
+                  Text(
+                    courseCount.toString(),
+                    style: TextStyle(
+                      color: isSelected ? AppColors.blue : AppColors.bodyText,
+                    ),
+                  ),
                 ],
               ),
             ),
             trailing: children != null && children.isNotEmpty
                 ? _isExpanded
-                    ? const Icon(Icons.expand_less)
-                    : const Icon(Icons.expand_more)
+                    ? Icon(
+                        Icons.expand_less,
+                        color: isSelected ? AppColors.blue : AppColors.bodyText,
+                      )
+                    : Icon(
+                        Icons.expand_more,
+                        color: isSelected ? AppColors.blue : AppColors.bodyText,
+                      )
                 : null,
           ),
           if (_isExpanded && children != null && children.isNotEmpty)
