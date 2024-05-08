@@ -4,6 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppDateTimeFormats,
+        AppResponsive,
         CompletedAndRepass,
         ContinueAndCoundownTimer,
         CourseBanner,
@@ -41,12 +42,14 @@ class CourseWidget extends StatelessWidget {
 
     return Container(
       // height: 150,
-      width: 450, // Adjust the width as needed
+      width: !AppResponsive.isMobile(context)
+          ? 450
+          : 335, // Adjust the width as needed
       color: AppColors.transparent,
       // margin: const EdgeInsets.all(8),
       child: Card(
         color: AppColors.antiflashWhite,
-        margin: const EdgeInsets.only(right: 30),
+        margin: const EdgeInsets.only(right: 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -66,7 +69,7 @@ class CourseWidget extends StatelessWidget {
                   percentage: progress,
                   progressBackgroundColor: AppColors.white,
                   progressBarHeight: 10,
-                  progressBarWidth: 420,
+                  progressBarWidth: 320,
                   progressColor: AppColors.mediumGreen,
                 ),
                 const SizedBox(height: 10),

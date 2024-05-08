@@ -38,6 +38,7 @@ class _MyCoursePageState extends State<MyCoursePage>
     return Column(
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             //title
             const TitleName(
@@ -74,6 +75,32 @@ class _MyCoursePageState extends State<MyCoursePage>
             ),
           ],
         ),
+        //tooglebutton for mobile
+        const SizedBox(height: 20),
+        if (AppResponsive.isMobile(context))
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                MainTabBar(
+                  tabContainerWidth: 430,
+                  tabController: _tabController,
+                  tabOneName: AppString.recent,
+                  tabTwoName: AppString.current,
+                  tabThreeName: AppString.mostPopular,
+                  tabFourName: AppString.recommended,
+                  tabOneNameWidth: 50,
+                  tabTwoNameWidth: 50,
+                  tabThreeNameWidth: 90,
+                  tabFourNameWidth: 100,
+                  unselectedLabelColor: AppColors.bodyText,
+                  tabFontSize: 14,
+                  tabBarHeight: 30,
+                ),
+              ],
+            ),
+          ),
+
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(

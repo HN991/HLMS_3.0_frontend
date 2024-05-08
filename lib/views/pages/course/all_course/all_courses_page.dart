@@ -157,43 +157,43 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                       );
                                       final courseProvider =
                                           Provider.of<CourseProvider>(context);
-                                      return AppFutureBuilder(
-                                        fetchData: () =>
-                                            courseProvider.fetchCourseData(),
-                                        successBuilder: () {
-                                          if (courseProvider
-                                              .allCategories.isNotEmpty) {
-                                            return ListView.builder(
-                                              itemCount: courseProvider
-                                                  .allCategories.length,
-                                              itemBuilder: (context, index) {
-                                                final category = courseProvider
-                                                    .allCategories[index];
 
-                                                return CategoryWidget(
-                                                  category: category,
-                                                  indentationLevel: 0,
-                                                  selectedCategoryId:
-                                                      selectedCategoryNotifier
-                                                          .selectedCategoryId,
-                                                  onTap: (categoryId) {
+                                      // Check if the category list has been fetched
+                                      if (courseProvider
+                                          .allCategories.isEmpty) {
+                                        courseProvider
+                                            .fetchCourseData()
+                                            .then((_) {
+                                          selectedCategoryNotifier
+                                              .setSelectedCategoryId(0);
+                                        });
+                                      }
+
+                                      return Consumer<SelectedCategoryNotifier>(
+                                        builder: (context,
+                                            selectedCategoryNotifier, _) {
+                                          return ListView.builder(
+                                            itemCount: courseProvider
+                                                .allCategories.length,
+                                            itemBuilder: (context, index) {
+                                              final category = courseProvider
+                                                  .allCategories[index];
+
+                                              return CategoryWidget(
+                                                category: category,
+                                                indentationLevel: 0,
+                                                selectedCategoryId:
                                                     selectedCategoryNotifier
-                                                        .setSelectedCategoryId(
-                                                      categoryId,
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          } else {
-                                            return const Center(
-                                              child: Text(
-                                                  AppString.noDataAvailable),
-                                            );
-                                          }
+                                                        .selectedCategoryId,
+                                                onTap: (categoryId) {
+                                                  selectedCategoryNotifier
+                                                      .setSelectedCategoryId(
+                                                          categoryId);
+                                                },
+                                              );
+                                            },
+                                          );
                                         },
-                                        errorBuilder: (error) =>
-                                            Text('Error: $error'),
                                       );
                                     },
                                   ),
