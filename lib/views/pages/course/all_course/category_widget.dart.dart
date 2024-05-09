@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'package:hslms/common/config/app_packages.dart' show CourseModel;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppResponsive, CourseModel;
 
 class CategoryWidget extends StatefulWidget {
   final CourseModel category;
@@ -9,18 +9,19 @@ class CategoryWidget extends StatefulWidget {
   final Function(int) onTap;
 
   const CategoryWidget({
-    super.key,
+    Key? key,
     required this.category,
     required this.indentationLevel,
     required this.selectedCategoryId,
     required this.onTap,
-  });
+  }) : super(key: key);
+
   @override
   State<CategoryWidget> createState() => _CategoryExpansionTileState();
 }
 
 class _CategoryExpansionTileState extends State<CategoryWidget> {
-  bool _isExpanded = false;
+  bool _isExpanded = true;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +32,9 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
     bool showExpansionIcon =
         children != null && children.isNotEmpty && widget.indentationLevel == 0;
     bool isLastItem = children == null || children.isEmpty;
+
+    bool isMobile = AppResponsive.isMobile(context) ||
+        AppResponsive.isTablet(context); // Check if it's mobile
 
     return GestureDetector(
       onTap: () {
@@ -43,26 +47,59 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
       },
       child: Column(
         children: [
-          ListTile(
-            title: Padding(
-              padding: EdgeInsets.only(
-                left: 16.0 * widget.indentationLevel,
-                right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+          if (isMobile) // Only add border if it's mobile
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Colors.grey, // Choose your border color
+                  width: 1.0, // Choose the border width
+                ),
+                borderRadius:
+                    BorderRadius.circular(8.0), // Choose border radius
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text('($categoryId) $title'),
-                  Text(courseCount.toString()),
-                ],
+              child: ListTile(
+                title: Padding(
+                  padding: EdgeInsets.only(
+                    left: 16.0 * widget.indentationLevel,
+                    right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Text('($categoryId) $title'),
+                      Text(courseCount.toString()),
+                    ],
+                  ),
+                ),
+                trailing: children != null && children.isNotEmpty
+                    ? _isExpanded
+                        ? const Icon(Icons.chevron_right_outlined)
+                        : const Icon(Icons.expand_more)
+                    : const Icon(Icons.chevron_right_outlined),
               ),
+            )
+          else // If not mobile, display ListTile without border
+            ListTile(
+              title: Padding(
+                padding: EdgeInsets.only(
+                  left: 16.0 * widget.indentationLevel,
+                  right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Text('($categoryId) $title'),
+                    Text(courseCount.toString()),
+                  ],
+                ),
+              ),
+              trailing: children != null && children.isNotEmpty
+                  ? _isExpanded
+                      ? const Icon(Icons.expand_less)
+                      : const Icon(Icons.expand_more)
+                  : null,
             ),
-            trailing: children != null && children.isNotEmpty
-                ? _isExpanded
-                    ? const Icon(Icons.expand_less)
-                    : const Icon(Icons.expand_more)
-                : null,
-          ),
           if (_isExpanded && children != null && children.isNotEmpty)
             ...children.asMap().entries.map<Widget>((entry) {
               CourseModel child = entry.value;

@@ -35,6 +35,7 @@ class AppImages {
   static const leaderboard = '${_svg}leaderboard.svg';
   static const pathways = '${_svg}learning_paths.svg';
   static const socialWall = '${_svg}social_wall.svg';
+  static const book = '${_svg}book.svg';
 
   // sample images - should be removed once the api call is finished
   static const _sampleImages = 'assets/images/sample_images/';

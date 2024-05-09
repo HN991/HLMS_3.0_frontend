@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppImages,
+        // AppResponsive,
         AppString,
         AppText,
         CourseBanner;
@@ -93,7 +94,8 @@ class AllCourseCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10.0),
+                      // if (!AppResponsive.isMobile(context))
+                      const SizedBox(height: 15.0),
                       Center(
                         child: Container(
                           width: 500,
