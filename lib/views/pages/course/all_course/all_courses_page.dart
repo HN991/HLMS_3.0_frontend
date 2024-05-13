@@ -91,44 +91,39 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  if (!AppResponsive.isMobile(context) &&
-                                      !AppResponsive.isTablet(context))
-                                    const Padding(
-                                      padding: EdgeInsets.only(
-                                          left: 16, bottom: 10, top: 20),
-                                      child: Text(
-                                        AppString.courses,
-                                        style: AppText.title_30_7,
-                                      ),
+                                  const Padding(
+                                    padding: EdgeInsets.only(
+                                        left: 16, bottom: 10, top: 20),
+                                    child: Text(
+                                      AppString.courses,
+                                      style: AppText.title_30_7,
                                     ),
-                                  if (!AppResponsive.isMobile(context) &&
-                                      !AppResponsive.isTablet(context))
-                                    Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: TextField(
-                                        style: AppText.title_14_1,
-                                        decoration: const InputDecoration(
-                                          fillColor: AppColors.lavanderLight,
-                                          filled: true,
-                                          hintText: AppString.findCourse,
-                                          prefixIcon:
-                                              Icon(Icons.search_rounded),
-                                          border: OutlineInputBorder(
-                                              borderSide: BorderSide.none,
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(50))),
-                                          isDense: true,
-                                          contentPadding: EdgeInsets.symmetric(
-                                              horizontal: 20.0),
-                                        ),
-                                        onChanged: (value) {
-                                          // Handle search functionality here
-                                        },
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: TextField(
+                                      style: AppText.title_14_1,
+                                      decoration: const InputDecoration(
+                                        fillColor: AppColors.lavanderLight,
+                                        filled: true,
+                                        hintText: AppString.findCourse,
+                                        prefixIcon: Icon(Icons.search_rounded),
+                                        border: OutlineInputBorder(
+                                            borderSide: BorderSide.none,
+                                            borderRadius: BorderRadius.all(
+                                                Radius.circular(50))),
+                                        isDense: true,
+                                        contentPadding: EdgeInsets.symmetric(
+                                            horizontal: 20.0),
                                       ),
+                                      onChanged: (value) {
+                                        // Handle search functionality here
+                                      },
                                     ),
+                                  ),
                                   Padding(
                                     padding: const EdgeInsets.only(
-                                        left: 20, right: 60, top: 30),
+                                        left: 20, right: 60),
                                     child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
@@ -147,8 +142,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     .setSelectedCategoryId(0);
                                               },
                                               child: const Text(
-                                                  AppString.allCourses,
-                                                  style: AppText.title_20_7),
+                                                  AppString.allCourses),
                                             );
                                           },
                                         ),
@@ -158,18 +152,18 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                             int allCoursesCount =
                                                 companyProvider
                                                     .allCourses.length;
-                                            return Text('$allCoursesCount',
-                                                style: AppText.title_20_7);
+                                            return Text(
+                                              '$allCoursesCount',
+                                            );
                                           },
                                         ),
                                       ],
                                     ),
                                   ),
                                   Container(
-                                    // color: Colors.amberAccent,
                                     margin: const EdgeInsets.symmetric(
                                         horizontal: 15),
-                                    height: categoryContainerListHeight,
+                                    height: 610,
                                     child: Builder(
                                       builder: (context) {
                                         final selectedCategoryNotifier =
@@ -181,44 +175,44 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                         final courseProvider =
                                             Provider.of<CourseProvider>(
                                                 context);
-                                        return AppFutureBuilder(
-                                          fetchData: () =>
-                                              courseProvider.fetchCourseData(),
-                                          successBuilder: () {
-                                            if (courseProvider
-                                                .allCategories.isNotEmpty) {
-                                              return ListView.builder(
-                                                itemCount: courseProvider
-                                                    .allCategories.length,
-                                                itemBuilder: (context, index) {
-                                                  final category =
-                                                      courseProvider
-                                                          .allCategories[index];
 
-                                                  return CategoryWidget(
-                                                    category: category,
-                                                    indentationLevel: 0,
-                                                    selectedCategoryId:
-                                                        selectedCategoryNotifier
-                                                            .selectedCategoryId,
-                                                    onTap: (categoryId) {
+                                        // Check if the category list has been fetched
+                                        if (courseProvider
+                                            .allCategories.isEmpty) {
+                                          courseProvider
+                                              .fetchCourseData()
+                                              .then((_) {
+                                            selectedCategoryNotifier
+                                                .setSelectedCategoryId(0);
+                                          });
+                                        }
+
+                                        return Consumer<
+                                            SelectedCategoryNotifier>(
+                                          builder: (context,
+                                              selectedCategoryNotifier, _) {
+                                            return ListView.builder(
+                                              itemCount: courseProvider
+                                                  .allCategories.length,
+                                              itemBuilder: (context, index) {
+                                                final category = courseProvider
+                                                    .allCategories[index];
+
+                                                return CategoryWidget(
+                                                  category: category,
+                                                  indentationLevel: 0,
+                                                  selectedCategoryId:
                                                       selectedCategoryNotifier
-                                                          .setSelectedCategoryId(
-                                                        categoryId,
-                                                      );
-                                                    },
-                                                  );
-                                                },
-                                              );
-                                            } else {
-                                              return const Center(
-                                                child: Text(
-                                                    AppString.noDataAvailable),
-                                              );
-                                            }
+                                                          .selectedCategoryId,
+                                                  onTap: (categoryId) {
+                                                    selectedCategoryNotifier
+                                                        .setSelectedCategoryId(
+                                                            categoryId);
+                                                  },
+                                                );
+                                              },
+                                            );
                                           },
-                                          errorBuilder: (error) =>
-                                              Text('Error: $error'),
                                         );
                                       },
                                     ),
@@ -226,6 +220,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                 ],
                               ),
                             ),
+                          const SizedBox(width: 20),
                           if (!AppResponsive.isMobile(context))
                             const SizedBox(width: 20),
                           // if (!AppResponsive.isMobile(context) &&

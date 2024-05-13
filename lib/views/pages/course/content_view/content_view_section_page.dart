@@ -87,13 +87,39 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                 ),
 
                 // Activity Types
+                // 1- Video
                 if (widget.activityIdentification == 'resource' &&
                     widget.activityMimetype == 'video/mp4')
-                  Container(
-                    height: AppResponsive.isDesktop(context) ? 400 : 200,
-                    color: AppColors.white,
-                    child: ActivityVideo(videoURL: widget.activityUrl ?? ''),
+                  Builder(
+                    builder: (context) {
+                      final completionProvider =
+                          Provider.of<CompletionProvider>(context,
+                              listen: false);
+                      return AppFutureBuilder(
+                        fetchData: () async {},
+                        successBuilder: () {
+                          return Container(
+                            height:
+                                AppResponsive.isDesktop(context) ? 500 : 200,
+                            color: AppColors.white,
+                            child: ActivityVideo(
+                              videoURL: widget.activityUrl ?? '',
+                              videoProgress: (double progress) {
+                                if (progress == 1) {
+                                  fetchData(completionProvider);
+                                }
+                              },
+                            ),
+                          );
+                        },
+                        errorBuilder: (error) => Text('Error: $error'),
+                        loadingIndicatorHeight:
+                            AppResponsive.isDesktop(context) ? 500 : 200,
+                      );
+                    },
                   )
+
+                // 2- Pdf
                 else if (widget.activityIdentification == 'resource' &&
                     widget.activityMimetype == 'application/pdf')
                   Builder(
@@ -119,20 +145,27 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                           );
                         },
                         errorBuilder: (error) => Text('Error: $error'),
-                        loadingIndicatorHeight: AppResponsive.isDesktop(context) ? 630 : 200,
+                        loadingIndicatorHeight:
+                            AppResponsive.isDesktop(context) ? 630 : 200,
                       );
                     },
                   )
+
+                // 3- URL
                 else if (widget.activityIdentification == 'url')
                   Container(
                     height: AppResponsive.isDesktop(context) ? 400 : 200,
                     color: AppColors.celadonGreen,
                   )
+
+                // 4- Quiz
                 else if (widget.activityIdentification == 'quiz')
                   Container(
                     height: AppResponsive.isDesktop(context) ? 400 : 200,
                     color: AppColors.pink200,
                   )
+
+                // 5- All other activity types
                 else
                   Container(
                     height: AppResponsive.isDesktop(context) ? 400 : 200,
@@ -161,6 +194,13 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Future<void> fetchData(CompletionProvider completionProvider) async {
+    await completionProvider.fetchCompletionData(
+      cmid: widget.activityId,
+      api: CompletionApi.coreCompletionOverrideActivityCompletionStatus,
     );
   }
 }
