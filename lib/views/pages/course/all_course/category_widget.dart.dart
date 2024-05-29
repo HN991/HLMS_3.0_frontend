@@ -60,7 +60,7 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: Colors.grey, // Choose your border color
+                  color: AppColors.grey, // Choose your border color
                   width: 1.0, // Choose the border width
                 ),
                 borderRadius:
@@ -69,7 +69,7 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
               child: ListTile(
                 title: Padding(
                   padding: EdgeInsets.only(
-                    left: 16.0 * widget.indentationLevel,
+                    // left: 16.0 * widget.indentationLevel,
                     right: isLastItem && !showExpansionIcon ? 36.0 : 0,
                   ),
                   child: Row(
@@ -98,9 +98,19 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                 ),
                 trailing: children != null && children.isNotEmpty
                     ? _isExpanded
-                        ? const Icon(Icons.chevron_right_outlined)
-                        : const Icon(Icons.expand_more)
-                    : const Icon(Icons.chevron_right_outlined),
+                        ? Icon(
+                            Icons.expand_less,
+                            color: isSelected
+                                ? AppColors.blue
+                                : AppColors.bodyText,
+                          )
+                        : Icon(
+                            Icons.expand_more,
+                            color: isSelected
+                                ? AppColors.blue
+                                : AppColors.bodyText,
+                          )
+                    : null,
               ),
             )
           else // If not mobile, display ListTile without border

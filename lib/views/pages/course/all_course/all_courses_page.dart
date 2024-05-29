@@ -56,10 +56,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
         CoursePageResponsive().getCourseCategoryContainerWidth(context);
     final double categoryContainerListHeight =
         CoursePageResponsive().getCourseCategoryListHeight(context);
-    final double courseSearchTextFieldWidth =
-        CoursePageResponsive().getCourseSearchTextFieldWidth(context);
     final double courseCardchildAspectRatio =
-        CoursePageResponsive().getCourseCardchildAspectRatio(context);
+        CoursePageResponsive().getCourseCardChildAspectRatio(context);
     return MultiProvider(
       providers: [
         ...AppProviders.getAppProviders(),
@@ -83,7 +81,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
             : null,
         body: !showSecondWindow
             ? Padding(
-                padding: const EdgeInsets.only(),
+                padding: const EdgeInsets.only(bottom: 10, top: 40),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -180,15 +178,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                               ),
                             ),
                           const SizedBox(width: 20),
-                          // if (!AppResponsive.isMobile(context))
-                          const SizedBox(width: 20),
-                          // if (!AppResponsive.isMobile(context) &&
-                          //     !AppResponsive.isTablet(context))
                           Expanded(
                             child: Container(
-                              // margin: EdgeInsets.only(
-                              //     right:
-                              //         AppResponsive.isMobile(context) ? 0 : 50),
                               decoration: const BoxDecoration(),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,44 +187,6 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                   // if (AppResponsive.isMobile(context))
                                   Column(
                                     children: [
-                                      //for mobile search and category list
-                                      // const CategoryList(),
-                                      // if (AppResponsive.isMobile(context))
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          SizedBox(
-                                            // color: Colors.amber,
-                                            width: courseSearchTextFieldWidth,
-                                            // height: 100,
-                                            child: TextField(
-                                              style: AppText.title_14_1,
-                                              decoration: const InputDecoration(
-                                                fillColor:
-                                                    AppColors.lavanderLight,
-                                                filled: true,
-                                                hintText: AppString.findCourse,
-                                                prefixIcon:
-                                                    Icon(Icons.search_rounded),
-                                                border: OutlineInputBorder(
-                                                  borderSide: BorderSide.none,
-                                                  borderRadius:
-                                                      BorderRadius.all(
-                                                    Radius.circular(50),
-                                                  ),
-                                                ),
-                                                isDense: true,
-                                              ),
-                                              onChanged: (value) {
-                                                // Handle search functionality here
-                                              },
-                                            ),
-                                          ),
-                                          if (AppResponsive.isMobile(context))
-                                            const CategoryOpenDrawerButton()
-                                        ],
-                                      ),
                                       Container(
                                         margin: const EdgeInsets.only(left: 15),
                                         // decoration: BoxDecoration(
@@ -260,6 +213,13 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                 );
                                               },
                                             ),
+                                            if (AppResponsive.isMobile(context))
+                                              const Padding(
+                                                padding:
+                                                    EdgeInsets.only(left: 70),
+                                                child:
+                                                    CategoryOpenDrawerButton(),
+                                              )
                                           ],
                                         ),
                                       ),
@@ -475,9 +435,6 @@ class CategoryList extends StatelessWidget {
                     onTap: (categoryId) {
                       selectedCategoryNotifier
                           .setSelectedCategoryId(categoryId);
-                      // Navigator.pop(context);
-
-                      // print(categoryId);
                     },
                   );
                 },
@@ -506,9 +463,9 @@ class CategoryOpenDrawerButton extends StatelessWidget {
             height: 50,
             padding: const EdgeInsets.all(12),
             decoration: ShapeDecoration(
-              color: Colors.white,
+              color: AppColors.white,
               shape: RoundedRectangleBorder(
-                side: const BorderSide(width: 1, color: Color(0xFFE3E3F0)),
+                side: const BorderSide(width: 1, color: AppColors.white),
                 borderRadius: BorderRadius.circular(1000),
               ),
             ),

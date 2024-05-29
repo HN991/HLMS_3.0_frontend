@@ -27,6 +27,7 @@ class AppImages {
   // svg default path
   static const _svg = 'assets/svg/';
 
+  static const book = '${_svg}book.svg';
   static const calendar = '${_svg}calendar.svg';
   static const courses = '${_svg}courses.svg';
   static const events = '${_svg}learning_calendar.svg';
@@ -35,7 +36,6 @@ class AppImages {
   static const leaderboard = '${_svg}leaderboard.svg';
   static const pathways = '${_svg}learning_paths.svg';
   static const socialWall = '${_svg}social_wall.svg';
-  static const book = '${_svg}book.svg';
 
   // sample images - should be removed once the api call is finished
   static const _sampleImages = 'assets/images/sample_images/';
