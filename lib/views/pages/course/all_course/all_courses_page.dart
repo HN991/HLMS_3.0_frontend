@@ -26,7 +26,6 @@ class SelectedCategoryNotifier with ChangeNotifier {
   int get selectedCategoryId => _selectedCategoryId;
   void setSelectedCategoryId(int categoryId) {
     _selectedCategoryId = categoryId;
-    print('after {$_selectedCategoryId}');
     notifyListeners();
   }
 }
@@ -67,6 +66,21 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
         ChangeNotifierProvider(create: (_) => SelectedCategoryNotifier()),
       ],
       child: Scaffold(
+        drawer: AppResponsive.isMobile(context)
+            ? Drawer(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 40),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: categoryContainerListHeight,
+                        child: const CategoryList(),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : null,
         body: !showSecondWindow
             ? Padding(
                 padding: const EdgeInsets.only(),
@@ -216,129 +230,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                               },
                                             ),
                                           ),
-                                          TextButton(
-                                            onPressed: () {
-                                              if (!AppResponsive.isMobile(
-                                                  context)) {
-                                                showBottomSheet(
-                                                  // backgroundColor:
-                                                  //     Colors.white,
-                                                  context: context,
-                                                  builder:
-                                                      (BuildContext context) {
-                                                    return MultiProvider(
-                                                      providers: [
-                                                        ...AppProviders
-                                                            .getAppProviders(),
-                                                        ChangeNotifierProvider(
-                                                          create: (_) =>
-                                                              SelectedCategoryNotifier(),
-                                                        ),
-                                                      ],
-                                                      child: SizedBox(
-                                                        height: 865,
-                                                        child: Builder(
-                                                          builder: (context) {
-                                                            final courseProvider =
-                                                                Provider.of<
-                                                                        CourseProvider>(
-                                                                    context);
-                                                            // print(courseProvider.courses);
-                                                            return AppFutureBuilder(
-                                                              fetchData:
-                                                                  () async {
-                                                                await courseProvider
-                                                                    .fetchCourseData(
-                                                                  api: CourseApi
-                                                                      .coreCourseGetCategories,
-                                                                );
-                                                              },
-                                                              successBuilder:
-                                                                  () {
-                                                                if (courseProvider
-                                                                    .courses
-                                                                    .isNotEmpty) {
-                                                                  return Column(
-                                                                    children: [
-                                                                      const CategoryList(),
-                                                                      Consumer<
-                                                                          SelectedCategoryNotifier>(
-                                                                        builder: (context,
-                                                                            selectedCategoryNotifier,
-                                                                            _) {
-                                                                          return TextButton(
-                                                                            onPressed:
-                                                                                () {
-                                                                              selectedCategoryNotifier = Provider.of<SelectedCategoryNotifier>(context, listen: false);
-                                                                              int id = selectedCategoryNotifier.selectedCategoryId;
-                                                                              print('Selected Category ID: ${id}');
-                                                                              selectedCategoryNotifier.setSelectedCategoryId(id);
-                                                                              Navigator.pop(context, id);
-                                                                            },
-                                                                            child:
-                                                                                const Text('Filter'),
-                                                                          );
-                                                                        },
-                                                                      ),
-                                                                    ],
-                                                                  );
-                                                                } else {
-                                                                  return const Center(
-                                                                    child: Text(
-                                                                        AppString
-                                                                            .noDataAvailable),
-                                                                  );
-                                                                }
-                                                              },
-                                                              errorBuilder:
-                                                                  (error) => Text(
-                                                                      'Error: $error'),
-                                                            );
-                                                          },
-                                                        ),
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              }
-                                            },
-                                            child: Container(
-                                              width: 50,
-                                              height: 50,
-                                              padding: const EdgeInsets.all(12),
-                                              decoration: ShapeDecoration(
-                                                color: Colors.white,
-                                                shape: RoundedRectangleBorder(
-                                                  side: const BorderSide(
-                                                      width: 1,
-                                                      color: Color(0xFFE3E3F0)),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          1000),
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.min,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                children: [
-                                                  Container(
-                                                    width: 20,
-                                                    height: 20,
-                                                    clipBehavior:
-                                                        Clip.antiAlias,
-                                                    decoration:
-                                                        const BoxDecoration(),
-                                                    child: SvgPicture.asset(
-                                                      AppImages.book,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
+                                          if (AppResponsive.isMobile(context))
+                                            const CategoryOpenDrawerButton()
                                         ],
                                       ),
                                       Container(
@@ -385,8 +278,6 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     SelectedCategoryNotifier>(
                                                 context,
                                                 listen: false);
-                                        print(
-                                            'Selected Category ID2: ${selectedCategoryNotifier.selectedCategoryId}');
                                         final enrolProvider =
                                             Provider.of<EnrolProvider>(context,
                                                 listen: false);
@@ -417,8 +308,6 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                           },
                                           successBuilder: () {
                                             // If a category is selected
-                                            print(selectedCategoryNotifier
-                                                ._selectedCategoryId);
                                             if (selectedCategoryNotifier
                                                     .selectedCategoryId !=
                                                 0) {
@@ -466,8 +355,6 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                               }
                                             } else {
                                               // If no category is selected
-                                              print(selectedCategoryNotifier
-                                                  ._selectedCategoryId);
                                               final companyProvider =
                                                   Provider.of<CompanyProvider>(
                                                       context);
@@ -552,9 +439,11 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double categoryContainerListHeight =
+        CoursePageResponsive().getCourseCategoryListHeight(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 15),
-      height: 310,
+      height: categoryContainerListHeight,
       child: Builder(
         builder: (context) {
           final selectedCategoryNotifier =
@@ -597,6 +486,51 @@ class CategoryList extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class CategoryOpenDrawerButton extends StatelessWidget {
+  const CategoryOpenDrawerButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Builder(
+      builder: (context) {
+        return TextButton(
+          onPressed: () {
+            Scaffold.of(context).openDrawer();
+          },
+          child: Container(
+            width: 50,
+            height: 50,
+            padding: const EdgeInsets.all(12),
+            decoration: ShapeDecoration(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                side: const BorderSide(width: 1, color: Color(0xFFE3E3F0)),
+                borderRadius: BorderRadius.circular(1000),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 20,
+                  height: 20,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: const BoxDecoration(),
+                  child: SvgPicture.asset(
+                    AppImages.book,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
