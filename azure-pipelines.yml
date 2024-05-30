@@ -21,14 +21,27 @@ stages:
             cliProjectName: 'lms project'
             cliSources: '.'
         
+        - task: FlutterAnalyzeTask@0
+          inputs:
+            projectDirectory: '.'
+            pubGet: false
         - task: SonarQubeAnalyze@5
           inputs:
              jdkversion: 'JAVA_HOME_11_X64'
 
+        - task: SonarQubeAnalyze@5
+          inputs:
+             jdkversion: 'JAVA_HOME'
+        - task: SonarQubeAnalyze@5
+          inputs:
+            jdkversion: 'JAVA_HOME_17_X64'
+        - task: SonarQubeAnalyze@5
+          inputs:
+             jdkversion: 'JAVA_HOME_21_X64'
         - task: PublishCodeCoverageResults@1
           displayName: code display
 
-        - task: CopyPublishBuildArtifacts@1
-          displayName: Run publish
+            
+        - task: SonarQubePublish@5
           inputs:
-            pollingTimeoutSec: '300'
+              pollingTimeoutSec: '300'
