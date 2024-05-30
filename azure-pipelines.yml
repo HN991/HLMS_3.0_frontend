@@ -28,12 +28,6 @@ stages:
               sonar.sources=lib
               sonar.tests=test
               sonar.sourceEncoding=UTF-8
-       
-  
-        - task: CmdLine@2
-          displayName: Run install
-          inputs:
-            script: 'flutter pub get'
 
         - task: SonarQubeAnalyze@5
           displayName: Run analyze
