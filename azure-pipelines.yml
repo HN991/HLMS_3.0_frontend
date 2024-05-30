@@ -15,9 +15,11 @@ stages:
         - task: SonarQubePrepare@5
           inputs:
             SonarQube: 'sonar-conn'
-            scannerMode: 'MSBuild'
-            projectKey: 'lms-front'
-            projectName: 'front'
+            scannerMode: 'CLI'
+            configMode: 'manual'
+            cliProjectKey: 'lms-project'
+            cliProjectName: 'lms project'
+            cliSources: '.'
         
         - task: SonarQubeAnalyze@5
           inputs:
