@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, CourseModel;
+    show AppResponsive, CourseModel, AppColors;
 
 class CategoryWidget extends StatefulWidget {
   final CourseModel category;
@@ -10,18 +10,19 @@ class CategoryWidget extends StatefulWidget {
   final Function(int) onTap;
 
   const CategoryWidget({
-    super.key,
+    Key? key,
     required this.category,
     required this.indentationLevel,
     required this.selectedCategoryId,
     required this.onTap,
-  });
+  }) : super(key: key);
+
   @override
   State<CategoryWidget> createState() => _CategoryExpansionTileState();
 }
 
 class _CategoryExpansionTileState extends State<CategoryWidget> {
-  bool _isExpanded = false;
+  bool _isExpanded = true;
 
   @override
   void initState() {
@@ -40,6 +41,9 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
     bool isLastItem = children == null || children.isEmpty;
     bool isSelected = categoryId == widget.selectedCategoryId;
 
+    bool isMobile = AppResponsive.isMobile(context) ||
+        AppResponsive.isTablet(context); // Check if it's mobile
+
     return GestureDetector(
       onTap: () {
         if (children != null && children.isNotEmpty) {
@@ -51,46 +55,108 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
       },
       child: Column(
         children: [
-          ListTile(
-            title: Padding(
-              padding: EdgeInsets.only(
-                left: 16.0 * widget.indentationLevel,
-                right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+          if (isMobile) // Only add border if it's mobile
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: AppColors.grey, // Choose your border color
+                  width: 1.0, // Choose the border width
+                ),
+                borderRadius:
+                    BorderRadius.circular(8.0), // Choose border radius
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Expanded(
-                    child: Text(
-                      '$title',
-                      style: TextStyle(
+              child: ListTile(
+                title: Padding(
+                  padding: EdgeInsets.only(
+                    // left: 16.0 * widget.indentationLevel,
+                    right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          '$title',
+                          style: TextStyle(
+                              color: isSelected
+                                  ? AppColors.blue
+                                  : AppColors.bodyText),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                        ),
+                      ),
+                      Text(
+                        courseCount.toString(),
+                        style: TextStyle(
                           color:
-                              isSelected ? AppColors.blue : AppColors.bodyText),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                    ),
+                              isSelected ? AppColors.blue : AppColors.bodyText,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    courseCount.toString(),
-                    style: TextStyle(
-                      color: isSelected ? AppColors.blue : AppColors.bodyText,
-                    ),
-                  ),
-                ],
+                ),
+                trailing: children != null && children.isNotEmpty
+                    ? _isExpanded
+                        ? Icon(
+                            Icons.expand_less,
+                            color: isSelected
+                                ? AppColors.blue
+                                : AppColors.bodyText,
+                          )
+                        : Icon(
+                            Icons.expand_more,
+                            color: isSelected
+                                ? AppColors.blue
+                                : AppColors.bodyText,
+                          )
+                    : null,
               ),
+            )
+          else // If not mobile, display ListTile without border
+            ListTile(
+              title: Padding(
+                padding: EdgeInsets.only(
+                  left: 16.0 * widget.indentationLevel,
+                  right: isLastItem && !showExpansionIcon ? 36.0 : 0,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        '$title',
+                        style: TextStyle(
+                            color: isSelected
+                                ? AppColors.blue
+                                : AppColors.bodyText),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                      ),
+                    ),
+                    Text(
+                      courseCount.toString(),
+                      style: TextStyle(
+                        color: isSelected ? AppColors.blue : AppColors.bodyText,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              trailing: children != null && children.isNotEmpty
+                  ? _isExpanded
+                      ? Icon(
+                          Icons.expand_less,
+                          color:
+                              isSelected ? AppColors.blue : AppColors.bodyText,
+                        )
+                      : Icon(
+                          Icons.expand_more,
+                          color:
+                              isSelected ? AppColors.blue : AppColors.bodyText,
+                        )
+                  : null,
             ),
-            trailing: children != null && children.isNotEmpty
-                ? _isExpanded
-                    ? Icon(
-                        Icons.expand_less,
-                        color: isSelected ? AppColors.blue : AppColors.bodyText,
-                      )
-                    : Icon(
-                        Icons.expand_more,
-                        color: isSelected ? AppColors.blue : AppColors.bodyText,
-                      )
-                : null,
-          ),
           if (_isExpanded && children != null && children.isNotEmpty)
             ...children.asMap().entries.map<Widget>((entry) {
               CourseModel child = entry.value;

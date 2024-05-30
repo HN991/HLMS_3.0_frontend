@@ -27,6 +27,7 @@ class AppImages {
   // svg default path
   static const _svg = 'assets/svg/';
 
+  static const book = '${_svg}book.svg';
   static const calendar = '${_svg}calendar.svg';
   static const courses = '${_svg}courses.svg';
   static const events = '${_svg}learning_calendar.svg';
