@@ -16,7 +16,7 @@ stages:
           inputs:
             SonarQube: 'sonar-conn'
             scannerMode: 'MSBuild'
-            projectKey: 'lms - front'
+            projectKey: 'lms-front'
             projectName: 'front'
         - task: FlutterAnalyzeTask@0
           inputs:
