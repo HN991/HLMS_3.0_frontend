@@ -18,9 +18,10 @@ stages:
             scannerMode: 'MSBuild'
             projectKey: 'lms-front'
             projectName: 'front'
-        - task: FlutterAnalyzeTask@0
+        
+        - task: SonarQubeAnalyze@5
           inputs:
-            projectDirectory: '.'
+             jdkversion: 'JAVA_HOME_11_X64'
 
         - task: PublishCodeCoverageResults@1
           displayName: code display
