@@ -1,8 +1,7 @@
-name: $(Date:yyyyMMdd)$(Rev:r)
 trigger:
-  branches:
-    include:
       - main
+pool:
+  vmImage: "ubuntu-latest"      
 
 stages:
   - stage: Quality
@@ -10,24 +9,18 @@ stages:
     jobs:
       - job: Quality
         displayName: Quality
-        pool:
-          vmImage: "ubuntu-latest"
+
         steps:
 
         - task: SonarQubePrepare@5
-          displayName: Setup sonar
           inputs:
             SonarQube: 'sonar-conn'
-            scannerMode: 'CLI'
-            configMode: 'manual'
-            cliProjectKey: 'lms frontend'
-            cliProjectName: 'lms frontend'
-            cliProjectVersion: '$(Build.BuildNumber)'
-            cliSources: '.'
-            extraProperties: |
-              sonar.sources=lib
-              sonar.tests=test
-              sonar.sourceEncoding=UTF-8
+            scannerMode: 'MSBuild'
+            projectKey: 'lms - front'
+            projectName: 'front'
+        - task: FlutterAnalyzeTask@0
+          inputs:
+            projectDirectory: '.'
 
         - task: PublishCodeCoverageResults@1
           displayName: code display
