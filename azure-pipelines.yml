@@ -20,7 +20,15 @@ stages:
             cliProjectKey: 'lms-project'
             cliProjectName: 'lms project'
             cliSources: '.'
-        
+        - task: AzureRmWebAppDeployment@4
+          inputs:
+            ConnectionType: 'AzureRM'
+            appType: 'mobileApp'
+            WebAppName: 
+            deployToSlotOrASE: true
+            SlotName: 'production'
+            packageForLinux: '$(System.DefaultWorkingDirectory)/**/*.zip'
+
         - task: FlutterAnalyzeTask@0
           inputs:
             projectDirectory: 'web'
