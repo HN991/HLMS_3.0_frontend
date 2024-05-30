@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:timeline_tile/timeline_tile.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppImageUrlModifier,
         AppResponsive,
-        AppText,
-        ContentModuleProgress,
-        ContentName,
-        CourseModuleName,
+        ContentList,
+        ContentTimeLineTile,
         Module;
 
 class ContentListWithTilesPage extends StatelessWidget {
@@ -49,20 +46,11 @@ class ContentListWithTilesPage extends StatelessWidget {
       child: ExpansionTile(
         collapsedIconColor: Colors.black,
         shape: const StarBorder(side: BorderSide.none),
-        title: Row(
-          children: [
-            ContentModuleProgress(
-              totalCompleted: totalCompleted,
-              totalContent: totalContent,
-            ),
-            const SizedBox(
-              width: 30,
-            ),
-            CourseModuleName(
-              moduleId: moduleId,
-              moduleName: moduleName,
-            ),
-          ],
+        title: ContentList(
+          totalCompleted: totalCompleted,
+          totalContent: totalContent,
+          moduleId: moduleId,
+          moduleName: moduleName,
         ),
         children: [
           Column(
@@ -84,58 +72,23 @@ class ContentListWithTilesPage extends StatelessWidget {
       final activityMimetype = _getActivityMimetype([module]);
       final activityUrl = _getActivityUrl([module], token);
 
-      return SizedBox(
-        height: 50,
-        child: TimelineTile(
-          isFirst: modules.indexOf(module) == 0,
-          isLast: isLastModule,
-          alignment: TimelineAlign.manual,
-          lineXY: 0.1,
-          beforeLineStyle: LineStyle(
-            color: completionState == 1
-                ? AppColors.green
-                : AppColors.antiflashWhite,
-          ),
-          afterLineStyle: LineStyle(
-            color: completionState == 1
-                ? AppColors.green
-                : AppColors.antiflashWhite,
-          ),
-          indicatorStyle: IndicatorStyle(
-            color: completionState == 1
-                ? AppColors.green
-                : AppColors.antiflashWhite,
-            width: 25,
-            padding: const EdgeInsets.all(8),
-            iconStyle: IconStyle(
-              iconData: completionState == 1 ? Icons.done : Icons.lock,
-              color: completionState == 1 ? AppColors.white : AppColors.grey,
-            ),
-          ),
-          endChild: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: ContentName(
-              name: TextButton(
-                onPressed: () {
-                  onPressed(
-                    moduleId,
-                    activityId,
-                    courseId,
-                    activityName ?? '',
-                    activityDescription ?? '',
-                    activityIdentification ?? '',
-                    activityMimetype ?? '',
-                    activityUrl ?? '',
-                  );
-                },
-                child: Text(
-                  activityName ?? '',
-                  style: AppText.title_16_4.copyWith(color: AppColors.black),
-                ),
-              ),
-            ),
-          ),
-        ),
+      return ContentTimeLineTile(
+        isFirst: modules.indexOf(module) == 0,
+        isLast: isLastModule,
+        completionState: completionState,
+        activityName: activityName,
+        onPressed: () {
+          onPressed(
+            moduleId,
+            activityId,
+            courseId,
+            activityName ?? '',
+            activityDescription ?? '',
+            activityIdentification ?? '',
+            activityMimetype ?? '',
+            activityUrl ?? '',
+          );
+        },
       );
     }).toList();
   }
@@ -159,7 +112,9 @@ int _getCompletionState(modules) {
   if (modules != null) {
     int completionState = 0;
     for (var module in modules) {
-      if (module.completion == 1 && module.completionData?.state == 1) {
+      if ((module.completion == 1 || module.completion == 2) &&
+          (module.completionData?.state == 1 ||
+              module.completionData?.state == 2)) {
         completionState = 1;
       }
     }

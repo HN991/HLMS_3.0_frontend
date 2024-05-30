@@ -3,16 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart' show AppCustomResponsive;
 
 class HomeResponsive {
-  //current moduel progress radius
   double profileCardProgressBarWidth(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 375;
-    } else if (AppCustomResponsive.isMobileSmall(context)) {
-      return 375;
+    if (AppCustomResponsive.isMobileSmall(context)) {
+      return 100;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
-      return 375;
+      return 100;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 375;
+      return 335;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 120;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
@@ -33,15 +30,14 @@ class HomeResponsive {
     }
   }
 
+//current moduel progress radius
   double getRadius(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 35;
-    } else if (AppCustomResponsive.isMobileSmall(context)) {
+    if (AppCustomResponsive.isMobileSmall(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 35;
+      return 55;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 40;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
@@ -64,14 +60,12 @@ class HomeResponsive {
 
   //current moduel center Container Size
   double centerContainerSize(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 35;
-    } else if (AppCustomResponsive.isMobileSmall(context)) {
+    if (AppCustomResponsive.isMobileSmall(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 35;
+      return 95;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 40;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
