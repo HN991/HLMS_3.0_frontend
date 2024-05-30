@@ -13,21 +13,15 @@ stages:
         pool:
           vmImage: "ubuntu-latest"
         steps:
-        - task: FlutterInstall@0
-          displayName: Setup flutter
-          inputs:
-            mode: 'auto'
-            channel: 'stable'
-            version: 'latest'
 
         - task: SonarQubePrepare@5
           displayName: Setup sonar
           inputs:
-            SonarQube: $(sonarQube) 
+            SonarQube: 'sonar-conn'
             scannerMode: 'CLI'
             configMode: 'manual'
-            cliProjectKey: '$(Build.Repository.Name)'
-            cliProjectName: '$(Build.Repository.Name)'
+            cliProjectKey: 'lms frontend'
+            cliProjectName: 'lms frontend'
             cliProjectVersion: '$(Build.BuildNumber)'
             cliSources: '.'
             extraProperties: |
