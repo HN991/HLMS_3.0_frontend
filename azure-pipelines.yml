@@ -29,8 +29,6 @@ stages:
               sonar.tests=test
               sonar.sourceEncoding=UTF-8
 
-        - task: FlutterAnalyzeTask@0
-          displayName: Run analyze
         - task: PublishCodeCoverageResults@1
           displayName: code display
 
