@@ -29,10 +29,12 @@ stages:
               sonar.tests=test
               sonar.sourceEncoding=UTF-8
 
-        - task: SonarQubeAnalyze@5
+        - task: FlutterAnalyzeTask@0
           displayName: Run analyze
+        - task: PublishCodeCoverageResults@1
+          displayName: code display
 
-        - task: SonarQubePublish@5
+        - task: CopyPublishBuildArtifacts@1
           displayName: Run publish
           inputs:
             pollingTimeoutSec: '300'
