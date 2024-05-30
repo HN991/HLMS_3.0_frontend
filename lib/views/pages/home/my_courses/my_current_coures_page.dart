@@ -11,7 +11,9 @@ import 'package:hslms/common/config/app_packages.dart'
         EnrolProvider;
 
 class MyCurrentCouresPage extends StatelessWidget {
-  const MyCurrentCouresPage({super.key});
+  final void Function(int, String?) onTapped;
+
+  const MyCurrentCouresPage({super.key, required this.onTapped});
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +34,8 @@ class MyCurrentCouresPage extends StatelessWidget {
                     itemCount: enrolProvider.enrols.length,
                     itemBuilder: (context, index) {
                       final enrol = enrolProvider.enrols[index];
+                      final int courseId = enrol.id;
+                      final String fullName = enrol.fullname;
                       final enrolDueDate = enrol.deadline;
                       final overviewFiles = enrol.overviewfiles[0];
                       final deadline =
@@ -50,6 +54,7 @@ class MyCurrentCouresPage extends StatelessWidget {
                         deadline: deadline,
                         progress: enrol.progress.toDouble(),
                         durationToEnd: durationToEnd,
+                        onTapped: () => onTapped(courseId, fullName),
                       );
                     },
                   );

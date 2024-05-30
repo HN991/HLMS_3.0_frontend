@@ -6,6 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         BadgeServiceImpl,
         CompanyProvider,
         CompanyServiceImpl,
+        CompletionProvider,
+        CompletionServiceImpl,
         CourseProvider,
         CourseServiceImpl,
         EnrolProvider,
@@ -30,6 +32,9 @@ class AppProviders {
       ),
       ChangeNotifierProvider<BadgeProvider>(
         create: (_) => BadgeProvider(BadgeServiceImpl()),
+      ),
+      ChangeNotifierProvider<CompletionProvider>(
+        create: (_) => CompletionProvider(CompletionServiceImpl()),
       ),
     ];
   }

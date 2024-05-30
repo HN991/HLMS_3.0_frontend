@@ -12,6 +12,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Coins,
+        CoursesPage,
         EventsPage,
         GradebookPage,
         HomePage,
@@ -33,18 +34,41 @@ class MainPage extends StatefulWidget {
 }
 
 class _MainPageState extends State<MainPage> {
-  final List<Widget> _screens = [
-    const HomePage(),
-    const AllCoursesPage(),
-    const GradebookPage(),
-    const LeaderboardPage(),
-    const PathwaysPage(),
-    const EventsPage(),
-    const SocialWallPage(),
-    // const CoursesPage(),
-    // const ContentViewPage(),
-  ];
+  late List<Widget> _screens;
   int _selectedIndex = 0;
+  int? _courseId;
+  String? _fullName;
+  bool _coursesPageLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateScreens();
+  }
+
+  void _updateScreens() {
+    _screens = [
+      HomePage(
+        updateSelectedIndex: updateSelectedIndex,
+        courseId: _courseId,
+        fullName: _fullName,
+        onCourseIdChanged: _handleCourseIdChanged,
+      ),
+      if (_selectedIndex == 1 && _coursesPageLoaded)
+        CoursesPage(
+          courseId: _courseId!,
+          fullName: _fullName,
+        )
+      else
+        const AllCoursesPage(),
+      const GradebookPage(),
+      const LeaderboardPage(),
+      const PathwaysPage(),
+      const EventsPage(),
+      const SocialWallPage(),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -53,11 +77,10 @@ class _MainPageState extends State<MainPage> {
         appBar: ToolBar(
           logoUrl: AppImages.appLogo,
           actions: [
-            //This screen width part should removed once the UI design is completed
-            Text(
-              ' (Screen Width: ${MediaQuery.of(context).size.width})',
-              style: const TextStyle(fontSize: 10),
-            ),
+            // Text(
+            //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
+            //   style: const TextStyle(fontSize: 10),
+            // ),
             if (!AppResponsive.isMobile(context))
               const Row(
                 children: [
@@ -69,24 +92,27 @@ class _MainPageState extends State<MainPage> {
                   SizedBox(width: 24),
                 ],
               ),
-            Builder(
-              builder: (context) {
-                final userProvider = Provider.of<UserProvider>(context);
-                return AppFutureBuilder(
-                  fetchData: () => userProvider.fetchUserData(),
-                  successBuilder: () {
-                    return UserProfile(
-                      username: userProvider.fullName,
-                      userEmail: userProvider.email,
-                      profilePicUrl: userProvider.userPictureUrl,
-                    );
-                  },
-                  errorBuilder: (error) => Text('Error: $error'),
-                );
-              },
-            ),
+
+            if (!AppResponsive.isMobile(context))
+              Builder(
+                builder: (context) {
+                  final userProvider = Provider.of<UserProvider>(context);
+                  return AppFutureBuilder(
+                    fetchData: () => userProvider.fetchUserData(),
+                    successBuilder: () {
+                      return UserProfile(
+                        username: userProvider.fullName,
+                        userEmail: userProvider.email,
+                        profilePicUrl: userProvider.userPictureUrl,
+                      );
+                    },
+                    errorBuilder: (error) => Text('Error: $error'),
+                  );
+                },
+              ),
           ],
         ),
+        drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
         body: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -105,47 +131,75 @@ class _MainPageState extends State<MainPage> {
     return Drawer(
       backgroundColor: AppColors.antiflashWhite,
       elevation: 0,
-      width: 112,
+      width: !AppResponsive.isMobile(context)
+          ? 112
+          : (MediaQuery.of(context).size.width) -
+              (MediaQuery.of(context).size.width / 8),
       child: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            _listTile(
-              0,
-              AppImages.home,
-              AppString.home,
-            ),
-            _listTile(
-              1,
-              AppImages.courses,
-              AppString.courses,
-            ),
-            _listTile(
-              2,
-              AppImages.gradebook,
-              AppString.gradebook,
-            ),
-            _listTile(
-              3,
-              AppImages.leaderboard,
-              AppString.leaderboard,
-            ),
-            _listTile(
-              4,
-              AppImages.pathways,
-              AppString.pathways,
-            ),
-            _listTile(
-              5,
-              AppImages.events,
-              AppString.events,
-            ),
-            _listTile(
-              6,
-              AppImages.socialWall,
-              AppString.socialWall,
-            ),
-          ],
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: AppResponsive.isMobile(context) ? 32 : 0,
+            left: AppResponsive.isMobile(context) ? 24 : 0,
+            right: AppResponsive.isMobile(context) ? 24 : 0,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (AppResponsive.isMobile(context))
+                Builder(
+                  builder: (context) {
+                    final userProvider = Provider.of<UserProvider>(context);
+                    return AppFutureBuilder(
+                      fetchData: () => userProvider.fetchUserData(),
+                      successBuilder: () {
+                        return UserProfile(
+                          username: userProvider.fullName,
+                          userEmail: userProvider.email,
+                          profilePicUrl: userProvider.userPictureUrl,
+                        );
+                      },
+                      errorBuilder: (error) => Text('Error: $error'),
+                    );
+                  },
+                ),
+              const SizedBox(height: 12),
+              _listTile(
+                0,
+                AppImages.home,
+                AppString.home,
+              ),
+              _listTile(
+                1,
+                AppImages.courses,
+                AppString.courses,
+              ),
+              _listTile(
+                2,
+                AppImages.gradebook,
+                AppString.gradebook,
+              ),
+              _listTile(
+                3,
+                AppImages.leaderboard,
+                AppString.leaderboard,
+              ),
+              _listTile(
+                4,
+                AppImages.pathways,
+                AppString.pathways,
+              ),
+              _listTile(
+                5,
+                AppImages.events,
+                AppString.events,
+              ),
+              _listTile(
+                6,
+                AppImages.socialWall,
+                AppString.socialWall,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -162,40 +216,91 @@ class _MainPageState extends State<MainPage> {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 1000),
-          width: 92,
-          height: 74,
-          color: _selectedIndex == tileIndex ? AppColors.backgroundGrey : null,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SvgPicture.asset(
-                iconUrl,
-                width: 30,
-                height: 30,
-                // ignore: deprecated_member_use
-                color: _selectedIndex == tileIndex ? AppColors.blue : null,
-              ),
-              Text(
-                tileTitle,
-                style: _selectedIndex == tileIndex
-                    ? AppText.title_12_7.copyWith(
-                        color: AppColors.blue,
-                      )
-                    : AppText.title_12_4.copyWith(
-                        color: AppColors.unselectedGrey,
+            duration: const Duration(milliseconds: 1000),
+            width: AppResponsive.isMobile(context) ? double.maxFinite : 92,
+            height: AppResponsive.isMobile(context) ? 56 : 74,
+            color:
+                _selectedIndex == tileIndex ? AppColors.backgroundGrey : null,
+            child: !AppResponsive.isMobile(context)
+                ? Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(
+                        height: 12,
                       ),
-              )
-            ],
-          ),
-        ),
+                      SvgPicture.asset(
+                        iconUrl,
+                        width: 30,
+                        height: 30,
+                        // ignore: deprecated_member_use
+                        color:
+                            _selectedIndex == tileIndex ? AppColors.blue : null,
+                      ),
+                      Text(
+                        tileTitle,
+                        style: _selectedIndex == tileIndex
+                            ? AppText.title_12_7.copyWith(
+                                color: AppColors.blue,
+                              )
+                            : AppText.title_12_4.copyWith(
+                                color: AppColors.unselectedGrey,
+                              ),
+                      )
+                    ],
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      SvgPicture.asset(
+                        iconUrl,
+                        width: 30,
+                        height: 30,
+                        // ignore: deprecated_member_use
+                        color:
+                            _selectedIndex == tileIndex ? AppColors.blue : null,
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        tileTitle,
+                        style: _selectedIndex == tileIndex
+                            ? AppText.title_16_7.copyWith(
+                                color: AppColors.blue,
+                              )
+                            : AppText.title_16_4.copyWith(
+                                color: AppColors.unselectedGrey,
+                              ),
+                      )
+                    ],
+                  )),
       ),
     );
   }
 
   void _onItemTaped(int selectedIndex) {
     setState(() {
+      if (AppResponsive.isMobile(context)) {
+        Navigator.pop(context);
+      }
       _selectedIndex = selectedIndex;
+      if (selectedIndex != 1) {
+        _coursesPageLoaded = false;
+        _updateScreens();
+      }
+    });
+  }
+
+  void updateSelectedIndex(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  void _handleCourseIdChanged(int? courseId, String? fullName) {
+    setState(() {
+      _courseId = courseId;
+      _fullName = fullName;
+      _coursesPageLoaded = true;
+      _updateScreens();
     });
   }
 }
