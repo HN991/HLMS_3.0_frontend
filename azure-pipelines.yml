@@ -23,7 +23,7 @@ stages:
         
         - task: FlutterAnalyzeTask@0
           inputs:
-            projectDirectory: '.'
+            projectDirectory: 'web'
             pubGet: false
         - task: SonarQubeAnalyze@5
           inputs:
