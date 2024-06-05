@@ -6,12 +6,18 @@ class AppDateTimeFormats {
   static const String dateEDMM = 'E d MM';
   static const String dateYYYYMMDD = 'yyyy-MM-dd';
 
+  // Date-time formats
+  static const String dateTimeEDMMMM = 'E d MMMM, hh:mm a';
+  static const String dateTimeEDMM = 'E d MM, hh:mm a';
+  static const String dateTimeYYYYMMDD = 'yyyy-MM-dd, hh:mm a';
+  static const String dateTimeEEEEDMMMMYYYY = 'EEEE, d MMMM yyyy, hh:mm a';
+
   static String formatDate(String dateString, String format) {
     final dateConvert = DateTime.parse(dateString);
     return DateFormat(format).format(dateConvert);
   }
 
-  //Define methods for date formats
+  // Define methods for date formats
   static String formatDateEDMMMM(String dateString) {
     return formatDate(dateString, dateEDMMMM);
   }
@@ -24,10 +30,60 @@ class AppDateTimeFormats {
     return formatDate(dateString, dateYYYYMMDD);
   }
 
+  // Define methods for date-time formats
+  static String formatDateTimeEDMMMM(String dateString) {
+    return formatDate(dateString, dateTimeEDMMMM);
+  }
+
+  static String formatDateTimeEDMM(String dateString) {
+    return formatDate(dateString, dateTimeEDMM);
+  }
+
+  static String formatDateTimeYYYYMMDD(String dateString) {
+    return formatDate(dateString, dateTimeYYYYMMDD);
+  }
+
+  static String formatDateTimeEEEEDMMMMYYYY(String dateString) {
+    return formatDate(dateString, dateTimeEEEEDMMMMYYYY);
+  }
+
   static String formatTimestampToReadableDate(int timestamp) {
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
     return formatdateYYYYMMDD(
       dateTime.toString(),
     );
+  }
+
+  static String formatTimestampToReadableDateTime(
+      int timestamp, String format) {
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+    return formatDate(dateTime.toString(), format);
+  }
+
+  // Duration into human-readable format
+  static String formatTimeLimit(int timeInSeconds) {
+    Duration duration = Duration(seconds: timeInSeconds);
+    List<String> parts = [];
+
+    if (duration.inDays > 0) {
+      parts.add('${duration.inDays} ${duration.inDays == 1 ? 'day' : 'days'}');
+      duration -= Duration(days: duration.inDays);
+    }
+    if (duration.inHours > 0) {
+      parts.add(
+          '${duration.inHours} ${duration.inHours == 1 ? 'hour' : 'hours'}');
+      duration -= Duration(hours: duration.inHours);
+    }
+    if (duration.inMinutes > 0) {
+      parts.add(
+          '${duration.inMinutes} ${duration.inMinutes == 1 ? 'min' : 'mins'}');
+      duration -= Duration(minutes: duration.inMinutes);
+    }
+    if (duration.inSeconds > 0) {
+      parts.add(
+          '${duration.inSeconds} ${duration.inSeconds == 1 ? 'sec' : 'secs'}');
+    }
+
+    return parts.join(', ');
   }
 }
