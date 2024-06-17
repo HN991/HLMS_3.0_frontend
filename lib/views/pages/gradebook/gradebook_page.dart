@@ -6,12 +6,17 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         AppString,
         AppText,
+        CalendarTheme,
         CourseCard,
+        DateRange,
+        DateRangePickerWidget,
         GradebookPageResponsive,
         GroupButton,
         GroupButtonController,
         GroupButtonOptions,
         GroupingType,
+        QuickDateRange,
+        ReportScreen,
         gradebookCourseSampleData;
 
 class GradebookPage extends StatefulWidget {
@@ -65,7 +70,283 @@ class _GradebookPageState extends State<GradebookPage> {
               padding: const EdgeInsets.only(right: 16.0),
               child: ElevatedButton(
                 onPressed: () {
-                  // Handle button press
+                  if (isMobile) {
+                    // Show bottom sheet only for mobile devices
+                    showModalBottomSheet(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return const FractionallySizedBox(
+                          heightFactor: 2.0, // Adjusted to a realistic factor
+                          child: SingleChildScrollView(
+                            child: ReportScreen(),
+                          ),
+                        );
+                      },
+                    );
+                  } else {
+                    // Directly navigate to a different widget or display the widget for desktop/tablet
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return Dialog(
+                          child: Container(
+                            width: 1224,
+                            height: 450,
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 364,
+                                  height: 400,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.white,
+                                  ),
+                                  padding: const EdgeInsets.all(8),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        AppString.downloadMyCoursesReport,
+                                        style: AppText.title_18_7.copyWith(
+                                          color: AppColors.spaceCadet,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 56),
+                                      Center(
+                                        child: Image.asset(
+                                          AppImages.download,
+                                          color: AppColors.black,
+                                          width: 30,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 56),
+                                      Container(
+                                        width: 364,
+                                        height: 81,
+                                        decoration: BoxDecoration(
+                                          color: AppColors.antiflashWhite,
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        padding: const EdgeInsets.all(8),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              AppString.pleaseNoteYourCourse,
+                                              style:
+                                                  AppText.title_14_5.copyWith(
+                                                color: AppColors.bodyText,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Container(
+                                  height: 600,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.lavanderLight,
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      Align(
+                                        alignment: Alignment.topLeft,
+                                        child: Container(
+                                          width: 812,
+                                          height: 360,
+                                          decoration: const BoxDecoration(
+                                            color: AppColors.white,
+                                          ),
+                                          child: DateRangePickerWidget(
+                                            doubleMonth: true,
+                                            maximumDateRangeLength: 180,
+                                            quickDateRanges: [
+                                              QuickDateRange(
+                                                dateRange: null,
+                                                label: AppString.suggestions,
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.today,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 1),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.thisWeek,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 7),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.thisMonth,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 30),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.lastMonth,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 60),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.lastThreeMonth,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 90),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                              QuickDateRange(
+                                                label: AppString.lastSixMonth,
+                                                dateRange: DateRange(
+                                                  DateTime.now().subtract(
+                                                    const Duration(days: 180),
+                                                  ),
+                                                  DateTime.now(),
+                                                ),
+                                              ),
+                                            ],
+                                            minimumDateRangeLength: 3,
+                                            initialDateRange: null,
+                                            initialDisplayedDate:
+                                                DateTime.now(),
+                                            onDateRangeChanged:
+                                                (DateRange? range) {
+                                              // Handle date range selection
+                                            },
+                                            theme: CalendarTheme(
+                                              selectedColor: AppColors.blue,
+                                              dayNameTextStyle:
+                                                  AppText.title_14_5.copyWith(
+                                                color: AppColors.spaceCadet,
+                                              ),
+                                              inRangeColor: AppColors.aliceBlue,
+                                              inRangeTextStyle: const TextStyle(
+                                                  color: AppColors.blue),
+                                              selectedTextStyle:
+                                                  const TextStyle(
+                                                      color: AppColors.white),
+                                              todayTextStyle: const TextStyle(
+                                                  fontWeight: FontWeight.bold),
+                                              defaultTextStyle:
+                                                  AppText.title_14_4.copyWith(
+                                                color: AppColors.spaceCadet,
+                                              ),
+                                              radius: 100,
+                                              tileSize: 40,
+                                              disabledTextStyle:
+                                                  const TextStyle(
+                                                      color: AppColors.grey),
+                                              quickDateRangeBackgroundColor:
+                                                  AppColors.white,
+                                              selectedQuickDateRangeColor:
+                                                  AppColors.blue,
+                                              separatorColor: AppColors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      const Divider(
+                                        thickness: 1.0,
+                                      ),
+                                      const SizedBox(
+                                        height: 6,
+                                      ),
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
+                                          children: [
+                                            ElevatedButton(
+                                              onPressed: () {
+                                                Navigator.pop(
+                                                    context); // Close the dialog
+                                              },
+                                              style: ElevatedButton.styleFrom(
+                                                backgroundColor:
+                                                    AppColors.white,
+                                                elevation: 0,
+                                                side: const BorderSide(
+                                                    color: AppColors
+                                                        .lavanderLight),
+                                              ),
+                                              child: Text(
+                                                AppString.cancel,
+                                                style:
+                                                    AppText.title_16_5.copyWith(
+                                                  color: AppColors.bodyText,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            ElevatedButton(
+                                              onPressed: () {
+                                                // Handle the second button press
+                                              },
+                                              style: ElevatedButton.styleFrom(
+                                                backgroundColor: AppColors.blue,
+                                                side: const BorderSide(
+                                                    color: AppColors.blue),
+                                              ),
+                                              child: Text(
+                                                AppString.downloadReport,
+                                                style:
+                                                    AppText.title_16_5.copyWith(
+                                                  color: AppColors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.blue,
@@ -82,7 +363,7 @@ class _GradebookPageState extends State<GradebookPage> {
                     const SizedBox(width: 8),
                     Image.asset(
                       AppImages.download,
-                      color: Colors.white,
+                      color: AppColors.white,
                       width: 24,
                     ),
                   ],

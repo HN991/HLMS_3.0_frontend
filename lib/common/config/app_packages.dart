@@ -12,6 +12,10 @@ export 'package:shared_preferences/shared_preferences.dart';
 export 'package:group_button/group_button.dart';
 export 'package:flutter_html/flutter_html.dart'
     hide Content; // since both course model & this package contain
+export 'package:scrollable_clean_calendar/controllers/clean_calendar_controller.dart';
+export 'package:scrollable_clean_calendar/scrollable_clean_calendar.dart';
+export 'package:scrollable_clean_calendar/utils/enums.dart';
+export 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -299,3 +303,4 @@ export 'package:hslms/views/components/leaderboard/winner_circle.dart';
 export 'package:hslms/views/components/gradebook/course_card.dart';
 export 'package:hslms/views/components/gradebook/exam_details_screen.dart';
 export 'package:hslms/views/components/gradebook/get_certificate_screen.dart';
+export 'package:hslms/views/components/gradebook/report_screen.dart';
