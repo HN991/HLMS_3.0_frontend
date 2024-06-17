@@ -243,7 +243,6 @@ export 'package:hslms/views/components/course/content_view/activity_types/activi
 // content_view_section part
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
-export 'package:hslms/views/components/course/content_view/content_view_section/content_video_player.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/intro_content_view_section_page.dart';
 // module_with_content_list_section part
 export 'package:hslms/views/components/course/content_view/module_with_content_list_section/content_list.dart';
