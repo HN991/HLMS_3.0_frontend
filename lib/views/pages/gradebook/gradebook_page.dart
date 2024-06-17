@@ -178,10 +178,12 @@ class _GradebookPageState extends State<GradebookPage> {
                                         enrol.overviewfiles.isNotEmpty
                                             ? enrol.overviewfiles[0].fileurl
                                             : '';
-                                    String certificateButtonText =
-                                        _selectedIndex == 2
-                                            ? AppString.downloadCertificate
-                                            : AppString.getCertificate;
+                                    String certificateButtonText = double.parse(
+                                                enrol.progress
+                                                    .toStringAsFixed(2)) ==
+                                            100
+                                        ? AppString.downloadCertificate
+                                        : AppString.getCertificate;
 
                                     return Column(
                                       children: [
