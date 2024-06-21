@@ -515,7 +515,7 @@ class _CourseCardState extends State<CourseCard> {
                               context: context,
                               builder: (BuildContext context) {
                                 return FractionallySizedBox(
-                                  heightFactor: widget.exams == '0' ? 0.5 : 1.8,
+                                  heightFactor: widget.exams == '0' ? 0.5 : 1.0,
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
