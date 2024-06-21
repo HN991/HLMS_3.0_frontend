@@ -246,6 +246,8 @@ export 'package:hslms/views/components/course/content_view/go_to_previous_module
 export 'package:hslms/views/components/course/content_view/activity_types/activity_pdf.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_video.dart';
 // activity quiz sub-part
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/header_item.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/previous_summary_headers.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_attempt_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info_item.dart';

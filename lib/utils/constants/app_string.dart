@@ -103,6 +103,8 @@ class AppString {
   static const selectYourBestProgramme = 'Select Your Best Programme';
   static const share = 'Share:';
   static const socialWall = 'Social wall';
+  static const somethingWentWrongPleaseTryAgainLater =
+      'Something went wrong. Please try again later';
   static const startLearning = 'Start learning';
   static const state = 'State';
   static const submitted = 'Submitted';

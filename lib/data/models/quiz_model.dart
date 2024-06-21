@@ -47,6 +47,20 @@ class QuizModel {
   final int? hasquestions;
   final bool? hasgrade;
   final double? gradetopass;
+  final int? quiz;
+  final int? userid;
+  final int? attempt;
+  final int? uniqueid;
+  final String? layout;
+  final int? currentpage;
+  final int? preview;
+  final String? state;
+  final int? timestart;
+  final int? timefinish;
+  final int? timemodified;
+  final int? timemodifiedoffline;
+  final dynamic timecheckstate;
+  final int? gradednotificationsenttime;
 
   QuizModel({
     this.id,
@@ -97,6 +111,20 @@ class QuizModel {
     this.hasquestions,
     this.hasgrade,
     this.gradetopass,
+    this.quiz,
+    this.userid,
+    this.attempt,
+    this.uniqueid,
+    this.layout,
+    this.currentpage,
+    this.preview,
+    this.state,
+    this.timestart,
+    this.timefinish,
+    this.timemodified,
+    this.timemodifiedoffline,
+    this.timecheckstate,
+    this.gradednotificationsenttime,
   });
 
   QuizModel.fromJson(Map<String, dynamic> json)
@@ -146,5 +174,19 @@ class QuizModel {
         hasfeedback = json["hasfeedback"],
         hasquestions = json["hasquestions"],
         hasgrade = json["hasgrade"],
-        gradetopass = json["gradetopass"] ?? 0;
+        gradetopass = json["gradetopass"] ?? 0,
+        quiz = json["quiz"],
+        userid = json["userid"],
+        attempt = json["attempt"],
+        uniqueid = json["uniqueid"],
+        layout = json["layout"],
+        currentpage = json["currentpage"],
+        preview = json["preview"],
+        state = json["state"],
+        timestart = json["timestart"],
+        timefinish = json["timefinish"],
+        timemodified = json["timemodified"],
+        timemodifiedoffline = json["timemodifiedoffline"],
+        timecheckstate = json["timecheckstate"],
+        gradednotificationsenttime = json["gradednotificationsenttime"];
 }

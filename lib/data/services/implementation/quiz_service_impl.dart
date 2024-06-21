@@ -33,6 +33,10 @@ class QuizServiceImpl implements QuizService {
           final quizzesJson = data['quizzes'] as List<dynamic>;
           // print("2nd");
           return parseQuizList(quizzesJson);
+        } else if (data.containsKey('attempts')) {
+          final quizzesJson = data['attempts'] as List<dynamic>;
+          // print("5th");
+          return parseQuizList(quizzesJson);
         }
         if (data is Map<String, dynamic>) {
           // print("4th");

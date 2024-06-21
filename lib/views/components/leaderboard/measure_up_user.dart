@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppFonts,
         AppNumberFormats,
         AppString,
         AppText,
@@ -74,8 +75,8 @@ class MeasureUpUser extends StatelessWidget {
                     text: AppString.xp,
                     style: AppText.title_14_7.copyWith(
                       color: AppColors.spaceCadet,
-                      fontFamily:
-                          'Satoshi', // Defaul Font family is not working in here
+                      fontFamily: AppFonts
+                          .satoshiFontFamily, // Defaul Font family is not working in here
                     ),
                   ),
                   TextSpan(
@@ -83,14 +84,14 @@ class MeasureUpUser extends StatelessWidget {
                         ' ${AppNumberFormats.numberFormatMBTQ(firstXpValue)}/',
                     style: AppText.title_14_7.copyWith(
                       color: AppColors.spaceCadet,
-                      fontFamily: 'Satoshi',
+                      fontFamily: AppFonts.satoshiFontFamily,
                     ),
                   ),
                   TextSpan(
                     text: AppNumberFormats.numberFormatMBTQ(secondXpValue),
                     style: AppText.title_14_4.copyWith(
                       color: AppColors.metallicSilver,
-                      fontFamily: 'Satoshi',
+                      fontFamily: AppFonts.satoshiFontFamily,
                     ),
                   ),
                 ],
