@@ -16,6 +16,8 @@ export 'package:scrollable_clean_calendar/controllers/clean_calendar_controller.
 export 'package:scrollable_clean_calendar/scrollable_clean_calendar.dart';
 export 'package:scrollable_clean_calendar/utils/enums.dart';
 export 'package:flutter_date_range_picker/flutter_date_range_picker.dart';
+export 'package:number_paginator/number_paginator.dart';
+export 'package:time_remaining/time_remaining.dart';
 
 // Project-specific imports
 // -------------------common main folder-------------------
@@ -175,6 +177,11 @@ export 'package:hslms/views/pages/course/content_view/go_to_next_module_page.dar
 // quiz part
 export 'package:hslms/views/pages/course/content_view/quiz/activity_quiz_main_page.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/previous_attempt_summary.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/q_type_essay.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/q_type_multiplechoice.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/q_type_truefalse.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_page.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/quiz_timer.dart';
 // single course sub section
 export 'package:hslms/views/pages/course/single_course/courses_page.dart';
 export 'package:hslms/views/pages/course/single_course/course_details_page.dart';
@@ -252,9 +259,12 @@ export 'package:hslms/views/components/course/content_view/activity_types/activi
 // activity quiz sub-part
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/header_item.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/previous_summary_headers.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/question_header.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_attempt_button.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_exit_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info_item.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_submit_button.dart';
 // content_view_section part
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';

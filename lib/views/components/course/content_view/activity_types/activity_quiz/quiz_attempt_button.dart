@@ -5,16 +5,27 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class QuizAttemptButton extends StatelessWidget {
   final int userAttempts;
+  final int inprogressStatus;
   final void Function() onPressed;
 
   const QuizAttemptButton({
     super.key,
     required this.userAttempts,
     required this.onPressed,
+    required this.inprogressStatus,
   });
 
   @override
   Widget build(BuildContext context) {
+    String attemptButtonText;
+    if (userAttempts == 0) {
+      attemptButtonText = AppString.attemptQuiz;
+    } else if (userAttempts != 0 && inprogressStatus == 1) {
+      attemptButtonText = AppString.continueLastAttempt;
+    } else {
+      attemptButtonText = AppString.reAttemptQuiz;
+    }
+
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.2,
       child: MaterialButton(
@@ -32,7 +43,7 @@ class QuizAttemptButton extends StatelessWidget {
         onPressed: onPressed,
         child: Center(
           child: Text(
-            userAttempts == 0 ? AppString.attemptQuiz : AppString.reAttemptQuiz,
+            attemptButtonText,
             style: AppText.title_20_7.copyWith(color: AppColors.white),
           ),
         ),
