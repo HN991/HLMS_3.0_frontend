@@ -19,12 +19,14 @@ class QuizAttemptPage extends StatefulWidget {
   final int courseId;
   final int activityId;
   final String timeLimit;
+  final VoidCallback onExit;
 
   const QuizAttemptPage({
     super.key,
     required this.courseId,
     required this.activityId,
     required this.timeLimit,
+    required this.onExit,
   });
 
   @override
@@ -75,6 +77,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                             ),
                             child: QuizExitButton(
                               onPressed: () {
+                                widget.onExit(); // Call the exit callback
                                 toggleLoadQuizSummaryWindow();
                               },
                             ),

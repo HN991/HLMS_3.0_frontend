@@ -35,23 +35,49 @@ class ActivityQuizMainPage extends StatefulWidget {
 class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   bool loadQuizAttemptWindow = false;
   String timeLimit = '';
+  late Future<dynamic> _futureData;
+  bool _needsRefresh = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _futureData = _fetchData(context);
+  }
+
+  @override
+  void didUpdateWidget(covariant ActivityQuizMainPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.activityId != oldWidget.activityId || _needsRefresh) {
+      _needsRefresh = false;
+      _futureData = _fetchData(context, forceFetch: true);
+    }
+  }
 
   void toggleLoadQuizAttemptWindow(String timeLimit) {
     setState(() {
       this.timeLimit = timeLimit;
       loadQuizAttemptWindow = !loadQuizAttemptWindow;
+      if (!loadQuizAttemptWindow) {
+        _needsRefresh = true;
+      }
+    });
+  }
+
+  void _handleQuizExit() {
+    setState(() {
+      loadQuizAttemptWindow = false;
+      _needsRefresh = true;
+      _futureData = _fetchData(context, forceFetch: true);
     });
   }
 
   Future<void> _fetchQuizStartData(int quizId) async {
     // print('quizid inside fetch: $quizId');
     // try {
-      final quizMainProvider =
-          Provider.of<QuizMainProvider>(context, listen: false);
-      await quizMainProvider.fetchQuizData(
-          api: QuizMainApi.modQuizStartAttempt,
-          quizId: quizId,
-          forceFetch: true);
+    final quizMainProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+    await quizMainProvider.fetchQuizData(
+        api: QuizMainApi.modQuizStartAttempt, quizId: quizId, forceFetch: true);
     // } on Exception catch (e) {
     //   print('Error fetching quiz data in UI: $e');
     // }
@@ -64,7 +90,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       body: !loadQuizAttemptWindow
           ? Center(
               child: AppFutureBuilderWithReturn<dynamic>(
-                fetchData: () => _fetchData(context),
+                fetchData: () => _futureData,
                 successBuilder: (data) => _buildContent(context, data),
                 errorBuilder: (error) => Center(child: Text('Error: $error')),
                 loadingIndicatorHeight:
@@ -75,6 +101,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               courseId: widget.courseId,
               activityId: widget.activityId,
               timeLimit: timeLimit,
+              onExit: _handleQuizExit,
             ),
     );
   }
@@ -218,7 +245,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     }
   }
 
-  Future<dynamic> _fetchData(BuildContext context) async {
+  Future<dynamic> _fetchData(BuildContext context,
+      {bool forceFetch = false}) async {
     final quizMainProvider =
         Provider.of<QuizMainProvider>(context, listen: false);
     final quizSecondProvider =
@@ -226,13 +254,16 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     final quizThirdProvider =
         Provider.of<QuizSubProvider>(context, listen: false);
 
-    final result = await _fetchMainAPI(quizMainProvider);
+    final result =
+        await _fetchMainAPI(quizMainProvider, forceFetch: forceFetch);
     int userAttempts = 0;
     int inprogressStatus = 0;
     if (result.quizId != 0) {
       await Future.wait([
-        _fetchSecondAPI(quizSecondProvider, result.quizId),
-        _fetchThirdAPI(quizThirdProvider, result.quizId).then((resultMap) {
+        _fetchSecondAPI(quizSecondProvider, result.quizId,
+            forceFetch: forceFetch),
+        _fetchThirdAPI(quizThirdProvider, result.quizId, forceFetch: forceFetch)
+            .then((resultMap) {
           userAttempts = resultMap['userAttempts']!;
           inprogressStatus = resultMap['inprogressStatus']!;
         }),
@@ -244,8 +275,10 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     };
   }
 
-  Future<dynamic> _fetchMainAPI(QuizMainProvider provider) async {
-    await provider.fetchQuizData(courseId: widget.courseId);
+  Future<dynamic> _fetchMainAPI(QuizMainProvider provider,
+      {bool forceFetch = false}) async {
+    await provider.fetchQuizData(
+        courseId: widget.courseId, forceFetch: forceFetch);
     int quizId = 0;
     if (provider.quizzes.isNotEmpty) {
       try {
@@ -260,22 +293,26 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     return (quizId: quizId);
   }
 
-  Future<void> _fetchSecondAPI(QuizSubProvider provider, int quizId) async {
+  Future<void> _fetchSecondAPI(QuizSubProvider provider, int quizId,
+      {bool forceFetch = false}) async {
     if (quizId == 0) {
       return;
     }
     await provider.fetchQuizData(
-        quizId: quizId, api: QuizSubApi.modQuizGetUserBestGrade);
+        quizId: quizId,
+        api: QuizSubApi.modQuizGetUserBestGrade,
+        forceFetch: forceFetch);
   }
 
-  Future<Map<String, int>> _fetchThirdAPI(
-      QuizSubProvider provider, int quizId) async {
+  Future<Map<String, int>> _fetchThirdAPI(QuizSubProvider provider, int quizId,
+      {bool forceFetch = false}) async {
     if (quizId == 0) {
       return {'userAttempts': 0, 'inprogressStatus': 0};
     }
     await provider.fetchQuizData(
       quizId: quizId,
       api: QuizSubApi.modQuizGetUserAttempts,
+      forceFetch: forceFetch,
     );
 
     int userAttempts = 0;
