@@ -37,6 +37,10 @@ class QuizServiceImpl implements QuizService {
           final quizzesJson = data['attempts'] as List<dynamic>;
           // print("5th");
           return parseQuizList(quizzesJson);
+        } else if (data.containsKey('attempt')) {
+          final quizJson = data['attempt'] as Map<String, dynamic>;
+          // print("6th");
+          return [QuizModel.fromJson(quizJson)];
         }
         if (data is Map<String, dynamic>) {
           // print("4th");
@@ -49,7 +53,7 @@ class QuizServiceImpl implements QuizService {
         throw Exception("Failed to get data: ${response.statusCode}");
       }
     } catch (e) {
-      // print("An error occurred: $e");
+      // print("An error occurred in service: $e");
       rethrow;
     }
   }

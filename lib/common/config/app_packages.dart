@@ -180,6 +180,7 @@ export 'package:hslms/views/pages/course/content_view/quiz/previous_attempt_summ
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_essay.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_multiplechoice.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_truefalse.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_button.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_page.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_timer.dart';
 // single course sub section
@@ -260,7 +261,6 @@ export 'package:hslms/views/components/course/content_view/activity_types/activi
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/header_item.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/previous_summary_headers.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/question_header.dart';
-export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_attempt_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_exit_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info_item.dart';

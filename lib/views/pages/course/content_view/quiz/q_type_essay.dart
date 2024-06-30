@@ -54,14 +54,14 @@ class QTypeEssay extends StatelessWidget {
                 hintTextPadding:
                     const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
 
-                onFocusChanged: (hasFocus) => debugPrint('has focus $hasFocus'),
+                // onFocusChanged: (hasFocus) => debugPrint('has focus $hasFocus'),
                 // onTextChanged: (text) =>
                 //     debugPrint('widget text change $text'),
-                onEditorCreated: () => debugPrint('Editor has been loaded'),
+                // onEditorCreated: () => debugPrint('Editor has been loaded'),
                 // onEditingComplete: (s) =>
                 //     debugPrint('Editing completed $s'),
-                onEditorResized: (height) =>
-                    debugPrint('Editor resized $height'),
+                // onEditorResized: (height) =>
+                //     debugPrint('Editor resized $height'),
                 // onSelectionChanged: (sel) => debugPrint(
                 //     '${sel.index},${sel.length}'),
                 loadingBuilder: (context) {

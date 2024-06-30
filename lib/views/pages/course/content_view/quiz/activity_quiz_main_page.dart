@@ -13,6 +13,7 @@ import 'package:hslms/common/config/app_packages.dart'
         QuizAttemptButton,
         QuizAttemptPage,
         QuizInfo,
+        QuizMainApi,
         QuizMainProvider,
         QuizSubApi,
         QuizSubProvider;
@@ -40,6 +41,20 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       this.timeLimit = timeLimit;
       loadQuizAttemptWindow = !loadQuizAttemptWindow;
     });
+  }
+
+  Future<void> _fetchQuizStartData(int quizId) async {
+    // print('quizid inside fetch: $quizId');
+    // try {
+      final quizMainProvider =
+          Provider.of<QuizMainProvider>(context, listen: false);
+      await quizMainProvider.fetchQuizData(
+          api: QuizMainApi.modQuizStartAttempt,
+          quizId: quizId,
+          forceFetch: true);
+    // } on Exception catch (e) {
+    //   print('Error fetching quiz data in UI: $e');
+    // }
   }
 
   @override
@@ -101,11 +116,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       gradingMethod = getGradingMethod(matchingQuiz.grademethod!);
 
       final quizData = quizSubProvider.quiz[0];
-      // if (quizData.gradetopass != null && quizData.gradetopass != 0) {
-      //   passGrade = quizData.gradetopass! * 10;
-      // } else {
-      //   passGrade = 0;
-      // }
+
       passGrade = (quizData.gradetopass != null && quizData.gradetopass != 0)
           ? quizData.gradetopass! * 10
           : 0;
@@ -165,6 +176,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
             QuizAttemptButton(
               inprogressStatus: inprogressStatus,
               userAttempts: userAttempts,
+              quizId: quizId,
+              quizStartMethod: _fetchQuizStartData,
               onPressed: () => toggleLoadQuizAttemptWindow(timeLimit),
             ),
           ],
