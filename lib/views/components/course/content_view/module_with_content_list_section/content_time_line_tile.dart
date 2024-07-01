@@ -50,11 +50,18 @@ class ContentTimeLineTile extends StatelessWidget {
         endChild: Padding(
           padding: const EdgeInsets.all(8.0),
           child: ContentName(
-            name: TextButton(
-              onPressed: onPressed,
-              child: Text(
-                activityName ?? '',
-                style: AppText.title_16_4.copyWith(color: AppColors.black),
+            name: Expanded(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: onPressed,
+                  child: Text(
+                    activityName ?? '',
+                    style: AppText.title_16_4.copyWith(color: AppColors.black),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ),
             ),
           ),

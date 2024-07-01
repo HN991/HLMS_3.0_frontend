@@ -1,0 +1,266 @@
+import 'package:flutter/material.dart';
+
+import 'package:provider/provider.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        AppColors,
+        AppDateTimeFormats,
+        AppFutureBuilderWithReturn,
+        AppResponsive,
+        AppString,
+        AppText,
+        PreviousAttemptsSummary,
+        QuizAttemptButton,
+        QuizInfo,
+        QuizMainProvider,
+        QuizSubApi,
+        QuizSubProvider;
+
+class ActivityQuizMainPage extends StatefulWidget {
+  final int courseId;
+  final int activityId;
+
+  const ActivityQuizMainPage({
+    super.key,
+    required this.courseId,
+    required this.activityId,
+  });
+
+  @override
+  State<ActivityQuizMainPage> createState() => _ActivityQuizMainPageState();
+}
+
+class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
+  bool loadQuizAttemptWindow = false;
+
+  void toggleLoadQuizAttemptWindow() {
+    setState(() {
+      loadQuizAttemptWindow = !loadQuizAttemptWindow;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backgroundGrey,
+      body: !loadQuizAttemptWindow
+          ? Center(
+              child: AppFutureBuilderWithReturn<dynamic>(
+                fetchData: () => _fetchData(context),
+                successBuilder: (data) => _buildContent(context, data),
+                errorBuilder: (error) => Center(child: Text('Error: $error')),
+                loadingIndicatorHeight:
+                    AppResponsive.isDesktop(context) ? 635 : 200,
+              ),
+            )
+          : Container(),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, dynamic data) {
+    final quizMainProvider = Provider.of<QuizMainProvider>(context);
+    final quizSubProvider = Provider.of<QuizSubProvider>(context);
+
+    String openedTime = '';
+    String closesTime = '';
+    String timeLimit = '';
+    String gradingMethod = '';
+    double passGrade = 0;
+    String maxAttempts = '';
+    double highestGrade = 0;
+    int userAttempts = data['userAttempts'];
+    int quizId = 0;
+
+    if (quizMainProvider.quizzes.isNotEmpty &&
+        quizSubProvider.quiz.isNotEmpty) {
+      final matchingQuiz = quizMainProvider.quizzes.firstWhere(
+        (quiz) => quiz.coursemodule == widget.activityId,
+      );
+
+      quizId = matchingQuiz.id!;
+
+      openedTime = matchingQuiz.timeopen != null && matchingQuiz.timeopen != 0
+          ? AppDateTimeFormats.formatTimestampToReadableDateTime(
+              matchingQuiz.timeopen!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+          : '';
+      closesTime = matchingQuiz.timeclose != null && matchingQuiz.timeclose != 0
+          ? AppDateTimeFormats.formatTimestampToReadableDateTime(
+              matchingQuiz.timeclose!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+          : '';
+      timeLimit = matchingQuiz.timelimit != 0
+          ? AppDateTimeFormats.formatTimeLimit(matchingQuiz.timelimit!)
+          : '';
+      gradingMethod = getGradingMethod(matchingQuiz.grademethod!);
+
+      final quizData = quizSubProvider.quiz[0];
+      // if (quizData.gradetopass != null && quizData.gradetopass != 0) {
+      //   passGrade = quizData.gradetopass! * 10;
+      // } else {
+      //   passGrade = 0;
+      // }
+      passGrade = (quizData.gradetopass != null && quizData.gradetopass != 0)
+          ? quizData.gradetopass! * 10
+          : 0;
+      highestGrade = (quizData.grade != null && quizData.grade != 0)
+          ? quizData.grade! * 10
+          : 0;
+
+      if (matchingQuiz.hasquestions != 0) {
+        maxAttempts = matchingQuiz.attempts == 0
+            ? 'Unlimited'
+            : matchingQuiz.attempts.toString();
+
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            QuizInfo(
+              openedTime: openedTime,
+              closesTime: closesTime,
+              timeLimit: timeLimit,
+              gradingMethod: gradingMethod,
+              passGrade: passGrade,
+              maxAttempts: maxAttempts,
+              userAttempts: userAttempts,
+            ),
+            const SizedBox(
+              height: 30.0,
+            ),
+            userAttempts == 0
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.quiz_rounded,
+                        color: AppColors.frenchGrey,
+                        size: 50,
+                      ),
+                      const SizedBox(width: 30),
+                      Text(
+                        AppString.youDoNotHaveAnyAttemptYet,
+                        style: AppResponsive.isDesktop(context)
+                            ? AppText.title_24_7
+                                .copyWith(color: AppColors.black)
+                            : AppText.title_18_7
+                                .copyWith(color: AppColors.black),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  )
+                : PreviousAttemptsSummary(
+                    highestGrade: highestGrade.toStringAsFixed(2),
+                    quizId: quizId,
+                  ),
+            const SizedBox(
+              height: 20.0,
+            ),
+            QuizAttemptButton(
+              userAttempts: userAttempts,
+              onPressed: () {},
+            ),
+          ],
+        );
+      } else {
+        return const Center(
+          child: Text(
+            AppString.noQuestionsHaveBeenAddedYet,
+            style: AppText.title_24_7,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        );
+      }
+    }
+    return const Center(
+      child: Text(
+        AppString.noDataAvailable,
+        style: AppText.title_24_7,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
+  String getGradingMethod(int method) {
+    switch (method) {
+      case 1:
+        return 'Highest Grade';
+      case 2:
+        return 'Average Grade';
+      case 3:
+        return 'First Attempt';
+      case 4:
+        return 'Last Attempt';
+      default:
+        return '';
+    }
+  }
+
+  Future<dynamic> _fetchData(BuildContext context) async {
+    final quizMainProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+    final quizSecondProvider =
+        Provider.of<QuizSubProvider>(context, listen: false);
+    final quizThirdProvider =
+        Provider.of<QuizSubProvider>(context, listen: false);
+
+    final result = await _fetchMainAPI(quizMainProvider);
+    int userAttempts = 0;
+    if (result.quizId != 0) {
+      await Future.wait([
+        _fetchSecondAPI(quizSecondProvider, result.quizId),
+        _fetchThirdAPI(quizThirdProvider, result.quizId).then((attemptss) {
+          userAttempts = attemptss;
+        }),
+      ]);
+    }
+    return {
+      'userAttempts': userAttempts,
+    };
+  }
+
+  Future<dynamic> _fetchMainAPI(QuizMainProvider provider) async {
+    await provider.fetchQuizData(courseId: widget.courseId);
+    int quizId = 0;
+    if (provider.quizzes.isNotEmpty) {
+      try {
+        final matchingQuiz = provider.quizzes.firstWhere(
+          (quiz) => quiz.coursemodule == widget.activityId,
+        );
+        quizId = matchingQuiz.id!;
+      } catch (e) {
+        // print('No matching quiz found for the given activityId: $e');
+      }
+    }
+    return (quizId: quizId);
+  }
+
+  Future<void> _fetchSecondAPI(QuizSubProvider provider, int quizId) async {
+    if (quizId == 0) {
+      return;
+    }
+    await provider.fetchQuizData(
+        quizId: quizId, api: QuizSubApi.modQuizGetUserBestGrade);
+  }
+
+  Future<int> _fetchThirdAPI(QuizSubProvider provider, int quizId) async {
+    if (quizId == 0) {
+      return 0;
+    }
+
+    await provider.fetchQuizData(
+      quizId: quizId,
+      api: QuizSubApi.modQuizGetUserAttempts,
+    );
+
+    int userAttempts = 0;
+    if (provider.userAttempts.isNotEmpty) {
+      try {
+        userAttempts = provider.userAttempts.length;
+      } catch (e) {
+        // Handle the error if necessary
+      }
+    }
+    return userAttempts;
+  }
+}
