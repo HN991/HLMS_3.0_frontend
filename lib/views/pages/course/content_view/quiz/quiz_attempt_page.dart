@@ -13,7 +13,6 @@ import 'package:hslms/common/config/app_packages.dart'
         QTypeEssay,
         QTypeMultipleChoice,
         QTypeTrueFalse,
-        QuestionHeader,
         QuizExitButton,
         QuizMainApi,
         QuizMainProvider,
@@ -54,6 +53,8 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   int currentPage = 0; // To track current page
   late Future<dynamic> _fetchAttemptAccessData;
   late Future<dynamic> _fetchAttemptSummaryData;
+
+  final Map<String, String?> _answers = {}; // Map to store answers for each question
 
   @override
   void initState() {
@@ -116,6 +117,20 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     };
   }
 
+  void _handlePageChange(int pageIndex) {
+    setState(() {
+      currentPage = pageIndex;
+      // print('Current page changed to: $currentPage');
+    });
+  }
+
+  void _handleAnswerChanged(String questionName, String? answer) {
+    setState(() {
+      _answers[questionName] = answer;
+      // print('Answer changed for $questionName: $answer');
+    });
+  }
+
   void toggleLoadQuizSummaryWindow() {
     setState(() {
       loadQuizSummaryWindow = !loadQuizSummaryWindow;
@@ -124,10 +139,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
 
   @override
   Widget build(BuildContext context) {
-    // print('time limit: ${widget.timeLimit}'); // Remove later
-    // print('Quiz ID: ${widget.quizId}');
-    // print('Fetched attemptId in attempt page: ${widget.attemptId}');
-    // print('Fetched attemptNo in attempt page: ${widget.attemptNo}');
     return !loadQuizSummaryWindow
         ? Column(
             children: [
@@ -194,22 +205,47 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                 children: attemptSummary
                                     .where((q) => q.page == currentPage)
                                     .map((q) {
+                                  final questionName =
+                                      extractQuestionName(q.html!);
+                                  // final questionValue =
+                                  //     extractQuestionValue(q.html!);
+                                  final trueFalseOptions =
+                                      extractTrueFalseOptions(q.html!);
+
+                                  // Check if the question has a saved answer
+                                  String? savedAnswer;
+                                  if (q.status == 'Answer saved') {
+                                    savedAnswer = trueFalseOptions.firstWhere(
+                                        (option) =>
+                                            option['checked'] == 'checked',
+                                        orElse: () => {'value': ''})['value'];
+                                  }
+                                  // print(
+                                  //     'Rendering question: $questionName (value: $questionValue) with API saved answer: $savedAnswer (name: ${formatTrueFalseOptionNames(trueFalseOptions)})');
+                                  // print(
+                                  //     'Rendering question: $questionName (value: $questionValue) with user selected answer: ${_answers[questionName]} (name: ${formatTrueFalseOptionNames(trueFalseOptions)})');
+
                                   return Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      QuestionHeader(
-                                        questionType:
-                                            getDisplayTextForQuestionType(
-                                                q.type!),
-                                        questionText:
-                                            extractQuestionText(q.html!),
-                                        questionNo: q.number!,
-                                        totalQuestions: attemptSummary.length,
-                                      ),
-                                      const SizedBox(height: 10.0),
                                       if (q.type == 'truefalse')
-                                        const QTypeTrueFalse(),
+                                        QTypeTrueFalse(
+                                          questionType:
+                                              getDisplayTextForQuestionType(
+                                                  q.type!),
+                                          questionText:
+                                              extractQuestionText(q.html!),
+                                          questionNo: q.number!,
+                                          totalQuestions: attemptSummary.length,
+                                          onAnswerChanged: (answer) =>
+                                              _handleAnswerChanged(
+                                                  questionName, answer),
+                                          selectedAnswer:
+                                              _answers[questionName] ??
+                                                  savedAnswer,
+                                          trueFalseOptions: trueFalseOptions,
+                                        ),
                                       if (q.type == 'multichoice')
                                         const QTypeMultipleChoice(),
                                       if (q.type == 'essay')
@@ -244,12 +280,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                   child: NumberPaginator(
                     controller: _controller,
                     numberPages: totalPages,
-                    onPageChange: (int index) {
-                      setState(() {
-                        currentPage = index;
-                        // print('Current page: $currentPage');
-                      });
-                    },
+                    onPageChange: _handlePageChange,
                     config: const NumberPaginatorUIConfig(
                       buttonPadding: EdgeInsets.all(1.0),
                       buttonSelectedForegroundColor: AppColors.white,
@@ -316,5 +347,63 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       return questionDiv.text.trim();
     }
     return 'No question text available';
+  }
+
+  String extractQuestionName(String htmlContent) {
+    final document = parse(htmlContent);
+    final contentDiv = document.querySelector('div.content');
+    if (contentDiv != null) {
+      final inputElements =
+          contentDiv.querySelectorAll('input[type="hidden"][name^="q"]');
+      for (final inputElement in inputElements) {
+        final name = inputElement.attributes['name'];
+        if (name != null && name.contains(':sequencecheck')) {
+          return name;
+        }
+      }
+    }
+    return 'No name available';
+  }
+
+  String extractQuestionValue(String htmlContent) {
+    final document = parse(htmlContent);
+    final contentDiv = document.querySelector('div.content');
+    if (contentDiv != null) {
+      final inputElements =
+          contentDiv.querySelectorAll('input[type="hidden"][name^="q"]');
+      for (final inputElement in inputElements) {
+        final name = inputElement.attributes['name'];
+        if (name != null && name.contains(':sequencecheck')) {
+          return inputElement.attributes['value'] ?? '';
+        }
+      }
+    }
+    return 'No value available';
+  }
+
+  List<Map<String, String>> extractTrueFalseOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final options = document.querySelectorAll('input[type="radio"]');
+    return options.map((option) {
+      final label =
+          document.querySelector('label[for="${option.id}"]')?.text ?? '';
+      return {
+        'name': option.attributes['name'] ?? '',
+        'value': option.attributes['value'] ?? '',
+        'label': label,
+        'checked': option.attributes['checked'] ?? '',
+      };
+    }).toList();
+  }
+
+  String formatTrueFalseOptionNames(List<Map<String, String>> options) {
+    final uniqueNames = <String>{};
+    for (final option in options) {
+      final name = option['name'] ?? '';
+      if (name.isNotEmpty) {
+        uniqueNames.add(name);
+      }
+    }
+    return uniqueNames.join(', ');
   }
 }
