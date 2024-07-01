@@ -16,8 +16,7 @@ class QuizTimer extends StatelessWidget {
     final DateTime endTimeDateTime =
         DateTime.fromMillisecondsSinceEpoch(endtime * 1000);
     final Duration duration = endTimeDateTime.difference(DateTime.now());
-    final Duration dangerDuration =
-        Duration(seconds: (duration.inSeconds * 0.5).toInt());
+    const Duration dangerDuration = Duration(minutes: 15);
 
     return Row(
       children: [

@@ -35,6 +35,9 @@ class ActivityQuizMainPage extends StatefulWidget {
 class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   bool loadQuizAttemptWindow = false;
   String timeLimit = '';
+  int quizId = 0;
+  int attemptId = 0;
+  int attemptNo = 0;
   late Future<dynamic> _futureData;
   bool _needsRefresh = false;
 
@@ -53,9 +56,13 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     }
   }
 
-  void toggleLoadQuizAttemptWindow(String timeLimit) {
+  void toggleLoadQuizAttemptWindow(
+      String timeLimit, int newAttemptId, int newAttemptNo, int quizId) {
     setState(() {
       this.timeLimit = timeLimit;
+      attemptId = newAttemptId;
+      attemptNo = newAttemptNo;
+      this.quizId = quizId;
       loadQuizAttemptWindow = !loadQuizAttemptWindow;
       if (!loadQuizAttemptWindow) {
         _needsRefresh = true;
@@ -71,16 +78,33 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     });
   }
 
-  Future<void> _fetchQuizStartData(int quizId) async {
-    // print('quizid inside fetch: $quizId');
+  Future<Map<String, int>> _fetchQuizStartData(int quizId) async {
+    int newAttemptId = 0;
+    int newAttemptNo = 0;
     // try {
     final quizMainProvider =
         Provider.of<QuizMainProvider>(context, listen: false);
+
     await quizMainProvider.fetchQuizData(
         api: QuizMainApi.modQuizStartAttempt, quizId: quizId, forceFetch: true);
+
+    if (quizMainProvider.quizStart.isNotEmpty) {
+      try {
+        final newAttempt = quizMainProvider.quizStart.first;
+
+        newAttemptId = newAttempt.id!;
+        newAttemptNo = newAttempt.attempt!;
+      } catch (e) {
+        // Handle the error if necessary
+      }
+    }
     // } on Exception catch (e) {
     //   print('Error fetching quiz data in UI: $e');
     // }
+    return {
+      'attemptId': newAttemptId,
+      'attemptNo': newAttemptNo,
+    };
   }
 
   @override
@@ -102,6 +126,9 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               activityId: widget.activityId,
               timeLimit: timeLimit,
               onExit: _handleQuizExit,
+              attemptId: attemptId,
+              attemptNo: attemptNo,
+              quizId: quizId,
             ),
     );
   }
@@ -119,6 +146,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     double highestGrade = 0;
     int userAttempts = data['userAttempts'];
     int inprogressStatus = data['inprogressStatus'];
+    int attemptId = data['attemptId'];
+    int attemptNo = data['attemptNo'];
     int quizId = 0;
 
     if (quizMainProvider.quizzes.isNotEmpty &&
@@ -205,7 +234,12 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               userAttempts: userAttempts,
               quizId: quizId,
               quizStartMethod: _fetchQuizStartData,
-              onPressed: () => toggleLoadQuizAttemptWindow(timeLimit),
+              onPressed: (int newAttemptId, int newAttemptNo) {
+                toggleLoadQuizAttemptWindow(
+                    timeLimit, newAttemptId, newAttemptNo, quizId);
+              },
+              attemptId: attemptId,
+              attemptNo: attemptNo,
             ),
           ],
         );
@@ -258,6 +292,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
         await _fetchMainAPI(quizMainProvider, forceFetch: forceFetch);
     int userAttempts = 0;
     int inprogressStatus = 0;
+    int attemptId = 0;
+    int attemptNo = 0;
     if (result.quizId != 0) {
       await Future.wait([
         _fetchSecondAPI(quizSecondProvider, result.quizId,
@@ -266,12 +302,16 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
             .then((resultMap) {
           userAttempts = resultMap['userAttempts']!;
           inprogressStatus = resultMap['inprogressStatus']!;
+          attemptId = resultMap['attemptId']!;
+          attemptNo = resultMap['attemptNo']!;
         }),
       ]);
     }
     return {
       'userAttempts': userAttempts,
       'inprogressStatus': inprogressStatus,
+      'attemptId': attemptId,
+      'attemptNo': attemptNo
     };
   }
 
@@ -307,7 +347,12 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   Future<Map<String, int>> _fetchThirdAPI(QuizSubProvider provider, int quizId,
       {bool forceFetch = false}) async {
     if (quizId == 0) {
-      return {'userAttempts': 0, 'inprogressStatus': 0};
+      return {
+        'userAttempts': 0,
+        'inprogressStatus': 0,
+        'attemptId': 0,
+        'attemptNo': 0
+      };
     }
     await provider.fetchQuizData(
       quizId: quizId,
@@ -317,6 +362,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
 
     int userAttempts = 0;
     int inprogressStatus = 0;
+    int attemptId = 0;
+    int attemptNo = 0;
 
     if (provider.userAttempts.isNotEmpty) {
       try {
@@ -326,12 +373,19 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
         final lastAttempt = provider.userAttempts.last;
         if (lastAttempt.state == 'inprogress') {
           inprogressStatus = 1;
+
+          attemptId = lastAttempt.id!;
+          attemptNo = lastAttempt.attempt!;
         }
       } catch (e) {
         // Handle the error if necessary
       }
     }
-    // print('In-progress status: $inprogressStatus'); // Remove later
-    return {'userAttempts': userAttempts, 'inprogressStatus': inprogressStatus};
+    return {
+      'userAttempts': userAttempts,
+      'inprogressStatus': inprogressStatus,
+      'attemptId': attemptId,
+      'attemptNo': attemptNo
+    };
   }
 }

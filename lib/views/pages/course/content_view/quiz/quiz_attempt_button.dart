@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, AppText;
 
-class QuizAttemptButton extends StatelessWidget {
+class QuizAttemptButton extends StatefulWidget {
   final int userAttempts;
   final int inprogressStatus;
-  final void Function() onPressed;
-  final Future<void> Function(int quizId)? quizStartMethod;
+  final void Function(int attemptId, int attemptNo) onPressed;
+  final Future<Map<String, int>> Function(int quizId)? quizStartMethod;
   final int quizId;
+  final int attemptId;
+  final int attemptNo;
 
   const QuizAttemptButton({
     super.key,
@@ -17,14 +19,31 @@ class QuizAttemptButton extends StatelessWidget {
     required this.inprogressStatus,
     this.quizStartMethod,
     required this.quizId,
+    required this.attemptId,
+    required this.attemptNo,
   });
+
+  @override
+  State<QuizAttemptButton> createState() => _QuizAttemptButtonState();
+}
+
+class _QuizAttemptButtonState extends State<QuizAttemptButton> {
+  late int attemptId;
+  late int attemptNo;
+
+  @override
+  void initState() {
+    super.initState();
+    attemptId = widget.attemptId;
+    attemptNo = widget.attemptNo;
+  }
 
   @override
   Widget build(BuildContext context) {
     String attemptButtonText;
-    if (userAttempts == 0) {
+    if (widget.userAttempts == 0) {
       attemptButtonText = AppString.attemptQuiz;
-    } else if (userAttempts != 0 && inprogressStatus == 1) {
+    } else if (widget.userAttempts != 0 && widget.inprogressStatus == 1) {
       attemptButtonText = AppString.continueLastAttempt;
     } else {
       attemptButtonText = AppString.reAttemptQuiz;
@@ -45,18 +64,20 @@ class QuizAttemptButton extends StatelessWidget {
         highlightElevation: 0.0,
         hoverElevation: 0.0,
         onPressed: () async {
-          // print('Button pressed');
-          // print('userAttempts: $userAttempts');
-          // print('inprogressStatus: $inprogressStatus');
-          // print('quizStartMethod: ${quizStartMethod != null}');
+          if (!(widget.userAttempts != 0 && widget.inprogressStatus == 1) &&
+              widget.quizStartMethod != null) {
+            final result = await widget.quizStartMethod!(widget.quizId);
 
-          if (!(userAttempts != 0 && inprogressStatus == 1) &&
-              quizStartMethod != null) {
-            // print('Calling quizStartMethod with quizId: $quizId');
-            await quizStartMethod!(quizId);
-            // print('step 1');
+            setState(() {
+              if (attemptId == 0) {
+                attemptId = result['attemptId']!;
+              }
+              if (attemptNo == 0) {
+                attemptNo = result['attemptNo']!;
+              }
+            });
           }
-          onPressed();
+          widget.onPressed(attemptId, attemptNo);
         },
         child: Center(
           child: Text(
