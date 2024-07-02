@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:quill_html_editor/quill_html_editor.dart' as quill;
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppText;
+    show AppColors, AppFonts, AppString, AppText;
 
 class QTypeEssay extends StatelessWidget {
   const QTypeEssay({
@@ -36,8 +36,8 @@ class QTypeEssay extends StatelessWidget {
                 ),
               ),
               child: quill.QuillHtmlEditor(
-                text: "Your text here...",
-                hintText: 'Start typing...',
+                text: AppString.yourTextHere,
+                hintText: AppString.startTyping,
                 controller: _quillEditorController,
                 isEnabled: true,
                 minHeight: 293,

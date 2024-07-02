@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show QuizModel, QuizService, SessionProvider;
 
-enum QuizSubApi { modQuizGetUserBestGrade, modQuizGetUserAttempts }
+enum QuizSubApi {
+  modQuizGetUserBestGrade,
+  modQuizGetUserAttempts,
+  modQuizGetAttemptAccessInformationBasic
+}
 
 class QuizSubProvider extends ChangeNotifier {
   final QuizService quizService;
@@ -12,6 +16,8 @@ class QuizSubProvider extends ChangeNotifier {
 
   List<QuizModel> quiz = []; // List to hold quizzes
   List<QuizModel> userAttempts = []; // List to hold user attempts
+  List<QuizModel> quizAccessInfoBasic =
+      []; // List to hold basic quiz access info
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -42,6 +48,11 @@ class QuizSubProvider extends ChangeNotifier {
               'status': 'all',
             };
             break;
+          case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
+            parameters = {
+              'quizid': quizId.toString(),
+            };
+            break;
         }
 
         final fetchedData = await quizService.fetchQuizzes(
@@ -54,6 +65,9 @@ class QuizSubProvider extends ChangeNotifier {
         switch (api) {
           case QuizSubApi.modQuizGetUserAttempts:
             userAttempts = fetchedData;
+            break;
+          case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
+            quizAccessInfoBasic = fetchedData;
             break;
           default:
             quiz = fetchedData;
@@ -74,6 +88,8 @@ class QuizSubProvider extends ChangeNotifier {
         return 'mod_quiz_get_user_best_grade';
       case QuizSubApi.modQuizGetUserAttempts:
         return 'mod_quiz_get_user_attempts';
+      case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
+        return 'mod_quiz_get_attempt_access_information';
     }
   }
 }

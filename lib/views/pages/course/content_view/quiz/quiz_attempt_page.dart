@@ -10,6 +10,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppFutureBuilderWithReturn,
         AppResponsive,
+        AppString,
         QTypeEssay,
         QTypeMultipleChoice,
         QTypeTrueFalse,
@@ -330,7 +331,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                       child: const Row(
                         children: [
                           Icon(Icons.chevron_left_rounded),
-                          Text("Previous"),
+                          Text(AppString.previous),
                         ],
                       ),
                     ),
@@ -342,7 +343,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                           : null,
                       child: const Row(
                         children: [
-                          Text("Next"),
+                          Text(AppString.next),
                           Icon(Icons.chevron_right_rounded),
                         ],
                       ),
@@ -361,13 +362,13 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   String getDisplayTextForQuestionType(String questionType) {
     switch (questionType) {
       case 'truefalse':
-        return 'True/False';
+        return AppString.trueFalse;
       case 'multichoice':
-        return 'Multiple Choice';
+        return AppString.multipleChoice;
       case 'essay':
-        return 'Essay';
+        return AppString.essay;
       default:
-        return 'Unknown';
+        return AppString.unknown;
     }
   }
 
@@ -377,7 +378,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     if (questionDiv != null) {
       return questionDiv.text.trim();
     }
-    return 'No question text available';
+    return AppString.noQuestionAvailable;
   }
 
   String extractQuestionName(String htmlContent) {
@@ -393,7 +394,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         }
       }
     }
-    return 'No name available';
+    return AppString.noDataAvailable;
   }
 
   String extractQuestionValue(String htmlContent) {
@@ -409,7 +410,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         }
       }
     }
-    return 'No value available';
+    return AppString.noDataAvailable;
   }
 
   List<Map<String, String>> extractTrueFalseOptions(String htmlContent) {
