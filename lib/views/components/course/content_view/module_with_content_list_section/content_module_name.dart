@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppResponsive, AppColors, AppText, AppString;
 
-class CourseModuleName extends StatelessWidget {
+class ContentModuleName extends StatelessWidget {
   final int moduleId;
   final String moduleName;
-  const CourseModuleName({
+  const ContentModuleName({
     super.key,
     required this.moduleId,
     required this.moduleName,
@@ -27,7 +27,7 @@ class CourseModuleName extends StatelessWidget {
               ? AppText.title_16_4.copyWith(color: AppColors.black)
               : AppText.title_14_4.copyWith(color: AppColors.black),
           maxLines: 2,
-          // overflow: TextOverflow.ellipsis,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );

@@ -1,0 +1,192 @@
+class QuizModel {
+  final int? id;
+  final int? coursemodule;
+  final int? course;
+  final String? name;
+  final String? intro;
+  final int? introformat;
+  // final List<dynamic> introfiles;
+  final int? section;
+  final bool? visible;
+  final int? groupmode;
+  final int? groupingid;
+  final String? lang;
+  final int? timeopen;
+  final int? timeclose;
+  final int? timelimit;
+  final String? overduehandling;
+  final int? graceperiod;
+  final String? preferredbehaviour;
+  final int? canredoquestions;
+  final int? attempts;
+  final int? attemptonlast;
+  final int? grademethod;
+  final int? decimalpoints;
+  final int? questiondecimalpoints;
+  final int? reviewattempt;
+  final int? reviewcorrectness;
+  final int? reviewmarks;
+  final int? reviewspecificfeedback;
+  final int? reviewgeneralfeedback;
+  final int? reviewrightanswer;
+  final int? reviewoverallfeedback;
+  final int? questionsperpage;
+  final String? navmethod;
+  final double? sumgrades;
+  final double? grade;
+  final String? browsersecurity;
+  final int? delay1;
+  final int? delay2;
+  final int? showuserpicture;
+  final int? showblocks;
+  final int? completionattemptsexhausted;
+  final int? completionpass;
+  final int? allowofflineattempts;
+  final int? autosaveperiod;
+  final int? hasfeedback;
+  final int? hasquestions;
+  final bool? hasgrade;
+  final double? gradetopass;
+  final int? quiz;
+  final int? userid;
+  final int? attempt;
+  final int? uniqueid;
+  final String? layout;
+  final int? currentpage;
+  final int? preview;
+  final String? state;
+  final int? timestart;
+  final int? timefinish;
+  final int? timemodified;
+  final int? timemodifiedoffline;
+  final dynamic timecheckstate;
+  final int? gradednotificationsenttime;
+
+  QuizModel({
+    this.id,
+    this.coursemodule,
+    this.course,
+    this.name,
+    this.intro,
+    this.introformat,
+    // this.introfiles,
+    this.section,
+    this.visible,
+    this.groupmode,
+    this.groupingid,
+    this.lang,
+    this.timeopen,
+    this.timeclose,
+    this.timelimit,
+    this.overduehandling,
+    this.graceperiod,
+    this.preferredbehaviour,
+    this.canredoquestions,
+    this.attempts,
+    this.attemptonlast,
+    this.grademethod,
+    this.decimalpoints,
+    this.questiondecimalpoints,
+    this.reviewattempt,
+    this.reviewcorrectness,
+    this.reviewmarks,
+    this.reviewspecificfeedback,
+    this.reviewgeneralfeedback,
+    this.reviewrightanswer,
+    this.reviewoverallfeedback,
+    this.questionsperpage,
+    this.navmethod,
+    this.sumgrades,
+    this.grade,
+    this.browsersecurity,
+    this.delay1,
+    this.delay2,
+    this.showuserpicture,
+    this.showblocks,
+    this.completionattemptsexhausted,
+    this.completionpass,
+    this.allowofflineattempts,
+    this.autosaveperiod,
+    this.hasfeedback,
+    this.hasquestions,
+    this.hasgrade,
+    this.gradetopass,
+    this.quiz,
+    this.userid,
+    this.attempt,
+    this.uniqueid,
+    this.layout,
+    this.currentpage,
+    this.preview,
+    this.state,
+    this.timestart,
+    this.timefinish,
+    this.timemodified,
+    this.timemodifiedoffline,
+    this.timecheckstate,
+    this.gradednotificationsenttime,
+  });
+
+  QuizModel.fromJson(Map<String, dynamic> json)
+      : id = json['id'] ?? 0,
+        coursemodule = json["coursemodule"],
+        course = json["course"],
+        name = json["name"],
+        intro = json["intro"],
+        introformat = json["introformat"],
+        section = json["section"],
+        visible = json["visible"],
+        groupmode = json["groupmode"],
+        groupingid = json["groupingid"],
+        lang = json["lang"],
+        timeopen = json["timeopen"],
+        timeclose = json["timeclose"],
+        timelimit = json["timelimit"],
+        overduehandling = json["overduehandling"],
+        graceperiod = json["graceperiod"],
+        preferredbehaviour = json["preferredbehaviour"],
+        canredoquestions = json["canredoquestions"],
+        attempts = json["attempts"],
+        attemptonlast = json["attemptonlast"],
+        grademethod = json["grademethod"],
+        decimalpoints = json["decimalpoints"],
+        questiondecimalpoints = json["questiondecimalpoints"],
+        reviewattempt = json["reviewattempt"],
+        reviewcorrectness = json["reviewcorrectness"],
+        reviewmarks = json["reviewmarks"],
+        reviewspecificfeedback = json["reviewspecificfeedback"],
+        reviewgeneralfeedback = json["reviewgeneralfeedback"],
+        reviewrightanswer = json["reviewrightanswer"],
+        reviewoverallfeedback = json["reviewoverallfeedback"],
+        questionsperpage = json["questionsperpage"],
+        navmethod = json["navmethod"],
+        sumgrades = json["sumgrades"],
+        grade = json["grade"],
+        browsersecurity = json["browsersecurity"],
+        delay1 = json["delay1"],
+        delay2 = json["delay2"],
+        showuserpicture = json["showuserpicture"],
+        showblocks = json["showblocks"],
+        completionattemptsexhausted = json["completionattemptsexhausted"],
+        completionpass = json["completionpass"],
+        allowofflineattempts = json["allowofflineattempts"],
+        autosaveperiod = json["autosaveperiod"],
+        hasfeedback = json["hasfeedback"],
+        hasquestions = json["hasquestions"],
+        hasgrade = json["hasgrade"],
+        gradetopass = json["gradetopass"] ?? 0,
+        quiz = json["quiz"],
+        userid = json["userid"],
+        attempt = json["attempt"],
+        uniqueid = json["uniqueid"],
+        layout = json["layout"],
+        currentpage = json["currentpage"],
+        preview = json["preview"],
+        state = json["state"],
+        timestart = json["timestart"],
+        timefinish = json["timefinish"],
+        timemodified = json["timemodified"],
+        timemodifiedoffline = json["timemodifiedoffline"],
+        timecheckstate = json["timecheckstate"],
+        gradednotificationsenttime = json["gradednotificationsenttime"];
+}
