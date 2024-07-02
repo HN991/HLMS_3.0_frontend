@@ -54,7 +54,8 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   late Future<dynamic> _fetchAttemptAccessData;
   late Future<dynamic> _fetchAttemptSummaryData;
 
-  final Map<String, String?> _answers = {}; // Map to store answers for each question
+  final Map<String, String?> _answers =
+      {}; // Map to store answers for each question
 
   @override
   void initState() {
@@ -118,10 +119,40 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   }
 
   void _handlePageChange(int pageIndex) {
+    _saveCurrentPageAnswers();
     setState(() {
       currentPage = pageIndex;
       // print('Current page changed to: $currentPage');
     });
+  }
+
+  Future<void> _saveCurrentPageAnswers() async {
+    final quizAttemptProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+    final attemptSummary = quizAttemptProvider.attemptSummary;
+    final List<Map<String, String>> data = [];
+
+    for (final q in attemptSummary.where((q) => q.page == currentPage)) {
+      final questionName = extractQuestionName(q.html!);
+      final questionValue = extractQuestionValue(q.html!);
+      final answer = _answers[questionName];
+      final trueFalseOptions = extractTrueFalseOptions(q.html!);
+      final answerName = formatTrueFalseOptionNames(trueFalseOptions);
+
+      if (answer != null) {
+        data.add({'name': answerName, 'value': answer});
+        data.add({'name': questionName, 'value': questionValue});
+        // print(
+        //     'Saving answer for $questionName $questionValue: $answer $answerName');
+      }
+    }
+    if (data.isNotEmpty) {
+      await quizAttemptProvider.fetchQuizData(
+          api: QuizMainApi.modQuizSaveAttempt,
+          attemptId: widget.attemptId,
+          data: data,
+          forceFetch: true);
+    }
   }
 
   void _handleAnswerChanged(String questionName, String? answer) {
