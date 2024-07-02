@@ -150,6 +150,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     int attemptNo = data['attemptNo'];
     int preventNewAttempt = data['preventNewAttempt'];
     int quizId = 0;
+    int allowedAttempts = 0;
 
     if (quizMainProvider.quizzes.isNotEmpty &&
         quizSubProvider.quiz.isNotEmpty) {
@@ -181,8 +182,10 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           ? quizData.grade! * 10
           : 0;
 
+      allowedAttempts = matchingQuiz.attempts!;
+
       if (matchingQuiz.hasquestions != 0) {
-        maxAttempts = matchingQuiz.attempts == 0
+        maxAttempts = allowedAttempts == 0
             ? AppString.unlimited
             : matchingQuiz.attempts.toString();
 
@@ -230,20 +233,9 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
             const SizedBox(
               height: 20.0,
             ),
-            if (preventNewAttempt != 1)
-              QuizAttemptButton(
-                inprogressStatus: inprogressStatus,
-                userAttempts: userAttempts,
-                quizId: quizId,
-                quizStartMethod: _fetchQuizStartData,
-                onPressed: (int newAttemptId, int newAttemptNo) {
-                  toggleLoadQuizAttemptWindow(
-                      timeLimit, newAttemptId, newAttemptNo, quizId);
-                },
-                attemptId: attemptId,
-                attemptNo: attemptNo,
-              )
-            else
+            if (preventNewAttempt == 1 &&
+                inprogressStatus == 0 &&
+                userAttempts == allowedAttempts)
               SizedBox(
                 height: 55.0,
                 width: double.infinity,
@@ -257,6 +249,19 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                             .copyWith(color: AppColors.spaceCadet),
                   ),
                 ),
+              )
+            else
+              QuizAttemptButton(
+                inprogressStatus: inprogressStatus,
+                userAttempts: userAttempts,
+                quizId: quizId,
+                quizStartMethod: _fetchQuizStartData,
+                onPressed: (int newAttemptId, int newAttemptNo) {
+                  toggleLoadQuizAttemptWindow(
+                      timeLimit, newAttemptId, newAttemptNo, quizId);
+                },
+                attemptId: attemptId,
+                attemptNo: attemptNo,
               )
           ],
         );
