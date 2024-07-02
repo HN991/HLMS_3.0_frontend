@@ -12,9 +12,9 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseCard,
         DateRange,
         DateRangePickerWidget,
-        EnrolModel,
-        EnrolProvider,
+        GradebookModel,
         GradebookPageResponsive,
+        GradebookProvider,
         GroupButton,
         GroupButtonController,
         GroupButtonOptions,
@@ -418,49 +418,65 @@ class _GradebookPageState extends State<GradebookPage> {
                     height: 800,
                     child: Builder(
                       builder: (context) {
-                        final enrolProvider =
-                            Provider.of<EnrolProvider>(context);
+                        final gradebookProvider =
+                            Provider.of<GradebookProvider>(context);
 
                         return AppFutureBuilder(
-                          fetchData: () => enrolProvider.fetchEnrolData(),
+                          fetchData: () =>
+                              gradebookProvider.fetchGradebookData(),
                           successBuilder: () {
-                            Iterable<EnrolModel> enrolList;
+                            Iterable<GradebookModel> gradebookList;
 
                             // Filter enrolList based on _selectedIndex
                             switch (_selectedIndex) {
                               case 1: // In Progress
-                                enrolList = enrolProvider.enrols.where(
-                                    (enrol) =>
-                                        enrol.progress > 0 &&
-                                        enrol.progress < 100);
+                                gradebookList = gradebookProvider.gradebooks
+                                    .where((gradebook) =>
+                                        gradebook.progress > 0 &&
+                                        gradebook.progress < 100);
                                 break;
                               case 2: // Completed
-                                enrolList = enrolProvider.enrols
-                                    .where((enrol) => enrol.progress == 100);
+                                gradebookList = gradebookProvider.gradebooks
+                                    .where((gradebook) =>
+                                        gradebook.progress == 100);
                                 break;
                               default: // All
-                                enrolList = enrolProvider.enrols;
+                                gradebookList = gradebookProvider.gradebooks;
                             }
 
-                            if (enrolList.isNotEmpty) {
-                              List<EnrolModel> enrols = enrolList.toList();
+                            if (gradebookList.isNotEmpty) {
+                              List<GradebookModel> gradebooks =
+                                  gradebookList.toList();
 
                               return ListView.builder(
                                 scrollDirection: Axis.vertical,
-                                itemCount: enrols.length,
+                                itemCount: gradebooks.length,
                                 itemBuilder: (context, index) {
-                                  final enrol = enrols[index];
-                                  final String fullName = enrol.fullname;
+                                  final gradebook = gradebooks[index];
+                                  final String fullName = gradebook.fullname;
                                   final String imageUrl =
-                                      enrol.overviewfiles.isNotEmpty
-                                          ? enrol.overviewfiles[0].fileurl
-                                          : '';
+                                      gradebook.overviewfiles.isNotEmpty
+                                          ? gradebook.overviewfiles[0].fileurl
+                                          : AppImages.banner;
                                   String certificateButtonText = double.parse(
-                                              enrol.progress
+                                              gradebook.progress
                                                   .toStringAsFixed(2)) ==
                                           100
                                       ? AppString.downloadCertificate
                                       : AppString.getCertificate;
+                                  final activitieCount =
+                                      gradebook.activities!.length;
+
+                                  // Create a list of activity names and grades
+                                  final courseExamData =
+                                      gradebook.activities!.map((activity) {
+                                    final grade = double.parse(activity.grade!);
+                                    return {
+                                      'name': activity.name,
+                                      'grade': (grade == -1.0 ? 0.0 : grade)
+                                          .toStringAsFixed(2)
+                                    };
+                                  }).toList();
 
                                   return Column(
                                     children: [
@@ -469,11 +485,12 @@ class _GradebookPageState extends State<GradebookPage> {
                                         completeModules: "",
                                         courseTitle: fullName,
                                         timeSpent: '28 : 32 : 00',
-                                        exams: "12",
+                                        exams: activitieCount.toString(),
                                         courseImage: imageUrl,
                                         completionPercentage: double.parse(
-                                            enrol.progress.toStringAsFixed(2)),
-                                        courseExamSampleData: const [],
+                                            gradebook.progress
+                                                .toStringAsFixed(2)),
+                                        courseExamData: courseExamData,
                                         certificateButtonText:
                                             certificateButtonText,
                                       ),

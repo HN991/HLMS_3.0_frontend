@@ -48,6 +48,7 @@ class GradebookProvider extends ChangeNotifier {
         }
       } catch (error) {
         // Handle error
+        // print('Error: $error');
       } finally {
         _isDataLoaded = true;
         notifyListeners();

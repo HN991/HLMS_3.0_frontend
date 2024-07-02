@@ -1,7 +1,7 @@
 class GradebookModel {
   final int id;
   final String? shortname;
-  final String? fullname;
+  final String fullname;
   final String? displayname;
   final int? enrolledusercount;
   final String? idnumber;
@@ -15,7 +15,7 @@ class GradebookModel {
   final bool? completionhascriteria;
   final bool? completionusertracked;
   final int? category;
-  final int? progress;
+  final double progress;
   final bool? completed;
   final int? startdate;
   final int? enddate;
@@ -33,7 +33,7 @@ class GradebookModel {
   GradebookModel({
     required this.id,
     this.shortname,
-    this.fullname,
+    required this.fullname,
     this.displayname,
     this.enrolledusercount,
     this.idnumber,
@@ -47,7 +47,7 @@ class GradebookModel {
     this.completionhascriteria,
     this.completionusertracked,
     this.category,
-    this.progress,
+    required this.progress,
     this.completed,
     this.startdate,
     this.enddate,
@@ -78,7 +78,7 @@ class GradebookModel {
     return GradebookModel(
       id: json['id'] ?? 0,
       shortname: json['shortname'],
-      fullname: json['fullname'],
+      fullname: json['fullname'] ?? "",
       displayname: json['displayname'],
       enrolledusercount: json['enrolledusercount'],
       idnumber: json['idnumber'],
@@ -92,7 +92,7 @@ class GradebookModel {
       completionhascriteria: _parseBool(json['completionhascriteria']),
       completionusertracked: _parseBool(json['completionusertracked']),
       category: json['category'],
-      progress: json['progress'],
+      progress: json['progress'] as double? ?? 0,
       completed: _parseBool(json['completed']),
       startdate: json['startdate'],
       enddate: json['enddate'],
@@ -139,12 +139,12 @@ class Activity {
 
   factory Activity.fromJson(Map<String, dynamic> json) {
     return Activity(
-      name: json['name'],
-      duedate: json['duedate'],
-      courseid: json['courseid'],
-      userid: json['userid'],
-      status: json['status'],
-      grade: json['grade'],
+      name: json['name'] ?? " ",
+      duedate: json['duedate'] ?? 0,
+      courseid: json['courseid'] ?? 0,
+      userid: json['userid'] ?? 0,
+      status: json['status'] ?? "",
+      grade: json['grade'] ?? "0.0",
     );
   }
 }

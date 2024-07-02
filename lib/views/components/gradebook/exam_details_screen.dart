@@ -4,21 +4,21 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class ExamDetailsScreen extends StatelessWidget {
   final String courseTitle;
-  final String exams;
-  final List<dynamic> courseExamSampleData;
+  // final String exams;
+  final List<dynamic> courseExamData;
 
   const ExamDetailsScreen({
     Key? key,
     required this.courseTitle,
-    required this.exams,
-    required this.courseExamSampleData,
+    // required this.exams,
+    required this.courseExamData,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 490,
-      height: exams == '0' ? 266 : 600,
+      height: courseExamData.isEmpty ? 266 : 600,
       padding: const EdgeInsets.all(16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -49,13 +49,13 @@ class ExamDetailsScreen extends StatelessWidget {
           Row(
             children: [
               Text(
-                '${AppString.exams} ($exams)',
+                '${AppString.exams} ${courseExamData.length}',
                 style: AppText.title_16_7.copyWith(color: AppColors.spaceCadet),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          exams == '0'
+          courseExamData.isEmpty
               ? Container(
                   width: 480.0,
                   height: 100.0,
@@ -95,22 +95,22 @@ class ExamDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       Expanded(
                         child: ListView.builder(
-                          itemCount: courseExamSampleData.length,
+                          itemCount: courseExamData.length,
                           itemBuilder: (context, index) {
-                            final exam = courseExamSampleData[index];
+                            final exam = courseExamData[index];
                             return Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  exam['examName'],
+                                  exam['name'] ?? AppString.noName,
                                   style: AppText.title_16_4
                                       .copyWith(color: AppColors.spaceCadet),
                                 ),
                                 const SizedBox(height: 16),
                                 Text(
-                                  exam['marks'],
+                                  exam['grade'] ?? AppString.noName,
                                   style: AppText.title_16_7.copyWith(
-                                    color: exam['marks'] == 'Completed'
+                                    color: exam['status'] == 'finished'
                                         ? AppColors.mediumGreen
                                         : AppColors.spaceCadet,
                                   ),
