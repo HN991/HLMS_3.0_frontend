@@ -61,6 +61,22 @@ class QuizModel {
   final int? timemodifiedoffline;
   final dynamic timecheckstate;
   final int? gradednotificationsenttime;
+  final int? endtime;
+  final bool? isfinished;
+  final bool? ispreflightcheckrequired;
+  final int? slot;
+  final String? type;
+  final int? page;
+  final String? html;
+  final int? sequencecheck;
+  final int? lastactiontime;
+  final bool? hasautosavedstep;
+  final bool? flagged;
+  final int? number;
+  final String? status;
+  final bool? blockedbyprevious;
+  final double? maxmark;
+  final String? settings;
 
   QuizModel({
     this.id,
@@ -125,6 +141,22 @@ class QuizModel {
     this.timemodifiedoffline,
     this.timecheckstate,
     this.gradednotificationsenttime,
+    this.endtime,
+    this.isfinished,
+    this.ispreflightcheckrequired,
+    this.slot,
+    this.type,
+    this.page,
+    this.html,
+    this.sequencecheck,
+    this.lastactiontime,
+    this.hasautosavedstep,
+    this.flagged,
+    this.number,
+    this.status,
+    this.blockedbyprevious,
+    this.maxmark,
+    this.settings,
   });
 
   QuizModel.fromJson(Map<String, dynamic> json)
@@ -188,5 +220,21 @@ class QuizModel {
         timemodified = json["timemodified"],
         timemodifiedoffline = json["timemodifiedoffline"],
         timecheckstate = json["timecheckstate"],
-        gradednotificationsenttime = json["gradednotificationsenttime"];
+        gradednotificationsenttime = json["gradednotificationsenttime"],
+        endtime = json["endtime"],
+        isfinished = json["isfinished"],
+        ispreflightcheckrequired = json["ispreflightcheckrequired"],
+        slot = json["slot"],
+        type = json["type"],
+        page = json["page"],
+        html = json["html"],
+        sequencecheck = json["sequencecheck"],
+        lastactiontime = json["lastactiontime"],
+        hasautosavedstep = json["hasautosavedstep"],
+        flagged = json["flagged"],
+        number = json["number"],
+        status = json["status"],
+        blockedbyprevious = json["blockedbyprevious"],
+        maxmark = json["maxmark"],
+        settings = json["settings"];
 }

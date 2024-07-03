@@ -19,8 +19,9 @@ class QuizSubProvider extends ChangeNotifier {
   Future<void> fetchQuizData({
     QuizSubApi api = QuizSubApi.modQuizGetUserBestGrade,
     int? quizId,
+    bool forceFetch = false,
   }) async {
-    if (!_isDataLoaded) {
+    if (!_isDataLoaded || forceFetch) {
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();

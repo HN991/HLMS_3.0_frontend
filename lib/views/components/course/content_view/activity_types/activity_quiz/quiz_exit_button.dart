@@ -3,28 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, AppText;
 
-class QuizAttemptButton extends StatelessWidget {
-  final int userAttempts;
+class QuizExitButton extends StatelessWidget {
   final void Function() onPressed;
 
-  const QuizAttemptButton({
+  const QuizExitButton({
     super.key,
-    required this.userAttempts,
     required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.2,
+      width: 130.0,
       child: MaterialButton(
-        color: AppColors.blue,
-        hoverColor: AppColors.denimBlue,
-        highlightColor: AppColors.blue,
+        color: AppColors.white,
+        hoverColor: AppColors.lavanderLight,
+        highlightColor: AppColors.white,
         splashColor: AppColors.transparent,
-        height: 55.0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(100.0),
+          borderRadius: BorderRadius.circular(6.0),
+          side: const BorderSide(
+            color: AppColors.ceruleanBlue,
+            width: 1.0,
+          ),
         ),
         elevation: 0.0,
         highlightElevation: 0.0,
@@ -32,8 +33,8 @@ class QuizAttemptButton extends StatelessWidget {
         onPressed: onPressed,
         child: Center(
           child: Text(
-            userAttempts == 0 ? AppString.attemptQuiz : AppString.reAttemptQuiz,
-            style: AppText.title_20_7.copyWith(color: AppColors.white),
+            AppString.exitFromQuiz,
+            style: AppText.title_15_5.copyWith(color: AppColors.black),
           ),
         ),
       ),
