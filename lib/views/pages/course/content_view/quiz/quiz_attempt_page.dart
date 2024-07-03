@@ -189,6 +189,26 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     });
   }
 
+  Future<void> _saveQuizAndExitOnTimeUp() async {
+    final quizSaveExitProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+
+    await quizSaveExitProvider.fetchQuizData(
+      attemptId: widget.attemptId,
+      api: QuizMainApi.modQuizProcessAttempt,
+      finishAttempt: 1,
+      forceFetch: true,
+      timeUp: 1,
+    );
+
+    widget.onExit();
+    toggleLoadQuizSummaryWindow();
+  }
+
+  void _handleTimeOver() async {
+    await _saveQuizAndExitOnTimeUp();
+  }
+
   @override
   Widget build(BuildContext context) {
     return !loadQuizSummaryWindow && !loadQuizAttemptSummaryWindow
@@ -208,6 +228,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                             successBuilder: (data) {
                               return QuizTimer(
                                 endtime: data['attemptFinishTime'],
+                                onTimeOver: _handleTimeOver,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),
@@ -415,6 +436,9 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                 attemptFinishTime: attemptFinishTime,
                 onExit: widget.onExit,
                 closesTime: widget.closesTime,
+                attemptId: widget.attemptId,
+                quizId: widget.quizId,
+                attemptNo: widget.attemptNo,
               )
             : ActivityQuizMainPage(
                 courseId: widget.courseId,

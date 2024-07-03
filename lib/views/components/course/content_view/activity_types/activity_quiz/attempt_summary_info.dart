@@ -34,20 +34,54 @@ class AttemptSummaryInfo extends StatelessWidget {
         ),
         const SizedBox(height: 20.0),
         if (timeLimit.isNotEmpty)
-          Text(
-            '${AppString.thisAttemptMustBeSubmittedBy} $endTimeDateTime',
-            style: AppResponsive.isDesktop(context)
-                ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
-                : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: AppString.thisAttemptMustBeSubmittedBy,
+                  style: AppResponsive.isDesktop(context)
+                      ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
+                      : AppText.title_14_4
+                          .copyWith(color: AppColors.spaceCadet),
+                ),
+                TextSpan(
+                  text: ' $endTimeDateTime',
+                  style: AppResponsive.isDesktop(context)
+                      ? AppText.title_16_6.copyWith(
+                          color: AppColors.spaceCadet,
+                        )
+                      : AppText.title_14_6.copyWith(
+                          color: AppColors.spaceCadet,
+                        ),
+                ),
+              ],
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
         if (timeLimit.isEmpty && closesTime.isNotEmpty)
-          Text(
-            '${AppString.thisAttemptMustBeSubmittedBy} $closesTime',
-            style: AppResponsive.isDesktop(context)
-                ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
-                : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: AppString.thisAttemptMustBeSubmittedBy,
+                  style: AppResponsive.isDesktop(context)
+                      ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
+                      : AppText.title_14_4
+                          .copyWith(color: AppColors.spaceCadet),
+                ),
+                TextSpan(
+                  text: ' $closesTime',
+                  style: AppResponsive.isDesktop(context)
+                      ? AppText.title_16_6.copyWith(
+                          color: AppColors.spaceCadet,
+                        )
+                      : AppText.title_14_6.copyWith(
+                          color: AppColors.spaceCadet,
+                        ),
+                ),
+              ],
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),

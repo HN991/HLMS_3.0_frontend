@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         ActivityQuizMainPage,
         AppColors,
         AttemptSummary,
+        QuizAttemptPage,
         QuizExitButton,
         QuizFinishButton,
+        QuizMainApi,
+        QuizMainProvider,
         QuizReturnButton,
         QuizTimer;
 
 class QuizAttemptSummaryPage extends StatefulWidget {
   final int courseId;
   final int activityId;
+  final int attemptId;
   final String timeLimit;
   final int attemptFinishTime;
   final VoidCallback onExit;
   final String closesTime;
+  final int quizId;
+  final int attemptNo;
 
   const QuizAttemptSummaryPage({
     super.key,
@@ -26,6 +33,9 @@ class QuizAttemptSummaryPage extends StatefulWidget {
     required this.attemptFinishTime,
     required this.onExit,
     required this.closesTime,
+    required this.attemptId,
+    required this.quizId,
+    required this.attemptNo,
   });
 
   @override
@@ -34,6 +44,7 @@ class QuizAttemptSummaryPage extends StatefulWidget {
 
 class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
   bool loadQuizSummaryWindow = false;
+  bool loadQuizAttemptWindow = false;
 
   void toggleLoadQuizSummaryWindow() {
     setState(() {
@@ -41,10 +52,35 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
     });
   }
 
+  void toggleLoadQuizAttemptWindow() {
+    setState(() {
+      loadQuizAttemptWindow = !loadQuizAttemptWindow;
+    });
+  }
+
+  Future<void> _saveQuizAndExit({bool timeUp = false}) async {
+    final quizSaveExitProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+
+    await quizSaveExitProvider.fetchQuizData(
+      attemptId: widget.attemptId,
+      api: QuizMainApi.modQuizProcessAttempt,
+      finishAttempt: 1,
+      forceFetch: true,
+      timeUp: timeUp ? 1 : null,
+    );
+
+    widget.onExit();
+    toggleLoadQuizSummaryWindow();
+  }
+
+  void _handleTimeOver() async {
+    await _saveQuizAndExit(timeUp: true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    // print('time limit: ${widget.timeLimit}'); // Remove later
-    return !loadQuizSummaryWindow
+    return !loadQuizSummaryWindow && !loadQuizAttemptWindow
         ? Column(
             children: [
               Padding(
@@ -57,6 +93,7 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                       if (widget.timeLimit != '')
                         QuizTimer(
                           endtime: widget.attemptFinishTime,
+                          onTimeOver: _handleTimeOver,
                         ),
                       if (widget.timeLimit == '') Container(),
                       Row(
@@ -89,6 +126,7 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                         timeLimit: widget.timeLimit,
                         attemptFinishTime: widget.attemptFinishTime,
                         closesTime: widget.closesTime,
+                        attemptId: widget.attemptId,
                       ),
                     ),
                   ),
@@ -102,14 +140,18 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       QuizReturnButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          toggleLoadQuizAttemptWindow();
+                        },
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
                           left: 30.0,
                         ),
                         child: QuizFinishButton(
-                          onPressed: () {},
+                          onPressed: () async {
+                            await _saveQuizAndExit();
+                          },
                         ),
                       ),
                     ],
@@ -118,7 +160,20 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
               ),
             ],
           )
-        : ActivityQuizMainPage(
-            courseId: widget.courseId, activityId: widget.activityId);
+        : loadQuizAttemptWindow
+            ? QuizAttemptPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+                timeLimit: widget.timeLimit,
+                onExit: widget.onExit,
+                attemptId: widget.attemptId,
+                attemptNo: widget.attemptNo,
+                quizId: widget.quizId,
+                closesTime: widget.closesTime,
+              )
+            : ActivityQuizMainPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+              );
   }
 }
