@@ -25,6 +25,7 @@ class AppString {
   static const completedLessons = 'completed lessons';
   static const completionRatio = 'Completion Ratio';
   static const continues = 'Continue';
+  static const continueLastAttempt = 'Continue last attempt';
   static const courseCertificate = 'Course Certificate';
   static const courseOverview = 'Course overview';
   static const courses = 'Courses';
@@ -40,6 +41,7 @@ class AppString {
   static const examName = 'Exam name';
   static const examResults = 'Exam results';
   static const exams = 'Exams';
+  static const exitFromQuiz = 'Exit from Quiz';
   static const feb = 'Feb';
   static const feedback = 'Feedback';
   static const findCourse = 'Find course';
@@ -109,6 +111,7 @@ class AppString {
       'Please note, your course view/completion records may take up to 10-30 minutes to update in the report.';
   static const previous = 'Previous';
   static const profile = 'profile';
+  static const question = 'Question';
   static const questRewards = 'Quest Rewards';
   static const rank = 'Rank';
   static const ratingChart = 'Rating Chart';
@@ -134,6 +137,7 @@ class AppString {
   static const st = 'st';
   static const startLearning = 'Start learning';
   static const state = 'State';
+  static const submitAll = 'Submit All';
   static const submitted = 'Submitted';
   static const suggestions = 'Suggestions';
   static const summaryOfYourPreviousAttempts =
