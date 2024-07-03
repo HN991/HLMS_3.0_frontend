@@ -3,15 +3,23 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
-        CoursePageResponsive,
+        AppFutureBuilder,
+        AppImages,
+        AppProviders,
         AppString,
         AppText,
-        AppImages,
+        BadgeDetails,
+        BadgeImage,
+        BadgeProvider,
+        CoursePageResponsive,
         TitleName;
+import 'package:provider/provider.dart';
 
 class Certification extends StatelessWidget {
+  final int courseId;
   const Certification({
     super.key,
+    required this.courseId,
   });
 
   @override
@@ -22,8 +30,8 @@ class Certification extends StatelessWidget {
         CoursePageResponsive().getOverviewCertificationWidth(context);
     final double height =
         CoursePageResponsive().getOverviewCertificationHeight(context);
-    final double badgeHeight =
-        CoursePageResponsive().getOverviewBadgeHeight(context);
+    // final double badgeHeight =
+    //     CoursePageResponsive().getOverviewBadgeHeight(context);
     return Container(
       width: width,
       height: height,
@@ -63,43 +71,108 @@ class Certification extends StatelessWidget {
                   ),
           ),
           const SizedBox(height: 16.0),
-          Row(
-            children: [
-              Image.asset(
-                AppImages.badgeOne,
-                height: badgeHeight,
+          MultiProvider(
+            providers: AppProviders.getAppProviders(),
+            child: SizedBox(
+              height: 200,
+              child: Builder(
+                builder: (context) {
+                  final badgeProvider = Provider.of<BadgeProvider>(context);
+                  // print(courseProvider.courses);
+                  return AppFutureBuilder(
+                    fetchData: () async {
+                      await badgeProvider.fetchBadgeData();
+                    },
+                    successBuilder: () {
+                      // Filter the badges to include only those with courseid
+                      final filteredBadges = badgeProvider.badges
+                          .where((badge) => badge.courseid == courseId)
+                          .toList();
+
+                      if (filteredBadges.isNotEmpty) {
+                        return ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: filteredBadges.length,
+                          itemBuilder: (context, index) {
+                            final badge = filteredBadges[index];
+
+                            return Container(
+                              width: 130,
+                              color: AppColors.transparent,
+                              margin: const EdgeInsets.all(8),
+                              child: Card(
+                                borderOnForeground: false,
+                                elevation: 0,
+                                color: AppColors.transparent,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    BadgeImage(
+                                      badgeImage: badge.badgeurl!,
+                                      badgeProgress: 100,
+                                      badgeWidth: 100,
+                                      showBorder: true,
+                                    ),
+                                    BadgeDetails(
+                                      enableGesture: true,
+                                      badgeDetailsTopPadding: 10,
+                                      badgeTitle: badge.name,
+                                      badgeSubTitle: badge.description,
+                                      badgeSubTitleColor: AppColors.black,
+                                      badgeTitleColor: AppColors.black,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      } else {
+                        return ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: 5,
+                          itemBuilder: (context, index) {
+                            return Container(
+                              width: 130,
+                              color: AppColors.transparent,
+                              margin: const EdgeInsets.all(8),
+                              child: const Card(
+                                borderOnForeground: false,
+                                elevation: 0,
+                                color: AppColors.transparent,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    BadgeImage(
+                                      badgeImage: AppImages.defaultBadge,
+                                      badgeProgress: 100,
+                                      badgeWidth: 100,
+                                      showBorder: true,
+                                    ),
+                                    BadgeDetails(
+                                      enableGesture: true,
+                                      badgeDetailsTopPadding: 10,
+                                      badgeTitle: 'No badge',
+                                      badgeSubTitle: 'No badge available',
+                                      badgeSubTitleColor: AppColors.black,
+                                      badgeTitleColor: AppColors.black,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      }
+                    },
+                    errorBuilder: (error) => Text('Error: $error'),
+                  );
+                },
               ),
-              const SizedBox(width: 20.0),
-              Image.asset(
-                AppImages.badgeTwo,
-                height: badgeHeight,
-              ),
-              const SizedBox(width: 20.0),
-              Image.asset(
-                AppImages.badgeFour,
-                height: badgeHeight,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16.0),
-          Row(
-            children: [
-              Image.asset(
-                AppImages.badgeThree,
-                height: badgeHeight,
-              ),
-              const SizedBox(width: 20.0),
-              Image.asset(
-                AppImages.badgeFive,
-                height: badgeHeight,
-              ),
-              const SizedBox(width: 20.0),
-              Image.asset(
-                AppImages.badgeSix,
-                height: badgeHeight,
-              ),
-            ],
-          ),
+            ),
+          )
         ],
       ),
     );
