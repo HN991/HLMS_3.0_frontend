@@ -81,13 +81,14 @@ class CourseDetailsPage extends StatelessWidget {
                   tabController: _tabController,
                   tabOneName: 'Modules',
                   tabTwoName: 'Course overview',
-                  tabThreeName: 'Reviews',
-                  tabFourName: 'Chat',
-                  tabContainerWidth: isMobileLarge ? 310 : 482,
+                  // tabThreeName: 'Reviews',
+                  // tabFourName: 'Chat',
+                  tabContainerWidth:
+                      isMobileLarge ? 310 : 300, //change to 482 to 300
                   tabOneNameWidth: isMobileLarge ? 40 : 88,
                   tabTwoNameWidth: isMobileLarge ? 80 : 142,
-                  tabThreeNameWidth: isMobileLarge ? 38 : 74,
-                  tabFourNameWidth: isMobileLarge ? 22 : 48,
+                  // tabThreeNameWidth: isMobileLarge ? 38 : 74,
+                  // tabFourNameWidth: isMobileLarge ? 22 : 48,
                   unselectedLabelColor: AppColors.bodyText,
                   tabBarHeight: tabBarHeight,
                   tabFontSize: isMobileLarge ? 10.0 : 18.0,
@@ -112,19 +113,20 @@ class CourseDetailsPage extends StatelessWidget {
                   fullName: fullName,
                 ),
                 CourseOverview(
+                  courseId: courseId,
                   noOfLessons: '68',
                   courseOverviewDescription:
                       'Databases are a type of system for storing data in an organized manner. Understanding the inner workings of databases and knowing about paradigms used in different types of databases is crucial for organizing information.',
                   courseOverviewSampleData: courseOverviewSampleData,
                 ),
-                CourseReview(
-                  reviewRate: 5.0,
-                  noOfReviews: 329,
-                  courseReviewDescription:
-                      "Feel free to leave a review once you've successfully completed this course.",
-                  courseReviewSampleData: courseReviewSampleData,
-                ),
-                const Text('Chat')
+                // CourseReview(
+                //   reviewRate: 5.0,
+                //   noOfReviews: 329,
+                //   courseReviewDescription:
+                //       "Feel free to leave a review once you've successfully completed this course.",
+                //   courseReviewSampleData: courseReviewSampleData,
+                // ),
+                // const Text('Chat')
               ],
             ),
           ),

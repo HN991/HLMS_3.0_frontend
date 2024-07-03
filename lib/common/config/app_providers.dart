@@ -12,6 +12,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseServiceImpl,
         EnrolProvider,
         EnrolServiceImpl,
+        GradebookProvider,
+        GradebookServiceImpl,
         QuizMainProvider,
         QuizServiceImpl,
         QuizSubProvider,
@@ -39,6 +41,8 @@ class AppProviders {
       ChangeNotifierProvider<CompletionProvider>(
         create: (_) => CompletionProvider(CompletionServiceImpl()),
       ),
+      ChangeNotifierProvider<GradebookProvider>(
+          create: (_) => GradebookProvider(GradebookServiceImpl())),
       ChangeNotifierProvider<QuizMainProvider>(
         create: (_) => QuizMainProvider(QuizServiceImpl()),
       ),
