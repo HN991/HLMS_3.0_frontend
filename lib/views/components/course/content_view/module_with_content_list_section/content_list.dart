@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show ContentModuleProgress, CourseModuleName;
+    show ContentModuleProgress, ContentModuleName;
 
 class ContentList extends StatelessWidget {
   final int totalCompleted;
@@ -28,9 +28,11 @@ class ContentList extends StatelessWidget {
         const SizedBox(
           width: 30,
         ),
-        CourseModuleName(
-          moduleId: moduleId,
-          moduleName: moduleName,
+        Expanded(
+          child: ContentModuleName(
+            moduleId: moduleId,
+            moduleName: moduleName,
+          ),
         ),
       ],
     );

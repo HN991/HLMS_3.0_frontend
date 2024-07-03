@@ -11,12 +11,14 @@ class CourseOverview extends StatelessWidget {
   final List<Map<String, dynamic>> courseOverviewSampleData;
   final String noOfLessons;
   final String courseOverviewDescription;
+  final int courseId;
 
   const CourseOverview({
     Key? key,
     required this.noOfLessons,
     required this.courseOverviewDescription,
     required this.courseOverviewSampleData,
+    required this.courseId,
   }) : super(key: key);
 
   @override
@@ -45,20 +47,23 @@ class CourseOverview extends StatelessWidget {
                       courseOverviewSampleData: courseOverviewSampleData,
                     ),
                     const SizedBox(height: 16),
-                    if (!isDesktop) const Certification()
+                    if (!isDesktop)
+                      Certification(
+                        courseId: courseId,
+                      )
                   ],
                 ),
               ),
 
               // Second Column
               if (isDesktop)
-                const Expanded(
+                Expanded(
                   child: Padding(
-                    padding: EdgeInsets.only(left: 16.0),
+                    padding: const EdgeInsets.only(left: 16.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Certification(),
+                        Certification(courseId: courseId),
                       ],
                     ),
                   ),

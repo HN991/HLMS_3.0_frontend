@@ -19,7 +19,8 @@ class CourseCard extends StatefulWidget {
   final String timeSpent;
   final String exams;
   final String courseImage;
-  final List<dynamic> courseExamSampleData;
+  final double completionPercentage;
+  final List<dynamic> courseExamData;
   final String certificateButtonText;
 
   const CourseCard({
@@ -30,7 +31,8 @@ class CourseCard extends StatefulWidget {
     required this.timeSpent,
     required this.exams,
     required this.courseImage,
-    required this.courseExamSampleData,
+    required this.completionPercentage,
+    required this.courseExamData,
     required this.certificateButtonText,
   }) : super(key: key);
 
@@ -56,9 +58,9 @@ class _CourseCardState extends State<CourseCard> {
     final double heightDetails =
         GradebookPageResponsive().getGradebookCourseCardDetailsHeight(context);
 
-    double completionPercentage = (double.parse(widget.completeModules) /
-            double.parse(widget.courseModules)) *
-        100;
+    // double completionPercentage = (double.parse(widget.completeModules) /
+    //         double.parse(widget.courseModules)) *
+    //     100;
 
     bool isMobile = AppResponsive.isMobile(context);
 
@@ -97,7 +99,7 @@ class _CourseCardState extends State<CourseCard> {
                             child: SizedBox(
                               width: 212.0,
                               height: 186.0,
-                              child: Image.asset(
+                              child: Image.network(
                                 widget.courseImage,
                                 fit: BoxFit.cover,
                               ),
@@ -184,7 +186,7 @@ class _CourseCardState extends State<CourseCard> {
                                   ProgressBar(
                                     progressBarWidth: progressBarWidth,
                                     progressBarHeight: 12,
-                                    percentage: completionPercentage,
+                                    percentage: widget.completionPercentage,
                                     progressColor: AppColors.green,
                                     progressBackgroundColor:
                                         AppColors.antiflashWhite,
@@ -206,7 +208,7 @@ class _CourseCardState extends State<CourseCard> {
                                             ),
                                             const SizedBox(width: 4.0),
                                             Text(
-                                              '${completionPercentage.toInt()}%',
+                                              '${widget.completionPercentage}%',
                                               style:
                                                   AppText.title_14_5.copyWith(
                                                 color: AppColors.bodyText,
@@ -440,25 +442,24 @@ class _CourseCardState extends State<CourseCard> {
                                     ),
                                   ],
                                 ),
-                                // Generate exam rows dynamically from courseExamSampleData
-                                for (var exam in widget.courseExamSampleData)
+                                // Generate exam rows dynamically from courseExamData
+                                for (var exam in widget.courseExamData)
                                   TableRow(
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
                                         child: Text(
-                                          exam['examName'],
+                                          exam['name'] ?? AppString.noName,
                                           style: AppText.title_16_1.copyWith(
                                               color: AppColors.spaceCadet),
                                         ),
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            48, 10, 0, 10),
+                                        padding: const EdgeInsets.all(16.0),
                                         child: Text(
-                                          exam['marks'],
+                                          exam['grade'] ?? AppString.noName,
                                           style: AppText.title_16_7.copyWith(
-                                            color: exam['marks'] == 'Completed'
+                                            color: exam['status'] == 'finished'
                                                 ? AppColors.mediumGreen
                                                 : AppColors.spaceCadet,
                                           ),
@@ -515,15 +516,13 @@ class _CourseCardState extends State<CourseCard> {
                               context: context,
                               builder: (BuildContext context) {
                                 return FractionallySizedBox(
-                                  heightFactor: widget.exams == '0' ? 0.5 : 1.8,
+                                  heightFactor: widget.exams == '0' ? 0.5 : 1.0,
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
                                       child: ExamDetailsScreen(
                                         courseTitle: widget.courseTitle,
-                                        exams: widget.exams,
-                                        courseExamSampleData:
-                                            widget.courseExamSampleData,
+                                        courseExamData: widget.courseExamData,
                                       ),
                                     ),
                                   ),
@@ -608,7 +607,7 @@ class _CourseCardState extends State<CourseCard> {
                   ProgressBar(
                     progressBarWidth: progressBarWidth,
                     progressBarHeight: 12,
-                    percentage: completionPercentage,
+                    percentage: widget.completionPercentage,
                     progressColor: AppColors.green,
                     progressBackgroundColor: AppColors.antiflashWhite,
                   ),
@@ -627,7 +626,7 @@ class _CourseCardState extends State<CourseCard> {
                             ),
                             const SizedBox(width: 4.0),
                             Text(
-                              '${completionPercentage.toInt()}%',
+                              '${widget.completionPercentage.toInt()}%',
                               style: AppText.title_14_5.copyWith(
                                 color: AppColors.bodyText,
                               ),

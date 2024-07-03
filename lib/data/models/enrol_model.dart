@@ -15,7 +15,7 @@ class EnrolModel {
   final bool completionhascriteria;
   final bool completionusertracked;
   final int category;
-  final int progress;
+  final double progress;
   final bool completed;
   final int startdate;
   final int enddate;
@@ -78,7 +78,7 @@ class EnrolModel {
         completionhascriteria = json["completionhascriteria"],
         completionusertracked = json["completionusertracked"],
         category = json["category"],
-        progress = json["progress"] as int? ?? 0,
+        progress = json["progress"] as double? ?? 0,
         completed = json["completed"],
         startdate = json["startdate"],
         enddate = json["enddate"],
