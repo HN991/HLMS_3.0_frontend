@@ -11,8 +11,6 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseModule,
         CourseOverview,
         courseOverviewSampleData,
-        CourseReview,
-        courseReviewSampleData,
         AppCustomResponsive,
         CoursePageResponsive;
 
@@ -79,10 +77,10 @@ class CourseDetailsPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 MainTabBar(
                   tabController: _tabController,
-                  tabOneName: 'Modules',
-                  tabTwoName: 'Course overview',
-                  // tabThreeName: 'Reviews',
-                  // tabFourName: 'Chat',
+                  tabOneName: AppString.modules,
+                  tabTwoName: AppString.courseOverview,
+                  // tabThreeName: AppString.reviews,
+                  // tabFourName: AppString.chat,
                   tabContainerWidth:
                       isMobileLarge ? 310 : 300, //change to 482 to 300
                   tabOneNameWidth: isMobileLarge ? 40 : 88,
