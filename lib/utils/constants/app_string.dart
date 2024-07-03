@@ -92,6 +92,8 @@ class AppString {
   static const nd = 'nd';
   static const next = 'Next';
   static const nov = 'Nov';
+  static const noBadge = 'No badge';
+  static const noBadgeAvailable = 'No badge available';
   static const noDataAvailable = 'No data available';
   static const noDescriptionAvailable = 'No description available';
   static const noDueDate = 'No Due Date';
