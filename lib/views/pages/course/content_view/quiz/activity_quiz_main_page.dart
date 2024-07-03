@@ -35,6 +35,7 @@ class ActivityQuizMainPage extends StatefulWidget {
 class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   bool loadQuizAttemptWindow = false;
   String timeLimit = '';
+  String closesTime = '';
   int quizId = 0;
   int attemptId = 0;
   int attemptNo = 0;
@@ -56,10 +57,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     }
   }
 
-  void toggleLoadQuizAttemptWindow(
-      String timeLimit, int newAttemptId, int newAttemptNo, int quizId) {
+  void toggleLoadQuizAttemptWindow(String timeLimit, String closesTime,
+      int newAttemptId, int newAttemptNo, int quizId) {
     setState(() {
       this.timeLimit = timeLimit;
+      this.closesTime = closesTime;
       attemptId = newAttemptId;
       attemptNo = newAttemptNo;
       this.quizId = quizId;
@@ -129,6 +131,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               attemptId: attemptId,
               attemptNo: attemptNo,
               quizId: quizId,
+              closesTime: closesTime,
             ),
     );
   }
@@ -257,8 +260,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                 quizId: quizId,
                 quizStartMethod: _fetchQuizStartData,
                 onPressed: (int newAttemptId, int newAttemptNo) {
-                  toggleLoadQuizAttemptWindow(
-                      timeLimit, newAttemptId, newAttemptNo, quizId);
+                  toggleLoadQuizAttemptWindow(timeLimit, closesTime,
+                      newAttemptId, newAttemptNo, quizId);
                 },
                 attemptId: attemptId,
                 attemptNo: attemptNo,
