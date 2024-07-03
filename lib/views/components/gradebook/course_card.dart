@@ -20,7 +20,7 @@ class CourseCard extends StatefulWidget {
   final String exams;
   final String courseImage;
   final double completionPercentage;
-  final List<dynamic> courseExamSampleData;
+  final List<dynamic> courseExamData;
   final String certificateButtonText;
 
   const CourseCard({
@@ -32,7 +32,7 @@ class CourseCard extends StatefulWidget {
     required this.exams,
     required this.courseImage,
     required this.completionPercentage,
-    required this.courseExamSampleData,
+    required this.courseExamData,
     required this.certificateButtonText,
   }) : super(key: key);
 
@@ -442,25 +442,24 @@ class _CourseCardState extends State<CourseCard> {
                                     ),
                                   ],
                                 ),
-                                // Generate exam rows dynamically from courseExamSampleData
-                                for (var exam in widget.courseExamSampleData)
+                                // Generate exam rows dynamically from courseExamData
+                                for (var exam in widget.courseExamData)
                                   TableRow(
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.all(16.0),
                                         child: Text(
-                                          exam['examName'],
+                                          exam['name'] ?? AppString.noName,
                                           style: AppText.title_16_1.copyWith(
                                               color: AppColors.spaceCadet),
                                         ),
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.fromLTRB(
-                                            48, 10, 0, 10),
+                                        padding: const EdgeInsets.all(16.0),
                                         child: Text(
-                                          exam['marks'],
+                                          exam['grade'] ?? AppString.noName,
                                           style: AppText.title_16_7.copyWith(
-                                            color: exam['marks'] == 'Completed'
+                                            color: exam['status'] == 'finished'
                                                 ? AppColors.mediumGreen
                                                 : AppColors.spaceCadet,
                                           ),
@@ -523,9 +522,7 @@ class _CourseCardState extends State<CourseCard> {
                                     child: Center(
                                       child: ExamDetailsScreen(
                                         courseTitle: widget.courseTitle,
-                                        exams: widget.exams,
-                                        courseExamSampleData:
-                                            widget.courseExamSampleData,
+                                        courseExamData: widget.courseExamData,
                                       ),
                                     ),
                                   ),

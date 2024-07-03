@@ -92,7 +92,9 @@ class AppString {
   static const nov = 'Nov';
   static const noDataAvailable = 'No data available';
   static const noDescriptionAvailable = 'No description available';
+  static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';
+  static const noName = 'No Name';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
   static const opened = 'Opened';
   static const or = 'or';
