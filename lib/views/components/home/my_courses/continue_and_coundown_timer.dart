@@ -10,14 +10,13 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class ContinueAndCoundownTimer extends StatelessWidget {
   final void Function() onTapped;
+  final Duration? durationToEnd;
 
   const ContinueAndCoundownTimer({
     super.key,
     required this.durationToEnd,
     required this.onTapped,
   });
-
-  final Duration durationToEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -26,26 +25,30 @@ class ContinueAndCoundownTimer extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [_buildCountdownTimer(durationToEnd)],
-          ),
+          if (durationToEnd != null)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [_buildCountdownTimer(durationToEnd!)],
+            ),
           Container(
-            margin:
-                EdgeInsets.only(top: AppResponsive.isMobile(context) ? 0 : 15),
+            margin: EdgeInsets.only(
+                top: AppResponsive.isMobile(context) ? 0 : 5, left: 5),
             padding: const EdgeInsets.symmetric(
               horizontal: 5,
               vertical: 5,
             ),
             decoration: BoxDecoration(
-                color: AppColors.blue, borderRadius: BorderRadius.circular(30)),
+              color: AppColors.blue,
+              borderRadius: BorderRadius.circular(30),
+            ),
             child: Center(
               child: InkWell(
                 onTap: onTapped,
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                      horizontal: AppResponsive.isMobile(context) ? 10.0 : 20),
+                    horizontal: AppResponsive.isMobile(context) ? 10.0 : 20,
+                  ),
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

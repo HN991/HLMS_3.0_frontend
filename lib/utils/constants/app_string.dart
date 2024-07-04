@@ -37,6 +37,7 @@ class AppString {
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
+  static const enrol = 'Enrol';
   static const events = 'Events';
   static const examName = 'Exam name';
   static const examResults = 'Exam results';
@@ -100,6 +101,7 @@ class AppString {
   static const noExamsToThisCourse = '📚 No Exams to this course';
   static const noName = 'No Name';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
+  static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
   static const opened = 'Opened';
   static const or = 'or';
   static const outOf = 'out of';
