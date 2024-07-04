@@ -154,8 +154,8 @@ class Certification extends StatelessWidget {
                                     BadgeDetails(
                                       enableGesture: true,
                                       badgeDetailsTopPadding: 10,
-                                      badgeTitle: 'No badge',
-                                      badgeSubTitle: 'No badge available',
+                                      badgeTitle: AppString.noBadge,
+                                      badgeSubTitle: AppString.noBadgeAvailable,
                                       badgeSubTitleColor: AppColors.black,
                                       badgeTitleColor: AppColors.black,
                                     ),
