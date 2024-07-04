@@ -73,7 +73,7 @@ class QuizModel {
   final bool? hasautosavedstep;
   final bool? flagged;
   final int? number;
-  final String? status;
+  final dynamic status;
   final bool? blockedbyprevious;
   final double? maxmark;
   final String? settings;
@@ -233,7 +233,9 @@ class QuizModel {
         hasautosavedstep = json["hasautosavedstep"],
         flagged = json["flagged"],
         number = json["number"],
-        status = json["status"],
+        status = json["status"] is bool
+            ? json["status"]
+            : json["status"]?.toString(),
         blockedbyprevious = json["blockedbyprevious"],
         maxmark = json["maxmark"],
         settings = json["settings"];

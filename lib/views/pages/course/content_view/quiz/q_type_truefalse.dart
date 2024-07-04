@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, QuestionHeader;
 
 class QTypeTrueFalse extends StatefulWidget {
-  const QTypeTrueFalse({super.key});
+  final String questionType;
+  final String questionText;
+  final int questionNo;
+  final int totalQuestions;
+  final Function(String?) onAnswerChanged;
+  final String? selectedAnswer;
+  final List<Map<String, String>> trueFalseOptions;
+
+  const QTypeTrueFalse({
+    super.key,
+    required this.questionType,
+    required this.questionText,
+    required this.questionNo,
+    required this.totalQuestions,
+    required this.onAnswerChanged,
+    this.selectedAnswer,
+    required this.trueFalseOptions,
+  });
 
   @override
   State<QTypeTrueFalse> createState() => _TrueFalseWidgetState();
@@ -12,10 +30,28 @@ class QTypeTrueFalse extends StatefulWidget {
 class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
   String? _selectedAnswer;
 
+  @override
+  void initState() {
+    super.initState();
+    _selectedAnswer = widget.selectedAnswer;
+  }
+
+  @override
+  void didUpdateWidget(QTypeTrueFalse oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Update selected answer when widget updates
+    if (widget.selectedAnswer != oldWidget.selectedAnswer) {
+      setState(() {
+        _selectedAnswer = widget.selectedAnswer;
+      });
+    }
+  }
+
   void _handleTrueFalseAnswerChange(String? value) {
     setState(() {
       _selectedAnswer = value;
-      // print(_selectedAnswer); // Remove later
+      // print('Selected answer changed to: $value');
+      widget.onAnswerChanged(value);
     });
   }
 
@@ -26,24 +62,24 @@ class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RadioListTile<String>(
-            title: const Text('True'),
-            value: 'true',
-            groupValue: _selectedAnswer,
-            activeColor: AppColors.tealishBlue,
-            splashRadius: 13.0,
-            selected: _selectedAnswer == 'true',
-            onChanged: _handleTrueFalseAnswerChange,
+          QuestionHeader(
+            questionType: widget.questionType,
+            questionText: widget.questionText,
+            questionNo: widget.questionNo,
+            totalQuestions: widget.totalQuestions,
           ),
-          RadioListTile<String>(
-            title: const Text('False'),
-            value: 'false',
-            groupValue: _selectedAnswer,
-            activeColor: AppColors.tealishBlue,
-            splashRadius: 13.0,
-            selected: _selectedAnswer == 'false',
-            onChanged: _handleTrueFalseAnswerChange,
-          ),
+          const SizedBox(height: 10.0),
+          ...widget.trueFalseOptions.map((option) {
+            return RadioListTile<String>(
+              title: Text(option['label'] ?? ''),
+              value: option['value']!,
+              groupValue: _selectedAnswer,
+              activeColor: AppColors.tealishBlue,
+              splashRadius: 13.0,
+              selected: _selectedAnswer == option['value'],
+              onChanged: _handleTrueFalseAnswerChange,
+            );
+          }).toList(),
         ],
       ),
     );

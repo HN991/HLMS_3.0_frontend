@@ -7,7 +7,8 @@ enum QuizMainApi {
   modQuizGetQuizzesByCourses,
   modQuizStartAttempt,
   modQuizGetAttemptAccessInformation,
-  modQuizGetAttemptSummary
+  modQuizGetAttemptSummary,
+  modQuizSaveAttempt
 }
 
 class QuizMainProvider extends ChangeNotifier {
@@ -19,6 +20,7 @@ class QuizMainProvider extends ChangeNotifier {
   List<QuizModel> quizStart = []; // List to hold quiz start data
   List<QuizModel> quizAccessInfo = []; // List to hold quiz access info
   List<QuizModel> attemptSummary = []; // List to hold quiz attempt summary data
+  List<QuizModel> saveAttempt = []; // List to hold quiz attempt save data
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -29,6 +31,7 @@ class QuizMainProvider extends ChangeNotifier {
     int? quizId,
     int? attemptId,
     bool forceFetch = false,
+    List<Map<String, String>>? data,
   }) async {
     if (!_isDataLoaded || forceFetch) {
       _isDataLoaded = false;
@@ -60,6 +63,17 @@ class QuizMainProvider extends ChangeNotifier {
               'attemptid': attemptId.toString(),
             };
             break;
+          case QuizMainApi.modQuizSaveAttempt:
+            parameters = {
+              'attemptid': attemptId.toString(),
+            };
+            if (data != null) {
+              for (int i = 0; i < data.length; i++) {
+                parameters['data[$i][name]'] = data[i]['name']!;
+                parameters['data[$i][value]'] = data[i]['value']!;
+              }
+            }
+            break;
         }
 
         final fetchedData = await quizService.fetchQuizzes(
@@ -78,6 +92,9 @@ class QuizMainProvider extends ChangeNotifier {
             break;
           case QuizMainApi.modQuizGetAttemptSummary:
             attemptSummary = fetchedData;
+            break;
+          case QuizMainApi.modQuizSaveAttempt:
+            saveAttempt = fetchedData;
             break;
           default:
             quizzes = fetchedData;
@@ -102,6 +119,8 @@ class QuizMainProvider extends ChangeNotifier {
         return 'mod_quiz_get_attempt_access_information';
       case QuizMainApi.modQuizGetAttemptSummary:
         return 'mod_quiz_get_attempt_summary';
+      case QuizMainApi.modQuizSaveAttempt:
+        return 'mod_quiz_save_attempt';
     }
   }
 }
