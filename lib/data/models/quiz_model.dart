@@ -77,6 +77,7 @@ class QuizModel {
   final bool? blockedbyprevious;
   final double? maxmark;
   final String? settings;
+  final List<String>? preventnewattemptreasons;
 
   QuizModel({
     this.id,
@@ -157,6 +158,7 @@ class QuizModel {
     this.blockedbyprevious,
     this.maxmark,
     this.settings,
+    this.preventnewattemptreasons,
   });
 
   QuizModel.fromJson(Map<String, dynamic> json)
@@ -238,5 +240,8 @@ class QuizModel {
             : json["status"]?.toString(),
         blockedbyprevious = json["blockedbyprevious"],
         maxmark = json["maxmark"],
-        settings = json["settings"];
+        settings = json["settings"],
+        preventnewattemptreasons = json["preventnewattemptreasons"] != null
+            ? List<String>.from(json["preventnewattemptreasons"].map((x) => x))
+            : null;
 }

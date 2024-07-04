@@ -126,10 +126,10 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                             children: [
                                               Text(
                                                 attempt.state == 'finished'
-                                                    ? 'Finished'
+                                                    ? AppString.finished
                                                     : attempt.state ==
                                                             'inprogress'
-                                                        ? 'In progress'
+                                                        ? AppString.inProgress
                                                         : attempt.state ?? '-',
                                                 style: AppText.title_16_1
                                                     .copyWith(
@@ -184,7 +184,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                                   ? TextButton(
                                                       onPressed: () {},
                                                       child: const Text(
-                                                        'Review',
+                                                        AppString.review,
                                                         style: TextStyle(
                                                           color: Colors.blue,
                                                           fontSize: 16.0,
