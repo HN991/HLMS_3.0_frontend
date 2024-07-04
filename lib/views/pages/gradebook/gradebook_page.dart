@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppFutureBuilder,
         AppImages,
+        AppProviders,
         AppResponsive,
         AppString,
         AppText,
@@ -10,14 +12,16 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseCard,
         DateRange,
         DateRangePickerWidget,
+        GradebookModel,
         GradebookPageResponsive,
+        GradebookProvider,
         GroupButton,
         GroupButtonController,
         GroupButtonOptions,
         GroupingType,
         QuickDateRange,
-        ReportScreen,
-        gradebookCourseSampleData;
+        ReportScreen;
+import 'package:provider/provider.dart';
 
 class GradebookPage extends StatefulWidget {
   const GradebookPage({Key? key}) : super(key: key);
@@ -29,29 +33,13 @@ class GradebookPage extends StatefulWidget {
 class _GradebookPageState extends State<GradebookPage> {
   final GroupButtonController _controller =
       GroupButtonController(selectedIndex: 0);
-  int _selectedIndex = 0;
+  int _selectedIndex = 0; // Initialize selected index
 
   @override
   Widget build(BuildContext context) {
     bool isMobile = AppResponsive.isMobile(context);
     final double width =
         GradebookPageResponsive().getGradebookContainerWidth(context);
-
-    // Filtered list based on the selected index
-    List<Map<String, dynamic>> filteredCourses =
-        gradebookCourseSampleData.where((course) {
-      switch (_selectedIndex) {
-        case 1: // In Progress
-          return int.parse(course['completeModules']) > 0 &&
-              int.parse(course['completeModules']) <
-                  int.parse(course['courseModules']);
-        case 2: // Completed
-          return int.parse(course['completeModules']) ==
-              int.parse(course['courseModules']);
-        default: // All
-          return true;
-      }
-    }).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -424,30 +412,106 @@ class _GradebookPageState extends State<GradebookPage> {
               const SizedBox(height: 20),
               SizedBox(
                 width: width,
-                child: Column(
-                  children: filteredCourses.map((course) {
-                    String certificateButtonText = _selectedIndex == 2
-                        ? AppString.downloadCertificate
-                        : AppString.getCertificate;
+                child: MultiProvider(
+                  providers: AppProviders.getAppProviders(),
+                  child: SizedBox(
+                    height: 800,
+                    child: Builder(
+                      builder: (context) {
+                        final gradebookProvider =
+                            Provider.of<GradebookProvider>(context);
 
-                    return Column(
-                      children: [
-                        CourseCard(
-                          courseModules: course['courseModules'],
-                          completeModules: course['completeModules'],
-                          courseTitle: course['courseTitle'],
-                          timeSpent: course['timeSpent'],
-                          exams: course['exams'],
-                          courseImage: course['courseImage'],
-                          courseExamSampleData: course['courseExamSampleData'],
-                          certificateButtonText: certificateButtonText,
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                    );
-                  }).toList(),
+                        return AppFutureBuilder(
+                          fetchData: () =>
+                              gradebookProvider.fetchGradebookData(),
+                          successBuilder: () {
+                            Iterable<GradebookModel> gradebookList;
+
+                            // Filter enrolList based on _selectedIndex
+                            switch (_selectedIndex) {
+                              case 1: // In Progress
+                                gradebookList = gradebookProvider.gradebooks
+                                    .where((gradebook) =>
+                                        gradebook.progress > 0 &&
+                                        gradebook.progress < 100);
+                                break;
+                              case 2: // Completed
+                                gradebookList = gradebookProvider.gradebooks
+                                    .where((gradebook) =>
+                                        gradebook.progress == 100);
+                                break;
+                              default: // All
+                                gradebookList = gradebookProvider.gradebooks;
+                            }
+
+                            if (gradebookList.isNotEmpty) {
+                              List<GradebookModel> gradebooks =
+                                  gradebookList.toList();
+
+                              return ListView.builder(
+                                scrollDirection: Axis.vertical,
+                                itemCount: gradebooks.length,
+                                itemBuilder: (context, index) {
+                                  final gradebook = gradebooks[index];
+                                  final String fullName = gradebook.fullname;
+                                  final String imageUrl =
+                                      gradebook.overviewfiles.isNotEmpty
+                                          ? gradebook.overviewfiles[0].fileurl
+                                          : AppImages.banner;
+                                  String certificateButtonText = double.parse(
+                                              gradebook.progress
+                                                  .toStringAsFixed(2)) ==
+                                          100
+                                      ? AppString.downloadCertificate
+                                      : AppString.getCertificate;
+                                  final activitieCount =
+                                      gradebook.activities!.length;
+
+                                  // Create a list of activity names and grades
+                                  final courseExamData =
+                                      gradebook.activities!.map((activity) {
+                                    final grade = double.parse(activity.grade!);
+                                    return {
+                                      'name': activity.name,
+                                      'grade': (grade == -1.0 ? 0.0 : grade)
+                                          .toStringAsFixed(2)
+                                    };
+                                  }).toList();
+
+                                  return Column(
+                                    children: [
+                                      CourseCard(
+                                        courseModules: "10",
+                                        completeModules: "",
+                                        courseTitle: fullName,
+                                        timeSpent: '28 : 32 : 00',
+                                        exams: activitieCount.toString(),
+                                        courseImage: imageUrl,
+                                        completionPercentage: double.parse(
+                                            gradebook.progress
+                                                .toStringAsFixed(2)),
+                                        courseExamData: courseExamData,
+                                        certificateButtonText:
+                                            certificateButtonText,
+                                      ),
+                                      const SizedBox(height: 16.0),
+                                    ],
+                                  );
+                                },
+                              );
+                            } else {
+                              return const Center(
+                                child: Text(AppString.noDataAvailable),
+                              );
+                            }
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                        );
+                      },
+                    ),
+                  ),
                 ),
-              ),
+              )
             ],
           ),
         ),

@@ -1,26 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppImages,
-        AppString,
-        AppText,
-        SvgPicture,
-        UpcomingDeadline,
-        UpcomingDeadlineProvider,
-        UpcomingDeadlinesModel;
+    show AppImages, AppString, AppText, SvgPicture, UpcomingDeadlineTile;
 
 class UpcomingDeadlineList extends StatelessWidget {
   const UpcomingDeadlineList({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final upcomingDeadlineProvider =
-        Provider.of<UpcomingDeadlineProvider>(context);
-    List<UpcomingDeadlinesModel> upcomingDeadlines =
-        upcomingDeadlineProvider.upcomingDeadlines;
-
     return Column(
       children: [
         Padding(
@@ -36,21 +23,7 @@ class UpcomingDeadlineList extends StatelessWidget {
         const SizedBox(
           height: 15,
         ),
-        Expanded(
-          child: ListView.builder(
-            itemCount: upcomingDeadlines.length,
-            itemBuilder: (BuildContext context, int index) {
-              final deadline = upcomingDeadlines[index];
-              return UpcomingDeadline(
-                deadlineName: deadline.deadlineName,
-                deadlineDate: deadline.deadlineDate,
-                durationToEnd: deadline.durationToEnd,
-                isPastDeadline: deadline.isPastDeadline,
-                isLastdeadline: index == upcomingDeadlines.length - 1,
-              );
-            },
-          ),
-        ),
+        const UpcomingDeadlineTile()
       ],
     );
   }

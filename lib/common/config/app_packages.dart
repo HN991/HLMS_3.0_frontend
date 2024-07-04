@@ -65,6 +65,8 @@ export 'package:hslms/data/models/course_model.dart';
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
+export 'package:hslms/data/models/gradebook_model.dart'
+    hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -77,6 +79,7 @@ export 'package:hslms/data/providers/company_provider.dart';
 export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
+export 'package:hslms/data/providers/gradebook_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -124,6 +127,7 @@ export 'package:hslms/data/services/company_service.dart';
 export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
+export 'package:hslms/data/services/gradebook_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_service.dart';
@@ -134,6 +138,7 @@ export 'package:hslms/data/services/implementation/company_service_impl.dart';
 export 'package:hslms/data/services/implementation/completion_service_impl.dart';
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
+export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
@@ -184,6 +189,7 @@ export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_button.d
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_page.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_timer.dart';
 // single course sub section
+export 'package:hslms/views/pages/course/single_course/certification.dart';
 export 'package:hslms/views/pages/course/single_course/courses_page.dart';
 export 'package:hslms/views/pages/course/single_course/course_details_page.dart';
 export 'package:hslms/views/pages/course/single_course/course_module.dart';
@@ -199,11 +205,12 @@ export 'package:hslms/views/pages/gradebook/gradebook_page_responsive.dart';
 
 // home section
 export 'package:hslms/views/pages/home/home_page.dart';
+export 'package:hslms/views/pages/home/home_responsive.dart';
 export 'package:hslms/views/pages/home/my_current_module_page.dart';
 export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
-export 'package:hslms/views/pages/home/home_responsive.dart';
+export 'package:hslms/views/pages/home/upcoming_deadline_tile.dart';
 // my cousrse sub section
 export 'package:hslms/views/pages/home/my_courses/most_popular_courses_page.dart';
 export 'package:hslms/views/pages/home/my_courses/my_courses_page.dart';
@@ -246,7 +253,7 @@ export 'package:hslms/views/components/course/module/module_progress_icon.dart';
 export 'package:hslms/views/components/course/overview/learning_card.dart';
 export 'package:hslms/views/components/course/overview/about_the_course.dart';
 export 'package:hslms/views/components/course/overview/how_learning_happens.dart';
-export 'package:hslms/views/components/course/overview/certification.dart';
+
 // review sub section
 export 'package:hslms/views/components/course/review/review_card.dart';
 export 'package:hslms/views/components/course/review/reviews.dart';
@@ -288,7 +295,7 @@ export 'package:hslms/views/components/home/profile_card/user_rank.dart';
 export 'package:hslms/views/components/home/earned_badges/badge_header.dart';
 export 'package:hslms/views/components/home/earned_badges/earned_badge_widget.dart';
 // upcomming deadlines sub section
-export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline_tile.dart';
+
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadlines_list.dart';
 export 'package:hslms/views/components/home/upcoming_deadlines/upcoming_deadline.dart';
 // my_courses sub section

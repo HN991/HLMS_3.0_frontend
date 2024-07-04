@@ -38,6 +38,7 @@ class AppString {
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
+  static const enrol = 'Enrol';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
@@ -98,12 +99,17 @@ class AppString {
   static const nd = 'nd';
   static const next = 'Next';
   static const nov = 'Nov';
+  static const noBadge = 'No badge';
+  static const noBadgeAvailable = 'No badge available';
   static const noDataAvailable = 'No data available';
   static const noDescriptionAvailable = 'No description available';
+  static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';
   static const noMoreAttemptsAreAllowed = 'No more attempts are allowed';
+  static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
+  static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
   static const opened = 'Opened';
   static const or = 'or';
   static const outOf = 'out of';
