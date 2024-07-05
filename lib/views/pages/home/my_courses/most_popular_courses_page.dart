@@ -27,7 +27,7 @@ class MostPopularCoursesPage extends StatelessWidget {
             return AppFutureBuilder(
               fetchData: () async {
                 await courseProvider.fetchCourseData(
-                  api: CourseApi.coreCourseGetRecentCourses,
+                  api: CourseApi.blockIomadCompanyAdminGetPopularCourses,
                 );
               },
               successBuilder: () {
@@ -43,16 +43,16 @@ class MostPopularCoursesPage extends StatelessWidget {
                       // final deadline =
                       //     _convertTimestampToReadableDate(courseDueDate);
 
-                      final durationToEnd = DateTime.parse('2024-04-10')
-                          .difference(DateTime.now());
+                      // final durationToEnd = DateTime.parse('2024-06-10')
+                      //     .difference(DateTime.now());
                       return CourseWidget(
                         imageUrl: course.courseimage!,
                         title: course.fullname!,
                         category: course.coursecategory!,
-                        deadline: '2024-04-10',
-                        // // percentage: course.percentage,
+
+                        // percentage: course.percentage,
                         progress: course.progress!.toDouble(),
-                        durationToEnd: durationToEnd,
+                        // durationToEnd: durationToEnd,
                         onTapped: () => onTapped(courseId, fullName),
                       );
                     },

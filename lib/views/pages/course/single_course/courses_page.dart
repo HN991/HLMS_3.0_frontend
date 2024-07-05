@@ -31,7 +31,7 @@ class _CoursesPageState extends State<CoursesPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 2, vsync: this);
   }
 
   @override

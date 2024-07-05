@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppProviders,
         BadgeProvider,
         EarnedBadgeWidget,
-        AppImages;
+        AppImages,
+        AppString;
 
 class HorizontalScrollBadgesPage extends StatelessWidget {
   const HorizontalScrollBadgesPage({super.key});
@@ -47,8 +48,8 @@ class HorizontalScrollBadgesPage extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return const EarnedBadgeWidget(
                         badgeImage: AppImages.defaultBadge,
-                        title: 'No badge',
-                        subtitle: 'No badge available',
+                        title: AppString.noBadge,
+                        subtitle: AppString.noBadgeAvailable,
                       );
                     },
                   );

@@ -8,7 +8,8 @@ enum CourseApi {
   coreCourseGetCategories,
   coreCourseGetCoursesByField,
   coreCourseGetRecentCourses,
-  coreCourseGetContents
+  coreCourseGetContents,
+  blockIomadCompanyAdminGetPopularCourses,
 }
 
 class CourseProvider extends ChangeNotifier {
@@ -81,6 +82,7 @@ class CourseProvider extends ChangeNotifier {
       }
     } catch (error) {
       // Handle error
+      // print("error: $error");
     } finally {
       if (api == CourseApi.coreCourseGetCoursesByField) {
         _storedCategoryId = parameters['value'] != null
@@ -107,6 +109,8 @@ class CourseProvider extends ChangeNotifier {
         return {'userid': userId!};
       case CourseApi.coreCourseGetContents:
         return {'courseid': courseId.toString()};
+      case CourseApi.blockIomadCompanyAdminGetPopularCourses:
+        return {'userid': userId!};
     }
   }
 
@@ -120,6 +124,8 @@ class CourseProvider extends ChangeNotifier {
         return 'core_course_get_recent_courses';
       case CourseApi.coreCourseGetContents:
         return 'core_course_get_contents';
+      case CourseApi.blockIomadCompanyAdminGetPopularCourses:
+        return 'block_iomad_company_admin_get_popular_courses';
     }
   }
 
