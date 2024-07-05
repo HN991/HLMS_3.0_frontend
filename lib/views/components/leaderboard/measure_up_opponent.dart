@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppColors,
-        AppImages,
-        AppString,
-        AppText,
-        LeaderboardResponsive,
-        UserAvatarLevel;
+    show AppColors, AppString, AppText, LeaderboardResponsive, UserAvatarLevel;
 
 class MeasureUpOpponent extends StatelessWidget {
   const MeasureUpOpponent({Key? key}) : super(key: key);
@@ -24,7 +18,7 @@ class MeasureUpOpponent extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 28.0),
             child: UserAvatarLevel(
-              profilePicUrl: AppImages.defaultAvatar,
+              profilePicUrl: 'https://i.postimg.cc/wv5GZ7Rn/Avatar.png',
               profilePicSize: 122.0,
               userLevelSides: 6,
               userLevel: '',

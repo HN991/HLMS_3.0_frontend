@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppImages, TopRunnerUps, TopWinner;
+    show TopRunnerUps, TopWinner;
 
 Widget topEmployeesSampleDataWidget(String positionLevel) {
   String fullName = '';
@@ -12,7 +12,8 @@ Widget topEmployeesSampleDataWidget(String positionLevel) {
       fullName = 'Amelia Robertson';
       xpValue = 1000;
       return TopWinner(
-          winnerProfileImage: AppImages.femaleUserOne,
+          winnerProfileImage:
+              'https://i.postimg.cc/m2pQLBQq/female-user-01.png',
           fullName: fullName,
           positionLevel: positionLevel,
           xpValue: xpValue);
@@ -20,7 +21,8 @@ Widget topEmployeesSampleDataWidget(String positionLevel) {
       fullName = 'Charlotte Carter';
       xpValue = 835;
       return TopRunnerUps(
-          runnerUpsProfileImage: AppImages.femaleUserTwo,
+          runnerUpsProfileImage:
+              'https://i.postimg.cc/ZY793jCv/female-user-02.png',
           fullName: fullName,
           positionLevel: positionLevel,
           xpValue: xpValue);
@@ -28,7 +30,8 @@ Widget topEmployeesSampleDataWidget(String positionLevel) {
       fullName = 'Sahil Sood';
       xpValue = 798;
       return TopRunnerUps(
-          runnerUpsProfileImage: AppImages.maleUserOne,
+          runnerUpsProfileImage:
+              'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
           fullName: fullName,
           positionLevel: positionLevel,
           xpValue: xpValue);

@@ -4,7 +4,6 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
-        AppImages,
         AppResponsive,
         AppString,
         AppText,
@@ -94,7 +93,8 @@ class MeasureUpMainPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           MeasureUpUser(
-                            profilePicUrl: AppImages.defaultFemaleUser,
+                            profilePicUrl:
+                                'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
                             userLevel: '7',
                             userFullName: 'Sabrina Holmes',
                             firstXpValue: 768,
@@ -113,7 +113,8 @@ class MeasureUpMainPage extends StatelessWidget {
                     const Column(
                       children: [
                         MeasureUpUser(
-                          profilePicUrl: AppImages.defaultFemaleUser,
+                          profilePicUrl:
+                              'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
                           userLevel: '7',
                           userFullName: 'Sabrina Holmes',
                           firstXpValue: 768,
