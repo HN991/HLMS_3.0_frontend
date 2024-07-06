@@ -5,11 +5,11 @@ import 'package:hslms/common/config/app_packages.dart'
 class CourseDeadlineAndPercentage extends StatelessWidget {
   const CourseDeadlineAndPercentage({
     super.key,
-    required this.deadline,
+    this.deadline,
     required this.percentage,
   });
 
-  final String deadline;
+  final String? deadline;
   final String percentage;
 
   @override
@@ -19,10 +19,11 @@ class CourseDeadlineAndPercentage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            '${AppString.deadline}: $deadline',
-            style: const TextStyle(color: AppColors.frenchGrey),
-          ),
+          if (deadline != null)
+            Text(
+              '${AppString.deadline}: $deadline',
+              style: const TextStyle(color: AppColors.frenchGrey),
+            ),
           Text(percentage),
         ],
       ),

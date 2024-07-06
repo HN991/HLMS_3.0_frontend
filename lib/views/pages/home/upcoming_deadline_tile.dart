@@ -30,86 +30,76 @@ class UpcomingDeadlineTile extends StatelessWidget {
               fetchData: () => gradebookProvider.fetchGradebookData(),
               successBuilder: () {
                 if (gradebookProvider.gradebooks.isNotEmpty) {
+                  // Flatten all activities from all gradebooks and filter them
+                  final activities = gradebookProvider.gradebooks
+                      .expand((gradebook) => gradebook.activities ?? [])
+                      .where((activity) {
+                    if (activity.duedate == null) return false;
+                    final dueDate = DateTime.fromMillisecondsSinceEpoch(
+                        activity.duedate! * 1000);
+                    final now = DateTime.now();
+                    return dueDate.isAfter(now) &&
+                        dueDate.isBefore(now.add(const Duration(days: 7)));
+                  }).toList();
+
+                  if (activities.isEmpty) {
+                    return const Center(
+                        child: Text(
+                      AppString.upcomingEvent,
+                      style: AppText.title_20_9,
+                    ));
+                  }
+
                   return ListView.builder(
                     scrollDirection: Axis.vertical,
-                    itemCount: gradebookProvider.gradebooks.length,
+                    itemCount: activities.length,
                     itemBuilder: (context, index) {
-                      final gradebook = gradebookProvider.gradebooks[index];
-                      final activities =
-                          gradebook.activities?.where((activity) {
-                                if (activity.duedate == null) return false;
-                                final dueDate =
-                                    DateTime.fromMillisecondsSinceEpoch(
-                                        activity.duedate! * 1000);
-                                final now = DateTime.now();
-                                return dueDate.isAfter(now) &&
-                                    dueDate.isBefore(
-                                        now.add(const Duration(days: 7)));
-                              }).toList() ??
-                              [];
-
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // if (activities.isEmpty)
-                          //   const Text('No activities due in the next 7 days'),
-                          for (var i = 0; i < activities.length; i++)
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 8.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ListTile(
-                                    leading: Image.asset(AppImages.rocket),
-                                    trailing:
-                                        const Icon(Icons.arrow_forward_ios),
-                                    title: Text(
-                                        activities[i].name ?? AppString.noName),
-                                    subtitle: Text(
-                                      activities[i].duedate != null
-                                          ? AppDateTimeFormats
-                                              .formatTimestampToReadableDate(
-                                                  activities[i].duedate!)
-                                          : AppString.noDueDate,
-                                    ),
-                                  ),
-                                  if (activities[i].duedate != null)
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        const SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                        ),
-                                        const Text(AppString.timeRemaining),
-                                        const SizedBox(width: 30),
-                                        SizedBox(
-                                          width: 250,
-                                          child: CountdownTimer(
-                                            duration: DateTime
-                                                    .fromMillisecondsSinceEpoch(
-                                                        activities[i].duedate! *
-                                                            1000)
-                                                .difference(DateTime.now()),
-                                            warningTime: 24,
-                                            timerFontStyle: AppText.title_20_9,
-                                            timerHorizontalPadding: 15,
-                                            timerVerticalPadding: 5,
-                                            warningImageURL: AppImages.fire,
-                                            warningImageSize: 24,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  const SizedBox(height: 20),
-                                  if (i < activities.length - 1)
-                                    const Divider(),
-                                ],
+                      final activity = activities[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ListTile(
+                              leading: Image.asset(AppImages.rocket),
+                              trailing: const Icon(Icons.arrow_forward_ios),
+                              title: Text(activity.name ?? AppString.noName),
+                              subtitle: Text(
+                                activity.duedate != null
+                                    ? AppDateTimeFormats
+                                        .formatTimestampToReadableDate(
+                                            activity.duedate!)
+                                    : AppString.noDueDate,
                               ),
                             ),
-                        ],
+                            if (activity.duedate != null)
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const SizedBox(height: 20, width: 20),
+                                  const Text(AppString.timeRemaining),
+                                  const SizedBox(width: 30),
+                                  SizedBox(
+                                    width: 250,
+                                    child: CountdownTimer(
+                                      duration:
+                                          DateTime.fromMillisecondsSinceEpoch(
+                                                  activity.duedate! * 1000)
+                                              .difference(DateTime.now()),
+                                      warningTime: 24,
+                                      timerFontStyle: AppText.title_20_9,
+                                      timerHorizontalPadding: 15,
+                                      timerVerticalPadding: 5,
+                                      warningImageURL: AppImages.fire,
+                                      warningImageSize: 24,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            const SizedBox(height: 20),
+                            if (index < activities.length - 1) const Divider(),
+                          ],
+                        ),
                       );
                     },
                   );
