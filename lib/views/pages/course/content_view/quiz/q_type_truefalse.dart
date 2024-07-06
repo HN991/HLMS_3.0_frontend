@@ -8,9 +8,10 @@ class QTypeTrueFalse extends StatefulWidget {
   final String questionText;
   final int questionNo;
   final int totalQuestions;
-  final Function(String?) onAnswerChanged;
+  final Function(String?)? onAnswerChanged;
   final String? selectedAnswer;
   final List<Map<String, String>> trueFalseOptions;
+  final bool isReadOnly;
 
   const QTypeTrueFalse({
     super.key,
@@ -21,6 +22,7 @@ class QTypeTrueFalse extends StatefulWidget {
     required this.onAnswerChanged,
     this.selectedAnswer,
     required this.trueFalseOptions,
+    this.isReadOnly = false,
   });
 
   @override
@@ -48,11 +50,15 @@ class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
   }
 
   void _handleTrueFalseAnswerChange(String? value) {
-    setState(() {
-      _selectedAnswer = value;
-      // print('Selected answer changed to: $value');
-      widget.onAnswerChanged(value);
-    });
+    if (!widget.isReadOnly) {
+      setState(() {
+        _selectedAnswer = value;
+        // print('Selected answer changed to: $value');
+        if (widget.onAnswerChanged != null) {
+          widget.onAnswerChanged!(value);
+        }
+      });
+    }
   }
 
   @override
@@ -70,14 +76,30 @@ class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
           ),
           const SizedBox(height: 10.0),
           ...widget.trueFalseOptions.map((option) {
-            return RadioListTile<String>(
-              title: Text(option['label'] ?? ''),
-              value: option['value']!,
-              groupValue: _selectedAnswer,
-              activeColor: AppColors.tealishBlue,
-              splashRadius: 13.0,
-              selected: _selectedAnswer == option['value'],
-              onChanged: _handleTrueFalseAnswerChange,
+            return Padding(
+              padding: const EdgeInsets.only(left: 30.0),
+              child: Row(
+                children: [
+                  if (widget.isReadOnly)
+                    const Icon(
+                      Icons.check_rounded,
+                      color: AppColors.green,
+                    ),
+                  Expanded(
+                    child: RadioListTile<String>(
+                      title: Text(option['label'] ?? ''),
+                      value: option['value']!,
+                      groupValue: _selectedAnswer,
+                      activeColor: AppColors.tealishBlue,
+                      splashRadius: 13.0,
+                      selected: _selectedAnswer == option['value'],
+                      onChanged: widget.isReadOnly
+                          ? null
+                          : _handleTrueFalseAnswerChange,
+                    ),
+                  ),
+                ],
+              ),
             );
           }).toList(),
         ],

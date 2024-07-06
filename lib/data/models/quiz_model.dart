@@ -33,7 +33,7 @@ class QuizModel {
   final int? questionsperpage;
   final String? navmethod;
   final double? sumgrades;
-  final double? grade;
+  double? grade;
   final String? browsersecurity;
   final int? delay1;
   final int? delay2;
@@ -49,7 +49,7 @@ class QuizModel {
   final double? gradetopass;
   final int? quiz;
   final int? userid;
-  final int? attempt;
+  final dynamic attempt;
   final int? uniqueid;
   final String? layout;
   final int? currentpage;
@@ -77,6 +77,7 @@ class QuizModel {
   final bool? blockedbyprevious;
   final double? maxmark;
   final String? settings;
+  final List<Question>? questions;
   final List<String>? preventnewattemptreasons;
 
   QuizModel({
@@ -158,90 +159,218 @@ class QuizModel {
     this.blockedbyprevious,
     this.maxmark,
     this.settings,
+    this.questions,
     this.preventnewattemptreasons,
   });
 
-  QuizModel.fromJson(Map<String, dynamic> json)
-      : id = json['id'] ?? 0,
-        coursemodule = json["coursemodule"],
-        course = json["course"],
-        name = json["name"],
-        intro = json["intro"],
-        introformat = json["introformat"],
-        section = json["section"],
-        visible = json["visible"],
-        groupmode = json["groupmode"],
-        groupingid = json["groupingid"],
-        lang = json["lang"],
-        timeopen = json["timeopen"],
-        timeclose = json["timeclose"],
-        timelimit = json["timelimit"],
-        overduehandling = json["overduehandling"],
-        graceperiod = json["graceperiod"],
-        preferredbehaviour = json["preferredbehaviour"],
-        canredoquestions = json["canredoquestions"],
-        attempts = json["attempts"],
-        attemptonlast = json["attemptonlast"],
-        grademethod = json["grademethod"],
-        decimalpoints = json["decimalpoints"],
-        questiondecimalpoints = json["questiondecimalpoints"],
-        reviewattempt = json["reviewattempt"],
-        reviewcorrectness = json["reviewcorrectness"],
-        reviewmarks = json["reviewmarks"],
-        reviewspecificfeedback = json["reviewspecificfeedback"],
-        reviewgeneralfeedback = json["reviewgeneralfeedback"],
-        reviewrightanswer = json["reviewrightanswer"],
-        reviewoverallfeedback = json["reviewoverallfeedback"],
-        questionsperpage = json["questionsperpage"],
-        navmethod = json["navmethod"],
-        sumgrades = json["sumgrades"],
-        grade = json["grade"],
-        browsersecurity = json["browsersecurity"],
-        delay1 = json["delay1"],
-        delay2 = json["delay2"],
-        showuserpicture = json["showuserpicture"],
-        showblocks = json["showblocks"],
-        completionattemptsexhausted = json["completionattemptsexhausted"],
-        completionpass = json["completionpass"],
-        allowofflineattempts = json["allowofflineattempts"],
-        autosaveperiod = json["autosaveperiod"],
-        hasfeedback = json["hasfeedback"],
-        hasquestions = json["hasquestions"],
-        hasgrade = json["hasgrade"],
-        gradetopass = json["gradetopass"] ?? 0,
-        quiz = json["quiz"],
-        userid = json["userid"],
-        attempt = json["attempt"],
-        uniqueid = json["uniqueid"],
-        layout = json["layout"],
-        currentpage = json["currentpage"],
-        preview = json["preview"],
-        state = json["state"],
-        timestart = json["timestart"],
-        timefinish = json["timefinish"],
-        timemodified = json["timemodified"],
-        timemodifiedoffline = json["timemodifiedoffline"],
-        timecheckstate = json["timecheckstate"],
-        gradednotificationsenttime = json["gradednotificationsenttime"],
-        endtime = json["endtime"],
-        isfinished = json["isfinished"],
-        ispreflightcheckrequired = json["ispreflightcheckrequired"],
-        slot = json["slot"],
-        type = json["type"],
-        page = json["page"],
-        html = json["html"],
-        sequencecheck = json["sequencecheck"],
-        lastactiontime = json["lastactiontime"],
-        hasautosavedstep = json["hasautosavedstep"],
-        flagged = json["flagged"],
-        number = json["number"],
-        status = json["status"] is bool
-            ? json["status"]
-            : json["status"]?.toString(),
-        blockedbyprevious = json["blockedbyprevious"],
-        maxmark = json["maxmark"],
-        settings = json["settings"],
-        preventnewattemptreasons = json["preventnewattemptreasons"] != null
-            ? List<String>.from(json["preventnewattemptreasons"].map((x) => x))
-            : null;
+  factory QuizModel.fromJson(Map<String, dynamic> json) {
+    List<Question>? questions = [];
+    if (json['questions'] != null) {
+      questions = List<Question>.from(
+          json['questions'].map((question) => Question.fromJson(question)));
+    }
+
+    return QuizModel(
+      id: json['id'] ?? 0,
+      coursemodule: json["coursemodule"],
+      course: json["course"],
+      name: json["name"],
+      intro: json["intro"],
+      introformat: json["introformat"],
+      section: json["section"],
+      visible: json["visible"],
+      groupmode: json["groupmode"],
+      groupingid: json["groupingid"],
+      lang: json["lang"],
+      timeopen: json["timeopen"],
+      timeclose: json["timeclose"],
+      timelimit: json["timelimit"],
+      overduehandling: json["overduehandling"],
+      graceperiod: json["graceperiod"],
+      preferredbehaviour: json["preferredbehaviour"],
+      canredoquestions: json["canredoquestions"],
+      attempts: json["attempts"],
+      attemptonlast: json["attemptonlast"],
+      grademethod: json["grademethod"],
+      decimalpoints: json["decimalpoints"],
+      questiondecimalpoints: json["questiondecimalpoints"],
+      reviewattempt: json["reviewattempt"],
+      reviewcorrectness: json["reviewcorrectness"],
+      reviewmarks: json["reviewmarks"],
+      reviewspecificfeedback: json["reviewspecificfeedback"],
+      reviewgeneralfeedback: json["reviewgeneralfeedback"],
+      reviewrightanswer: json["reviewrightanswer"],
+      reviewoverallfeedback: json["reviewoverallfeedback"],
+      questionsperpage: json["questionsperpage"],
+      navmethod: json["navmethod"],
+      sumgrades: json["sumgrades"],
+      grade:
+          (json["grade"] is double) ? json["grade"] : json["grade"]?.toString(),
+      browsersecurity: json["browsersecurity"],
+      delay1: json["delay1"],
+      delay2: json["delay2"],
+      showuserpicture: json["showuserpicture"],
+      showblocks: json["showblocks"],
+      completionattemptsexhausted: json["completionattemptsexhausted"],
+      completionpass: json["completionpass"],
+      allowofflineattempts: json["allowofflineattempts"],
+      autosaveperiod: json["autosaveperiod"],
+      hasfeedback: json["hasfeedback"],
+      hasquestions: json["hasquestions"],
+      hasgrade: json["hasgrade"],
+      gradetopass: json["gradetopass"] ?? 0,
+      quiz: json["quiz"],
+      userid: json["userid"],
+      attempt: json["attempt"],
+      uniqueid: json["uniqueid"],
+      layout: json["layout"],
+      currentpage: json["currentpage"],
+      preview: json["preview"],
+      state: json["state"],
+      timestart: json["timestart"],
+      timefinish: json["timefinish"],
+      timemodified: json["timemodified"],
+      timemodifiedoffline: json["timemodifiedoffline"],
+      timecheckstate: json["timecheckstate"],
+      gradednotificationsenttime: json["gradednotificationsenttime"],
+      endtime: json["endtime"],
+      isfinished: json["isfinished"],
+      ispreflightcheckrequired: json["ispreflightcheckrequired"],
+      slot: json["slot"],
+      type: json["type"],
+      page: json["page"],
+      html: json["html"],
+      sequencecheck: json["sequencecheck"],
+      lastactiontime: json["lastactiontime"],
+      hasautosavedstep: json["hasautosavedstep"],
+      flagged: json["flagged"],
+      number: json["number"],
+      status:
+          json["status"] is bool ? json["status"] : json["status"]?.toString(),
+      blockedbyprevious: json["blockedbyprevious"],
+      maxmark: json["maxmark"],
+      settings: json["settings"],
+      questions: questions,
+      preventnewattemptreasons: json["preventnewattemptreasons"] != null
+          ? List<String>.from(json["preventnewattemptreasons"].map((x) => x))
+          : null,
+    );
+  }
+}
+
+class Question {
+  final int slot;
+  final String type;
+  final int page;
+  final String html;
+  // final List<dynamic> responsefileareas;
+  final int sequencecheck;
+  final int lastactiontime;
+  final bool hasautosavedstep;
+  final bool flagged;
+  final int number;
+  final String state;
+  final String status;
+  final bool blockedbyprevious;
+  final String mark;
+  final double maxmark;
+  final String? settings;
+
+  Question({
+    required this.slot,
+    required this.type,
+    required this.page,
+    required this.html,
+    // required this.responsefileareas,
+    required this.sequencecheck,
+    required this.lastactiontime,
+    required this.hasautosavedstep,
+    required this.flagged,
+    required this.number,
+    required this.state,
+    required this.status,
+    required this.blockedbyprevious,
+    required this.mark,
+    required this.maxmark,
+    this.settings,
+  });
+
+  factory Question.fromJson(Map<String, dynamic> json) {
+    return Question(
+      slot: json["slot"],
+      type: json["type"],
+      page: json["page"],
+      html: json["html"],
+      sequencecheck: json["sequencecheck"],
+      lastactiontime: json["lastactiontime"],
+      hasautosavedstep: json["hasautosavedstep"],
+      flagged: json["flagged"],
+      number: json["number"],
+      state: json["state"],
+      status: json["status"],
+      blockedbyprevious: json["blockedbyprevious"],
+      mark: json["mark"],
+      maxmark: json["maxmark"]?.toDouble(),
+      settings: json["settings"],
+    );
+  }
+}
+
+class Attempt {
+  final int id;
+  final int quiz;
+  final int userid;
+  final int attempt;
+  final int uniqueid;
+  final String layout;
+  final int currentpage;
+  final int preview;
+  final String state;
+  final int timestart;
+  final int timefinish;
+  final int timemodified;
+  final int timemodifiedoffline;
+  final dynamic timecheckstate;
+  final double sumgrades;
+  final int gradednotificationsenttime;
+
+  Attempt({
+    required this.id,
+    required this.quiz,
+    required this.userid,
+    required this.attempt,
+    required this.uniqueid,
+    required this.layout,
+    required this.currentpage,
+    required this.preview,
+    required this.state,
+    required this.timestart,
+    required this.timefinish,
+    required this.timemodified,
+    required this.timemodifiedoffline,
+    required this.timecheckstate,
+    required this.sumgrades,
+    required this.gradednotificationsenttime,
+  });
+
+  factory Attempt.fromJson(Map<String, dynamic> json) {
+    return Attempt(
+      id: json["id"],
+      quiz: json["quiz"],
+      userid: json["userid"],
+      attempt: json["attempt"],
+      uniqueid: json["uniqueid"],
+      layout: json["layout"],
+      currentpage: json["currentpage"],
+      preview: json["preview"],
+      state: json["state"],
+      timestart: json["timestart"],
+      timefinish: json["timefinish"],
+      timemodified: json["timemodified"],
+      timemodifiedoffline: json["timemodifiedoffline"],
+      timecheckstate: json["timecheckstate"],
+      sumgrades: json["sumgrades"]?.toDouble(),
+      gradednotificationsenttime: json["gradednotificationsenttime"],
+    );
+  }
 }

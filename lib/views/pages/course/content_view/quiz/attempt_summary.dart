@@ -61,6 +61,7 @@ class _AttemptSummaryState extends State<AttemptSummary> {
         ),
         SizedBox(
           height: 362.0,
+          width: MediaQuery.of(context).size.width * 0.4,
           child: Column(
             children: [
               // Table headers
@@ -81,7 +82,7 @@ class _AttemptSummaryState extends State<AttemptSummary> {
                         child: Table(
                           columnWidths: const {
                             0: FlexColumnWidth(1),
-                            1: FlexColumnWidth(3),
+                            1: FlexColumnWidth(2),
                           },
                           children: [
                             ...attempts.map((attempt) {

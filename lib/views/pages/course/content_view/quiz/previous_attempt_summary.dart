@@ -15,12 +15,18 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class PreviousAttemptsSummary extends StatelessWidget {
   final String highestGrade;
+  final double overallGrade;
+  final double totalMarks;
   final int quizId;
+  final void Function(int previousAttemptId, double? sumGrade) onPressed;
 
   const PreviousAttemptsSummary({
     super.key,
     required this.highestGrade,
     required this.quizId,
+    required this.onPressed,
+    required this.overallGrade,
+    required this.totalMarks,
   });
 
   @override
@@ -43,7 +49,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
               height: 20.0,
             ),
             Text(
-              '${AppString.highestGrade} : $highestGrade / 100',
+              '${AppString.highestGrade} : $highestGrade / ${overallGrade.toStringAsFixed(1)}',
               style: AppResponsive.isDesktop(context)
                   ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
                   : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
@@ -58,7 +64,8 @@ class PreviousAttemptsSummary extends StatelessWidget {
               child: Column(
                 children: [
                   // Table headers
-                  const PreviousSummaryHeaders(),
+                  PreviousSummaryHeaders(
+                      overallGrade: overallGrade, totalMarks: totalMarks),
 
                   // Table rows
                   Builder(builder: (context) {
@@ -93,8 +100,14 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                     final calculatedGrade =
                                         attempt.sumgrades != null &&
                                                 attempt.sumgrades != 0
-                                            ? attempt.sumgrades! / 3 * 100
+                                            ? attempt.sumgrades! /
+                                                totalMarks *
+                                                overallGrade
                                             : 0;
+
+                                    final previousAttemptId = attempt.id;
+
+                                    final sumGrade = attempt.sumgrades;
 
                                     return TableRow(
                                       decoration: const BoxDecoration(
@@ -153,7 +166,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                             child: Text(
                                               attempt.state == 'inprogress'
                                                   ? '-'
-                                                  : '${attempt.sumgrades}',
+                                                  : '$sumGrade',
                                               style: AppText.title_16_1
                                                   .copyWith(
                                                       color:
@@ -168,7 +181,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                               attempt.state == 'inprogress'
                                                   ? '-'
                                                   : calculatedGrade
-                                                      .toStringAsFixed(2),
+                                                      .toStringAsFixed(1),
                                               style: AppText.title_16_1
                                                   .copyWith(
                                                       color:
@@ -182,7 +195,9 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                               child: attempt.state !=
                                                       'inprogress'
                                                   ? TextButton(
-                                                      onPressed: () {},
+                                                      onPressed: () => onPressed(
+                                                          previousAttemptId!,
+                                                          sumGrade),
                                                       child: const Text(
                                                         AppString.review,
                                                         style: TextStyle(

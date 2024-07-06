@@ -4,8 +4,13 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, HeaderItem;
 
 class PreviousSummaryHeaders extends StatelessWidget {
+  final double overallGrade;
+  final double totalMarks;
+
   const PreviousSummaryHeaders({
     super.key,
+    required this.overallGrade,
+    required this.totalMarks,
   });
 
   @override
@@ -19,34 +24,34 @@ class PreviousSummaryHeaders extends StatelessWidget {
         4: FlexColumnWidth(1.4),
         // 5: FlexColumnWidth(3),
       },
-      children: const [
+      children: [
         TableRow(
-          decoration: BoxDecoration(color: AppColors.antiflashWhite),
+          decoration: const BoxDecoration(color: AppColors.antiflashWhite),
           children: [
-            TableCell(
+            const TableCell(
               child: HeaderItem(
                 text: AppString.attempt,
                 centered: true,
               ),
             ),
-            TableCell(
+            const TableCell(
               child: HeaderItem(
                 text: AppString.state,
               ),
             ),
             TableCell(
               child: HeaderItem(
-                text: '${AppString.marks} / 3',
+                text: '${AppString.marks} / $totalMarks',
                 centered: true,
               ),
             ),
             TableCell(
               child: HeaderItem(
-                text: '${AppString.grade} / 100',
+                text: '${AppString.grade} / $overallGrade',
                 centered: true,
               ),
             ),
-            TableCell(
+            const TableCell(
               child: HeaderItem(
                 text: AppString.review,
                 centered: true,
