@@ -138,7 +138,17 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       final questionValue = extractQuestionValue(q.html!);
       final answer = _answers[questionName];
       final trueFalseOptions = extractTrueFalseOptions(q.html!);
-      final answerName = formatTrueFalseOptionNames(trueFalseOptions);
+      final multipleChoiceOptions = extractMultipleChoiceOptions(q.html!);
+
+      String answerName;
+
+      if (q.type == 'truefalse') {
+        answerName = formatAnswerNames(trueFalseOptions);
+      } else if (q.type == 'multichoice') {
+        answerName = formatAnswerNames(multipleChoiceOptions);
+      } else {
+        answerName = '';
+      }
 
       if (answer != null) {
         data.add({'name': answerName, 'value': answer});
@@ -243,19 +253,35 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                   //     extractQuestionValue(q.html!);
                                   final trueFalseOptions =
                                       extractTrueFalseOptions(q.html!);
+                                  final multipleChoiceOptions =
+                                      extractMultipleChoiceOptions(q.html!);
 
                                   // Check if the question has a saved answer
                                   String? savedAnswer;
-                                  if (q.status == 'Answer saved') {
+
+                                  if (q.status == 'Answer saved' &&
+                                      q.type == 'truefalse') {
                                     savedAnswer = trueFalseOptions.firstWhere(
-                                        (option) =>
-                                            option['checked'] == 'checked',
-                                        orElse: () => {'value': ''})['value'];
+                                      (option) =>
+                                          option['checked'] == 'checked',
+                                      orElse: () => {'value': ''},
+                                    )['value'];
+                                  } else if (q.status == 'Answer saved' &&
+                                      q.type == 'multichoice') {
+                                    savedAnswer =
+                                        multipleChoiceOptions.firstWhere(
+                                      (option) =>
+                                          option['checked'] == 'checked',
+                                      orElse: () => {'value': ''},
+                                    )['value'];
+                                  } else {
+                                    savedAnswer = '';
                                   }
+
                                   // print(
-                                  //     'Rendering question: $questionName (value: $questionValue) with API saved answer: $savedAnswer (name: ${formatTrueFalseOptionNames(trueFalseOptions)})');
+                                  //     'Rendering question: $questionName (value: $questionValue) with API saved answer: $savedAnswer (name: ${formatAnswerNames(trueFalseOptions)})');
                                   // print(
-                                  //     'Rendering question: $questionName (value: $questionValue) with user selected answer: ${_answers[questionName]} (name: ${formatTrueFalseOptionNames(trueFalseOptions)})');
+                                  //     'Rendering question: $questionName (value: $questionValue) with user selected answer: ${_answers[questionName]} (name: ${formatAnswerNames(trueFalseOptions)})');
 
                                   return Column(
                                     crossAxisAlignment:
@@ -279,7 +305,23 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                           trueFalseOptions: trueFalseOptions,
                                         ),
                                       if (q.type == 'multichoice')
-                                        const QTypeMultipleChoice(),
+                                        QTypeMultipleChoice(
+                                          questionType:
+                                              getDisplayTextForQuestionType(
+                                                  q.type!),
+                                          questionText:
+                                              extractQuestionText(q.html!),
+                                          questionNo: q.number!,
+                                          totalQuestions: attemptSummary.length,
+                                          onAnswerChanged: (answer) =>
+                                              _handleAnswerChanged(
+                                                  questionName, answer),
+                                          selectedAnswer:
+                                              _answers[questionName] ??
+                                                  savedAnswer,
+                                          multipleChoiceOptions:
+                                              multipleChoiceOptions,
+                                        ),
                                       if (q.type == 'essay')
                                         QTypeEssay(
                                           quillEditorController:
@@ -428,7 +470,26 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     }).toList();
   }
 
-  String formatTrueFalseOptionNames(List<Map<String, String>> options) {
+  List<Map<String, String>> extractMultipleChoiceOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final answerDivs =
+        document.querySelectorAll('.answer > .r0, .answer > .r1');
+
+    return answerDivs.map((div) {
+      final input = div.querySelector('input[type="radio"]');
+      final label =
+          div.querySelector('p[style="text-align: left;"]')?.text ?? '';
+
+      return {
+        'name': input?.attributes['name'] ?? '',
+        'value': input?.attributes['value'] ?? '',
+        'label': label.trim(),
+        'checked': input?.attributes['checked'] != null ? 'checked' : '',
+      };
+    }).toList();
+  }
+
+  String formatAnswerNames(List<Map<String, String>> options) {
     final uniqueNames = <String>{};
     for (final option in options) {
       final name = option['name'] ?? '';

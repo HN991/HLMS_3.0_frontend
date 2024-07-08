@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, QuestionHeader;
 
 class QTypeMultipleChoice extends StatefulWidget {
-  const QTypeMultipleChoice({super.key});
+  final String questionType;
+  final String questionText;
+  final int questionNo;
+  final int totalQuestions;
+  final Function(String?) onAnswerChanged;
+  final String? selectedAnswer;
+  final List<Map<String, String>> multipleChoiceOptions;
+
+  const QTypeMultipleChoice({
+    super.key,
+    required this.questionType,
+    required this.questionText,
+    required this.questionNo,
+    required this.totalQuestions,
+    required this.onAnswerChanged,
+    this.selectedAnswer,
+    required this.multipleChoiceOptions,
+  });
 
   @override
   State<QTypeMultipleChoice> createState() => _MultipleChoiceWidgetState();
@@ -12,10 +30,28 @@ class QTypeMultipleChoice extends StatefulWidget {
 class _MultipleChoiceWidgetState extends State<QTypeMultipleChoice> {
   String? _selectedAnswer;
 
+  @override
+  void initState() {
+    super.initState();
+    _selectedAnswer = widget.selectedAnswer;
+  }
+
+  @override
+  void didUpdateWidget(QTypeMultipleChoice oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Update selected answer when widget updates
+    if (widget.selectedAnswer != oldWidget.selectedAnswer) {
+      setState(() {
+        _selectedAnswer = widget.selectedAnswer;
+      });
+    }
+  }
+
   void _handleMultipleChoiceAnswerChange(String? value) {
     setState(() {
       _selectedAnswer = value;
-      // print(_selectedAnswer); // Remove later
+      // print('Selected answer changed to: $value');
+      widget.onAnswerChanged(value);
     });
   }
 
@@ -26,33 +62,24 @@ class _MultipleChoiceWidgetState extends State<QTypeMultipleChoice> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RadioListTile<String>(
-            title: const Text('Active voice'),
-            value: 'true1',
-            groupValue: _selectedAnswer,
-            activeColor: AppColors.tealishBlue,
-            splashRadius: 13.0,
-            selected: _selectedAnswer == 'true1',
-            onChanged: _handleMultipleChoiceAnswerChange,
+          QuestionHeader(
+            questionType: widget.questionType,
+            questionText: widget.questionText,
+            questionNo: widget.questionNo,
+            totalQuestions: widget.totalQuestions,
           ),
-          RadioListTile<String>(
-            title: const Text('Passive voice'),
-            value: 'false1',
-            groupValue: _selectedAnswer,
-            activeColor: AppColors.tealishBlue,
-            splashRadius: 13.0,
-            selected: _selectedAnswer == 'false1',
-            onChanged: _handleMultipleChoiceAnswerChange,
-          ),
-          RadioListTile<String>(
-            title: const Text('None'),
-            value: 'false2',
-            groupValue: _selectedAnswer,
-            activeColor: AppColors.tealishBlue,
-            splashRadius: 13.0,
-            selected: _selectedAnswer == 'false2',
-            onChanged: _handleMultipleChoiceAnswerChange,
-          ),
+          const SizedBox(height: 10.0),
+          ...widget.multipleChoiceOptions.map((option) {
+            return RadioListTile<String>(
+              title: Text(option['label'] ?? ''),
+              value: option['value']!,
+              groupValue: _selectedAnswer,
+              activeColor: AppColors.tealishBlue,
+              splashRadius: 13.0,
+              selected: _selectedAnswer == option['value'],
+              onChanged: _handleMultipleChoiceAnswerChange,
+            );
+          }).toList(),
         ],
       ),
     );
