@@ -238,14 +238,16 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                       Row(
                         children: [
                           QuizSubmitButton(
-                            onPressed: () {
+                            onPressed: () async {
+                              await _saveCurrentPageAnswers();
                               toggleLoadQuizAttemptSummaryWindow();
                             },
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 20.0),
                             child: QuizExitButton(
-                              onPressed: () {
+                              onPressed: () async {
+                                await _saveCurrentPageAnswers();
                                 widget.onExit(); // Call the exit callback
                                 toggleLoadQuizSummaryWindow();
                               },
