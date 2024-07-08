@@ -458,12 +458,12 @@ class _GradebookPageState extends State<GradebookPage> {
                                       gradebook.overviewfiles.isNotEmpty
                                           ? gradebook.overviewfiles[0].fileurl
                                           : AppImages.banner;
-                                  String certificateButtonText = double.parse(
-                                              gradebook.progress
-                                                  .toStringAsFixed(2)) ==
-                                          100
-                                      ? AppString.downloadCertificate
-                                      : AppString.getCertificate;
+                                  String certificateButtonText =
+                                      gradebook.hasCertificate == 'Yes'
+                                          ? AppString.downloadCertificate
+                                          : AppString.getCertificate;
+
+                                  // print(gradebook.hasCertificate);
                                   final activitieCount =
                                       gradebook.activities!.length;
 
@@ -481,8 +481,11 @@ class _GradebookPageState extends State<GradebookPage> {
                                   return Column(
                                     children: [
                                       CourseCard(
-                                        courseModules: "10",
-                                        completeModules: "",
+                                        courseModules:
+                                            gradebook.lessons.toString(),
+                                        completeModules: gradebook
+                                            .completedLessons
+                                            .toString(),
                                         courseTitle: fullName,
                                         timeSpent: '28 : 32 : 00',
                                         exams: activitieCount.toString(),
@@ -493,6 +496,8 @@ class _GradebookPageState extends State<GradebookPage> {
                                         courseExamData: courseExamData,
                                         certificateButtonText:
                                             certificateButtonText,
+                                        hasCertificate:
+                                            gradebook.hasCertificate,
                                       ),
                                       const SizedBox(height: 16.0),
                                     ],

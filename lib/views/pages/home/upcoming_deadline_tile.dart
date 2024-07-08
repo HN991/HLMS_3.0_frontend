@@ -45,7 +45,7 @@ class UpcomingDeadlineTile extends StatelessWidget {
                   if (activities.isEmpty) {
                     return const Center(
                         child: Text(
-                      AppString.upcomingEvent,
+                      AppString.noUpcommingEvents,
                       style: AppText.title_20_9,
                     ));
                   }
