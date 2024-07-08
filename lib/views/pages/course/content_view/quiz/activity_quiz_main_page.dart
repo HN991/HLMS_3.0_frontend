@@ -282,6 +282,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                           overallGrade, totalMarks, sumGrade!);
                     },
                     overallGrade: overallGrade,
+                    gradingMethod: gradingMethod,
                   ),
             const SizedBox(
               height: 20.0,

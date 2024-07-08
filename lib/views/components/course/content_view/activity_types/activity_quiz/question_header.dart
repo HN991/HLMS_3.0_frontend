@@ -4,19 +4,19 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppString, AppText;
 
 class QuestionHeader extends StatelessWidget {
-  final String questionType;
+  final String? questionType;
   final String questionText;
   final int questionNo;
   final int totalQuestions;
-  final bool isReadOnly;
+  final bool isReview;
 
   const QuestionHeader({
     super.key,
-    required this.questionType,
+    this.questionType,
     required this.questionText,
     required this.questionNo,
     required this.totalQuestions,
-    this.isReadOnly = false,
+    this.isReview = false,
   });
 
   @override
@@ -24,13 +24,13 @@ class QuestionHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (!isReadOnly)
+        if (!isReview)
           Container(
             color: AppColors.antiflashWhite,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
               child: Text(
-                questionType,
+                questionType!,
                 style: AppText.title_16_7.copyWith(color: AppColors.spaceCadet),
               ),
             ),

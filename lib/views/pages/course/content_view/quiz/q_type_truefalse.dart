@@ -4,7 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppColors, QuestionHeader;
 
 class QTypeTrueFalse extends StatefulWidget {
-  final String questionType;
+  final String? questionType;
   final String questionText;
   final int questionNo;
   final int totalQuestions;
@@ -12,17 +12,21 @@ class QTypeTrueFalse extends StatefulWidget {
   final String? selectedAnswer;
   final List<Map<String, String>> trueFalseOptions;
   final bool isReadOnly;
+  final String? answerStatus;
+  final bool isReview;
 
   const QTypeTrueFalse({
     super.key,
-    required this.questionType,
+    this.questionType,
     required this.questionText,
     required this.questionNo,
     required this.totalQuestions,
-    required this.onAnswerChanged,
+    this.onAnswerChanged,
     this.selectedAnswer,
     required this.trueFalseOptions,
     this.isReadOnly = false,
+    this.answerStatus,
+    required this.isReview,
   });
 
   @override
@@ -63,28 +67,38 @@ class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
 
   @override
   Widget build(BuildContext context) {
+    double bottomPadding = widget.isReview == true ? 15.0 : 30.0;
     return Padding(
-      padding: const EdgeInsets.only(left: 40.0, bottom: 30.0),
+      padding: EdgeInsets.only(left: 40.0, bottom: bottomPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           QuestionHeader(
-            questionType: widget.questionType,
+            questionType: widget.questionType!,
             questionText: widget.questionText,
             questionNo: widget.questionNo,
             totalQuestions: widget.totalQuestions,
+            isReview: widget.isReview,
           ),
           const SizedBox(height: 10.0),
           ...widget.trueFalseOptions.map((option) {
+            bool isSelected = widget.selectedAnswer == option['value'];
+            double leftPadding = widget.isReadOnly &&
+                    widget.answerStatus != 'Not answered' &&
+                    isSelected
+                ? 30.0
+                : 53.3;
             return Padding(
-              padding: const EdgeInsets.only(left: 30.0),
+              padding: EdgeInsets.only(left: leftPadding),
               child: Row(
                 children: [
-                  if (widget.isReadOnly)
-                    const Icon(
-                      Icons.check_rounded,
-                      color: AppColors.green,
-                    ),
+                  if (widget.isReadOnly && isSelected) ...[
+                    if (widget.answerStatus == 'Correct')
+                      const Icon(Icons.check_rounded,
+                          color: AppColors.greenTeal),
+                    if (widget.answerStatus == 'Incorrect')
+                      const Icon(Icons.close_rounded, color: AppColors.pink),
+                  ],
                   Expanded(
                     child: RadioListTile<String>(
                       title: Text(option['label'] ?? ''),

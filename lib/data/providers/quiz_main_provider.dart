@@ -9,8 +9,7 @@ enum QuizMainApi {
   modQuizGetAttemptAccessInformation,
   modQuizGetAttemptSummary,
   modQuizSaveAttempt,
-  modQuizProcessAttempt,
-  modQuizGetAttemptReview
+  modQuizProcessAttempt
 }
 
 class QuizMainProvider extends ChangeNotifier {
@@ -24,7 +23,6 @@ class QuizMainProvider extends ChangeNotifier {
   List<QuizModel> attemptSummary = []; // List to hold quiz attempt summary data
   List<QuizModel> saveAttempt = []; // List to hold quiz attempt save data
   List<QuizModel> processAttempt = []; // List to hold quiz process data
-  List<QuizModel> reviewAttempt = []; // List to hold quiz review data
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -65,11 +63,6 @@ class QuizMainProvider extends ChangeNotifier {
             };
             break;
           case QuizMainApi.modQuizGetAttemptSummary:
-            parameters = {
-              'attemptid': attemptId.toString(),
-            };
-            break;
-          case QuizMainApi.modQuizGetAttemptReview:
             parameters = {
               'attemptid': attemptId.toString(),
             };
@@ -119,9 +112,6 @@ class QuizMainProvider extends ChangeNotifier {
           case QuizMainApi.modQuizProcessAttempt:
             processAttempt = fetchedData;
             break;
-          case QuizMainApi.modQuizGetAttemptReview:
-            reviewAttempt = fetchedData;
-            break;
           default:
             quizzes = fetchedData;
             break;
@@ -149,8 +139,6 @@ class QuizMainProvider extends ChangeNotifier {
         return 'mod_quiz_save_attempt';
       case QuizMainApi.modQuizProcessAttempt:
         return 'mod_quiz_process_attempt';
-      case QuizMainApi.modQuizGetAttemptReview:
-        return 'mod_quiz_get_attempt_review';
     }
   }
 }

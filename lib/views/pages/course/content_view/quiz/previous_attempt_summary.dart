@@ -15,6 +15,7 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class PreviousAttemptsSummary extends StatelessWidget {
   final String highestGrade;
+  final String gradingMethod;
   final double overallGrade;
   final double totalMarks;
   final int quizId;
@@ -27,6 +28,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
     required this.onPressed,
     required this.overallGrade,
     required this.totalMarks,
+    required this.gradingMethod,
   });
 
   @override
@@ -49,7 +51,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
               height: 20.0,
             ),
             Text(
-              '${AppString.highestGrade} : $highestGrade / ${overallGrade.toStringAsFixed(1)}',
+              '$gradingMethod : $highestGrade / ${overallGrade.toStringAsFixed(1)}',
               style: AppResponsive.isDesktop(context)
                   ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
                   : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
