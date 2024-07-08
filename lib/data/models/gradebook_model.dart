@@ -114,7 +114,7 @@ class GradebookModel {
       timemodified: json['timemodified'],
       lessons: json['lessons'] ?? 0,
       completedLessons: json['completed_lessons'] ?? 0,
-      hasCertificate: json['has_certificate'] ?? 'd',
+      hasCertificate: json['has_certificate'] ?? '',
     );
   }
 
