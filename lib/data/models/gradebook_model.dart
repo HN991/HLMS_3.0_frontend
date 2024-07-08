@@ -29,6 +29,9 @@ class GradebookModel {
   final bool? showactivitydates;
   final bool? showcompletionconditions;
   final int? timemodified;
+  final int lessons;
+  final int completedLessons;
+  final String hasCertificate;
 
   GradebookModel({
     required this.id,
@@ -61,6 +64,9 @@ class GradebookModel {
     this.showactivitydates,
     this.showcompletionconditions,
     this.timemodified,
+    required this.lessons,
+    required this.completedLessons,
+    required this.hasCertificate,
   });
 
   factory GradebookModel.fromJson(Map<String, dynamic> json) {
@@ -106,6 +112,9 @@ class GradebookModel {
       showactivitydates: _parseBool(json['showactivitydates']),
       showcompletionconditions: _parseBool(json['showcompletionconditions']),
       timemodified: json['timemodified'],
+      lessons: json['lessons'] ?? 0,
+      completedLessons: json['completed_lessons'] ?? 0,
+      hasCertificate: json['has_certificate'] ?? '',
     );
   }
 
