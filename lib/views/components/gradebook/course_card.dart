@@ -22,6 +22,7 @@ class CourseCard extends StatefulWidget {
   final double completionPercentage;
   final List<dynamic> courseExamData;
   final String certificateButtonText;
+  final String hasCertificate;
 
   const CourseCard({
     Key? key,
@@ -34,6 +35,7 @@ class CourseCard extends StatefulWidget {
     required this.completionPercentage,
     required this.courseExamData,
     required this.certificateButtonText,
+    required this.hasCertificate,
   }) : super(key: key);
 
   @override
@@ -146,42 +148,44 @@ class _CourseCardState extends State<CourseCard> {
                                       ),
                                       const SizedBox(width: 20),
                                       // Second Option
-                                      Row(
-                                        children: [
-                                          Image.asset(
-                                            AppImages.certificateIcon,
-                                            width: 20.0,
-                                            height: 20.0,
-                                          ),
-                                          const SizedBox(width: 4.0),
-                                          Text(
-                                            AppString.certificate,
-                                            style: AppText.title_12_4.copyWith(
-                                              color: AppColors.frenchGrey,
+                                      if (widget.hasCertificate == 'Yes')
+                                        Row(
+                                          children: [
+                                            Image.asset(
+                                              AppImages.certificateIcon,
+                                              width: 20.0,
+                                              height: 20.0,
                                             ),
-                                          ),
-                                        ],
-                                      ),
+                                            const SizedBox(width: 4.0),
+                                            Text(
+                                              AppString.certificate,
+                                              style:
+                                                  AppText.title_12_4.copyWith(
+                                                color: AppColors.frenchGrey,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                     ],
                                   ),
                                   const SizedBox(height: 16),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        AppString.totalTimeSpent,
-                                        style: AppText.title_14_4.copyWith(
-                                          color: AppColors.frenchGrey,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 4.0),
-                                      Text(
-                                        widget.timeSpent,
-                                        style: AppText.title_14_5.copyWith(
-                                          color: AppColors.spaceCadet,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  // Row(
+                                  //   children: [
+                                  //     Text(
+                                  //       AppString.totalTimeSpent,
+                                  //       style: AppText.title_14_4.copyWith(
+                                  //         color: AppColors.frenchGrey,
+                                  //       ),
+                                  //     ),
+                                  //     const SizedBox(width: 4.0),
+                                  //     Text(
+                                  //       widget.timeSpent,
+                                  //       style: AppText.title_14_5.copyWith(
+                                  //         color: AppColors.spaceCadet,
+                                  //       ),
+                                  //     ),
+                                  //   ],
+                                  // ),
                                   const SizedBox(height: 16.0),
                                   ProgressBar(
                                     progressBarWidth: progressBarWidth,
@@ -298,38 +302,26 @@ class _CourseCardState extends State<CourseCard> {
                               width: 320.0,
                               height: 48.0,
                               child: ElevatedButton(
-                                onPressed: () {
-                                  // Handle button press
-                                },
+                                onPressed: widget.hasCertificate == "Yes" &&
+                                        widget.completionPercentage == 100
+                                    ? () => {}
+                                    : null,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor:
-                                      widget.certificateButtonText ==
-                                              AppString.downloadCertificate
-                                          ? AppColors.blue
-                                          : AppColors.backgroundGrey,
+                                  backgroundColor: AppColors.blue,
                                   elevation: 0,
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Image.asset(
-                                      AppImages.certificateIcon,
-                                      width: 20.0,
-                                      height: 20.0,
-                                      color: widget.certificateButtonText ==
-                                              AppString.downloadCertificate
-                                          ? AppColors.white
-                                          : AppColors.frenchGrey,
-                                    ),
+                                    Image.asset(AppImages.certificateIcon,
+                                        width: 20.0,
+                                        height: 20.0,
+                                        color: AppColors.white),
                                     const SizedBox(width: 5),
                                     Text(
                                       widget.certificateButtonText,
-                                      style: AppText.title_14_5.copyWith(
-                                        color: widget.certificateButtonText ==
-                                                AppString.downloadCertificate
-                                            ? AppColors.white
-                                            : AppColors.frenchGrey,
-                                      ),
+                                      style: AppText.title_14_5
+                                          .copyWith(color: AppColors.white),
                                     ),
                                   ],
                                 ),
@@ -475,6 +467,7 @@ class _CourseCardState extends State<CourseCard> {
               ),
             ),
           ],
+          //for mobile view
           if (AppResponsive.isMobile(context)) ...[
             SizedBox(
               width: width,
