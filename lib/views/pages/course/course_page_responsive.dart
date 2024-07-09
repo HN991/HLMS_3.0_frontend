@@ -492,8 +492,9 @@ class CoursePageResponsive {
       return 250;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 280;
-    } else if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isLaptopMedium(context) ||
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 190;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isMonitor(context)) {
       return 600;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
@@ -540,8 +541,9 @@ class CoursePageResponsive {
         AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletSmall(context)) {
       return 1.3;
-    } else if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isMobileSmall(context) ||
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 1;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
       return 1.1;
     } else if (AppCustomResponsive.isMobileLarge(context)) {

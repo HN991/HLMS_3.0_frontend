@@ -1,40 +1,38 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppCustomResponsive;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppCustomResponsive, AppText;
 
 class HomeResponsive {
+  // Profile card progress bar width
   double profileCardProgressBarWidth(BuildContext context) {
-    if (AppCustomResponsive.isMobileSmall(context)) {
-      return 100;
-    } else if (AppCustomResponsive.isMobileMedium(context)) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
       return 100;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 335;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 120;
-    } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 120;
-    } else if (AppCustomResponsive.isTabletLarge(context)) {
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
       return 120;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 120;
+      return 270;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 320;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
       return 405;
     } else if (AppCustomResponsive.isMonitor(context)) {
-      return 100;
+      return 590;
     } else {
       // Default for other screen sizes
       return 410;
     }
   }
 
-//current moduel progress radius
+  // Current module progress radius
   double getRadius(BuildContext context) {
-    if (AppCustomResponsive.isMobileSmall(context)) {
-      return 35;
-    } else if (AppCustomResponsive.isMobileMedium(context)) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 55;
@@ -58,11 +56,10 @@ class HomeResponsive {
     }
   }
 
-  //current moduel center Container Size
+  // Current module center container size
   double centerContainerSize(BuildContext context) {
-    if (AppCustomResponsive.isMobileSmall(context)) {
-      return 35;
-    } else if (AppCustomResponsive.isMobileMedium(context)) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
       return 35;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 95;
@@ -83,6 +80,51 @@ class HomeResponsive {
     } else {
       // Default for other screen sizes
       return 75;
+    }
+  }
+
+  // Upcoming deadline timer width
+  double timerWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 35;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 95;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 40;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 45;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 80;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 160;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 250;
+    } else {
+      // Default for other screen sizes
+      return 75;
+    }
+  }
+
+  // Upcoming deadline timer font size
+  TextStyle timerFontSize(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isLaptopSmall(context)) {
+      return AppText.title_12_3;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return AppText.title_20_9;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_12_3;
     }
   }
 }

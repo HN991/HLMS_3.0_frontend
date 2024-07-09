@@ -8,7 +8,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         CountdownTimer,
-        GradebookProvider;
+        GradebookProvider,
+        HomeResponsive;
 
 import 'package:provider/provider.dart';
 
@@ -19,6 +20,8 @@ class UpcomingDeadlineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double timerWidth = HomeResponsive().timerWidth(context);
+    final TextStyle timerFontSize = HomeResponsive().timerFontSize(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: SizedBox(
@@ -80,14 +83,14 @@ class UpcomingDeadlineTile extends StatelessWidget {
                                   const Text(AppString.timeRemaining),
                                   const SizedBox(width: 30),
                                   SizedBox(
-                                    width: 250,
+                                    width: timerWidth,
                                     child: CountdownTimer(
                                       duration:
                                           DateTime.fromMillisecondsSinceEpoch(
                                                   activity.duedate! * 1000)
                                               .difference(DateTime.now()),
                                       warningTime: 24,
-                                      timerFontStyle: AppText.title_20_9,
+                                      timerFontStyle: timerFontSize,
                                       timerHorizontalPadding: 15,
                                       timerVerticalPadding: 5,
                                       warningImageURL: AppImages.fire,
