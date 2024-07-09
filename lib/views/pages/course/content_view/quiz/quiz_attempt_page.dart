@@ -336,6 +336,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                               _answers[questionName] ??
                                                   savedAnswer,
                                           trueFalseOptions: trueFalseOptions,
+                                          isReview: false,
                                         ),
                                       if (q.type == 'multichoice')
                                         QTypeMultipleChoice(
@@ -354,6 +355,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                                   savedAnswer,
                                           multipleChoiceOptions:
                                               multipleChoiceOptions,
+                                          isReview: false,
                                         ),
                                       if (q.type == 'essay')
                                         QTypeEssay(
@@ -522,8 +524,10 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
 
     return answerDivs.map((div) {
       final input = div.querySelector('input[type="radio"]');
-      final label =
-          div.querySelector('p[style="text-align: left;"]')?.text ?? '';
+      final labelDiv = div.querySelector('div.flex-fill');
+      final labelP = labelDiv?.querySelector('p[style="text-align: left;"]');
+
+      final label = labelP?.text ?? labelDiv?.text ?? '';
 
       return {
         'name': input?.attributes['name'] ?? '',

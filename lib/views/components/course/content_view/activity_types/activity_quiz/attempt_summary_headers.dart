@@ -7,13 +7,13 @@ class AttemptSummaryHeaders extends StatelessWidget {
   const AttemptSummaryHeaders({
     super.key,
   });
-
+ 
   @override
   Widget build(BuildContext context) {
     return Table(
       columnWidths: const {
         0: FlexColumnWidth(1),
-        1: FlexColumnWidth(3),
+        1: FlexColumnWidth(2),
       },
       children: const [
         TableRow(

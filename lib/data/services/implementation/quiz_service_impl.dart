@@ -29,6 +29,11 @@ class QuizServiceImpl implements QuizService {
         if (data is List<dynamic>) {
           // print("1st");
           return parseQuizList(data);
+        } else if (data.containsKey('grade') &&
+            data.containsKey('attempt') &&
+            data.containsKey('questions')) {
+          // print("8th");
+          return parseQuizListReview(data);
         } else if (data.containsKey('quizzes')) {
           final quizzesJson = data['quizzes'] as List<dynamic>;
           // print("2nd");
@@ -70,5 +75,23 @@ class QuizServiceImpl implements QuizService {
     } else {
       throw Exception('No data in the API response');
     }
+  }
+
+  List<QuizModel> parseQuizListReview(Map<String, dynamic> data) {
+    final grade = data['grade'];
+    final attemptJson = data['attempt'] as Map<String, dynamic>;
+    final questionsJson = data['questions'] as List<dynamic>;
+
+    List<QuizModel> quizzes = [];
+
+    // QuizModel object from attempt data and set the grade
+    final attemptModel = QuizModel.fromJson(attemptJson)..grade = grade;
+    quizzes.add(attemptModel);
+    // Add the parsed questions
+    quizzes.addAll(parseQuizList(questionsJson));
+
+    // print("Grade extracted: $grade");
+    // print("attempt extracted: $attemptJson");
+    return quizzes;
   }
 }

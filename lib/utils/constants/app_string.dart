@@ -1,6 +1,7 @@
 // Variable names should be placed in alphabetic order
 
 class AppString {
+  static const abandoned = 'Abandoned';
   static const aboutTheCourse = 'About the course';
   static const achievements = 'Achievements';
   static const achievementPoints = 'Achievement points';
@@ -23,6 +24,7 @@ class AppString {
   static const coins = 'Coins';
   static const compareAgain = 'Compare Again';
   static const completed = 'Completed';
+  static const completedOn = 'Completed on';
   static const completedLessons = 'completed lessons';
   static const completionRatio = 'Completion Ratio';
   static const continues = 'Continue';
@@ -49,6 +51,7 @@ class AppString {
   static const feedback = 'Feedback';
   static const findCourse = 'Find course';
   static const finished = 'Finished';
+  static const finishReview = 'Finish review';
   static const firstAttempt = 'First Attempt';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
@@ -110,10 +113,11 @@ class AppString {
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
   static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
+  static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
   static const outOf = 'out of';
-  static const oct = 'Oct';
+  static const overDue = 'Overdue';
   static const password = 'Password';
   static const pathways = 'Pathways';
   static const pleaseTryAgainLater = 'Please try again later';
@@ -146,6 +150,7 @@ class AppString {
   static const somethingWentWrongPleaseTryAgainLater =
       'Something went wrong. Please try again later';
   static const st = 'st';
+  static const startedOn = 'Started on';
   static const startLearning = 'Start learning';
   static const startTyping = 'Start typing...';
   static const state = 'State';
@@ -169,6 +174,7 @@ class AppString {
   static const thu = 'Thu';
   static const timeLimit = 'Time Limit';
   static const timeRemaining = 'Time remaining';
+  static const timeTaken = 'Time taken';
   static const title = 'HS | LMS';
   static const to = 'To:';
   static const today = 'Today';
@@ -191,6 +197,7 @@ class AppString {
   static const whoIs = 'Who is?';
   static const xp = 'XP';
   static const you = 'You';
+  static const youDidNotReceiveAGrade = 'You did not receive a grade';
   static const youDoNotHaveAnyAttemptYet = 'You do not have any attempt yet';
   static const yourTextHere = 'Your text here...';
 }

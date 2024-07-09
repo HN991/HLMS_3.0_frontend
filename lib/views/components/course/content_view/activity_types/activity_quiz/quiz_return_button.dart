@@ -5,10 +5,12 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class QuizReturnButton extends StatelessWidget {
   final void Function() onPressed;
+  final bool isReview;
 
   const QuizReturnButton({
     super.key,
     required this.onPressed,
+    this.isReview = false,
   });
 
   @override
@@ -29,7 +31,7 @@ class QuizReturnButton extends StatelessWidget {
         onPressed: onPressed,
         child: Center(
           child: Text(
-            AppString.returnToAttempt,
+            isReview ? AppString.finishReview : AppString.returnToAttempt,
             style: AppText.title_16_7.copyWith(color: AppColors.white),
           ),
         ),
