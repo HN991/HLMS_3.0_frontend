@@ -1,0 +1,179 @@
+import 'package:flutter/material.dart';
+
+import 'package:provider/provider.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show
+        ActivityQuizMainPage,
+        AppColors,
+        AttemptSummary,
+        QuizAttemptPage,
+        QuizExitButton,
+        QuizFinishButton,
+        QuizMainApi,
+        QuizMainProvider,
+        QuizReturnButton,
+        QuizTimer;
+
+class QuizAttemptSummaryPage extends StatefulWidget {
+  final int courseId;
+  final int activityId;
+  final int attemptId;
+  final String timeLimit;
+  final int attemptFinishTime;
+  final VoidCallback onExit;
+  final String closesTime;
+  final int quizId;
+  final int attemptNo;
+
+  const QuizAttemptSummaryPage({
+    super.key,
+    required this.courseId,
+    required this.activityId,
+    required this.timeLimit,
+    required this.attemptFinishTime,
+    required this.onExit,
+    required this.closesTime,
+    required this.attemptId,
+    required this.quizId,
+    required this.attemptNo,
+  });
+
+  @override
+  State<QuizAttemptSummaryPage> createState() => _QuizAttemptSummaryPageState();
+}
+
+class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
+  bool loadQuizSummaryWindow = false;
+  bool loadQuizAttemptWindow = false;
+
+  void toggleLoadQuizSummaryWindow() {
+    setState(() {
+      loadQuizSummaryWindow = !loadQuizSummaryWindow;
+    });
+  }
+
+  void toggleLoadQuizAttemptWindow() {
+    setState(() {
+      loadQuizAttemptWindow = !loadQuizAttemptWindow;
+    });
+  }
+
+  Future<void> _saveQuizAndExit({bool timeUp = false}) async {
+    final quizSaveExitProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+
+    await quizSaveExitProvider.fetchQuizData(
+      attemptId: widget.attemptId,
+      api: QuizMainApi.modQuizProcessAttempt,
+      finishAttempt: 1,
+      forceFetch: true,
+      timeUp: timeUp ? 1 : null,
+    );
+
+    widget.onExit();
+    toggleLoadQuizSummaryWindow();
+  }
+
+  void _handleTimeOver() async {
+    await _saveQuizAndExit(timeUp: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return !loadQuizSummaryWindow && !loadQuizAttemptWindow
+        ? Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 15.0),
+                child: SizedBox(
+                  height: 35.0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (widget.timeLimit != '')
+                        QuizTimer(
+                          endtime: widget.attemptFinishTime,
+                          onTimeOver: _handleTimeOver,
+                        ),
+                      if (widget.timeLimit == '') Container(),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 20.0,
+                            ),
+                            child: QuizExitButton(
+                              onPressed: () {
+                                widget.onExit(); // Call the exit callback
+                                toggleLoadQuizSummaryWindow();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Container(
+                    color: AppColors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: AttemptSummary(
+                        timeLimit: widget.timeLimit,
+                        attemptFinishTime: widget.attemptFinishTime,
+                        closesTime: widget.closesTime,
+                        attemptId: widget.attemptId,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 15.0),
+                child: SizedBox(
+                  height: 38.0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      QuizReturnButton(
+                        onPressed: () {
+                          toggleLoadQuizAttemptWindow();
+                        },
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: 30.0,
+                        ),
+                        child: QuizFinishButton(
+                          onPressed: () async {
+                            await _saveQuizAndExit();
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          )
+        : loadQuizAttemptWindow
+            ? QuizAttemptPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+                timeLimit: widget.timeLimit,
+                onExit: widget.onExit,
+                attemptId: widget.attemptId,
+                attemptNo: widget.attemptNo,
+                quizId: widget.quizId,
+                closesTime: widget.closesTime,
+              )
+            : ActivityQuizMainPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+              );
+  }
+}

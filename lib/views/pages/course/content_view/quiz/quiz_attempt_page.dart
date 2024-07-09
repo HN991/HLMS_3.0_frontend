@@ -14,6 +14,7 @@ import 'package:hslms/common/config/app_packages.dart'
         QTypeEssay,
         QTypeMultipleChoice,
         QTypeTrueFalse,
+        QuizAttemptSummaryPage,
         QuizExitButton,
         QuizMainApi,
         QuizMainProvider,
@@ -25,6 +26,7 @@ class QuizAttemptPage extends StatefulWidget {
   final int courseId;
   final int activityId;
   final String timeLimit;
+  final String closesTime;
   final VoidCallback onExit;
   final int quizId;
   final int attemptId;
@@ -39,6 +41,7 @@ class QuizAttemptPage extends StatefulWidget {
     required this.attemptId,
     required this.attemptNo,
     required this.quizId,
+    required this.closesTime,
   });
 
   @override
@@ -50,8 +53,10 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   final quill.QuillEditorController _quillEditorController =
       quill.QuillEditorController();
   bool loadQuizSummaryWindow = false;
+  bool loadQuizAttemptSummaryWindow = false;
   int totalPages = 1; // Default to 1 page initially
   int currentPage = 0; // To track current page
+  int attemptFinishTime = 0;
   late Future<dynamic> _fetchAttemptAccessData;
   late Future<dynamic> _fetchAttemptSummaryData;
 
@@ -66,7 +71,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   }
 
   Future<dynamic> _fetchData() async {
-    int attemptFinishTime = 0;
     final quizMainProvider =
         Provider.of<QuizMainProvider>(context, listen: false);
 
@@ -179,9 +183,35 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     });
   }
 
+  void toggleLoadQuizAttemptSummaryWindow() {
+    setState(() {
+      loadQuizAttemptSummaryWindow = !loadQuizAttemptSummaryWindow;
+    });
+  }
+
+  Future<void> _saveQuizAndExitOnTimeUp() async {
+    final quizSaveExitProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+
+    await quizSaveExitProvider.fetchQuizData(
+      attemptId: widget.attemptId,
+      api: QuizMainApi.modQuizProcessAttempt,
+      finishAttempt: 1,
+      forceFetch: true,
+      timeUp: 1,
+    );
+
+    widget.onExit();
+    toggleLoadQuizSummaryWindow();
+  }
+
+  void _handleTimeOver() async {
+    await _saveQuizAndExitOnTimeUp();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return !loadQuizSummaryWindow
+    return !loadQuizSummaryWindow && !loadQuizAttemptSummaryWindow
         ? Column(
             children: [
               Padding(
@@ -198,6 +228,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                             successBuilder: (data) {
                               return QuizTimer(
                                 endtime: data['attemptFinishTime'],
+                                onTimeOver: _handleTimeOver,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),
@@ -207,7 +238,9 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                       Row(
                         children: [
                           QuizSubmitButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              toggleLoadQuizAttemptSummaryWindow();
+                            },
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 20.0),
@@ -395,10 +428,22 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
               ),
             ],
           )
-        : ActivityQuizMainPage(
-            courseId: widget.courseId,
-            activityId: widget.activityId,
-          );
+        : loadQuizAttemptSummaryWindow
+            ? QuizAttemptSummaryPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+                timeLimit: widget.timeLimit,
+                attemptFinishTime: attemptFinishTime,
+                onExit: widget.onExit,
+                closesTime: widget.closesTime,
+                attemptId: widget.attemptId,
+                quizId: widget.quizId,
+                attemptNo: widget.attemptNo,
+              )
+            : ActivityQuizMainPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+              );
   }
 
   String getDisplayTextForQuestionType(String questionType) {

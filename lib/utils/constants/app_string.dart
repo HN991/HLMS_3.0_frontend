@@ -133,6 +133,7 @@ class AppString {
   static const rePass = 'Re-pass';
   static const report = 'Report';
   static const retries = 'Retries';
+  static const returnToAttempt = 'Return to Attempt';
   static const review = 'Review';
   static const reviews = 'Reviews';
   static const sat = 'Sat';
@@ -148,14 +149,21 @@ class AppString {
   static const startLearning = 'Start learning';
   static const startTyping = 'Start typing...';
   static const state = 'State';
+  static const status = 'Status';
   static const submitAll = 'Submit All';
+  static const submitAllAndFinish = 'Submit All & Finish';
   static const submitted = 'Submitted';
   static const suggestions = 'Suggestions';
+  static const summaryOfAttempt = 'Summary of attempt';
   static const summaryOfYourPreviousAttempts =
       'Summary of your previous attempts';
   static const sun = 'Sun';
   static const testing = 'Testing';
+  static const thereIsNoSpecifiedSubmissionDeadlineForThisQuiz =
+      'There is no specified submission deadline for this Quiz';
   static const th = 'th';
+  static const thisAttemptMustBeSubmittedBy =
+      'This attempt must be submitted by';
   static const thisWeek = 'This week';
   static const thisMonth = 'This month';
   static const thu = 'Thu';
