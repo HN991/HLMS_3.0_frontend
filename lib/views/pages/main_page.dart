@@ -17,9 +17,11 @@ import 'package:hslms/common/config/app_packages.dart'
         GradebookPage,
         HomePage,
         LeaderboardPage,
+        LoginPage,
         Notifications,
         PathwaysPage,
         RewardCenter,
+        SessionProvider,
         SocialWallPage,
         SvgPicture,
         ToolBar,
@@ -31,6 +33,10 @@ class MainPage extends StatefulWidget {
 
   @override
   State<MainPage> createState() => _MainPageState();
+}
+
+Future<bool> _checkSessionAndNavigate() async {
+  return SessionProvider.checkSessionAvailability();
 }
 
 class _MainPageState extends State<MainPage> {
@@ -71,60 +77,70 @@ class _MainPageState extends State<MainPage> {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: AppProviders.getAppProviders(),
-      child: Scaffold(
-        appBar: ToolBar(
-          logoUrl: AppImages.appLogo,
-          actions: [
-            // Text(
-            //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
-            //   style: const TextStyle(fontSize: 10),
-            // ),
-            if (!AppResponsive.isMobile(context))
-              const Row(
-                children: [
-                  Coins(coins: '253'),
-                  SizedBox(width: 24),
-                  RewardCenter(),
-                  SizedBox(width: 24),
-                  Notifications(notificationsCount: '1'),
-                  SizedBox(width: 24),
-                ],
-              ),
+    return FutureBuilder(
+        future: _checkSessionAndNavigate(),
+        builder: (context, snapshot) {
+          if (snapshot.data == false) {
+            return const LoginPage();
+          } else {
+            return MultiProvider(
+              providers: AppProviders.getAppProviders(),
+              child: Scaffold(
+                appBar: ToolBar(
+                  logoUrl: AppImages.appLogo,
+                  actions: [
+                    // Text(
+                    //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
+                    //   style: const TextStyle(fontSize: 10),
+                    // ),
+                    if (!AppResponsive.isMobile(context))
+                      const Row(
+                        children: [
+                          Coins(coins: '253'),
+                          SizedBox(width: 24),
+                          RewardCenter(),
+                          SizedBox(width: 24),
+                          Notifications(notificationsCount: '1'),
+                          SizedBox(width: 24),
+                        ],
+                      ),
 
-            if (!AppResponsive.isMobile(context))
-              Builder(
-                builder: (context) {
-                  final userProvider = Provider.of<UserProvider>(context);
-                  return AppFutureBuilder(
-                    fetchData: () => userProvider.fetchUserData(),
-                    successBuilder: () {
-                      return UserProfile(
-                        username: userProvider.fullName,
-                        userEmail: userProvider.email,
-                        profilePicUrl: userProvider.userPictureUrl,
-                      );
-                    },
-                    errorBuilder: (error) => Text('Error: $error'),
-                  );
-                },
+                    if (!AppResponsive.isMobile(context))
+                      Builder(
+                        builder: (context) {
+                          final userProvider =
+                              Provider.of<UserProvider>(context);
+                          return AppFutureBuilder(
+                            fetchData: () => userProvider.fetchUserData(),
+                            successBuilder: () {
+                              return UserProfile(
+                                username: userProvider.fullName,
+                                userEmail: userProvider.email,
+                                profilePicUrl: userProvider.userPictureUrl,
+                              );
+                            },
+                            errorBuilder: (error) => Text('Error: $error'),
+                          );
+                        },
+                      ),
+                  ],
+                ),
+                drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
+                body: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.only(left: 15),
+                      child:
+                          !AppResponsive.isMobile(context) ? _sideMenu() : null,
+                    ),
+                    Expanded(child: _screens[_selectedIndex]),
+                  ],
+                ),
               ),
-          ],
-        ),
-        drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
-        body: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.only(left: 15),
-              child: !AppResponsive.isMobile(context) ? _sideMenu() : null,
-            ),
-            Expanded(child: _screens[_selectedIndex]),
-          ],
-        ),
-      ),
-    );
+            );
+          }
+        });
   }
 
   Drawer _sideMenu() {
