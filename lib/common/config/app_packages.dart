@@ -67,6 +67,7 @@ export 'package:hslms/data/models/enrol_model.dart'
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/gradebook_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
+export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -80,6 +81,7 @@ export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/gradebook_provider.dart';
+export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -128,6 +130,7 @@ export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/gradebook_service.dart';
+export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_service.dart';
@@ -139,6 +142,7 @@ export 'package:hslms/data/services/implementation/completion_service_impl.dart'
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
+export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';

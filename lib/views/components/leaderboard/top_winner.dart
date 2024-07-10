@@ -47,7 +47,7 @@ class TopWinner extends StatelessWidget {
                       positionLevel: positionLevel, color: xpGradient)),
             ),
             Padding(
-                padding: const EdgeInsets.only(top: 140.0),
+                padding: const EdgeInsets.only(top: 143.0),
                 child: UserFullName(
                   userFullName: fullName,
                   fullNameColor: AppColors.spaceCadet,
