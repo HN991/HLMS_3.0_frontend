@@ -322,7 +322,6 @@ export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
 // my_current_module sub section
 export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';
-export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
 //  my_progress_bar_chart sub section
