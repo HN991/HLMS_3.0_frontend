@@ -98,7 +98,7 @@ class _MyCurrentModulePageState extends State<MyCurrentModulePage> {
     if (provider.enrols.isNotEmpty) {
       try {
         for (var enrol in provider.enrols) {
-          if (enrol.lastaccess > latestLastAccess) {
+          if (enrol.lastaccess != null && enrol.lastaccess > latestLastAccess) {
             latestLastAccess = enrol.lastaccess;
             courseId = enrol.id;
           }
@@ -120,28 +120,28 @@ class _MyCurrentModulePageState extends State<MyCurrentModulePage> {
       api: CourseApi.coreCourseGetContents,
     );
   }
-}
 
-int _calculateTotalContent(List<dynamic>? modules) {
-  if (modules != null && modules.isNotEmpty) {
-    return modules.length;
-  } else {
-    return 0;
-  }
-}
-
-int _calculateTotalCompleted(List<dynamic>? modules) {
-  if (modules != null && modules.isNotEmpty) {
-    int totalCompleted = 0;
-    for (var module in modules) {
-      if ((module.completion == 1 || module.completion == 2) &&
-          (module.completionData?.state == 1 ||
-              module.completionData?.state == 2)) {
-        totalCompleted++;
-      }
+  int _calculateTotalContent(List<dynamic>? modules) {
+    if (modules != null && modules.isNotEmpty) {
+      return modules.length;
+    } else {
+      return 0;
     }
-    return totalCompleted;
-  } else {
-    return 0;
+  }
+
+  int _calculateTotalCompleted(List<dynamic>? modules) {
+    if (modules != null && modules.isNotEmpty) {
+      int totalCompleted = 0;
+      for (var module in modules) {
+        if ((module.completion == 1 || module.completion == 2) &&
+            (module.completionData?.state == 1 ||
+                module.completionData?.state == 2)) {
+          totalCompleted++;
+        }
+      }
+      return totalCompleted;
+    } else {
+      return 0;
+    }
   }
 }
