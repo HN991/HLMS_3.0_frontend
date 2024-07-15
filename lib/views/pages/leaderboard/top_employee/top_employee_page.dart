@@ -6,6 +6,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppFutureBuilder,
+        AppImageUrlModifier,
         AppImages,
         AppResponsive,
         AppString,
@@ -85,50 +86,59 @@ class _TopEmployeePageState extends State<TopEmployeePage> {
                     padding: const EdgeInsets.only(
                       top: 10.0,
                     ),
-                    child: AppFutureBuilder(
-                      fetchData: () => _fetchLeaderboardDataFuture,
-                      successBuilder: () {
-                        final leaderboardProvider =
-                            Provider.of<LeaderboardProvider>(context,
-                                listen: false);
-                        final leaderboardXps =
-                            leaderboardProvider.leaderboardXps;
-
-                        if (leaderboardXps.isNotEmpty) {
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              if (leaderboardXps.length > 1)
-                                topEmployeesWidget(
-                                  positionLevel: '2',
-                                  fullName: leaderboardXps[1].name,
-                                  profilePic: AppImages.defaultAvatar,
-                                  xp: leaderboardXps[1].xp,
-                                ),
-                              topEmployeesWidget(
-                                positionLevel: '1',
-                                fullName: leaderboardXps[0].name,
-                                profilePic: AppImages.defaultAvatar,
-                                xp: leaderboardXps[0].xp,
-                              ),
-                              if (leaderboardXps.length > 2)
-                                topEmployeesWidget(
-                                  positionLevel: '3',
-                                  fullName: leaderboardXps[2].name,
-                                  profilePic: AppImages.defaultAvatar,
-                                  xp: leaderboardXps[2].xp,
-                                ),
-                            ],
-                          );
-                        } else {
-                          return const Center(
-                            child: Text(AppString.noDataAvailable),
-                          );
-                        }
-                      },
-                      errorBuilder: (error) => Text('Error: $error'),
-                      loadingIndicatorHeight: 200.0,
+                    child: Builder(
+                      builder: (context) {
+                        return AppFutureBuilder(
+                          fetchData: () => _fetchLeaderboardDataFuture,
+                          successBuilder: () {
+                            final leaderboardProvider =
+                                Provider.of<LeaderboardProvider>(context,
+                                    listen: false);
+                            final leaderboardXps =
+                                leaderboardProvider.leaderboardXps;
+                        
+                            final token = leaderboardProvider.getToken();
+                        
+                            if (leaderboardXps.isNotEmpty) {
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  if (leaderboardXps.length > 1)
+                                    topEmployeesWidget(
+                                      positionLevel: '2',
+                                      fullName: leaderboardXps[1].name,
+                                      profilePic: AppImageUrlModifier.modifyUrl(
+                                          leaderboardXps[1].userpic, token!),
+                                      xp: leaderboardXps[1].xp,
+                                    ),
+                                  topEmployeesWidget(
+                                    positionLevel: '1',
+                                    fullName: leaderboardXps[0].name,
+                                    profilePic: AppImageUrlModifier.modifyUrl(
+                                        leaderboardXps[0].userpic, token!),
+                                    xp: leaderboardXps[0].xp,
+                                  ),
+                                  if (leaderboardXps.length > 2)
+                                    topEmployeesWidget(
+                                      positionLevel: '3',
+                                      fullName: leaderboardXps[2].name,
+                                      profilePic: AppImageUrlModifier.modifyUrl(
+                                          leaderboardXps[2].userpic, token),
+                                      xp: leaderboardXps[2].xp,
+                                    ),
+                                ],
+                              );
+                            } else {
+                              return const Center(
+                                child: Text(AppString.noDataAvailable),
+                              );
+                            }
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                          loadingIndicatorHeight: 200.0,
+                        );
+                      }
                     ),
                   ),
                 if (AppCustomResponsive.isTabletSmall(context) ||
@@ -137,48 +147,57 @@ class _TopEmployeePageState extends State<TopEmployeePage> {
                     AppCustomResponsive.isMobileSmall(context))
                   Padding(
                     padding: const EdgeInsets.only(top: 10.0),
-                    child: AppFutureBuilder(
-                      fetchData: () => _fetchLeaderboardDataFuture,
-                      successBuilder: () {
-                        final leaderboardProvider =
-                            Provider.of<LeaderboardProvider>(context,
-                                listen: false);
-                        final leaderboardXps =
-                            leaderboardProvider.leaderboardXps;
-
-                        if (leaderboardXps.isNotEmpty) {
-                          return Column(
-                            children: [
-                              topEmployeesWidget(
-                                positionLevel: '1',
-                                fullName: leaderboardXps[0].name,
-                                profilePic: AppImages.defaultAvatar,
-                                xp: leaderboardXps[0].xp,
-                              ),
-                              if (leaderboardXps.length > 1)
-                                topEmployeesWidget(
-                                  positionLevel: '2',
-                                  fullName: leaderboardXps[1].name,
-                                  profilePic: AppImages.defaultAvatar,
-                                  xp: leaderboardXps[1].xp,
-                                ),
-                              if (leaderboardXps.length > 2)
-                                topEmployeesWidget(
-                                  positionLevel: '3',
-                                  fullName: leaderboardXps[2].name,
-                                  profilePic: AppImages.defaultAvatar,
-                                  xp: leaderboardXps[2].xp,
-                                ),
-                            ],
-                          );
-                        } else {
-                          return const Center(
-                            child: Text(AppString.noDataAvailable),
-                          );
-                        }
-                      },
-                      errorBuilder: (error) => Text('Error: $error'),
-                      loadingIndicatorHeight: 200.0,
+                    child: Builder(
+                      builder: (context) {
+                        return AppFutureBuilder(
+                          fetchData: () => _fetchLeaderboardDataFuture,
+                          successBuilder: () {
+                            final leaderboardProvider =
+                                Provider.of<LeaderboardProvider>(context,
+                                    listen: false);
+                            final leaderboardXps =
+                                leaderboardProvider.leaderboardXps;
+                        
+                            final token = leaderboardProvider.getToken();
+                        
+                            if (leaderboardXps.isNotEmpty) {
+                              return Column(
+                                children: [
+                                  topEmployeesWidget(
+                                    positionLevel: '1',
+                                    fullName: leaderboardXps[0].name,
+                                    profilePic: AppImageUrlModifier.modifyUrl(
+                                        leaderboardXps[0].userpic, token!),
+                                    xp: leaderboardXps[0].xp,
+                                  ),
+                                  if (leaderboardXps.length > 1)
+                                    topEmployeesWidget(
+                                      positionLevel: '2',
+                                      fullName: leaderboardXps[1].name,
+                                      profilePic: AppImageUrlModifier.modifyUrl(
+                                          leaderboardXps[1].userpic, token),
+                                      xp: leaderboardXps[1].xp,
+                                    ),
+                                  if (leaderboardXps.length > 2)
+                                    topEmployeesWidget(
+                                      positionLevel: '3',
+                                      fullName: leaderboardXps[2].name,
+                                      profilePic: AppImageUrlModifier.modifyUrl(
+                                          leaderboardXps[2].userpic, token),
+                                      xp: leaderboardXps[2].xp,
+                                    ),
+                                ],
+                              );
+                            } else {
+                              return const Center(
+                                child: Text(AppString.noDataAvailable),
+                              );
+                            }
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                          loadingIndicatorHeight: 200.0,
+                        );
+                      }
                     ),
                   )
               ],

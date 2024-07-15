@@ -13,6 +13,8 @@ class LeaderboardProvider extends ChangeNotifier {
   final LeaderboardService leaderboardService;
   String? _userId;
   String? _userPic;
+  String? _userName;
+  String? _token;
 
   LeaderboardProvider(this.leaderboardService);
 
@@ -22,6 +24,14 @@ class LeaderboardProvider extends ChangeNotifier {
 
   String? getUserPictureUrl() {
     return _userPic;
+  }
+
+  String? getUserName() {
+    return _userName;
+  }
+
+  String? getToken() {
+    return _token;
   }
 
   List<LeaderboardModel> leaderboardXps = []; // List to hold data
@@ -38,9 +48,12 @@ class LeaderboardProvider extends ChangeNotifier {
         final token = await SessionProvider.getToken();
         final companyId = await SessionProvider.getCompanyId();
         final userPic = await SessionProvider.getUserPictureUrl();
+        final userName = await SessionProvider.getFullname();
 
         _userId = userId;
         _userPic = AppImageUrlModifier.modifyUrl(userPic!, token);
+        _userName = userName;
+        _token = token;
 
         late Map<String, String> parameters;
 

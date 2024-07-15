@@ -82,6 +82,7 @@ class AppString {
   static const leaderboard = 'Leaderboard';
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
+  static const level = 'Level';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -128,6 +129,7 @@ class AppString {
   static const question = 'Question';
   static const questRewards = 'Quest Rewards';
   static const rank = 'Rank';
+  static const rankGoal = 'Rank Goal';
   static const ratingChart = 'Rating Chart';
   static const rd = 'rd';
   static const reAttemptQuiz = 'Re-attempt quiz';
@@ -196,6 +198,9 @@ class AppString {
   static const wed = 'Wed';
   static const whoIs = 'Who is?';
   static const xp = 'XP';
+  static const xpGoal = 'XP Goal';
+  static const xpPoints = 'XP Points';
+  static const xpToLevelUp = 'XP to Level Up';
   static const you = 'You';
   static const youDidNotReceiveAGrade = 'You did not receive a grade';
   static const youDoNotHaveAnyAttemptYet = 'You do not have any attempt yet';

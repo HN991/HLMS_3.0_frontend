@@ -186,7 +186,7 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100.0),
                   child: Image.asset(
-                    AppImages.greenCircle,
+                    AppImages.upArrow,
                     // Image.asset(
                     //   widget.originalIndex == 1 ||
                     //           widget.originalIndex == 3 ||

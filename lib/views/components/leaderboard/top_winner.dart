@@ -38,7 +38,8 @@ class TopWinner extends StatelessWidget {
           alignment: Alignment.topCenter,
           children: [
             WinnerCircle(
-                winnerProfileImage: winnerProfileImage, winnerImageSize: 110.0),
+              winnerProfileImage: winnerProfileImage,
+            ),
             Positioned(
               left: 50.0,
               child: Padding(

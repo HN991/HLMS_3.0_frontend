@@ -43,7 +43,6 @@ export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
 export 'package:hslms/common/components/user_avatar_level.dart';
 export 'package:hslms/common/components/user_level.dart';
-export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
 export 'package:hslms/common/components/round_button.dart';
@@ -243,6 +242,7 @@ export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dar
 // login section
 export 'package:hslms/views/pages/login/login_page.dart';
 export 'package:hslms/views/pages/login/login_form.dart';
+export 'package:hslms/views/pages/login/user_profile.dart';
 
 // pathway section
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
