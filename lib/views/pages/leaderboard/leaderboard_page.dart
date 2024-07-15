@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AchievementPage,
@@ -9,7 +10,7 @@ import 'package:hslms/common/config/app_packages.dart'
         MeasureUpComparisonPage,
         MeasureUpMainPage,
         TopEmployeePage,
-        usersSampleData;
+        LeaderboardProvider;
 
 class LeaderboardPage extends StatefulWidget {
   const LeaderboardPage({super.key});
@@ -22,6 +23,36 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
   final ScrollController _scrollController = ScrollController();
   Map<String, dynamic>? selectedUserData;
   bool showMeasureUpMainPage = true;
+  List<Map<String, dynamic>> measureUpUserList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchData();
+  }
+
+  Future<void> _fetchData() async {
+    final measureUpProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
+    await measureUpProvider.fetchLeaderboardData();
+
+    final measureUpUsers = measureUpProvider.leaderboardXps;
+    final userId = measureUpProvider.getUserId();
+    measureUpUserList = measureUpUsers
+        .where((user) => user.userid != userId)
+        .map((user) => {
+              'userid': user.userid,
+              'xp': user.xp,
+              'balanceValue': user.balanceValue,
+              'progress': user.progress,
+              'lvl': user.lvl,
+              'fullName': user.name,
+              'imageURL': user.userpic,
+              'levelName': user.levelName
+            })
+        .toList();
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +104,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                                             });
                                           },
                                           scrollController: _scrollController,
-                                          fullUserList: usersSampleData,
+                                          measureUpUserList: measureUpUserList,
                                         )
                                       : MeasureUpComparisonPage(
                                           onCompareAgainClick: () {
@@ -111,7 +142,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                                       });
                                     },
                                     scrollController: _scrollController,
-                                    fullUserList: usersSampleData,
+                                    measureUpUserList: measureUpUserList,
                                   )
                                 : MeasureUpComparisonPage(
                                     onCompareAgainClick: () {

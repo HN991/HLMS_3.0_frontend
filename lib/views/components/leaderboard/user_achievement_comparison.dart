@@ -7,8 +7,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         LeaderboardResponsive,
-        MeasureUpUser,
-        usersSampleData;
+        MeasureUpUser;
 
 class UserAchievementComparison extends StatelessWidget {
   final String profilePicUrl;
@@ -30,16 +29,11 @@ class UserAchievementComparison extends StatelessWidget {
     required this.percentage,
   });
 
-  Map<String, dynamic> getSelectedUserData(String fullName) {
-    Map<String, dynamic>? user = usersSampleData.firstWhere(
-      (user) => user['fullName'] == fullName,
-      orElse: () => {},
-    );
-    return user;
-  }
-
   @override
   Widget build(BuildContext context) {
+    final totalXp = (userData?['xp'] ?? 0) + (userData?['balanceValue'] ?? 0);
+    final balanceXp = totalXp != 0 ? (userData?['balanceValue']) ?? 0 : 0;
+
     final double containerWidth = LeaderboardResponsive()
         .getUserAchievementComparisonContainerWidth(context);
 
@@ -51,64 +45,71 @@ class UserAchievementComparison extends StatelessWidget {
           borderRadius: BorderRadius.circular(10.0),
           child: Container(
             color: AppColors.antiflashWhite,
-            height: 567.0,
+            height: 561.0,
             width: containerWidth,
-            child: Column(
-              children: [
-                MeasureUpUser(
-                  profilePicUrl: profilePicUrl,
-                  userLevel: userLevel,
-                  userFullName: userFullName,
-                  firstXpValue: firstXpValue,
-                  secondXpValue: secondXpValue,
-                  percentage: percentage,
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      left: 12.0,
-                      top: 37.0,
-                      bottom: 5.0,
-                    ),
-                    child: Text(
-                      AppString.achievementPoints,
-                      style: AppText.title_18_7
-                          .copyWith(color: AppColors.spaceCadet),
+            child: Padding(
+              padding: const EdgeInsets.only(right: 3.0),
+              child: Column(
+                children: [
+                  MeasureUpUser(
+                    profilePicUrl: profilePicUrl,
+                    userLevel: userLevel,
+                    userFullName: userFullName,
+                    firstXpValue: firstXpValue,
+                    secondXpValue: secondXpValue,
+                    percentage: percentage,
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        left: 12.0,
+                        top: 37.0,
+                        bottom: 4.0,
+                      ),
+                      child: Text(
+                        AppString.achievementPoints,
+                        style: AppText.title_18_7
+                            .copyWith(color: AppColors.spaceCadet),
+                      ),
                     ),
                   ),
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.coursesCompleted,
-                  achievementPoints: userData?['coursesCompleted'] ?? 0,
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.compareAgain,
-                  achievementPoints: userData?['completionRation'] ?? 0,
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.questRewards,
-                  achievementPoints: userData?['QuestRewards'] ?? 0,
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.narration,
-                  achievementPoints: userData?['narration'] is String
-                      ? Image.asset(userData?['narration'])
-                      : Container(),
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.retries,
-                  achievementPoints: userData?['retries'] ?? 0,
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.achievements,
-                  achievementPoints: userData?['achievementsNo'] ?? 0,
-                ),
-                AchievementTypePoints(
-                  achievementType: AppString.coins,
-                  achievementPoints: userData?['coins'] ?? 0,
-                ),
-              ],
+                  AchievementTypePoints(
+                    achievementType: AppString.xpPoints,
+                    achievementPoints: userData?['xp'] ?? 0,
+                  ),
+                  AchievementTypePoints(
+                    achievementType: AppString.level,
+                    achievementPoints: userData?['lvl'],
+                  ),
+                  // AchievementTypePoints(
+                  //   achievementType: AppString.narration,
+                  //   achievementPoints: userData?['narration'] is String
+                  //       ? Image.asset(userData?['narration'])
+                  //       : Container(),
+                  // ),
+                  AchievementTypePoints(
+                    achievementType: AppString.rank,
+                    achievementPoints: userData?['levelName'] ?? '',
+                  ),
+                  AchievementTypePoints(
+                    achievementType: AppString.xpGoal,
+                    achievementPoints: totalXp,
+                  ),
+                  // AchievementTypePoints(
+                  //   achievementType: AppString.achievements,
+                  //   achievementPoints: userData?['achievementsNo'] ?? 0,
+                  // ),
+                  AchievementTypePoints(
+                    achievementType: AppString.xpToLevelUp,
+                    achievementPoints: balanceXp ?? 0,
+                  ),
+                  //    AchievementTypePoints(
+                  //   achievementType: AppString.coursesCompleted,
+                  //   achievementPoints: '-',
+                  // ),
+                ],
+              ),
             ),
           ),
         ),

@@ -43,7 +43,6 @@ export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
 export 'package:hslms/common/components/user_avatar_level.dart';
 export 'package:hslms/common/components/user_level.dart';
-export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
 export 'package:hslms/common/components/round_button.dart';
@@ -67,6 +66,7 @@ export 'package:hslms/data/models/enrol_model.dart'
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/gradebook_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
+export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
@@ -81,6 +81,7 @@ export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/gradebook_provider.dart';
+export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -130,6 +131,7 @@ export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/gradebook_service.dart';
+export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/user_progress_service.dart';
@@ -142,6 +144,7 @@ export 'package:hslms/data/services/implementation/completion_service_impl.dart'
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
+export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
@@ -243,6 +246,7 @@ export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dar
 // login section
 export 'package:hslms/views/pages/login/login_page.dart';
 export 'package:hslms/views/pages/login/login_form.dart';
+export 'package:hslms/views/pages/login/user_profile.dart';
 
 // pathway section
 export 'package:hslms/views/pages/pathway/pathways_page.dart';

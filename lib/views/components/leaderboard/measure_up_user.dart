@@ -31,6 +31,15 @@ class MeasureUpUser extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double percentageValue;
+    if (secondXpValue == 0 && percentage == -1) {
+      percentageValue = 0;
+    } else if (secondXpValue == 0) {
+      percentageValue = 100;
+    } else {
+      percentageValue = percentage;
+    }
+
     return SizedBox(
       width: 175.0,
       height: 235.0,
@@ -47,7 +56,7 @@ class MeasureUpUser extends StatelessWidget {
               userLevelFontSize: AppText.title_18_7.copyWith(
                 color: AppColors.white,
               ),
-              profilePicBgColor: AppColors.cleanPurple,
+              profilePicBgColor: AppColors.twilightBlue,
             ),
           ),
           Padding(
@@ -62,7 +71,7 @@ class MeasureUpUser extends StatelessWidget {
           ProgressBarFlash(
               progressBarWidth: 150.0,
               progressBarHeight: 13.0,
-              percentage: percentage,
+              percentage: percentageValue,
               progressColor: AppColors.mediumGreen,
               progressBackgroundColor: AppColors.lavanderLight,
               flashSize: 18.0),
@@ -80,20 +89,21 @@ class MeasureUpUser extends StatelessWidget {
                     ),
                   ),
                   TextSpan(
-                    text:
-                        ' ${AppNumberFormats.numberFormatMBTQ(firstXpValue)}/',
+                    text: ' ${AppNumberFormats.numberFormatMBTQ(firstXpValue)}',
                     style: AppText.title_14_7.copyWith(
                       color: AppColors.spaceCadet,
                       fontFamily: AppFonts.satoshiFontFamily,
                     ),
                   ),
-                  TextSpan(
-                    text: AppNumberFormats.numberFormatMBTQ(secondXpValue),
-                    style: AppText.title_14_4.copyWith(
-                      color: AppColors.metallicSilver,
-                      fontFamily: AppFonts.satoshiFontFamily,
+                  if (secondXpValue != 0)
+                    TextSpan(
+                      text:
+                          '/${AppNumberFormats.numberFormatMBTQ(secondXpValue)}',
+                      style: AppText.title_14_4.copyWith(
+                        color: AppColors.metallicSilver,
+                        fontFamily: AppFonts.satoshiFontFamily,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
