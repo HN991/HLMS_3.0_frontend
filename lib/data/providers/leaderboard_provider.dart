@@ -41,8 +41,9 @@ class LeaderboardProvider extends ChangeNotifier {
 
   Future<void> fetchLeaderboardData({
     LeaderboardApi api = LeaderboardApi.blockXpGetUserLevelsInfo,
+    bool forceFetch = false,
   }) async {
-    if (!_isDataLoaded) {
+    if (!_isDataLoaded || forceFetch) {
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();

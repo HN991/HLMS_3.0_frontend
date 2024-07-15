@@ -32,7 +32,7 @@ class ProfileCard extends StatelessWidget {
 
     final userXpProvider =
         Provider.of<LeaderboardProvider>(context, listen: false);
-    await userXpProvider.fetchLeaderboardData();
+    await userXpProvider.fetchLeaderboardData(forceFetch: true);
 
     if (userXpProvider.leaderboardXps.isNotEmpty) {
       final userList = userXpProvider.leaderboardXps;
@@ -114,43 +114,39 @@ class ProfileCard extends StatelessWidget {
             );
           }),
           // user Rank custom widget
-          Builder(
-            builder: (context) {
-              return AppFutureBuilderWithReturn<Map<String, dynamic>>(
-                fetchData: () => _fetchData(context),
-                successBuilder: (data) {
-                  final userRank = data['userRank'] ?? '0';
-                  return UserRank(
-                    userRank: userRank,
-                  );
-                },
-                errorBuilder: (error) => Text('Error: $error'),
-                loadingIndicatorHeight: 27.45,
-                loadingIndicatorColor: AppColors.tealishBlue,
-              );
-            }
-          ),
+          Builder(builder: (context) {
+            return AppFutureBuilderWithReturn<Map<String, dynamic>>(
+              fetchData: () => _fetchData(context),
+              successBuilder: (data) {
+                final userRank = data['userRank'] ?? '0';
+                return UserRank(
+                  userRank: userRank,
+                );
+              },
+              errorBuilder: (error) => Text('Error: $error'),
+              loadingIndicatorHeight: 27.45,
+              loadingIndicatorColor: AppColors.tealishBlue,
+            );
+          }),
           // user progress bar
-          Builder(
-            builder: (context) {
-              return AppFutureBuilderWithReturn<Map<String, dynamic>>(
-                fetchData: () => _fetchData(context),
-                successBuilder: (data) {
-                  final userProgress = data['progress'] ?? '0';
-                  final userXp = data['userXp'] ?? '0';
-                  final balanceXp = data['balanceValue'] ?? '0';
-                  final totalXp = userXp + balanceXp;
-                  return UserProgressBar(
-                    percentage: userProgress,
-                    xp: userXp,
-                    totalXp: totalXp,
-                    balanceXp: balanceXp,
-                  );
-                },
-                errorBuilder: (error) => Text('Error: $error'),
-              );
-            }
-          ),
+          Builder(builder: (context) {
+            return AppFutureBuilderWithReturn<Map<String, dynamic>>(
+              fetchData: () => _fetchData(context),
+              successBuilder: (data) {
+                final userProgress = data['progress'] ?? '0';
+                final userXp = data['userXp'] ?? '0';
+                final balanceXp = data['balanceValue'] ?? '0';
+                final totalXp = userXp + balanceXp;
+                return UserProgressBar(
+                  percentage: userProgress,
+                  xp: userXp,
+                  totalXp: totalXp,
+                  balanceXp: balanceXp,
+                );
+              },
+              errorBuilder: (error) => Text('Error: $error'),
+            );
+          }),
           // show earned badges for mobile
           if (AppResponsive.isMobile(context)) const EarnedBadgesPage()
         ],

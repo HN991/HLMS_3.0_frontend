@@ -50,7 +50,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
   Future<void> _fetchData() async {
     final measureUpProvider =
         Provider.of<LeaderboardProvider>(context, listen: false);
-    await measureUpProvider.fetchLeaderboardData();
+    await measureUpProvider.fetchLeaderboardData(forceFetch: true);
     // Filter data and update state
     final measureUpUserList = measureUpProvider.leaderboardXps;
     final userId = measureUpProvider.getUserId();

@@ -43,7 +43,7 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
   Future<void> _fetchData() async {
     final measureUpComparisonProvider =
         Provider.of<LeaderboardProvider>(context, listen: false);
-    await measureUpComparisonProvider.fetchLeaderboardData();
+    await measureUpComparisonProvider.fetchLeaderboardData(forceFetch: true);
   }
 
   @override
