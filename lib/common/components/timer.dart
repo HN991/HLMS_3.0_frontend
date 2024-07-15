@@ -21,7 +21,7 @@ class Timer extends StatelessWidget {
     bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
 
     return Container(
-      width: 141,
+      width: 220,
       height: isLaptopLarge ? 66 : 50.2,
       color: AppColors.white.withOpacity(1.0),
       alignment: Alignment.topLeft,
@@ -34,6 +34,7 @@ class Timer extends StatelessWidget {
                   : AppText.title_12_4.copyWith(color: AppColors.frenchGrey)),
           const SizedBox(height: 5),
           Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
             width: timerContainerWidth,
             height: timerContainerHeight,
             decoration: BoxDecoration(
@@ -43,28 +44,33 @@ class Timer extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(24.0),
             ),
-            child: Center(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    AppImages.alarm,
-                  ),
-                  const SizedBox(width: 8),
-                  const Padding(padding: EdgeInsets.fromLTRB(0, 13, 4, 13)),
-                  ShaderMask(
+            child: Row(
+              children: [
+                Image.asset(
+                  AppImages.alarm,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: ShaderMask(
                     shaderCallback: (Rect bounds) {
                       return timerLinearGradient.createShader(bounds);
                     },
-                    child: Text(
-                      remainTime,
-                      style: isLaptopLarge
-                          ? AppText.title_18_7.copyWith(color: AppColors.white)
-                          : AppText.title_16_7.copyWith(color: AppColors.white),
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          remainTime,
+                          style: isLaptopLarge
+                              ? AppText.title_17_7
+                                  .copyWith(color: AppColors.white)
+                              : AppText.title_14_7
+                                  .copyWith(color: AppColors.white),
+                        ),
+                      ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],

@@ -44,6 +44,8 @@ class CompanyModel {
                   id: course['id'] as int,
                   fullname: course['fullname'],
                   courseimage: course['courseimage'],
+                  lessonCount: course['lesson_count'],
+                  hasCertificate: course['has_certificate'],
                 ))
             .toList();
 }
@@ -52,14 +54,16 @@ class Course {
   final int id;
   final String fullname;
   final String? courseimage;
-  // final List<Test> test;
+  final int? lessonCount;
+  final String? hasCertificate;
   // final List<dynamic> customfields;
 
   Course({
     required this.id,
     required this.fullname,
     this.courseimage,
-    // required this.test,
+    this.lessonCount,
+    this.hasCertificate,
     // required this.customfields,
   });
 }

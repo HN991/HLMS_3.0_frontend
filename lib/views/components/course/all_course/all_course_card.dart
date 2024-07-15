@@ -14,9 +14,12 @@ class AllCourseCard extends StatelessWidget {
   final String fullname;
   final String imageUrl;
   final String buttonTextValue;
+  final String lessonCount;
+  final String? hasCertificate;
   final Color buttonBackground;
   final Color buttonTextFontColor;
   final void Function()? onPressed;
+
   const AllCourseCard({
     super.key,
     required this.fullname,
@@ -25,6 +28,8 @@ class AllCourseCard extends StatelessWidget {
     required this.buttonTextValue,
     required this.buttonBackground,
     required this.buttonTextFontColor,
+    required this.lessonCount,
+    required this.hasCertificate,
   });
 
   @override
@@ -73,25 +78,24 @@ class AllCourseCard extends StatelessWidget {
                             AppImages.lessons,
                           ),
                           const SizedBox(width: 5.0),
-                          const Text(
-                            '7 ${AppString.lessons}',
-                            //  '${courseData.lessonsCount} ${AppString.lessons}',
-                            style: TextStyle(color: AppColors.frenchGrey),
+                          Text(
+                            '$lessonCount ${AppString.lessons}',
+                            style: const TextStyle(color: AppColors.frenchGrey),
                           ),
                           const SizedBox(width: 15.0),
-                          // if (courseData.isCertificateAvailable)
-                          Row(
-                            children: [
-                              Image.asset(
-                                AppImages.certificateIcon,
-                              ),
-                              const SizedBox(width: 5.0),
-                              const Text(
-                                AppString.certificate,
-                                style: TextStyle(color: AppColors.frenchGrey),
-                              ),
-                            ],
-                          ),
+                          if (hasCertificate == 'Yes')
+                            Row(
+                              children: [
+                                Image.asset(
+                                  AppImages.certificateIcon,
+                                ),
+                                const SizedBox(width: 5.0),
+                                const Text(
+                                  AppString.certificate,
+                                  style: TextStyle(color: AppColors.frenchGrey),
+                                ),
+                              ],
+                            ),
                         ],
                       ),
                       // if (!AppResponsive.isMobile(context))

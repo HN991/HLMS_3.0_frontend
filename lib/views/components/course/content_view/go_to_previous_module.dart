@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppText, AppString;
+
+import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
 
 class GoToPreviousModule extends StatelessWidget {
-  const GoToPreviousModule({super.key});
+  final String? fullName;
+
+  const GoToPreviousModule({super.key, this.fullName});
 
   @override
   Widget build(BuildContext context) {
@@ -27,42 +29,42 @@ class GoToPreviousModule extends StatelessWidget {
               const SizedBox(
                 height: 15,
               ),
-              Text('Catcher',
+              Text(fullName!,
                   style: AppText.title_18_7.copyWith(color: AppColors.white)),
               const SizedBox(
                 height: 5,
               ),
-              Expanded(
-                child: Text(
-                  'Common Problems Associated with Distributed Databases',
-                  style: AppText.title_16_4.copyWith(color: AppColors.white),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
+              // Expanded(
+              //   child: Text(
+              //     'Common Problems Associated with Distributed Databases',
+              //     style: AppText.title_16_4.copyWith(color: AppColors.white),
+              //     maxLines: 2,
+              //     overflow: TextOverflow.ellipsis,
+              //   ),
+              // ),
             ],
           ),
         ),
         //chat btton
-        Container(
-          margin: const EdgeInsets.only(top: 40),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30),
-            color: AppColors.white,
-          ),
-          width: 120,
-          height: 46,
-          child: Align(
-            alignment: Alignment.bottomRight,
-            child: InkWell(
-              onTap: () => {},
-              child: Center(
-                child: Text(AppString.chat,
-                    style: AppText.title_16_5.copyWith(color: AppColors.blue)),
-              ),
-            ),
-          ),
-        ),
+        // Container(
+        //   margin: const EdgeInsets.only(top: 40),
+        //   decoration: BoxDecoration(
+        //     borderRadius: BorderRadius.circular(30),
+        //     color: AppColors.white,
+        //   ),
+        //   width: 120,
+        //   height: 46,
+        //   child: Align(
+        //     alignment: Alignment.bottomRight,
+        //     child: InkWell(
+        //       onTap: () => {},
+        //       child: Center(
+        //         child: Text(AppString.chat,
+        //             style: AppText.title_16_5.copyWith(color: AppColors.blue)),
+        //       ),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }
