@@ -121,6 +121,7 @@ class AppString {
   static const overDue = 'Overdue';
   static const password = 'Password';
   static const pathways = 'Pathways';
+  static const permissionRequired = 'Permission required';
   static const pleaseTryAgainLater = 'Please try again later';
   static const pleaseNoteYourCourse =
       'Please note, your course view/completion records may take up to 10-30 minutes to update in the report.';

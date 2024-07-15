@@ -12,6 +12,7 @@ import 'package:hslms/common/config/app_packages.dart'
         Course,
         CourseModel,
         CourseProvider,
+        EnrolApi,
         EnrolModel,
         EnrolProvider;
 
@@ -86,6 +87,14 @@ class CourseCardPage extends StatelessWidget {
     return hasCertificate;
   }
 
+  Future<void> _enrolInCourse(BuildContext context, int courseId) async {
+    final courseEnrolProvider =
+        Provider.of<EnrolProvider>(context, listen: false);
+
+    await courseEnrolProvider.fetchEnrolData(
+        api: EnrolApi.enrolSelfEnrolUser, courseId: courseId, forceFetch: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final String? fullname = _getFullName(courseData);
@@ -108,9 +117,10 @@ class CourseCardPage extends StatelessWidget {
         final int? lessonCount = data?['lessonCount'];
         final String? hasCertificate = data?['hasCertificate'];
 
-        final String? buttonTextValue;
-        final Color? buttonBackground;
-        final Color? buttonTextFontColor;
+        String? buttonTextValue;
+        Color? buttonBackground;
+        Color? buttonTextFontColor;
+        bool isButtonDisabled = false;
 
         if ((courseData is CourseModel) || (courseData is Course)) {
           if (enrolProvider != null && enrolProvider!.enrols.isNotEmpty) {
@@ -132,9 +142,36 @@ class CourseCardPage extends StatelessWidget {
                 buttonTextFontColor = AppColors.white;
               }
             } else {
-              buttonTextValue = AppString.getStarted;
-              buttonBackground = AppColors.antiflashWhite;
-              buttonTextFontColor = AppColors.spaceCadet;
+              if (courseData is Course) {
+                if (courseData.enrolTypes != null &&
+                    courseData.enrolTypes.isNotEmpty) {
+                  if (courseData.enrolTypes.contains('self')) {
+                    buttonTextValue = AppString.enrol;
+                    buttonBackground = AppColors.chromeYellow;
+                    buttonTextFontColor = AppColors.spaceCadet;
+                  } else {
+                    buttonTextValue = AppString.permissionRequired;
+                    buttonBackground = AppColors.antiflashWhite;
+                    buttonTextFontColor = AppColors.spaceCadet;
+                    isButtonDisabled = true;
+                  }
+                }
+              }
+              if (courseData is CourseModel) {
+                if (courseData.enrollmentmethods != null &&
+                    courseData.enrollmentmethods.isNotEmpty) {
+                  if (courseData.enrollmentmethods.contains('self')) {
+                    buttonTextValue = AppString.enrol;
+                    buttonBackground = AppColors.chromeYellow;
+                    buttonTextFontColor = AppColors.spaceCadet;
+                  } else {
+                    buttonTextValue = AppString.permissionRequired;
+                    buttonBackground = AppColors.antiflashWhite;
+                    buttonTextFontColor = AppColors.spaceCadet;
+                    isButtonDisabled = true;
+                  }
+                }
+              }
             }
           } else {
             buttonTextValue = AppString.getStarted;
@@ -150,7 +187,14 @@ class CourseCardPage extends StatelessWidget {
         return AllCourseCard(
           fullname: fullname ?? 'Course Name',
           imageUrl: courseImgUrl ?? AppImages.courseBanner,
-          onPressed: () => onPressed(courseId, fullname),
+          onPressed: isButtonDisabled
+              ? null
+              : () async {
+                  if (buttonTextValue == AppString.enrol) {
+                    await _enrolInCourse(context, courseId);
+                  }
+                  onPressed(courseId, fullname);
+                },
           buttonTextValue: buttonTextValue ?? AppString.getStarted,
           buttonBackground: buttonBackground ?? AppColors.antiflashWhite,
           buttonTextFontColor: buttonTextFontColor ?? AppColors.spaceCadet,

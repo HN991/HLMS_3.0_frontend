@@ -33,7 +33,7 @@ class CourseModel {
   final String? categoryname;
   // final List<dynamic>? summaryfiles;
   // final List<dynamic>? contacts;
-  // final List<String>? enrollmentmethods;
+  final List<String>? enrollmentmethods;
   final String? format;
   final int? showgrades;
   // final int? newsitems;
@@ -91,6 +91,7 @@ class CourseModel {
     this.displayname,
     this.categoryid,
     this.categoryname,
+    this.enrollmentmethods,
     this.format,
     this.showgrades,
     this.overviewfiles,
@@ -106,6 +107,7 @@ class CourseModel {
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     List<Overviewfile>? overviewfiles = [];
     List<Module> modules = [];
+    List<String>? enrollmentmethods = [];
 
     if (json['overviewfiles'] != null) {
       overviewfiles = List<Overviewfile>.from(json['overviewfiles']
@@ -114,6 +116,10 @@ class CourseModel {
     if (json['modules'] != null) {
       modules = List<Module>.from(
           json['modules'].map((module) => Module.fromJson(module)));
+    }
+    if (json['enrollmentmethods'] != null) {
+      enrollmentmethods = List<String>.from(
+          json['enrollmentmethods'].map((type) => type as String));
     }
     return CourseModel(
       id: json['id'] ?? 0,
@@ -148,6 +154,7 @@ class CourseModel {
       displayname: json['displayname'],
       categoryid: json['categoryid'],
       categoryname: json['categoryname'],
+      enrollmentmethods: enrollmentmethods,
       format: json['format'],
       showgrades: json['showgrades'],
       overviewfiles: overviewfiles,
