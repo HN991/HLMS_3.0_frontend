@@ -106,6 +106,7 @@ class AppString {
   static const noBadge = 'No badge';
   static const noBadgeAvailable = 'No badge available';
   static const noDataAvailable = 'No data available';
+  static const noDeadlineProvided = 'No deadline provided';
   static const noDescriptionAvailable = 'No description available';
   static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';

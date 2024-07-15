@@ -30,8 +30,10 @@ class CoursePageResponsive {
   TextStyle getDeadlineTitleFontSize(BuildContext context) {
     if (AppCustomResponsive.isLaptopLarge(context)) {
       return AppText.title_24_4;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return AppText.title_16_4;
+    } else if (AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return AppText.title_14_4;
     } else {
       // Default for other screen sizes
       return AppText.title_24_4;

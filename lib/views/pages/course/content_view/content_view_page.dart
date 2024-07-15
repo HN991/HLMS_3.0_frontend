@@ -5,7 +5,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         ContentListPage,
         ContentViewSectionPage,
-        GoToNextModulePage,
         GoToPreviousModulePage,
         IntroContentViewSectionPage;
 
@@ -52,8 +51,12 @@ class _ContentViewPageState extends State<ContentViewPage> {
           child: Column(
             children: [
               //previous section
-              const Column(
-                children: [GoToPreviousModulePage()],
+              Column(
+                children: [
+                  GoToPreviousModulePage(
+                    fullName: widget.fullName,
+                  )
+                ],
               ),
               const SizedBox(
                 height: 20,
@@ -126,11 +129,11 @@ class _ContentViewPageState extends State<ContentViewPage> {
               ),
 
               //goto next module section
-              const Row(
-                children: [
-                  GoToNextModulePage(),
-                ],
-              ),
+              // const Row(
+              //   children: [
+              //     GoToNextModulePage(),
+              //   ],
+              // ),
             ],
           ),
         ),

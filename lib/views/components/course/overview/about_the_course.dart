@@ -10,14 +10,16 @@ import 'package:hslms/common/config/app_packages.dart'
         TitleName;
 
 class AboutTheCourse extends StatelessWidget {
+  final String noOfLessons;
+  final String courseOverviewDescription;
+  final String? hasCertificate;
+
   const AboutTheCourse({
     Key? key,
     required this.noOfLessons,
     required this.courseOverviewDescription,
+    required this.hasCertificate,
   }) : super(key: key);
-
-  final String noOfLessons;
-  final String courseOverviewDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -75,26 +77,27 @@ class AboutTheCourse extends StatelessWidget {
               ),
               const SizedBox(width: 20),
               // Third Option
-              Row(
-                children: [
-                  Image.asset(
-                    AppImages.certificateIcon,
-                    width: isLaptopLarge ? 30 : 20.0,
-                    height: isLaptopLarge ? 30 : 20.0,
-                  ),
-                  const SizedBox(width: 4.0),
-                  Text(
-                    AppString.certificate,
-                    style: isLaptopLarge
-                        ? AppText.title_14_4.copyWith(
-                            color: AppColors.frenchGrey,
-                          )
-                        : AppText.title_12_4.copyWith(
-                            color: AppColors.frenchGrey,
-                          ),
-                  ),
-                ],
-              ),
+              if (hasCertificate == 'Yes')
+                Row(
+                  children: [
+                    Image.asset(
+                      AppImages.certificateIcon,
+                      width: isLaptopLarge ? 30 : 20.0,
+                      height: isLaptopLarge ? 30 : 20.0,
+                    ),
+                    const SizedBox(width: 4.0),
+                    Text(
+                      AppString.certificate,
+                      style: isLaptopLarge
+                          ? AppText.title_14_4.copyWith(
+                              color: AppColors.frenchGrey,
+                            )
+                          : AppText.title_12_4.copyWith(
+                              color: AppColors.frenchGrey,
+                            ),
+                    ),
+                  ],
+                ),
             ],
           ),
           const SizedBox(height: 16.0),
