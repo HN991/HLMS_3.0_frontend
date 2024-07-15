@@ -10,9 +10,11 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppResponsive,
         AppString,
+        CourseApi,
         CourseModule,
         CourseOverview,
         CoursePageResponsive,
+        CourseProvider,
         EnrolModel,
         EnrolProvider,
         MainTabBar,
@@ -47,8 +49,18 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
   @override
   void initState() {
     super.initState();
+    _fetchViewCourse();
     _remainingTimeNotifier = ValueNotifier<Duration?>(null);
     _startCountdown();
+  }
+
+  Future<void> _fetchViewCourse() async {
+    final viewCourseProvider =
+        Provider.of<CourseProvider>(context, listen: false);
+    await viewCourseProvider.fetchCourseData(
+        api: CourseApi.coreCourseViewCourse,
+        courseId: widget.courseId,
+        forceFetch: true);
   }
 
   void _startCountdown() {

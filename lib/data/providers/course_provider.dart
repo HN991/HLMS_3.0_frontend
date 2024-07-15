@@ -9,6 +9,7 @@ enum CourseApi {
   coreCourseGetCoursesByField,
   coreCourseGetRecentCourses,
   coreCourseGetContents,
+  coreCourseViewCourse,
   blockIomadCompanyAdminGetPopularCourses,
 }
 
@@ -26,6 +27,7 @@ class CourseProvider extends ChangeNotifier {
 
   List<CourseModel> courses = []; // List to hold courses
   List<CourseModel> allCategories = []; // List to hold categories
+  List<CourseModel> viewCourse = []; // List to hold view courses
   int? _storedCategoryId; // Stores the previously fetched category ID
 
   bool _isDataLoaded = false;
@@ -35,8 +37,10 @@ class CourseProvider extends ChangeNotifier {
     CourseApi api = CourseApi.coreCourseGetCategories,
     int? categoryId,
     int? courseId,
+    bool forceFetch = false,
   }) async {
     if (!_isDataLoaded ||
+        forceFetch ||
         (api == CourseApi.coreCourseGetCoursesByField &&
             categoryId != _storedCategoryId)) {
       final userId = await SessionProvider.getuserId();
@@ -71,6 +75,9 @@ class CourseProvider extends ChangeNotifier {
           }
           courses = courses;
           break;
+        case CourseApi.coreCourseViewCourse:
+          viewCourse = courses;
+          break;
         default:
           courses = courses;
           break;
@@ -81,7 +88,6 @@ class CourseProvider extends ChangeNotifier {
             AppImageUrlModifier.modifyUrl(course.courseimage!, token);
       }
     } catch (error) {
-      // Handle error
       // print("error: $error");
     } finally {
       if (api == CourseApi.coreCourseGetCoursesByField) {
@@ -109,6 +115,8 @@ class CourseProvider extends ChangeNotifier {
         return {'userid': userId!};
       case CourseApi.coreCourseGetContents:
         return {'courseid': courseId.toString()};
+      case CourseApi.coreCourseViewCourse:
+        return {'courseid': courseId.toString()};
       case CourseApi.blockIomadCompanyAdminGetPopularCourses:
         return {'userid': userId!};
     }
@@ -124,6 +132,8 @@ class CourseProvider extends ChangeNotifier {
         return 'core_course_get_recent_courses';
       case CourseApi.coreCourseGetContents:
         return 'core_course_get_contents';
+      case CourseApi.coreCourseViewCourse:
+        return 'core_course_view_course';
       case CourseApi.blockIomadCompanyAdminGetPopularCourses:
         return 'block_iomad_company_admin_get_popular_courses';
     }

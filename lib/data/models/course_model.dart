@@ -55,6 +55,7 @@ class CourseModel {
   final int? section;
   final int? hiddenByNumSections;
   final bool? userVisible;
+  final int? status;
   final List<Module>? modules;
 
   CourseModel({
@@ -98,6 +99,7 @@ class CourseModel {
     this.section,
     this.hiddenByNumSections,
     this.userVisible,
+    this.status,
     this.modules,
   });
 
@@ -154,6 +156,7 @@ class CourseModel {
       section: json['section'] ?? 0,
       hiddenByNumSections: json['hiddenbynumsections'] ?? 0,
       userVisible: _parseBool(json['uservisible']),
+      status: json['status'] ?? 0,
       modules: modules,
     );
   }
