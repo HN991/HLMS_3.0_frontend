@@ -12,7 +12,7 @@ class MyCurrentModuleWidget extends StatelessWidget {
   final int moduleId;
   final String moduleBadgeName;
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final int totalModuleCount;
   final int completedModuleCount;
 
@@ -21,13 +21,17 @@ class MyCurrentModuleWidget extends StatelessWidget {
     required this.moduleId,
     required this.moduleBadgeName,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.totalModuleCount,
     required this.completedModuleCount,
   });
 
   @override
   Widget build(BuildContext context) {
+    final summary = title.isNotEmpty
+        ? stripHtmlTags(title)
+        : AppString.noDescriptionAvailable;
+
     return Container(
       padding:
           AppResponsive.isDesktop(context) ? const EdgeInsets.all(20) : null,
@@ -82,9 +86,9 @@ class MyCurrentModuleWidget extends StatelessWidget {
                     ),
                   ),
                   Tooltip(
-                    message: title,
+                    message: summary,
                     child: Text(
-                      title,
+                      summary,
                       style: AppText.title_16_5.copyWith(
                         color: totalModuleCount != completedModuleCount
                             ? AppColors.white
@@ -94,14 +98,14 @@ class MyCurrentModuleWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Text(
-                    subtitle,
-                    style: AppText.title_14_4.copyWith(
-                      color: totalModuleCount != completedModuleCount
-                          ? AppColors.white
-                          : AppColors.black,
-                    ),
-                  ),
+                  // Text(
+                  //   subtitle,
+                  //   style: AppText.title_14_4.copyWith(
+                  //     color: totalModuleCount != completedModuleCount
+                  //         ? AppColors.white
+                  //         : AppColors.black,
+                  //   ),
+                  // ),
                   Text(
                     '$completedModuleCount/$totalModuleCount',
                     style: AppText.title_18_7.copyWith(
@@ -117,5 +121,10 @@ class MyCurrentModuleWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String stripHtmlTags(String htmlText) {
+    RegExp exp = RegExp(r"<[^>]*>", multiLine: true, caseSensitive: true);
+    return htmlText.replaceAll(exp, '');
   }
 }

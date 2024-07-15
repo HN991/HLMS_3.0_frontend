@@ -71,6 +71,7 @@ export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
+export 'package:hslms/data/models/user_progress_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/auth_provider.dart';
@@ -84,6 +85,7 @@ export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
+export 'package:hslms/data/providers/user_progress_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 
 // --sample data sub folder
@@ -132,6 +134,7 @@ export 'package:hslms/data/services/gradebook_service.dart';
 export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
+export 'package:hslms/data/services/user_progress_service.dart';
 export 'package:hslms/data/services/user_service.dart';
 // implementation section
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
@@ -144,6 +147,7 @@ export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
 export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
+export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
 
 // -------------------utils main folder--------------------
@@ -322,7 +326,6 @@ export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
 // my_current_module sub section
 export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';
-export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
 //  my_progress_bar_chart sub section
