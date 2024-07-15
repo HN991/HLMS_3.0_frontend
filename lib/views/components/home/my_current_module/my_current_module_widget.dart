@@ -57,7 +57,8 @@ class MyCurrentModuleWidget extends StatelessWidget {
               totalModuleCount: totalModuleCount,
             ),
           if (totalModuleCount == completedModuleCount)
-            const MyCompletedModuleProgress(),
+            MyCompletedModuleProgress(
+                completedModuleCount: completedModuleCount),
           //my current module details
           Expanded(
             flex: 5,

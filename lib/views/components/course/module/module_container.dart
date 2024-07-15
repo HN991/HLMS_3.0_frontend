@@ -63,7 +63,9 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonColor = AppColors.white;
           moduleButtonBorderColor = AppColors.ceruleanBlue;
           moduleContainerColor = AppColors.white;
-          badgeWidget = const MyCompletedModuleProgress();
+          badgeWidget = MyCompletedModuleProgress(
+            completedModuleCount: completedModuleCount,
+          );
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
           moduleDisplayText = AppString.continues;
