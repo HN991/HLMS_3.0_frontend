@@ -18,8 +18,10 @@ class RoundedFlash extends StatelessWidget {
   double positionFactor(double percentage) {
     if (percentage == 100) {
       return 25;
+    } else if (percentage >= 98) {
+      return 39;
     } else if (percentage >= 95) {
-      return 49;
+      return 38;
     } else if (percentage >= 90) {
       return 40;
     } else {

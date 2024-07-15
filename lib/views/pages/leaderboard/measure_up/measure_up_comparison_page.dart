@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
+        AppFutureBuilder,
+        AppImageUrlModifier,
         AppResponsive,
         AppString,
         AppText,
+        LeaderboardModel,
+        LeaderboardProvider,
         LeaderboardResponsive,
         TitleName,
-        UserAchievementComparison,
-        usersSampleData;
+        UserAchievementComparison;
 
-class MeasureUpComparisonPage extends StatelessWidget {
+class MeasureUpComparisonPage extends StatefulWidget {
   final VoidCallback onCompareAgainClick;
   final Map<String, dynamic>? selectedUserData;
 
@@ -22,19 +26,30 @@ class MeasureUpComparisonPage extends StatelessWidget {
     this.selectedUserData,
   });
 
-  Map<String, dynamic> getLoggedUserData(String fullName) {
-    // Find the user based on the fullname
-    Map<String, dynamic>? user = usersSampleData.firstWhere(
-      (user) => user['fullName'] == fullName,
-      orElse: () => {},
-    );
-    return user;
+  @override
+  State<MeasureUpComparisonPage> createState() =>
+      _MeasureUpComparisonPageState();
+}
+
+class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
+  late Future<void> _fetchMeasureUpComparisonDataFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchMeasureUpComparisonDataFuture = _fetchData();
+  }
+
+  Future<void> _fetchData() async {
+    final measureUpComparisonProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
+    await measureUpComparisonProvider.fetchLeaderboardData(forceFetch: true);
   }
 
   @override
   Widget build(BuildContext context) {
-    // Get data for Sabrina Holmes
-    Map<String, dynamic> loggedUserData = getLoggedUserData('Sabrina Holmes');
+    final measureUpComparisonProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
 
     final double measureUpComparisonButtonWidth =
         LeaderboardResponsive().getMeasureUpComparisonButtonWidth(context);
@@ -87,33 +102,99 @@ class MeasureUpComparisonPage extends StatelessWidget {
                       padding: const EdgeInsets.only(
                         top: 25.0,
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          UserAchievementComparison(
-                            userFullName: loggedUserData['fullName'],
-                            profilePicUrl: loggedUserData['imageURL'],
-                            userLevel: loggedUserData['userLevel'].toString(),
-                            firstXpValue: loggedUserData['xp'],
-                            secondXpValue: loggedUserData['secondXpVaue'],
-                            percentage: loggedUserData['percentage'],
-                            userData: loggedUserData,
-                          ),
+                      child: Builder(builder: (context) {
+                        return AppFutureBuilder(
+                          fetchData: () => _fetchMeasureUpComparisonDataFuture,
+                          successBuilder: () {
+                            final measureUpComparisonUser =
+                                measureUpComparisonProvider.leaderboardXps;
+                            final userId =
+                                measureUpComparisonProvider.getUserId();
+                            final userPictureUrl =
+                                measureUpComparisonProvider.getUserPictureUrl();
+                            final userName =
+                                measureUpComparisonProvider.getUserName();
+                            final token =
+                                measureUpComparisonProvider.getToken();
 
-                          // Check if selectedUserData is not null before using it
-                          if (selectedUserData != null)
-                            UserAchievementComparison(
-                              userFullName: selectedUserData!['fullName'],
-                              profilePicUrl: selectedUserData!['imageURL'],
-                              userLevel:
-                                  selectedUserData!['userLevel'].toString(),
-                              firstXpValue: selectedUserData!['xp'],
-                              secondXpValue: selectedUserData!['secondXpVaue'],
-                              percentage: selectedUserData!['percentage'],
-                              userData: selectedUserData,
-                            ),
-                        ],
-                      ),
+                            final int isLoggedUserIndex =
+                                measureUpComparisonUser.indexWhere(
+                                    (user) => user.userid == userId);
+
+                            Widget loggedUserComparison;
+                            if (isLoggedUserIndex != -1) {
+                              final loggedUserDetails =
+                                  measureUpComparisonUser[isLoggedUserIndex];
+                              final totalUserXp = loggedUserDetails.xp +
+                                  loggedUserDetails.balanceValue;
+                              final double progress = double.parse(
+                                  loggedUserDetails.progress
+                                      .toStringAsFixed(1));
+                              final loggedUserDetailsMap =
+                                  leaderboardModelToMap(loggedUserDetails);
+
+                              loggedUserComparison = UserAchievementComparison(
+                                userFullName: userName!,
+                                profilePicUrl: userPictureUrl!,
+                                userLevel: loggedUserDetails.lvl,
+                                firstXpValue: loggedUserDetails.xp,
+                                secondXpValue: totalUserXp,
+                                percentage: progress,
+                                userData: loggedUserDetailsMap,
+                              );
+                            } else {
+                              // Add 10xp for login
+                              loggedUserComparison = UserAchievementComparison(
+                                userFullName: userName!,
+                                profilePicUrl: userPictureUrl!,
+                                userLevel: '1',
+                                firstXpValue: 10,
+                                secondXpValue: 126,
+                                percentage: 8,
+                                userData: {
+                                  'userid': userId,
+                                  'lvl': 1,
+                                  'xp': 10,
+                                  'balanceValue': 116,
+                                  'progress': 8,
+                                  'levelName': 'Beginner',
+                                },
+                              );
+                            }
+
+                            final totalOpponentXp =
+                                widget.selectedUserData!['xp'] +
+                                    widget.selectedUserData!['balanceValue'];
+
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                loggedUserComparison,
+                                if (widget.selectedUserData != null)
+                                  UserAchievementComparison(
+                                    userFullName:
+                                        widget.selectedUserData!['fullName'],
+                                    profilePicUrl:
+                                        AppImageUrlModifier.modifyUrl(
+                                            widget
+                                                .selectedUserData!['imageURL'],
+                                            token!),
+                                    userLevel: widget.selectedUserData!['lvl']
+                                        .toString(),
+                                    firstXpValue:
+                                        widget.selectedUserData!['xp'],
+                                    secondXpValue: totalOpponentXp,
+                                    percentage:
+                                        widget.selectedUserData!['progress'],
+                                    userData: widget.selectedUserData!,
+                                  ),
+                              ],
+                            );
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                          loadingIndicatorHeight: 560.0,
+                        );
+                      }),
                     ),
                   if (AppCustomResponsive.isTabletSmall(context) ||
                       AppCustomResponsive.isMobileLarge(context) ||
@@ -123,35 +204,102 @@ class MeasureUpComparisonPage extends StatelessWidget {
                       padding: const EdgeInsets.only(
                         top: 25.0,
                       ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          UserAchievementComparison(
-                            userFullName: loggedUserData['fullName'],
-                            profilePicUrl: loggedUserData['imageURL'],
-                            userLevel: loggedUserData['userLevel'].toString(),
-                            firstXpValue: loggedUserData['xp'],
-                            secondXpValue: loggedUserData['secondXpVaue'],
-                            percentage: loggedUserData['percentage'],
-                            userData: loggedUserData,
-                          ),
-                          if (selectedUserData != null)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 8.0),
-                              child: UserAchievementComparison(
-                                userFullName: selectedUserData!['fullName'],
-                                profilePicUrl: selectedUserData!['imageURL'],
-                                userLevel:
-                                    selectedUserData!['userLevel'].toString(),
-                                firstXpValue: selectedUserData!['xp'],
-                                secondXpValue:
-                                    selectedUserData!['secondXpVaue'],
-                                percentage: selectedUserData!['percentage'],
-                                userData: selectedUserData,
-                              ),
-                            ),
-                        ],
-                      ),
+                      child: Builder(builder: (context) {
+                        return AppFutureBuilder(
+                          fetchData: () => _fetchMeasureUpComparisonDataFuture,
+                          successBuilder: () {
+                            final measureUpComparisonUser =
+                                measureUpComparisonProvider.leaderboardXps;
+                            final userId =
+                                measureUpComparisonProvider.getUserId();
+                            final userPictureUrl =
+                                measureUpComparisonProvider.getUserPictureUrl();
+                            final userName =
+                                measureUpComparisonProvider.getUserName();
+                            final token =
+                                measureUpComparisonProvider.getToken();
+
+                            final int isLoggedUserIndex =
+                                measureUpComparisonUser.indexWhere(
+                                    (user) => user.userid == userId);
+
+                            Widget loggedUserComparison;
+                            if (isLoggedUserIndex != -1) {
+                              final loggedUserDetails =
+                                  measureUpComparisonUser[isLoggedUserIndex];
+                              final totalUserXp = loggedUserDetails.xp +
+                                  loggedUserDetails.balanceValue;
+                              final double progress = double.parse(
+                                  loggedUserDetails.progress
+                                      .toStringAsFixed(1));
+                              final loggedUserDetailsMap =
+                                  leaderboardModelToMap(loggedUserDetails);
+
+                              loggedUserComparison = UserAchievementComparison(
+                                userFullName: userName!,
+                                profilePicUrl: userPictureUrl!,
+                                userLevel: loggedUserDetails.lvl,
+                                firstXpValue: loggedUserDetails.xp,
+                                secondXpValue: totalUserXp,
+                                percentage: progress,
+                                userData: loggedUserDetailsMap,
+                              );
+                            } else {
+                              // Add 10xp for login
+                              loggedUserComparison = UserAchievementComparison(
+                                userFullName: userName!,
+                                profilePicUrl: userPictureUrl!,
+                                userLevel: '1',
+                                firstXpValue: 10,
+                                secondXpValue: 126,
+                                percentage: 8,
+                                userData: {
+                                  'userid': userId,
+                                  'lvl': 1,
+                                  'xp': 10,
+                                  'balanceValue': 116,
+                                  'progress': 8,
+                                  'levelName': 'Beginner',
+                                },
+                              );
+                            }
+
+                            final totalOpponentXp =
+                                widget.selectedUserData!['xp'] +
+                                    widget.selectedUserData!['balanceValue'];
+
+                            return Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                loggedUserComparison,
+                                if (widget.selectedUserData != null)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8.0),
+                                    child: UserAchievementComparison(
+                                      userFullName:
+                                          widget.selectedUserData!['fullName'],
+                                      profilePicUrl:
+                                          AppImageUrlModifier.modifyUrl(
+                                              widget.selectedUserData![
+                                                  'imageURL'],
+                                              token!),
+                                      userLevel: widget.selectedUserData!['lvl']
+                                          .toString(),
+                                      firstXpValue:
+                                          widget.selectedUserData!['xp'],
+                                      secondXpValue: totalOpponentXp,
+                                      percentage:
+                                          widget.selectedUserData!['progress'],
+                                      userData: widget.selectedUserData!,
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                          loadingIndicatorHeight: 1130.0,
+                        );
+                      }),
                     ),
                   Padding(
                     padding: const EdgeInsets.only(
@@ -172,7 +320,7 @@ class MeasureUpComparisonPage extends StatelessWidget {
                         elevation: 0.0, // Disable the elevation
                         highlightElevation: 0.0,
                         hoverElevation: 0.0,
-                        onPressed: onCompareAgainClick,
+                        onPressed: widget.onCompareAgainClick,
                         child: Center(
                           child: Text(
                             AppString.compareAgain,
@@ -190,5 +338,16 @@ class MeasureUpComparisonPage extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Map<String, dynamic> leaderboardModelToMap(LeaderboardModel model) {
+    return {
+      'userid': model.userid,
+      'lvl': model.lvl,
+      'xp': model.xp,
+      'balanceValue': model.balanceValue,
+      'progress': model.progress,
+      'levelName': model.levelName,
+    };
   }
 }

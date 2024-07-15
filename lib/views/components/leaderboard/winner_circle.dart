@@ -5,12 +5,10 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class WinnerCircle extends StatelessWidget {
   final String winnerProfileImage;
-  final double winnerImageSize;
 
   const WinnerCircle({
     super.key,
     required this.winnerProfileImage,
-    required this.winnerImageSize,
   });
 
   @override
@@ -51,7 +49,7 @@ class WinnerCircle extends StatelessWidget {
           padding: const EdgeInsets.only(top: 29.0),
           child: Avatar(
             imgUrl: winnerProfileImage,
-            size: winnerImageSize,
+            size: 110.0,
             bgColor: AppColors.linearGradient2,
             showBorder: true,
           ),

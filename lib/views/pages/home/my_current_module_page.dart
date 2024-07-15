@@ -86,6 +86,8 @@ class _MyCurrentModulePageState extends State<MyCurrentModulePage> {
         _fetchSecondAPI(moduleProvider, courseId, forceFetch: forceFetch),
       ]);
     }
+    // Sort courses after fetching
+    _sortCourses(moduleProvider);
   }
 
   Future<int> _fetchMainAPI(EnrolProvider provider,
@@ -119,6 +121,23 @@ class _MyCurrentModulePageState extends State<MyCurrentModulePage> {
       courseId: courseId,
       api: CourseApi.coreCourseGetContents,
     );
+  }
+
+  void _sortCourses(CourseProvider provider) {
+    provider.courses.sort((a, b) {
+      final totalA = _calculateTotalContent(a.modules);
+      final completedA = _calculateTotalCompleted(a.modules);
+      final totalB = _calculateTotalContent(b.modules);
+      final completedB = _calculateTotalCompleted(b.modules);
+
+      if (completedA == totalA && completedB != totalB) {
+        return 1;
+      } else if (completedB == totalB && completedA != totalA) {
+        return -1;
+      } else {
+        return 0;
+      }
+    });
   }
 
   int _calculateTotalContent(List<dynamic>? modules) {
