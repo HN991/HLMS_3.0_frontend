@@ -65,7 +65,6 @@ class AppImages {
   static const banner = '${_sampleImages}banner.jpg';
   static const certificate = '${_sampleImages}certificate.png';
   static const courseBanner = '${_sampleImages}course_banner.jpeg';
-  static const greenCircle = '${_sampleImages}green_circle.png';
   static const narrationOne = '${_sampleImages}narration_01.png';
   static const narrationTwo = '${_sampleImages}narration_02.png';
   static const trailerImage = '${_sampleImages}trailer_image.jpg';
