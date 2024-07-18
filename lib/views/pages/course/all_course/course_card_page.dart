@@ -123,7 +123,7 @@ class CourseCardPage extends StatelessWidget {
         bool isButtonDisabled = false;
 
         if ((courseData is CourseModel) || (courseData is Course)) {
-          if (enrolProvider != null && enrolProvider!.enrols.isNotEmpty) {
+          if (enrolProvider != null) {
             EnrolModel? matchingCourseEnrol;
             for (final enrol in enrolProvider!.enrols) {
               if (enrol.id == courseData.id) {
@@ -142,40 +142,20 @@ class CourseCardPage extends StatelessWidget {
                 buttonTextFontColor = AppColors.white;
               }
             } else {
-              if (courseData is Course) {
-                if (courseData.enrolTypes != null &&
-                    courseData.enrolTypes.isNotEmpty) {
-                  if (courseData.enrolTypes.contains('self')) {
-                    buttonTextValue = AppString.enrol;
-                    buttonBackground = AppColors.chromeYellow;
-                    buttonTextFontColor = AppColors.spaceCadet;
-                  } else {
-                    buttonTextValue = AppString.permissionRequired;
-                    buttonBackground = AppColors.antiflashWhite;
-                    buttonTextFontColor = AppColors.spaceCadet;
-                    isButtonDisabled = true;
-                  }
-                }
-              }
-              if (courseData is CourseModel) {
-                if (courseData.enrollmentmethods != null &&
-                    courseData.enrollmentmethods.isNotEmpty) {
-                  if (courseData.enrollmentmethods.contains('self')) {
-                    buttonTextValue = AppString.enrol;
-                    buttonBackground = AppColors.chromeYellow;
-                    buttonTextFontColor = AppColors.spaceCadet;
-                  } else {
-                    buttonTextValue = AppString.permissionRequired;
-                    buttonBackground = AppColors.antiflashWhite;
-                    buttonTextFontColor = AppColors.spaceCadet;
-                    isButtonDisabled = true;
-                  }
-                }
-              }
+              buttonTextValue = _determineButtonState(courseData);
+              isButtonDisabled =
+                  buttonTextValue == AppString.permissionRequired;
+              buttonBackground = isButtonDisabled
+                  ? AppColors.antiflashWhite
+                  : AppColors.chromeYellow;
+              buttonTextFontColor = AppColors.spaceCadet;
             }
           } else {
-            buttonTextValue = AppString.getStarted;
-            buttonBackground = AppColors.antiflashWhite;
+            buttonTextValue = _determineButtonState(courseData);
+            isButtonDisabled = buttonTextValue == AppString.permissionRequired;
+            buttonBackground = isButtonDisabled
+                ? AppColors.antiflashWhite
+                : AppColors.chromeYellow;
             buttonTextFontColor = AppColors.spaceCadet;
           }
         } else {
@@ -203,6 +183,28 @@ class CourseCardPage extends StatelessWidget {
         );
       },
     );
+  }
+
+  String _determineButtonState(dynamic courseData) {
+    if (courseData is Course) {
+      if (courseData.enrolTypes != null && courseData.enrolTypes!.isNotEmpty) {
+        if (courseData.enrolTypes!.contains('self')) {
+          return AppString.enrol;
+        } else {
+          return AppString.permissionRequired;
+        }
+      }
+    } else if (courseData is CourseModel) {
+      if (courseData.enrollmentmethods != null &&
+          courseData.enrollmentmethods!.isNotEmpty) {
+        if (courseData.enrollmentmethods!.contains('self')) {
+          return AppString.enrol;
+        } else {
+          return AppString.permissionRequired;
+        }
+      }
+    }
+    return AppString.getStarted;
   }
 
   String? _getFullName(dynamic data) {
