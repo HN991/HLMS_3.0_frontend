@@ -29,25 +29,27 @@ class CompanyModel {
     this.courses,
   });
 
-  CompanyModel.fromJson(Map<String, dynamic> json)
-      : id = json['id'] as int,
-        name = json["name"],
-        shortname = json["shortname"],
-        code = json["code"],
-        address = json["address"],
-        city = json["city"],
-        region = json["region"],
-        postcode = json["postcode"],
-        country = json["country"],
-        courses = (json['courses'] as List<dynamic>?)
-            ?.map((course) => Course(
-                  id: course['id'] as int,
-                  fullname: course['fullname'],
-                  courseimage: course['courseimage'],
-                  lessonCount: course['lesson_count'],
-                  hasCertificate: course['has_certificate'],
-                ))
-            .toList();
+  factory CompanyModel.fromJson(Map<String, dynamic> json) {
+    List<Course>? courses = [];
+
+    if (json['courses'] != null) {
+      courses = List<Course>.from(
+          json['courses'].map((course) => Course.fromJson(course)));
+    }
+
+    return CompanyModel(
+      id: json['id'] as int,
+      name: json["name"],
+      shortname: json["shortname"],
+      code: json["code"],
+      address: json["address"],
+      city: json["city"],
+      region: json["region"],
+      postcode: json["postcode"],
+      country: json["country"],
+      courses: courses,
+    );
+  }
 }
 
 class Course {
@@ -56,7 +58,7 @@ class Course {
   final String? courseimage;
   final int? lessonCount;
   final String? hasCertificate;
-  // final List<dynamic> customfields;
+  final List<String>? enrolTypes;
 
   Course({
     required this.id,
@@ -64,6 +66,24 @@ class Course {
     this.courseimage,
     this.lessonCount,
     this.hasCertificate,
-    // required this.customfields,
+    this.enrolTypes,
   });
+
+  factory Course.fromJson(Map<String, dynamic> json) {
+    List<String>? enrolTypes = [];
+
+    if (json['enrol_types'] != null) {
+      enrolTypes =
+          List<String>.from(json['enrol_types'].map((type) => type as String));
+    }
+
+    return Course(
+      id: json['id'] as int,
+      fullname: json['fullname'],
+      courseimage: json['courseimage'],
+      lessonCount: json['lesson_count'],
+      hasCertificate: json['has_certificate'],
+      enrolTypes: enrolTypes,
+    );
+  }
 }
