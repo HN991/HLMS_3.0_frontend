@@ -21,8 +21,9 @@ class CompletionProvider extends ChangeNotifier {
     int? cmid,
     CompletionApi api =
         CompletionApi.coreCompletionOverrideActivityCompletionStatus,
+    bool forceFetch = false,
   }) async {
-    if (!_isDataLoaded) {
+    if (!_isDataLoaded || forceFetch) {
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();
