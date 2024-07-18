@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppFutureBuilder,
+        AppImages,
         AppResponsive,
         AppString,
         AppText,
@@ -12,7 +14,6 @@ import 'package:hslms/common/config/app_packages.dart'
         BadgeProvider,
         LeaderboardResponsive,
         TitleName;
-import 'package:provider/provider.dart';
 
 class AchievementPage extends StatelessWidget {
   const AchievementPage({
@@ -72,63 +73,130 @@ class AchievementPage extends StatelessWidget {
                             int badgeCountPerRow = leaderboardResponsive
                                 .getBadgeCountPerRow(context);
 
-                            return ListView.builder(
-                              itemCount:
-                                  (badges.length / badgeCountPerRow).ceil(),
-                              itemBuilder: (context, rowIndex) {
-                                int startIndex = rowIndex * badgeCountPerRow;
-                                int endIndex =
-                                    (rowIndex + 1) * badgeCountPerRow;
-                                if (endIndex > badges.length) {
-                                  endIndex = badges.length;
-                                }
+                            if (badges.isEmpty) {
+                              return ListView.builder(
+                                  itemCount: (2 / badgeCountPerRow).ceil(),
+                                  itemBuilder: (context, rowIndex) {
+                                    int startIndex =
+                                        rowIndex * badgeCountPerRow;
+                                    int endIndex =
+                                        (rowIndex + 1) * badgeCountPerRow;
+                                    if (endIndex > 2) {
+                                      endIndex = 2;
+                                    }
 
-                                return Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: List.generate(
-                                      endIndex - startIndex,
-                                      (i) {
-                                        final badge = badges[startIndex + i];
-                                        double badgeProgress = 100;
-                                        String badgeImage = badge.badgeurl!;
-                                        String badgeTitle = badge.name;
-                                        String badgeSubTitle =
-                                            badge.description;
+                                    return Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: List.generate(
+                                          endIndex - startIndex,
+                                          (i) {
+                                            double badgeProgress = 0;
+                                            String badgeImage =
+                                                AppImages.defaultBadge;
+                                            String badgeTitle =
+                                                AppString.noBadge;
+                                            String badgeSubTitle =
+                                                AppString.noBadgeAvailable;
 
-                                        return Expanded(
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Column(
-                                              children: [
-                                                BadgePercentage(
-                                                  badgeProgress: badgeProgress,
-                                                  badgeImage: badgeImage,
-                                                  badgeWidth: 110.0,
-                                                  badgeUsage: 'leaderboard',
+                                            return Expanded(
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Column(
+                                                  children: [
+                                                    BadgePercentage(
+                                                      badgeProgress:
+                                                          badgeProgress,
+                                                      badgeImage: badgeImage,
+                                                      badgeWidth: 110.0,
+                                                      badgeUsage: 'leaderboard',
+                                                    ),
+                                                    BadgeDetails(
+                                                      badgeTitle: badgeTitle,
+                                                      badgeSubTitle:
+                                                          badgeSubTitle,
+                                                      badgeDetailsTopPadding:
+                                                          5.0,
+                                                      badgeTitleColor:
+                                                          AppColors.spaceCadet,
+                                                      badgeSubTitleColor:
+                                                          AppColors.frenchGrey,
+                                                      enableGesture: true,
+                                                    )
+                                                  ],
                                                 ),
-                                                BadgeDetails(
-                                                  badgeTitle: badgeTitle,
-                                                  badgeSubTitle: badgeSubTitle,
-                                                  badgeDetailsTopPadding: 5.0,
-                                                  badgeTitleColor:
-                                                      AppColors.spaceCadet,
-                                                  badgeSubTitleColor:
-                                                      AppColors.frenchGrey,
-                                                  enableGesture: true,
-                                                )
-                                              ],
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  });
+                            } else {
+                              return ListView.builder(
+                                itemCount:
+                                    (badges.length / badgeCountPerRow).ceil(),
+                                itemBuilder: (context, rowIndex) {
+                                  int startIndex = rowIndex * badgeCountPerRow;
+                                  int endIndex =
+                                      (rowIndex + 1) * badgeCountPerRow;
+                                  if (endIndex > badges.length) {
+                                    endIndex = badges.length;
+                                  }
+
+                                  return Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: List.generate(
+                                        endIndex - startIndex,
+                                        (i) {
+                                          final badge = badges[startIndex + i];
+                                          double badgeProgress = 100;
+                                          String badgeImage = badge.badgeurl!;
+                                          String badgeTitle = badge.name;
+                                          String badgeSubTitle =
+                                              badge.description;
+
+                                          return Expanded(
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: Column(
+                                                children: [
+                                                  BadgePercentage(
+                                                    badgeProgress:
+                                                        badgeProgress,
+                                                    badgeImage: badgeImage,
+                                                    badgeWidth: 110.0,
+                                                    badgeUsage: 'leaderboard',
+                                                  ),
+                                                  BadgeDetails(
+                                                    badgeTitle: badgeTitle,
+                                                    badgeSubTitle:
+                                                        badgeSubTitle,
+                                                    badgeDetailsTopPadding: 5.0,
+                                                    badgeTitleColor:
+                                                        AppColors.spaceCadet,
+                                                    badgeSubTitleColor:
+                                                        AppColors.frenchGrey,
+                                                    enableGesture: true,
+                                                  )
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        );
-                                      },
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                );
-                              },
-                            );
+                                  );
+                                },
+                              );
+                            }
                           },
                         );
                       },
