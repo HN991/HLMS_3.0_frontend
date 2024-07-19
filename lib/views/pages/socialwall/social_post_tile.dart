@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, SocialPost;
+    show AppColors, AppString, AppText, Avatar, SocialPost;
 
 class SocialPostTile extends StatelessWidget {
   final SocialPost socialPost;
@@ -18,14 +18,9 @@ class SocialPostTile extends StatelessWidget {
           children: [
             Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
-                  child: Image.asset(
-                    socialPost.userProfilePicURL,
-                    height: 48,
-                    width: 48,
-                    fit: BoxFit.cover,
-                  ),
+                Avatar(
+                  imgUrl: socialPost.userProfilePicURL,
+                  size: 48,
                 ),
                 const SizedBox(width: 8),
                 Column(
@@ -84,14 +79,9 @@ class SocialPostTile extends StatelessWidget {
 
             Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
-                  child: Image.asset(
-                    socialPost.userProfilePicURL,
-                    height: 48,
-                    width: 48,
-                    fit: BoxFit.cover,
-                  ),
+                Avatar(
+                  imgUrl: socialPost.userProfilePicURL,
+                  size: 48,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
