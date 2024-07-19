@@ -19,6 +19,7 @@ import 'package:hslms/common/config/app_packages.dart'
         QuizMainProvider,
         QuizServiceImpl,
         QuizSubProvider,
+        SocialPostProvider,
         UserProgressProvider,
         UserProgressServiceImpl,
         UserProvider,
@@ -58,6 +59,9 @@ class AppProviders {
       ),
       ChangeNotifierProvider<UserProgressProvider>(
         create: (_) => UserProgressProvider(UserProgressServiceImpl()),
+      ),
+      ChangeNotifierProvider<SocialPostProvider>(
+        create: (_) => SocialPostProvider(),
       ),
     ];
   }

@@ -8,9 +8,9 @@ class HomeResponsive {
   double profileCardProgressBarWidth(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
-      return 100;
+      return 310;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 335;
+      return 333;
     } else if (AppCustomResponsive.isTabletSmall(context) ||
         AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletLarge(context)) {
@@ -105,6 +105,31 @@ class HomeResponsive {
     } else {
       // Default for other screen sizes
       return 75;
+    }
+  }
+
+  // My course Progress bar width
+  double progressBarWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 320;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 350;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 360;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 370;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 430;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 435;
+    } else {
+      // Default for other screen sizes
+      return 430;
     }
   }
 
