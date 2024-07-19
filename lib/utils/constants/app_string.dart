@@ -85,6 +85,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const level = 'Level';
+  static const likes = 'likes';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -200,9 +201,9 @@ class AppString {
   static const username = 'Username';
   static const viewAll = 'View all';
   static const vs = 'VS';
-  static const writeAComment = 'Write a comment';
   static const wed = 'Wed';
   static const whoIs = 'Who is?';
+  static const writeAComment = 'Write a comment';
   static const xp = 'XP';
   static const xpGoal = 'XP Goal';
   static const xpPoints = 'XP Points';

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hslms/common/styles/app_text.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
@@ -95,12 +96,8 @@ class SocialPostTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${socialPost.userFirstName} ${socialPost.userLastName}',
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                        '${socialPost.userFirstName} ${socialPost.userLastName}',
+                        style: AppText.title_20_7),
                     Text(
                         '${socialPost.postDate} • ${socialPost.hoursAgo} ${AppString.hoursAgo}'),
                   ],
@@ -110,7 +107,7 @@ class SocialPostTile extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               socialPost.postBody,
-              style: const TextStyle(fontSize: 18),
+              style: AppText.title_18_4,
             ),
             if (socialPost.postBodyImage != null)
               SizedBox(
@@ -139,7 +136,7 @@ class SocialPostTile extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                        '${socialPost.likeCount} likes. ${socialPost.commentCount} ${AppString.comments}'),
+                        '${socialPost.likeCount}${AppString.likes}. ${socialPost.commentCount} ${AppString.comments}'),
                   ],
                 ),
               ],
