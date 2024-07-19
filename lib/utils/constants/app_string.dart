@@ -22,6 +22,7 @@ class AppString {
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
+  static const comments = 'comments';
   static const compareAgain = 'Compare Again';
   static const completed = 'Completed';
   static const completedOn = 'Completed on';
@@ -69,6 +70,7 @@ class AppString {
   static const gradingMethod = 'Grading Method';
   static const highestGrade = 'Highest Grade';
   static const home = 'Home';
+  static const hoursAgo = 'hours ago';
   static const howLearningHappens = 'How learning happens';
   static const inProgress = 'In Progress';
   static const invalidLoginPleaseTryAgain = 'Invalid login, please try again';
@@ -83,6 +85,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const level = 'Level';
+  static const likes = 'likes';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -118,6 +121,7 @@ class AppString {
   static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
+  static const othersReplied = 'others replied';
   static const outOf = 'out of';
   static const overDue = 'Overdue';
   static const password = 'Password';
@@ -199,6 +203,7 @@ class AppString {
   static const vs = 'VS';
   static const wed = 'Wed';
   static const whoIs = 'Who is?';
+  static const writeAComment = 'Write a comment';
   static const xp = 'XP';
   static const xpGoal = 'XP Goal';
   static const xpPoints = 'XP Points';
