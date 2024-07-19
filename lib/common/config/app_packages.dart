@@ -255,6 +255,8 @@ export 'package:hslms/views/pages/login/user_profile.dart';
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 // socialwall section
+export 'package:hslms/views/pages/socialwall/social_post_list.dart';
+export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
