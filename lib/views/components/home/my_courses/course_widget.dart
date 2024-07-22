@@ -10,6 +10,7 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseBanner,
         CourseDeadlineAndPercentage,
         CourseTitleAndCategory,
+        HomeResponsive,
         ProgressBar;
 
 class CourseWidget extends StatelessWidget {
@@ -38,7 +39,7 @@ class CourseWidget extends StatelessWidget {
         ? AppDateTimeFormats.formatDate(
             deadline!, AppDateTimeFormats.dateEDMMMM)
         : null;
-
+    final double progressBarWidth = HomeResponsive().progressBarWidth(context);
     return Container(
       width: !AppResponsive.isMobile(context) ? 450 : 335,
       color: AppColors.transparent,
@@ -62,7 +63,7 @@ class CourseWidget extends StatelessWidget {
                   percentage: progress,
                   progressBackgroundColor: AppColors.white,
                   progressBarHeight: 10,
-                  progressBarWidth: 430,
+                  progressBarWidth: progressBarWidth,
                   progressColor: AppColors.mediumGreen,
                 ),
                 const SizedBox(height: 10),

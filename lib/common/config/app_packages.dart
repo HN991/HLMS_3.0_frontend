@@ -105,6 +105,7 @@ export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
 export 'package:hslms/data/sample_data/models/my_current_module_data.dart';
+export 'package:hslms/data/sample_data/models/social_post.dart';
 export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
 //all_course_data sub section
 export 'package:hslms/data/sample_data/models/all_course_data/category.dart';
@@ -115,6 +116,7 @@ export 'package:hslms/data/sample_data/models/all_course_data/all_course_data.da
 //my_progress_bar_data sub section
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';
+
 // providers section
 export 'package:hslms/data/sample_data/providers/category_provider.dart';
 export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
@@ -123,6 +125,7 @@ export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_progress_bar_provider.dart';
+export 'package:hslms/data/sample_data/providers/social_post_provider.dart';
 export 'package:hslms/data/sample_data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
@@ -255,6 +258,8 @@ export 'package:hslms/views/pages/login/user_profile.dart';
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 // socialwall section
+export 'package:hslms/views/pages/socialwall/social_post_list.dart';
+export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
