@@ -113,7 +113,7 @@ int _getCompletionState(modules) {
     int completionState = 0;
     for (var module in modules) {
       if ((module.completion == 2) &&
-          (module.completionData?.state == 0) &&
+          (module.completionData?.state == 0 || module.completionData?.state == 3) &&
           (module.completionData?.details.isNotEmpty) &&
           (module.completionData?.details.any((detail) =>
               detail.rulename == 'completionpassgrade' &&
