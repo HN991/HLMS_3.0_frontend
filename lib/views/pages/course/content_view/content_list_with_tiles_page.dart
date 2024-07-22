@@ -112,10 +112,19 @@ int _getCompletionState(modules) {
   if (modules != null) {
     int completionState = 0;
     for (var module in modules) {
-      if ((module.completion == 1 || module.completion == 2) &&
+      if ((module.completion == 2) &&
+          (module.completionData?.state == 0) &&
+          (module.completionData?.details.isNotEmpty) &&
+          (module.completionData?.details.any((detail) =>
+              detail.rulename == 'completionpassgrade' &&
+              detail.rulevalue?.status == 3))) {
+        completionState = 3;
+      } else if ((module.completion == 1 || module.completion == 2) &&
           (module.completionData?.state == 1 ||
               module.completionData?.state == 2)) {
         completionState = 1;
+      } else if (module.completion == 0) {
+        completionState = 2;
       }
     }
     return completionState;

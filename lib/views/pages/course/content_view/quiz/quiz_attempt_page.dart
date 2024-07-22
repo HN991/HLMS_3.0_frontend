@@ -11,6 +11,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilderWithReturn,
         AppResponsive,
         AppString,
+        CompletionApi,
+        CompletionProvider,
         QTypeEssay,
         QTypeMultipleChoice,
         QTypeTrueFalse,
@@ -54,6 +56,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       quill.QuillEditorController();
   bool loadQuizSummaryWindow = false;
   bool loadQuizAttemptSummaryWindow = false;
+  bool completionState = true;
   int totalPages = 1; // Default to 1 page initially
   int currentPage = 0; // To track current page
   int attemptFinishTime = 0;
@@ -190,19 +193,55 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   }
 
   Future<void> _saveQuizAndExitOnTimeUp() async {
-    final quizSaveExitProvider =
-        Provider.of<QuizMainProvider>(context, listen: false);
+    try {
+      final quizSaveExitProvider =
+          Provider.of<QuizMainProvider>(context, listen: false);
+      final completionProvider =
+          Provider.of<CompletionProvider>(context, listen: false);
 
-    await quizSaveExitProvider.fetchQuizData(
-      attemptId: widget.attemptId,
-      api: QuizMainApi.modQuizProcessAttempt,
-      finishAttempt: 1,
-      forceFetch: true,
-      timeUp: 1,
-    );
+      await quizSaveExitProvider.fetchQuizData(
+        attemptId: widget.attemptId,
+        api: QuizMainApi.modQuizProcessAttempt,
+        finishAttempt: 1,
+        forceFetch: true,
+        timeUp: 1,
+      );
 
-    widget.onExit();
-    toggleLoadQuizSummaryWindow();
+      await completionProvider.fetchCompletionData(
+        courseId: widget.courseId,
+        api: CompletionApi.coreCompletionGetActivitiesCompletionStatus,
+        forceFetch: true,
+      );
+
+      if (completionProvider.completionStatus.isNotEmpty) {
+        try {
+          final matchingActivity =
+              completionProvider.completionStatus.firstWhere(
+            (activity) => activity.cmid == widget.activityId,
+          );
+          if ((matchingActivity.details!.any((detail) =>
+              detail.rulename == 'completionpassgrade' &&
+              detail.rulevalue?.status == 3))) {
+            completionState = false;
+          }
+        } catch (e) {
+          // Handle the error if necessary
+        }
+      }
+
+      if (completionState != false) {
+        await completionProvider.fetchCompletionData(
+          cmid: widget.activityId,
+          api: CompletionApi.coreCompletionOverrideActivityCompletionStatus,
+          forceFetch: true,
+        );
+      }
+
+      widget.onExit();
+      toggleLoadQuizSummaryWindow();
+    } catch (e) {
+      // print('Error saving quiz and exiting: $e');
+    }
   }
 
   void _handleTimeOver() async {

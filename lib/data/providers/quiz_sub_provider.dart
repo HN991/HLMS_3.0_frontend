@@ -28,6 +28,7 @@ class QuizSubProvider extends ChangeNotifier {
     QuizSubApi api = QuizSubApi.modQuizGetUserBestGrade,
     int? quizId,
     int? attemptId,
+    String? attemptStatus,
     bool forceFetch = false,
   }) async {
     if (!_isDataLoaded || forceFetch) {
@@ -48,7 +49,7 @@ class QuizSubProvider extends ChangeNotifier {
             parameters = {
               'quizid': quizId.toString(),
               'userid': userId.toString(),
-              'status': 'all',
+              'status': attemptStatus!,
             };
             break;
           case QuizSubApi.modQuizGetAttemptAccessInformationBasic:

@@ -60,7 +60,10 @@ export 'package:hslms/common/styles/app_text.dart';
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
 export 'package:hslms/data/models/completion_model.dart';
-export 'package:hslms/data/models/course_model.dart';
+export 'package:hslms/data/models/course_model.dart'
+    hide
+        Detail,
+        Rulevalue; // since both course model & completion model contain
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
