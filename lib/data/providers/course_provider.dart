@@ -70,9 +70,9 @@ class CourseProvider extends ChangeNotifier {
           allCategories = _buildCategoryTree(courses);
           break;
         case CourseApi.coreCourseGetContents:
-          if (courses.isNotEmpty) {
-            courses.removeAt(0); // Remove 'General' section
-          }
+          // if (courses.isNotEmpty) {
+          //   courses.removeAt(0); // Remove 'General' section
+          // }
           courses = courses;
           break;
         case CourseApi.coreCourseViewCourse:
