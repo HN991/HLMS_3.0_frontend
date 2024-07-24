@@ -79,6 +79,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                         await quizSummaryProvider.fetchQuizData(
                           quizId: quizId,
                           api: QuizSubApi.modQuizGetUserAttempts,
+                          attemptStatus: 'all',
                         );
                       },
                       successBuilder: () {

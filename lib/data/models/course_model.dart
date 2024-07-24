@@ -314,7 +314,7 @@ class CompletionData {
   final bool isAutomatic;
   final bool isTrackedUser;
   final bool userVisible;
-  final List<dynamic> details;
+  final List<Detail> details;
 
   CompletionData({
     required this.state,
@@ -329,9 +329,10 @@ class CompletionData {
   });
 
   factory CompletionData.fromJson(Map<String, dynamic> json) {
-    List<dynamic> details = [];
+    List<Detail>? details = [];
     if (json['details'] != null) {
-      details = List<dynamic>.from(json['details']);
+      details = List<Detail>.from(
+          json['details'].map((detail) => Detail.fromJson(detail)));
     }
     return CompletionData(
       state: json['state'] ?? 0,
@@ -343,6 +344,40 @@ class CompletionData {
       isTrackedUser: json['istrackeduser'] ?? false,
       userVisible: json['uservisible'] ?? false,
       details: details,
+    );
+  }
+}
+
+class Detail {
+  final String rulename;
+  final Rulevalue? rulevalue;
+
+  Detail({
+    required this.rulename,
+    this.rulevalue,
+  });
+
+  factory Detail.fromJson(Map<String, dynamic> json) {
+    return Detail(
+      rulename: json["rulename"],
+      rulevalue: Rulevalue.fromJson(json["rulevalue"]),
+    );
+  }
+}
+
+class Rulevalue {
+  final int status;
+  final String description;
+
+  Rulevalue({
+    required this.status,
+    required this.description,
+  });
+
+  factory Rulevalue.fromJson(Map<String, dynamic> json) {
+    return Rulevalue(
+      status: json["status"],
+      description: json["description"],
     );
   }
 }

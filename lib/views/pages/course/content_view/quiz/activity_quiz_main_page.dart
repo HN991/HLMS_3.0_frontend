@@ -442,6 +442,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     await provider.fetchQuizData(
       quizId: quizId,
       api: QuizSubApi.modQuizGetUserAttempts,
+      attemptStatus: 'all',
       forceFetch: forceFetch,
     );
 
