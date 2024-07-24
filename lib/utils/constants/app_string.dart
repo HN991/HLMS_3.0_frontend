@@ -41,7 +41,8 @@ class AppString {
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
-  static const enrol = 'Enrol';
+  static const enrolled = 'Enrolled';
+    static const enrollNow = 'Enroll now';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
