@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
 enum QuizSubApi {
   modQuizGetUserBestGrade,
   modQuizGetUserAttempts,
-  modQuizGetAttemptAccessInformationBasic
+  modQuizGetAttemptAccessInformationBasic,
+  modQuizGetAttemptReview
 }
 
 class QuizSubProvider extends ChangeNotifier {
@@ -18,6 +19,7 @@ class QuizSubProvider extends ChangeNotifier {
   List<QuizModel> userAttempts = []; // List to hold user attempts
   List<QuizModel> quizAccessInfoBasic =
       []; // List to hold basic quiz access info
+  List<QuizModel> reviewAttempt = []; // List to hold quiz review data
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -25,6 +27,8 @@ class QuizSubProvider extends ChangeNotifier {
   Future<void> fetchQuizData({
     QuizSubApi api = QuizSubApi.modQuizGetUserBestGrade,
     int? quizId,
+    int? attemptId,
+    String? attemptStatus,
     bool forceFetch = false,
   }) async {
     if (!_isDataLoaded || forceFetch) {
@@ -45,12 +49,17 @@ class QuizSubProvider extends ChangeNotifier {
             parameters = {
               'quizid': quizId.toString(),
               'userid': userId.toString(),
-              'status': 'all',
+              'status': attemptStatus!,
             };
             break;
           case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
             parameters = {
               'quizid': quizId.toString(),
+            };
+            break;
+          case QuizSubApi.modQuizGetAttemptReview:
+            parameters = {
+              'attemptid': attemptId.toString(),
             };
             break;
         }
@@ -68,6 +77,9 @@ class QuizSubProvider extends ChangeNotifier {
             break;
           case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
             quizAccessInfoBasic = fetchedData;
+            break;
+          case QuizSubApi.modQuizGetAttemptReview:
+            reviewAttempt = fetchedData;
             break;
           default:
             quiz = fetchedData;
@@ -90,6 +102,8 @@ class QuizSubProvider extends ChangeNotifier {
         return 'mod_quiz_get_user_attempts';
       case QuizSubApi.modQuizGetAttemptAccessInformationBasic:
         return 'mod_quiz_get_attempt_access_information';
+      case QuizSubApi.modQuizGetAttemptReview:
+        return 'mod_quiz_get_attempt_review';
     }
   }
 }

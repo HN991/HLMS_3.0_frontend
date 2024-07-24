@@ -272,7 +272,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     .selectedCategoryId !=
                                                 0) {
                                               if (courseProvider
-                                                  .courses.isNotEmpty) {
+                                                  .categoryCourses.isNotEmpty) {
                                                 return GridView.builder(
                                                   gridDelegate:
                                                       SliverGridDelegateWithFixedCrossAxisCount(
@@ -287,7 +287,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                         courseCardchildAspectRatio,
                                                   ),
                                                   itemCount: courseProvider
-                                                      .courses.length,
+                                                      .categoryCourses.length,
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
@@ -300,7 +300,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                             courseId, fullName);
                                                       },
                                                       courseData: courseProvider
-                                                          .courses[index],
+                                                          .categoryCourses[index],
                                                       token: token,
                                                       enrolProvider:
                                                           enrolProvider,
@@ -309,8 +309,8 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                 );
                                               } else {
                                                 return const Center(
-                                                  child: Text(AppString
-                                                      .noDataAvailable),
+                                                    child: Text(AppString
+                                                      .noCoursesAvailable),
                                                 );
                                               }
                                             } else {

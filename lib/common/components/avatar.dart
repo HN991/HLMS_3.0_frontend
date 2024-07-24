@@ -25,7 +25,6 @@ class Avatar extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: showBorder ?? false
@@ -38,9 +37,11 @@ class Avatar extends StatelessWidget {
         color: bgColor is Color ? bgColor : null,
         gradient: bgColor is Gradient ? bgColor : null,
       ),
-      child: Image.network(
-        imgUrl,
-        fit: BoxFit.cover,
+      child: ClipOval(
+        child: Image.network(
+          imgUrl,
+          fit: BoxFit.cover,
+        ),
       ),
     );
   }

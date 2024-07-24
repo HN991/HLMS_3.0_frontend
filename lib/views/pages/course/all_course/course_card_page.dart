@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AllCourseCard,
         AppColors,
         AppImageUrlModifier,
+        AppImages,
         AppString,
+        CompanyProvider,
         Course,
         CourseModel,
         CourseProvider,
+        EnrolApi,
         EnrolModel,
         EnrolProvider;
 
@@ -28,60 +32,179 @@ class CourseCardPage extends StatelessWidget {
     this.enrolProvider,
   }) : super(key: key);
 
+  Future<Map<String, dynamic>> _fetchCourseDetails(
+      BuildContext context, dynamic courseData) async {
+    int? lessonCount;
+    String? hasCertificate;
+
+    if (courseData is Course) {
+      lessonCount = courseData.lessonCount;
+      hasCertificate = courseData.hasCertificate;
+    } else if (courseData is CourseModel) {
+      final companyCourseProvider =
+          Provider.of<CompanyProvider>(context, listen: false);
+      lessonCount =
+          await _fetchLessonCount(companyCourseProvider, courseData.id);
+      hasCertificate =
+          await _fetchCertificateInfo(companyCourseProvider, courseData.id);
+    }
+
+    return {
+      'lessonCount': lessonCount,
+      'hasCertificate': hasCertificate,
+    };
+  }
+
+  Future<int?> _fetchLessonCount(
+      CompanyProvider companyCourseProvider, int courseId) async {
+    int lessonCount = 0;
+
+    await companyCourseProvider.fetchCompanyData();
+    if (companyCourseProvider.allCourses.isNotEmpty) {
+      for (final course in companyCourseProvider.allCourses) {
+        if (course.id == courseId) {
+          lessonCount = course.lessonCount!;
+          break;
+        }
+      }
+    }
+    return lessonCount;
+  }
+
+  Future<String?> _fetchCertificateInfo(
+      CompanyProvider companyCourseProvider, int courseId) async {
+    String hasCertificate = 'No';
+
+    await companyCourseProvider.fetchCompanyData();
+    if (companyCourseProvider.allCourses.isNotEmpty) {
+      for (final course in companyCourseProvider.allCourses) {
+        if (course.id == courseId) {
+          hasCertificate = course.hasCertificate!;
+          break;
+        }
+      }
+    }
+    return hasCertificate;
+  }
+
+  Future<void> _enrolInCourse(BuildContext context, int courseId) async {
+    final courseEnrolProvider =
+        Provider.of<EnrolProvider>(context, listen: false);
+
+    await courseEnrolProvider.fetchEnrolData(
+        api: EnrolApi.enrolSelfEnrolUser, courseId: courseId, forceFetch: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final String? fullname = _getFullName(courseData);
     final int courseId = _getCourseId(courseData);
     final String? courseImgUrl =
         _getCourseImgUrl(courseData, token, courseProvider);
-    final String? buttonTextValue;
-    final Color? buttonBackground;
-    final Color? buttonTextFontColor;
 
-    if ((courseData is CourseModel) || (courseData is Course)) {
-      if (enrolProvider != null && enrolProvider!.enrols.isNotEmpty) {
-        EnrolModel? matchingCourseEnrol;
-        for (final enrol in enrolProvider!.enrols) {
-          if (enrol.id == courseData.id) {
-            matchingCourseEnrol = enrol;
-            break;
-          }
+    return FutureBuilder<Map<String, dynamic>>(
+      future: _fetchCourseDetails(context, courseData),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
         }
-        if (matchingCourseEnrol != null) {
-          if (matchingCourseEnrol.progress == 100) {
-            buttonTextValue = AppString.completed;
-            buttonBackground = AppColors.greenTeal;
-            buttonTextFontColor = AppColors.white;
+
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+
+        final data = snapshot.data;
+        final int? lessonCount = data?['lessonCount'];
+        final String? hasCertificate = data?['hasCertificate'];
+
+        String? buttonTextValue;
+        Color? buttonBackground;
+        Color? buttonTextFontColor;
+        bool isButtonDisabled = false;
+
+        if ((courseData is CourseModel) || (courseData is Course)) {
+          if (enrolProvider != null) {
+            EnrolModel? matchingCourseEnrol;
+            for (final enrol in enrolProvider!.enrols) {
+              if (enrol.id == courseData.id) {
+                matchingCourseEnrol = enrol;
+                break;
+              }
+            }
+            if (matchingCourseEnrol != null) {
+              if (matchingCourseEnrol.progress == 100) {
+                buttonTextValue = AppString.completed;
+                buttonBackground = AppColors.greenTeal;
+                buttonTextFontColor = AppColors.white;
+              } else {
+                buttonTextValue = AppString.continues;
+                buttonBackground = AppColors.blue;
+                buttonTextFontColor = AppColors.white;
+              }
+            } else {
+              buttonTextValue = _determineButtonState(courseData);
+              isButtonDisabled =
+                  buttonTextValue == AppString.permissionRequired;
+              buttonBackground = isButtonDisabled
+                  ? AppColors.antiflashWhite
+                  : AppColors.chromeYellow;
+              buttonTextFontColor = AppColors.spaceCadet;
+            }
           } else {
-            buttonTextValue = AppString.continues;
-            buttonBackground = AppColors.blue;
-            buttonTextFontColor = AppColors.white;
+            buttonTextValue = _determineButtonState(courseData);
+            isButtonDisabled = buttonTextValue == AppString.permissionRequired;
+            buttonBackground = isButtonDisabled
+                ? AppColors.antiflashWhite
+                : AppColors.chromeYellow;
+            buttonTextFontColor = AppColors.spaceCadet;
           }
         } else {
-          buttonTextValue = AppString.getStarted;
-          buttonBackground = AppColors.antiflashWhite;
-          buttonTextFontColor = AppColors.spaceCadet;
+          buttonTextValue = null;
+          buttonBackground = null;
+          buttonTextFontColor = null;
         }
-      } else {
-        buttonTextValue = AppString.getStarted;
-        buttonBackground = AppColors.antiflashWhite;
-        buttonTextFontColor = AppColors.spaceCadet;
-      }
-    } else {
-      buttonTextValue = null;
-      buttonBackground = null;
-      buttonTextFontColor = null;
-    }
 
-    return AllCourseCard(
-      fullname: fullname ?? 'Course Name',
-      imageUrl:
-          courseImgUrl ?? 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg',
-      onPressed: () => onPressed(courseId, fullname),
-      buttonTextValue: buttonTextValue ?? AppString.getStarted,
-      buttonBackground: buttonBackground ?? AppColors.antiflashWhite,
-      buttonTextFontColor: buttonTextFontColor ?? AppColors.spaceCadet,
+        return AllCourseCard(
+          fullname: fullname ?? 'Course Name',
+          imageUrl: courseImgUrl ?? AppImages.courseBanner,
+          onPressed: isButtonDisabled
+              ? null
+              : () async {
+                  if (buttonTextValue == AppString.enrollNow) {
+                    await _enrolInCourse(context, courseId);
+                  }
+                  onPressed(courseId, fullname);
+                },
+          buttonTextValue: buttonTextValue ?? AppString.getStarted,
+          buttonBackground: buttonBackground ?? AppColors.antiflashWhite,
+          buttonTextFontColor: buttonTextFontColor ?? AppColors.spaceCadet,
+          lessonCount: lessonCount != null ? lessonCount.toString() : '',
+          hasCertificate: hasCertificate ?? 'No',
+        );
+      },
     );
+  }
+
+  String _determineButtonState(dynamic courseData) {
+    if (courseData is Course) {
+      if (courseData.enrolTypes != null && courseData.enrolTypes!.isNotEmpty) {
+        if (courseData.enrolTypes!.contains('self')) {
+          return AppString.enrollNow;
+        } else {
+          return AppString.permissionRequired;
+        }
+      }
+    } else if (courseData is CourseModel) {
+      if (courseData.enrollmentmethods != null &&
+          courseData.enrollmentmethods!.isNotEmpty) {
+        if (courseData.enrollmentmethods!.contains('self')) {
+          return AppString.enrollNow;
+        } else {
+          return AppString.permissionRequired;
+        }
+      }
+    }
+    return AppString.getStarted;
   }
 
   String? _getFullName(dynamic data) {
@@ -105,17 +228,13 @@ class CourseCardPage extends StatelessWidget {
       if (courseData.overviewfiles != null &&
           courseData.overviewfiles!.isNotEmpty) {
         courseImgUrl = AppImageUrlModifier.modifyUrl(
-          courseData.overviewfiles!.first.fileurl,
-          token ?? '',
-        );
+            courseData.overviewfiles!.first.fileurl, token ?? '');
       } else {
         courseImgUrl = null;
       }
     } else if (courseData is Course && courseData.courseimage != null) {
-      courseImgUrl = AppImageUrlModifier.modifyUrl(
-        courseData.courseimage!,
-        token ?? '',
-      );
+      courseImgUrl =
+          AppImageUrlModifier.modifyUrl(courseData.courseimage!, token ?? '');
     } else {
       courseImgUrl = null;
     }

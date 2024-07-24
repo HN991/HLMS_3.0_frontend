@@ -9,6 +9,7 @@ class QuizInfo extends StatelessWidget {
   final String timeLimit;
   final String gradingMethod;
   final double passGrade;
+  final double overallGrade;
   final String maxAttempts;
   final int userAttempts;
 
@@ -20,7 +21,8 @@ class QuizInfo extends StatelessWidget {
       required this.gradingMethod,
       required this.passGrade,
       required this.maxAttempts,
-      required this.userAttempts});
+      required this.userAttempts,
+      required this.overallGrade});
 
   @override
   Widget build(BuildContext context) {
@@ -61,12 +63,12 @@ class QuizInfo extends StatelessWidget {
         if (passGrade != 0) //Will change later
           QuizInfoItem(
               label: AppString.gradetoPass,
-              value: passGrade.toString(),
+              value: passGrade.toStringAsFixed(1),
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_7
                   : AppText.title_14_7,
               userAttempts: userAttempts,
-              suffixText: '${AppString.outOf} 100'),
+              suffixText: '${AppString.outOf} $overallGrade'),
         QuizInfoItem(
             label: AppString.attemptsAllowed,
             value: maxAttempts,

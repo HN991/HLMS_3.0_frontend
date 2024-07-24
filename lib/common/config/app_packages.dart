@@ -43,7 +43,6 @@ export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
 export 'package:hslms/common/components/user_avatar_level.dart';
 export 'package:hslms/common/components/user_level.dart';
-export 'package:hslms/common/components/user_profile.dart';
 export 'package:hslms/common/components/user_full_name.dart';
 export 'package:hslms/common/components/user_progress_bar.dart';
 export 'package:hslms/common/components/round_button.dart';
@@ -61,16 +60,21 @@ export 'package:hslms/common/styles/app_text.dart';
 export 'package:hslms/data/models/badge_model.dart';
 export 'package:hslms/data/models/company_model.dart';
 export 'package:hslms/data/models/completion_model.dart';
-export 'package:hslms/data/models/course_model.dart';
+export 'package:hslms/data/models/course_model.dart'
+    hide
+        Detail,
+        Rulevalue; // since both course model & completion model contain
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
 export 'package:hslms/data/models/gradebook_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
+export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
+export 'package:hslms/data/models/user_progress_model.dart';
 
 // --provider sub folder--
 export 'package:hslms/data/providers/auth_provider.dart';
@@ -80,9 +84,11 @@ export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
 export 'package:hslms/data/providers/gradebook_provider.dart';
+export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
+export 'package:hslms/data/providers/user_progress_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 
 // --sample data sub folder
@@ -99,6 +105,7 @@ export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
 export 'package:hslms/data/sample_data/models/my_current_module_data.dart';
+export 'package:hslms/data/sample_data/models/social_post.dart';
 export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
 //all_course_data sub section
 export 'package:hslms/data/sample_data/models/all_course_data/category.dart';
@@ -109,6 +116,7 @@ export 'package:hslms/data/sample_data/models/all_course_data/all_course_data.da
 //my_progress_bar_data sub section
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_individual_progress_bar_data.dart';
 export 'package:hslms/data/sample_data/models/my_progress_bar_data/my_progress_bar_data.dart';
+
 // providers section
 export 'package:hslms/data/sample_data/providers/category_provider.dart';
 export 'package:hslms/data/sample_data/providers/contetn_list_provider.dart';
@@ -117,6 +125,7 @@ export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_progress_bar_provider.dart';
+export 'package:hslms/data/sample_data/providers/social_post_provider.dart';
 export 'package:hslms/data/sample_data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
 
@@ -128,8 +137,10 @@ export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
 export 'package:hslms/data/services/gradebook_service.dart';
+export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
+export 'package:hslms/data/services/user_progress_service.dart';
 export 'package:hslms/data/services/user_service.dart';
 // implementation section
 export 'package:hslms/data/services/implementation/auth_api_service_impl.dart';
@@ -139,8 +150,10 @@ export 'package:hslms/data/services/implementation/completion_service_impl.dart'
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
+export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
+export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
 
 // -------------------utils main folder--------------------
@@ -181,12 +194,15 @@ export 'package:hslms/views/pages/course/content_view/go_to_previous_module_page
 export 'package:hslms/views/pages/course/content_view/go_to_next_module_page.dart';
 // quiz part
 export 'package:hslms/views/pages/course/content_view/quiz/activity_quiz_main_page.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/attempt_summary.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/previous_attempt_summary.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_essay.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_multiplechoice.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_truefalse.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_button.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_page.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_summary_page.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/quiz_review_page.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_timer.dart';
 // single course sub section
 export 'package:hslms/views/pages/course/single_course/certification.dart';
@@ -236,11 +252,14 @@ export 'package:hslms/views/pages/leaderboard/top_employee/top_employee_page.dar
 // login section
 export 'package:hslms/views/pages/login/login_page.dart';
 export 'package:hslms/views/pages/login/login_form.dart';
+export 'package:hslms/views/pages/login/user_profile.dart';
 
 // pathway section
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 // socialwall section
+export 'package:hslms/views/pages/socialwall/social_post_list.dart';
+export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
@@ -265,13 +284,19 @@ export 'package:hslms/views/components/course/content_view/go_to_previous_module
 export 'package:hslms/views/components/course/content_view/activity_types/activity_pdf.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_video.dart';
 // activity quiz sub-part
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/attempt_summary_headers.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/attempt_summary_info.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/header_item.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/previous_summary_headers.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/question_header.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_exit_button.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_finish_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_info_item.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_return_button.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/quiz_submit_button.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/review_feedback.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/review_info.dart';
 // content_view_section part
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
@@ -309,7 +334,6 @@ export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
 // my_current_module sub section
 export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';
-export 'package:hslms/views/components/home/my_current_module/my_current_module_list.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
 //  my_progress_bar_chart sub section

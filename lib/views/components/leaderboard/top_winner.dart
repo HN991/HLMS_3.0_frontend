@@ -38,7 +38,8 @@ class TopWinner extends StatelessWidget {
           alignment: Alignment.topCenter,
           children: [
             WinnerCircle(
-                winnerProfileImage: winnerProfileImage, winnerImageSize: 110.0),
+              winnerProfileImage: winnerProfileImage,
+            ),
             Positioned(
               left: 50.0,
               child: Padding(
@@ -47,7 +48,7 @@ class TopWinner extends StatelessWidget {
                       positionLevel: positionLevel, color: xpGradient)),
             ),
             Padding(
-                padding: const EdgeInsets.only(top: 140.0),
+                padding: const EdgeInsets.only(top: 143.0),
                 child: UserFullName(
                   userFullName: fullName,
                   fullNameColor: AppColors.spaceCadet,

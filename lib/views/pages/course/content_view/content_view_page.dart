@@ -5,7 +5,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         ContentListPage,
         ContentViewSectionPage,
-        GoToNextModulePage,
         GoToPreviousModulePage,
         IntroContentViewSectionPage;
 
@@ -20,7 +19,6 @@ class ContentViewPage extends StatefulWidget {
 }
 
 class _ContentViewPageState extends State<ContentViewPage> {
-  bool loadActivityWindow = false;
   bool initialDataLoaded = false;
   int? moduleId;
   int? activityId;
@@ -31,15 +29,31 @@ class _ContentViewPageState extends State<ContentViewPage> {
   String? activityMimetype;
   String? activityUrl;
 
-  void toggleLoadActivityWindow() {
-    setState(() {
-      loadActivityWindow = !loadActivityWindow;
-    });
-  }
-
   void setInitialDataLoaded() {
     setState(() {
       initialDataLoaded = true;
+    });
+  }
+
+  void updateActivityData(
+    int moduleId,
+    int activityId,
+    int courseId,
+    String activityName,
+    String activityDescription,
+    String activityIdentification,
+    String activityMimetype,
+    String activityUrl,
+  ) {
+    setState(() {
+      this.moduleId = moduleId;
+      this.activityId = activityId;
+      this.courseId = courseId;
+      this.activityName = activityName;
+      this.activityDescription = activityDescription;
+      this.activityIdentification = activityIdentification;
+      this.activityMimetype = activityMimetype;
+      this.activityUrl = activityUrl;
     });
   }
 
@@ -52,8 +66,12 @@ class _ContentViewPageState extends State<ContentViewPage> {
           child: Column(
             children: [
               //previous section
-              const Column(
-                children: [GoToPreviousModulePage()],
+              Column(
+                children: [
+                  GoToPreviousModulePage(
+                    fullName: widget.fullName,
+                  )
+                ],
               ),
               const SizedBox(
                 height: 20,
@@ -66,29 +84,33 @@ class _ContentViewPageState extends State<ContentViewPage> {
                   ContentListPage(
                     courseId: widget.courseId,
                     fullName: widget.fullName,
-                    onPressed: (moduleId,
+                    onPressed: (
+                      int moduleId,
+                      int activityId,
+                      int courseId,
+                      String activityName,
+                      String activityDescription,
+                      String activityIdentification,
+                      String activityMimetype,
+                      String activityUrl,
+                      Future<void> Function() fetchData,
+                    ) async {
+                      if (!initialDataLoaded) {
+                        setInitialDataLoaded();
+                      }
+
+                      await fetchData();
+
+                      updateActivityData(
+                        moduleId,
                         activityId,
                         courseId,
                         activityName,
                         activityDescription,
                         activityIdentification,
                         activityMimetype,
-                        activityUrl) {
-                      if (!initialDataLoaded) {
-                        setInitialDataLoaded();
-                      }
-                      toggleLoadActivityWindow();
-
-                      setState(() {
-                        this.moduleId = moduleId;
-                        this.activityId = activityId;
-                        courseId = courseId;
-                        this.activityName = activityName;
-                        this.activityDescription = activityDescription;
-                        this.activityIdentification = activityIdentification;
-                        this.activityMimetype = activityMimetype;
-                        this.activityUrl = activityUrl;
-                      });
+                        activityUrl,
+                      );
                     },
                   ),
                   if (!AppResponsive.isMobile(context))
@@ -97,40 +119,29 @@ class _ContentViewPageState extends State<ContentViewPage> {
                     ),
                   //content view section
                   // Load IntroContentViewSectionPage only at the first time
-                  initialDataLoaded
-                      ? (loadActivityWindow
-                          ? ContentViewSectionPage(
-                              courseId: widget.courseId,
-                              fullName: widget.fullName,
-                              moduleId: moduleId!,
-                              activityId: activityId!,
-                              activityName: activityName,
-                              activityDescription: activityDescription,
-                              activityIdentification: activityIdentification,
-                              activityMimetype: activityMimetype,
-                              activityUrl: activityUrl,
-                            )
-                          : ContentViewSectionPage(
-                              courseId: widget.courseId,
-                              fullName: widget.fullName,
-                              moduleId: moduleId!,
-                              activityId: activityId!,
-                              activityName: activityName,
-                              activityDescription: activityDescription,
-                              activityIdentification: activityIdentification,
-                              activityMimetype: activityMimetype,
-                              activityUrl: activityUrl,
-                            ))
-                      : const IntroContentViewSectionPage(),
+                  if (initialDataLoaded)
+                    ContentViewSectionPage(
+                      courseId: widget.courseId,
+                      fullName: widget.fullName,
+                      moduleId: moduleId ?? 0,
+                      activityId: activityId ?? 0,
+                      activityName: activityName ?? '',
+                      activityDescription: activityDescription ?? '',
+                      activityIdentification: activityIdentification ?? '',
+                      activityMimetype: activityMimetype ?? '',
+                      activityUrl: activityUrl ?? '',
+                    )
+                  else
+                    const IntroContentViewSectionPage(),
                 ],
               ),
 
               //goto next module section
-              const Row(
-                children: [
-                  GoToNextModulePage(),
-                ],
-              ),
+              // const Row(
+              //   children: [
+              //     GoToNextModulePage(),
+              //   ],
+              // ),
             ],
           ),
         ),

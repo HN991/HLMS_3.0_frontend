@@ -10,10 +10,29 @@ import 'package:hslms/common/config/app_packages.dart'
         HomeResponsive;
 
 class UserProgressBar extends StatelessWidget {
-  const UserProgressBar({super.key});
+  final double percentage;
+  final int xp;
+  final int totalXp;
+  final int balanceXp;
+
+  const UserProgressBar(
+      {super.key,
+      required this.percentage,
+      required this.xp,
+      required this.totalXp,
+      required this.balanceXp});
 
   @override
   Widget build(BuildContext context) {
+    final balanceXpValue = totalXp != 0 ? balanceXp : 0;
+    double percentageValue;
+    if (totalXp == 0 && percentage == -1) {
+      percentageValue = 0;
+    } else if (totalXp == 0) {
+      percentageValue = 100;
+    } else {
+      percentageValue = percentage;
+    }
     final double profileCardProgressBarWidth =
         HomeResponsive().profileCardProgressBarWidth(context);
     return Padding(
@@ -25,7 +44,7 @@ class UserProgressBar extends StatelessWidget {
           ProgressBarFlash(
               progressBarWidth: profileCardProgressBarWidth,
               progressBarHeight: 25,
-              percentage: 90,
+              percentage: percentageValue.toDouble(),
               progressColor: AppColors.mediumGreen,
               progressBackgroundColor: AppColors.lavanderLight,
               flashSize: 30),
@@ -38,28 +57,29 @@ class UserProgressBar extends StatelessWidget {
               children: [
                 RichText(
                   text: TextSpan(children: [
-                    const TextSpan(
-                      text: '${AppString.xp} 768/',
-                      style: TextStyle(
+                    TextSpan(
+                      text: '${AppString.xp} $xp',
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
-                    TextSpan(
-                      text: '1000',
-                      style: AppText.title_14_7.copyWith(
-                        color: AppColors.white.withOpacity(.38),
+                    if (totalXp != 0)
+                      TextSpan(
+                        text: '/$totalXp',
+                        style: AppText.title_14_7.copyWith(
+                          color: AppColors.white.withOpacity(.38),
+                        ),
                       ),
-                    ),
                   ]),
                 ),
                 RichText(
                   text: TextSpan(
                     children: [
-                      const TextSpan(
-                        text: '242 ${AppString.xp}',
-                        style: TextStyle(
+                      TextSpan(
+                        text: '$balanceXpValue ${AppString.xp}',
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,

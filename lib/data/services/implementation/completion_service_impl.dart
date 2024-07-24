@@ -24,6 +24,9 @@ class CompletionServiceImpl implements CompletionService {
       // Handle logic based on API response structure
       if (data is List<dynamic>) {
         return parseCompletionsList(data);
+      } else if (data.containsKey('statuses')) {
+        final completionsJson = data['statuses'] as List<dynamic>;
+        return parseCompletionsList(completionsJson);
       } else {
         throw ErrorModel.fromJSon(data);
       }

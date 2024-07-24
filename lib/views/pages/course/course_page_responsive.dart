@@ -30,8 +30,10 @@ class CoursePageResponsive {
   TextStyle getDeadlineTitleFontSize(BuildContext context) {
     if (AppCustomResponsive.isLaptopLarge(context)) {
       return AppText.title_24_4;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return AppText.title_16_4;
+    } else if (AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context)) {
+      return AppText.title_14_4;
     } else {
       // Default for other screen sizes
       return AppText.title_24_4;
@@ -492,8 +494,9 @@ class CoursePageResponsive {
       return 250;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 280;
-    } else if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isLaptopMedium(context) ||
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 190;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isMonitor(context)) {
       return 600;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
@@ -540,8 +543,9 @@ class CoursePageResponsive {
         AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletSmall(context)) {
       return 1.3;
-    } else if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isMobileSmall(context) ||
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 1;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
       return 1.1;
     } else if (AppCustomResponsive.isMobileLarge(context)) {

@@ -15,6 +15,7 @@ import 'package:hslms/common/config/app_packages.dart'
         QuizInfo,
         QuizMainApi,
         QuizMainProvider,
+        QuizReviewPage,
         QuizSubApi,
         QuizSubProvider;
 
@@ -34,10 +35,16 @@ class ActivityQuizMainPage extends StatefulWidget {
 
 class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   bool loadQuizAttemptWindow = false;
+  bool loadQuizReviewWindow = false;
   String timeLimit = '';
+  String closesTime = '';
   int quizId = 0;
   int attemptId = 0;
   int attemptNo = 0;
+  int previousAttemptId = 0;
+  double overallGrades = 0;
+  double totalMark = 0;
+  double sumgrades = 0;
   late Future<dynamic> _futureData;
   bool _needsRefresh = false;
 
@@ -56,10 +63,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     }
   }
 
-  void toggleLoadQuizAttemptWindow(
-      String timeLimit, int newAttemptId, int newAttemptNo, int quizId) {
+  void toggleLoadQuizAttemptWindow(String timeLimit, String closesTime,
+      int newAttemptId, int newAttemptNo, int quizId) {
     setState(() {
       this.timeLimit = timeLimit;
+      this.closesTime = closesTime;
       attemptId = newAttemptId;
       attemptNo = newAttemptNo;
       this.quizId = quizId;
@@ -70,9 +78,25 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     });
   }
 
+  void toggleLoadQuizReviewWindow(
+      int previousId, double totalMarks, double overallGrade, double sumGrade) {
+    setState(() {
+      previousAttemptId = previousId;
+      totalMark = totalMarks;
+      overallGrades = overallGrade;
+      sumgrades = sumGrade;
+
+      loadQuizReviewWindow = !loadQuizReviewWindow;
+      if (!loadQuizReviewWindow) {
+        _needsRefresh = true;
+      }
+    });
+  }
+
   void _handleQuizExit() {
     setState(() {
       loadQuizAttemptWindow = false;
+      loadQuizReviewWindow = false;
       _needsRefresh = true;
       _futureData = _fetchData(context, forceFetch: true);
     });
@@ -111,7 +135,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,
-      body: !loadQuizAttemptWindow
+      body: !loadQuizAttemptWindow && !loadQuizReviewWindow
           ? Center(
               child: AppFutureBuilderWithReturn<dynamic>(
                 fetchData: () => _futureData,
@@ -121,15 +145,26 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     AppResponsive.isDesktop(context) ? 635 : 200,
               ),
             )
-          : QuizAttemptPage(
-              courseId: widget.courseId,
-              activityId: widget.activityId,
-              timeLimit: timeLimit,
-              onExit: _handleQuizExit,
-              attemptId: attemptId,
-              attemptNo: attemptNo,
-              quizId: quizId,
-            ),
+          : loadQuizReviewWindow
+              ? QuizReviewPage(
+                  courseId: widget.courseId,
+                  activityId: widget.activityId,
+                  onExit: _handleQuizExit,
+                  previousAttemptId: previousAttemptId,
+                  overallGrades: overallGrades,
+                  totalMark: totalMark,
+                  calculatedGrade: sumgrades,
+                )
+              : QuizAttemptPage(
+                  courseId: widget.courseId,
+                  activityId: widget.activityId,
+                  timeLimit: timeLimit,
+                  onExit: _handleQuizExit,
+                  attemptId: attemptId,
+                  attemptNo: attemptNo,
+                  quizId: quizId,
+                  closesTime: closesTime,
+                ),
     );
   }
 
@@ -142,6 +177,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     String timeLimit = '';
     String gradingMethod = '';
     double passGrade = 0;
+    double overallGrade = 0;
+    double totalMarks = 0;
     String maxAttempts = '';
     double highestGrade = 0;
     int userAttempts = data['userAttempts'];
@@ -173,6 +210,15 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           : '';
       gradingMethod = getGradingMethod(matchingQuiz.grademethod!);
 
+      overallGrade = (matchingQuiz.grade != null && matchingQuiz.grade != 0)
+          ? matchingQuiz.grade! * 10
+          : 0;
+
+      totalMarks =
+          (matchingQuiz.sumgrades != null && matchingQuiz.sumgrades != 0)
+              ? matchingQuiz.sumgrades!
+              : 0;
+
       final quizData = quizSubProvider.quiz[0];
 
       passGrade = (quizData.gradetopass != null && quizData.gradetopass != 0)
@@ -200,6 +246,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               passGrade: passGrade,
               maxAttempts: maxAttempts,
               userAttempts: userAttempts,
+              overallGrade: overallGrade,
             ),
             const SizedBox(
               height: 30.0,
@@ -227,8 +274,15 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     ],
                   )
                 : PreviousAttemptsSummary(
-                    highestGrade: highestGrade.toStringAsFixed(2),
+                    highestGrade: highestGrade.toStringAsFixed(1),
+                    totalMarks: totalMarks,
                     quizId: quizId,
+                    onPressed: (previousAttemptId, sumGrade) {
+                      toggleLoadQuizReviewWindow(previousAttemptId,
+                          overallGrade, totalMarks, sumGrade!);
+                    },
+                    overallGrade: overallGrade,
+                    gradingMethod: gradingMethod,
                   ),
             const SizedBox(
               height: 20.0,
@@ -257,8 +311,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                 quizId: quizId,
                 quizStartMethod: _fetchQuizStartData,
                 onPressed: (int newAttemptId, int newAttemptNo) {
-                  toggleLoadQuizAttemptWindow(
-                      timeLimit, newAttemptId, newAttemptNo, quizId);
+                  toggleLoadQuizAttemptWindow(timeLimit, closesTime,
+                      newAttemptId, newAttemptNo, quizId);
                 },
                 attemptId: attemptId,
                 attemptNo: attemptNo,
@@ -388,6 +442,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     await provider.fetchQuizData(
       quizId: quizId,
       api: QuizSubApi.modQuizGetUserAttempts,
+      attemptStatus: 'all',
       forceFetch: forceFetch,
     );
 

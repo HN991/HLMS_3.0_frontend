@@ -8,7 +8,8 @@ enum QuizMainApi {
   modQuizStartAttempt,
   modQuizGetAttemptAccessInformation,
   modQuizGetAttemptSummary,
-  modQuizSaveAttempt
+  modQuizSaveAttempt,
+  modQuizProcessAttempt
 }
 
 class QuizMainProvider extends ChangeNotifier {
@@ -21,6 +22,7 @@ class QuizMainProvider extends ChangeNotifier {
   List<QuizModel> quizAccessInfo = []; // List to hold quiz access info
   List<QuizModel> attemptSummary = []; // List to hold quiz attempt summary data
   List<QuizModel> saveAttempt = []; // List to hold quiz attempt save data
+  List<QuizModel> processAttempt = []; // List to hold quiz process data
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -30,6 +32,8 @@ class QuizMainProvider extends ChangeNotifier {
     int? courseId,
     int? quizId,
     int? attemptId,
+    int? finishAttempt,
+    int? timeUp,
     bool forceFetch = false,
     List<Map<String, String>>? data,
   }) async {
@@ -74,6 +78,15 @@ class QuizMainProvider extends ChangeNotifier {
               }
             }
             break;
+          case QuizMainApi.modQuizProcessAttempt:
+            parameters = {
+              'attemptid': attemptId.toString(),
+              'finishattempt': finishAttempt.toString(),
+            };
+            if (timeUp != null) {
+              parameters['timeup'] = timeUp.toString();
+            }
+            break;
         }
 
         final fetchedData = await quizService.fetchQuizzes(
@@ -95,6 +108,9 @@ class QuizMainProvider extends ChangeNotifier {
             break;
           case QuizMainApi.modQuizSaveAttempt:
             saveAttempt = fetchedData;
+            break;
+          case QuizMainApi.modQuizProcessAttempt:
+            processAttempt = fetchedData;
             break;
           default:
             quizzes = fetchedData;
@@ -121,6 +137,8 @@ class QuizMainProvider extends ChangeNotifier {
         return 'mod_quiz_get_attempt_summary';
       case QuizMainApi.modQuizSaveAttempt:
         return 'mod_quiz_save_attempt';
+      case QuizMainApi.modQuizProcessAttempt:
+        return 'mod_quiz_process_attempt';
     }
   }
 }

@@ -131,10 +131,10 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                       return AppFutureBuilder(
                         fetchData: () async {
                           await completionProvider.fetchCompletionData(
-                            cmid: widget.activityId,
-                            api: CompletionApi
-                                .coreCompletionOverrideActivityCompletionStatus,
-                          );
+                              cmid: widget.activityId,
+                              api: CompletionApi
+                                  .coreCompletionOverrideActivityCompletionStatus,
+                              forceFetch: true);
                         },
                         successBuilder: () {
                           return Container(
@@ -166,7 +166,8 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                     width: double.infinity,
                     color: AppColors.backgroundGrey,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(10.0, 20.0, 10.0, 15.0),
+                      padding:
+                          const EdgeInsets.fromLTRB(10.0, 20.0, 10.0, 15.0),
                       child: ActivityQuizMainPage(
                         courseId: widget.courseId,
                         activityId: widget.activityId,
@@ -210,6 +211,7 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
     await completionProvider.fetchCompletionData(
       cmid: widget.activityId,
       api: CompletionApi.coreCompletionOverrideActivityCompletionStatus,
+      forceFetch: true,
     );
   }
 }
