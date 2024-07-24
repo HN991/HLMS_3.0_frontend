@@ -38,6 +38,8 @@ class UserProfile extends StatelessWidget {
         // Add 10xp for login
         userLevel = '1';
       }
+    } else {
+      userLevel = '1';
     }
     return userLevel;
   }
@@ -49,108 +51,107 @@ class UserProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(
-      builder: (context) {
-        return AppFutureBuilderWithReturn<String?>(
-          fetchData: () => _fetchUserLevel(context),
-          successBuilder: (data) {
-            final userLevel = data ?? '0';
-        
-            return Container(
-              margin: EdgeInsets.only(
-                right: AppResponsive.isMobile(context) ? 10 : 30,
-              ),
-              child: PopupMenuButton(
-                enabled: !AppResponsive.isMobile(context),
-                tooltip: AppString.profile,
-                offset: const Offset(0, 50),
-                itemBuilder: (context) {
-                  return [
-                    PopupMenuItem(
-                      value: 0,
-                      child: const Text(AppString.logout),
-                      onTap: () {
-                        removeSession();
-                        Navigator.of(context).pushReplacementNamed(AppRoutes.login);
-                      },
-                    ),
-                  ];
-                },
-                child: Row(
-                  children: [
-                    Stack(
+    return Builder(builder: (context) {
+      return AppFutureBuilderWithReturn<String?>(
+        fetchData: () => _fetchUserLevel(context),
+        successBuilder: (data) {
+          final userLevel = data ?? '0';
+
+          return Container(
+            margin: EdgeInsets.only(
+              right: AppResponsive.isMobile(context) ? 10 : 30,
+            ),
+            child: PopupMenuButton(
+              enabled: !AppResponsive.isMobile(context),
+              tooltip: AppString.profile,
+              offset: const Offset(0, 50),
+              itemBuilder: (context) {
+                return [
+                  PopupMenuItem(
+                    value: 0,
+                    child: const Text(AppString.logout),
+                    onTap: () {
+                      removeSession();
+                      Navigator.of(context)
+                          .pushReplacementNamed(AppRoutes.login);
+                    },
+                  ),
+                ];
+              },
+              child: Row(
+                children: [
+                  Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(1.0),
+                        child: UserAvatarLevel(
+                          profilePicUrl: profilePicUrl,
+                          profilePicSize: 41,
+                          userLevelSides: 6,
+                          userLevel: userLevel,
+                          userLevelsize: 16,
+                          userLevelFontSize: AppText.title_12_7.copyWith(
+                            color: AppColors.white,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  const SizedBox(width: 4),
+                  SizedBox(
+                    width: 115,
+                    height: 38,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(1.0),
-                          child: UserAvatarLevel(
-                            profilePicUrl: profilePicUrl,
-                            profilePicSize: 41,
-                            userLevelSides: 6,
-                            userLevel: userLevel,
-                            userLevelsize: 16,
-                            userLevelFontSize: AppText.title_12_7.copyWith(
-                              color: AppColors.white,
+                        FittedBox(
+                          child: Text(
+                            username,
+                            maxLines: 1,
+                            style: AppText.title_14_4.copyWith(
+                              color: AppColors.spaceCadet,
                             ),
                           ),
-                        )
+                        ),
+                        FittedBox(
+                          child: Text(
+                            userEmail,
+                            maxLines: 1,
+                            style: AppText.title_12_4.copyWith(
+                              color: AppColors.frenchGrey,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(width: 4),
-                    SizedBox(
-                      width: 115,
-                      height: 38,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                  ),
+                  const SizedBox(width: 8),
+                  if (!AppResponsive.isMobile(context))
+                    Container(
+                      width: 24,
+                      height: 24,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: const BoxDecoration(),
+                      child: const Stack(
                         children: [
-                          FittedBox(
-                            child: Text(
-                              username,
-                              maxLines: 1,
-                              style: AppText.title_14_4.copyWith(
-                                color: AppColors.spaceCadet,
-                              ),
-                            ),
-                          ),
-                          FittedBox(
-                            child: Text(
-                              userEmail,
-                              maxLines: 1,
-                              style: AppText.title_12_4.copyWith(
-                                color: AppColors.frenchGrey,
-                              ),
-                            ),
-                          ),
+                          Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            color: AppColors.spaceCadet,
+                          )
                         ],
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    if (!AppResponsive.isMobile(context))
-                      Container(
-                        width: 24,
-                        height: 24,
-                        clipBehavior: Clip.antiAlias,
-                        decoration: const BoxDecoration(),
-                        child: const Stack(
-                          children: [
-                            Icon(
-                              Icons.keyboard_arrow_down_rounded,
-                              color: AppColors.spaceCadet,
-                            )
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
+                ],
               ),
-            );
-          },
-          errorBuilder: (error) => Center(
-            child: Text('Error: $error'),
-          ),
-          loadingIndicatorColor: AppColors.white,
-        );
-      }
-    );
+            ),
+          );
+        },
+        errorBuilder: (error) => Center(
+          child: Text('Error: $error'),
+        ),
+        loadingIndicatorColor: AppColors.white,
+      );
+    });
   }
 }

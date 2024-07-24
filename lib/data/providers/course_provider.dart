@@ -28,6 +28,7 @@ class CourseProvider extends ChangeNotifier {
   List<CourseModel> courses = []; // List to hold courses
   List<CourseModel> allCategories = []; // List to hold categories
   List<CourseModel> viewCourse = []; // List to hold view courses
+  List<CourseModel> categoryCourses = []; // List to hold category courses
   int? _storedCategoryId; // Stores the previously fetched category ID
 
   bool _isDataLoaded = false;
@@ -70,13 +71,16 @@ class CourseProvider extends ChangeNotifier {
           allCategories = _buildCategoryTree(courses);
           break;
         case CourseApi.coreCourseGetContents:
-          if (courses.isNotEmpty) {
-            courses.removeAt(0); // Remove 'General' section
-          }
+          // if (courses.isNotEmpty) {
+          //   courses.removeAt(0); // Remove 'General' section
+          // }
           courses = courses;
           break;
         case CourseApi.coreCourseViewCourse:
           viewCourse = courses;
+          break;
+        case CourseApi.coreCourseGetCoursesByField:
+          categoryCourses = courses;
           break;
         default:
           courses = courses;

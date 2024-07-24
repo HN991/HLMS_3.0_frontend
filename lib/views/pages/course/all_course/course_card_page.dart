@@ -170,7 +170,7 @@ class CourseCardPage extends StatelessWidget {
           onPressed: isButtonDisabled
               ? null
               : () async {
-                  if (buttonTextValue == AppString.enrol) {
+                  if (buttonTextValue == AppString.enrollNow) {
                     await _enrolInCourse(context, courseId);
                   }
                   onPressed(courseId, fullname);
@@ -189,7 +189,7 @@ class CourseCardPage extends StatelessWidget {
     if (courseData is Course) {
       if (courseData.enrolTypes != null && courseData.enrolTypes!.isNotEmpty) {
         if (courseData.enrolTypes!.contains('self')) {
-          return AppString.enrol;
+          return AppString.enrollNow;
         } else {
           return AppString.permissionRequired;
         }
@@ -198,7 +198,7 @@ class CourseCardPage extends StatelessWidget {
       if (courseData.enrollmentmethods != null &&
           courseData.enrollmentmethods!.isNotEmpty) {
         if (courseData.enrollmentmethods!.contains('self')) {
-          return AppString.enrol;
+          return AppString.enrollNow;
         } else {
           return AppString.permissionRequired;
         }
