@@ -14,7 +14,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CompletionApi,
         CompletionProvider,
         QTypeEssay,
-        QTypeMultipleChoice,
+        QTypeMultiChoiceCheckbox,
+        QTypeMultiChoiceRadio,
         QTypeTrueFalse,
         QuizAttemptSummaryPage,
         QuizExitButton,
@@ -65,6 +66,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
 
   final Map<String, String?> _answers =
       {}; // Map to store answers for each question
+  final Map<String, List<String>> _checkboxAnswers = {};
 
   @override
   void initState() {
@@ -144,6 +146,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       final questionName = extractQuestionName(q.html!);
       final questionValue = extractQuestionValue(q.html!);
       final answer = _answers[questionName];
+      final checkboxAnswer = _checkboxAnswers[questionName];
       final trueFalseOptions = extractTrueFalseOptions(q.html!);
       final multipleChoiceOptions = extractMultipleChoiceOptions(q.html!);
 
@@ -163,6 +166,13 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         // print(
         //     'Saving answer for $questionName $questionValue: $answer $answerName');
       }
+
+      if (checkboxAnswer != null) {
+        for (final checkbox in checkboxAnswer) {
+          data.add({'name': checkbox, 'value': '1'});
+        }
+        data.add({'name': questionName, 'value': questionValue});
+      }
     }
     if (data.isNotEmpty) {
       await quizAttemptProvider.fetchQuizData(
@@ -173,9 +183,13 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     }
   }
 
-  void _handleAnswerChanged(String questionName, String? answer) {
+  void _handleAnswerChanged(String questionName, dynamic answer) {
     setState(() {
-      _answers[questionName] = answer;
+      if (answer is String?) {
+        _answers[questionName] = answer;
+      } else if (answer is List<String>) {
+        _checkboxAnswers[questionName] = answer;
+      }
       // print('Answer changed for $questionName: $answer');
     });
   }
@@ -332,24 +346,38 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
 
                                   // Check if the question has a saved answer
                                   String? savedAnswer;
+                                  List<String>? savedCheckboxAnswers;
 
-                                  if (q.status == 'Answer saved' &&
-                                      q.type == 'truefalse') {
-                                    savedAnswer = trueFalseOptions.firstWhere(
-                                      (option) =>
-                                          option['checked'] == 'checked',
-                                      orElse: () => {'value': ''},
-                                    )['value'];
-                                  } else if (q.status == 'Answer saved' &&
-                                      q.type == 'multichoice') {
-                                    savedAnswer =
-                                        multipleChoiceOptions.firstWhere(
-                                      (option) =>
-                                          option['checked'] == 'checked',
-                                      orElse: () => {'value': ''},
-                                    )['value'];
-                                  } else {
-                                    savedAnswer = '';
+                                  if (q.status == 'Answer saved') {
+                                    if (q.type == 'truefalse') {
+                                      savedAnswer = trueFalseOptions.firstWhere(
+                                        (option) =>
+                                            option['checked'] == 'checked',
+                                        orElse: () => {'value': ''},
+                                      )['value'];
+                                    } else if (q.type == 'multichoice') {
+                                      if (multipleChoiceOptions.any((option) =>
+                                          option['type'] == 'checkbox')) {
+                                        savedCheckboxAnswers =
+                                            multipleChoiceOptions
+                                                .where(
+                                                    (option) =>
+                                                        option['checked'] ==
+                                                        'checked')
+                                                .map((option) =>
+                                                    option['name'] ?? '')
+                                                .toList();
+                                      } else {
+                                        savedAnswer =
+                                            multipleChoiceOptions.firstWhere(
+                                          (option) =>
+                                              option['checked'] == 'checked',
+                                          orElse: () => {'value': ''},
+                                        )['value'];
+                                      }
+                                    } else {
+                                      savedAnswer = '';
+                                    }
                                   }
 
                                   // print(
@@ -380,24 +408,50 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                           isReview: false,
                                         ),
                                       if (q.type == 'multichoice')
-                                        QTypeMultipleChoice(
-                                          questionType:
-                                              getDisplayTextForQuestionType(
-                                                  q.type!),
-                                          questionText:
-                                              extractQuestionText(q.html!),
-                                          questionNo: q.number!,
-                                          totalQuestions: attemptSummary.length,
-                                          onAnswerChanged: (answer) =>
-                                              _handleAnswerChanged(
-                                                  questionName, answer),
-                                          selectedAnswer:
-                                              _answers[questionName] ??
-                                                  savedAnswer,
-                                          multipleChoiceOptions:
-                                              multipleChoiceOptions,
-                                          isReview: false,
-                                        ),
+                                        multipleChoiceOptions.any((option) =>
+                                                option['type'] == 'checkbox')
+                                            ? QTypeMultiChoiceCheckbox(
+                                                questionType:
+                                                    getDisplayTextForQuestionType(
+                                                        q.type!),
+                                                questionText:
+                                                    extractQuestionText(
+                                                        q.html!),
+                                                questionNo: q.number!,
+                                                totalQuestions:
+                                                    attemptSummary.length,
+                                                onAnswerChanged: (answers) =>
+                                                    _handleAnswerChanged(
+                                                        questionName, answers),
+                                                selectedAnswers:
+                                                    _checkboxAnswers[
+                                                            questionName] ??
+                                                        savedCheckboxAnswers ??
+                                                        [],
+                                                multipleChoiceOptions:
+                                                    multipleChoiceOptions,
+                                                isReview: false,
+                                              )
+                                            : QTypeMultiChoiceRadio(
+                                                questionType:
+                                                    getDisplayTextForQuestionType(
+                                                        q.type!),
+                                                questionText:
+                                                    extractQuestionText(
+                                                        q.html!),
+                                                questionNo: q.number!,
+                                                totalQuestions:
+                                                    attemptSummary.length,
+                                                onAnswerChanged: (answer) =>
+                                                    _handleAnswerChanged(
+                                                        questionName, answer),
+                                                selectedAnswer:
+                                                    _answers[questionName] ??
+                                                        savedAnswer,
+                                                multipleChoiceOptions:
+                                                    multipleChoiceOptions,
+                                                isReview: false,
+                                              ),
                                       if (q.type == 'essay')
                                         QTypeEssay(
                                           quillEditorController:
@@ -564,17 +618,24 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         document.querySelectorAll('.answer > .r0, .answer > .r1');
 
     return answerDivs.map((div) {
-      final input = div.querySelector('input[type="radio"]');
+      final input =
+          div.querySelector('input[type="radio"], input[type="checkbox"]');
       final labelDiv = div.querySelector('div.flex-fill');
       final labelP = labelDiv?.querySelector('p[style="text-align: left;"]');
 
       final label = labelP?.text ?? labelDiv?.text ?? '';
 
+      final inputType = input?.attributes['type'] ?? '';
+      final name = input?.attributes['name'] ?? '';
+      final value = input?.attributes['value'] ?? '';
+      final checked = input?.attributes['checked'] != null ? 'checked' : '';
+
       return {
-        'name': input?.attributes['name'] ?? '',
-        'value': input?.attributes['value'] ?? '',
+        'type': inputType,
+        'name': name,
+        'value': value,
         'label': label.trim(),
-        'checked': input?.attributes['checked'] != null ? 'checked' : '',
+        'checked': checked,
       };
     }).toList();
   }
