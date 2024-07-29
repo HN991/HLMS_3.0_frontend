@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, QuestionHeader;
+    show AppColors, AppText, QuestionHeader;
 
-class QTypeMultipleChoice extends StatefulWidget {
+class QTypeMultiChoiceCheckbox extends StatefulWidget {
   final String? questionType;
   final String questionText;
   final int questionNo;
   final int totalQuestions;
-  final Function(String?)? onAnswerChanged;
-  final String? selectedAnswer;
+  final Function(List<String>?)? onAnswerChanged;
+  final List<String>? selectedAnswers;
   final List<Map<String, String>> multipleChoiceOptions;
   final bool isReadOnly;
   final String? answerStatus;
   final bool isReview;
 
-  const QTypeMultipleChoice({
+  const QTypeMultiChoiceCheckbox({
     super.key,
     required this.questionType,
     required this.questionText,
     required this.questionNo,
     required this.totalQuestions,
     required this.onAnswerChanged,
-    this.selectedAnswer,
+    this.selectedAnswers,
     required this.multipleChoiceOptions,
     this.isReadOnly = false,
     this.answerStatus,
@@ -30,36 +30,39 @@ class QTypeMultipleChoice extends StatefulWidget {
   });
 
   @override
-  State<QTypeMultipleChoice> createState() => _MultipleChoiceWidgetState();
+  State<QTypeMultiChoiceCheckbox> createState() => _MultipleChoiceWidgetState();
 }
 
-class _MultipleChoiceWidgetState extends State<QTypeMultipleChoice> {
-  String? _selectedAnswer;
+class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceCheckbox> {
+  List<String>? _selectedAnswers;
 
   @override
   void initState() {
     super.initState();
-    _selectedAnswer = widget.selectedAnswer;
+    _selectedAnswers = widget.selectedAnswers ?? [];
   }
 
   @override
-  void didUpdateWidget(QTypeMultipleChoice oldWidget) {
+  void didUpdateWidget(QTypeMultiChoiceCheckbox oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Update selected answer when widget updates
-    if (widget.selectedAnswer != oldWidget.selectedAnswer) {
+    // Update selected answers when widget updates
+    if (widget.selectedAnswers != oldWidget.selectedAnswers) {
       setState(() {
-        _selectedAnswer = widget.selectedAnswer;
+        _selectedAnswers = widget.selectedAnswers ?? [];
       });
     }
   }
 
-  void _handleMultipleChoiceAnswerChange(String? value) {
+  void _handleMultipleChoiceAnswerChange(String value, bool isSelected) {
     if (!widget.isReadOnly) {
       setState(() {
-        _selectedAnswer = value;
-        // print('Selected answer changed to: $value');
+        if (isSelected) {
+          _selectedAnswers!.remove(value);
+        } else {
+          _selectedAnswers!.add(value);
+        }
         if (widget.onAnswerChanged != null) {
-          widget.onAnswerChanged!(value);
+          widget.onAnswerChanged!(_selectedAnswers);
         }
       });
     }
@@ -82,34 +85,48 @@ class _MultipleChoiceWidgetState extends State<QTypeMultipleChoice> {
           ),
           const SizedBox(height: 10.0),
           ...widget.multipleChoiceOptions.map((option) {
-            bool isSelected = widget.selectedAnswer == option['value'];
+            bool isSelected = _selectedAnswers!.contains(option['name']);
             double leftPadding = widget.isReadOnly &&
                     widget.answerStatus != 'Not answered' &&
                     isSelected
                 ? 30.0
                 : 53.3;
             return Padding(
-              padding: EdgeInsets.only(left: leftPadding),
+              padding:
+                  EdgeInsets.only(left: leftPadding, bottom: 5.0, top: 8.0),
               child: Row(
                 children: [
                   if (widget.isReadOnly && isSelected) ...[
-                    if (widget.answerStatus == 'Correct')
+                    if (option['answerStatus'] == 'Correct')
                       const Icon(Icons.check_rounded,
                           color: AppColors.greenTeal),
-                    if (widget.answerStatus == 'Incorrect')
+                    if (option['answerStatus'] == 'Incorrect')
                       const Icon(Icons.close_rounded, color: AppColors.pink),
                   ],
-                  Expanded(
-                    child: RadioListTile<String>(
-                      title: Text(option['label'] ?? ''),
-                      value: option['value']!,
-                      groupValue: _selectedAnswer,
+                  Padding(
+                    padding: const EdgeInsets.only(left: 15.0),
+                    child: Checkbox(
+                      value: isSelected,
                       activeColor: AppColors.tealishBlue,
-                      splashRadius: 13.0,
-                      selected: _selectedAnswer == option['value'],
                       onChanged: widget.isReadOnly
                           ? null
-                          : _handleMultipleChoiceAnswerChange,
+                          : (bool? newValue) {
+                              _handleMultipleChoiceAnswerChange(
+                                  option['name']!, isSelected);
+                            },
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 15.0),
+                      child: Text(
+                        option['label'] ?? '',
+                        style: widget.isReview == true
+                            ? AppText.title_16_5
+                                .copyWith(color: AppColors.unselectedGrey)
+                            : AppText.title_16_5
+                                .copyWith(color: AppColors.black),
+                      ),
                     ),
                   ),
                 ],

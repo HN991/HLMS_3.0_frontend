@@ -9,7 +9,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppDateTimeFormats,
         AppFutureBuilder,
         AppString,
-        QTypeMultipleChoice,
+        QTypeMultiChoiceCheckbox,
+        QTypeMultiChoiceRadio,
         QTypeTrueFalse,
         QuizReturnButton,
         QuizSubApi,
@@ -44,6 +45,8 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
   bool loadQuizSummaryWindow = false;
   late Future<void> _fetchAttemptReviewDataFuture;
   final Map<String, String?> _answers = {};
+  final Map<String, List<String>> _checkboxAnswers = {};
+  List<String> savedCheckboxAnswerStatuses = [];
 
   @override
   void initState() {
@@ -57,9 +60,13 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
     });
   }
 
-  void _handleAnswerChanged(String questionName, String? answer) {
+  void _handleAnswerChanged(String questionName, dynamic answer) {
     setState(() {
-      _answers[questionName] = answer;
+      if (answer is String?) {
+        _answers[questionName] = answer;
+      } else if (answer is List<String>) {
+        _checkboxAnswers[questionName] = answer;
+      }
     });
   }
 
@@ -158,29 +165,61 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
 
                                       // Check if the question has a saved answer
                                       String? savedAnswer;
-                                      if (question.status != 'Not answered' &&
-                                          question.type == 'truefalse') {
-                                        savedAnswer =
-                                            trueFalseOptions.firstWhere(
-                                          (option) =>
-                                              option['checked'] == 'checked',
-                                          orElse: () => {'value': ''},
-                                        )['value'];
-                                      } else if (question.status !=
-                                              'Not answered' &&
-                                          question.type == 'multichoice') {
-                                        savedAnswer =
-                                            multipleChoiceOptions.firstWhere(
-                                          (option) =>
-                                              option['checked'] == 'checked',
-                                          orElse: () => {'value': ''},
-                                        )['value'];
-                                      } else {
-                                        savedAnswer = '';
+                                      List<String>? savedCheckboxAnswers;
+
+                                      if (question.status != 'Not answered') {
+                                        if (question.type == 'truefalse') {
+                                          savedAnswer =
+                                              trueFalseOptions.firstWhere(
+                                            (option) =>
+                                                option['checked'] == 'checked',
+                                            orElse: () => {'value': ''},
+                                          )['value'];
+                                        } else if (question.type ==
+                                            'multichoice') {
+                                          if (multipleChoiceOptions.any(
+                                              (option) =>
+                                                  option['type'] ==
+                                                  'checkbox')) {
+                                            savedCheckboxAnswers =
+                                                multipleChoiceOptions
+                                                    .where((option) =>
+                                                        option['checked'] ==
+                                                        'checked')
+                                                    .map((option) {
+                                              savedCheckboxAnswerStatuses.add(
+                                                  option['answerStatus'] ?? '');
+                                              return option['name'] ?? '';
+                                            }).toList();
+                                          } else {
+                                            savedAnswer = multipleChoiceOptions
+                                                .firstWhere(
+                                              (option) =>
+                                                  option['checked'] ==
+                                                  'checked',
+                                              orElse: () => {'value': ''},
+                                            )['value'];
+                                          }
+                                        } else {
+                                          savedAnswer = '';
+                                        }
                                       }
 
                                       String? answerStatus;
-                                      if (savedAnswer != null) {
+                                      if (question.type == 'multichoice' &&
+                                          savedCheckboxAnswers != null &&
+                                          savedCheckboxAnswers.isNotEmpty) {
+                                        if (savedCheckboxAnswerStatuses
+                                            .contains('Correct')) {
+                                          answerStatus = 'Correct';
+                                        } else if (savedCheckboxAnswerStatuses
+                                            .contains('Incorrect')) {
+                                          answerStatus = 'Incorrect';
+                                        } else {
+                                          answerStatus = 'Not answered';
+                                        }
+                                      } else if (savedAnswer != null &&
+                                          savedAnswer.isNotEmpty) {
                                         if (question.status == 'Correct') {
                                           answerStatus = 'Correct';
                                         } else if (question.status ==
@@ -236,28 +275,64 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                QTypeMultipleChoice(
-                                                  questionType:
-                                                      getDisplayTextForQuestionType(
-                                                          question.type!),
-                                                  questionText:
-                                                      extractQuestionText(
-                                                          question.html!),
-                                                  questionNo: question.number!,
-                                                  totalQuestions:
-                                                      questions.length - 1,
-                                                  onAnswerChanged: (answer) =>
-                                                      _handleAnswerChanged(
-                                                          questionName, answer),
-                                                  selectedAnswer:
-                                                      _answers[questionName] ??
-                                                          savedAnswer,
-                                                  multipleChoiceOptions:
-                                                      multipleChoiceOptions,
-                                                  isReadOnly: true,
-                                                  answerStatus: answerStatus,
-                                                  isReview: true,
-                                                ),
+                                                multipleChoiceOptions.any(
+                                                        (option) =>
+                                                            option['type'] ==
+                                                            'checkbox')
+                                                    ? QTypeMultiChoiceCheckbox(
+                                                        questionType:
+                                                            getDisplayTextForQuestionType(
+                                                                question.type!),
+                                                        questionText:
+                                                            extractQuestionText(
+                                                                question.html!),
+                                                        questionNo:
+                                                            question.number!,
+                                                        totalQuestions:
+                                                            questions.length -
+                                                                1,
+                                                        onAnswerChanged: (answers) =>
+                                                            _handleAnswerChanged(
+                                                                questionName,
+                                                                answers),
+                                                        selectedAnswers:
+                                                            _checkboxAnswers[
+                                                                    questionName] ??
+                                                                savedCheckboxAnswers ??
+                                                                [],
+                                                        multipleChoiceOptions:
+                                                            multipleChoiceOptions,
+                                                        isReadOnly: true,
+                                                        answerStatus:
+                                                            answerStatus,
+                                                        isReview: true,
+                                                      )
+                                                    : QTypeMultiChoiceRadio(
+                                                        questionType:
+                                                            getDisplayTextForQuestionType(
+                                                                question.type!),
+                                                        questionText:
+                                                            extractQuestionText(
+                                                                question.html!),
+                                                        questionNo:
+                                                            question.number!,
+                                                        totalQuestions:
+                                                            questions.length -
+                                                                1,
+                                                        onAnswerChanged: (answer) =>
+                                                            _handleAnswerChanged(
+                                                                questionName,
+                                                                answer),
+                                                        selectedAnswer: _answers[
+                                                                questionName] ??
+                                                            savedAnswer,
+                                                        multipleChoiceOptions:
+                                                            multipleChoiceOptions,
+                                                        isReadOnly: true,
+                                                        answerStatus:
+                                                            answerStatus,
+                                                        isReview: true,
+                                                      ),
                                                 if (feedback.isNotEmpty)
                                                   ReviewFeedback(
                                                     feedbackText: feedback,
@@ -378,17 +453,28 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
         document.querySelectorAll('.answer > .r0, .answer > .r1');
 
     return answerDivs.map((div) {
-      final input = div.querySelector('input[type="radio"]');
+      final input =
+          div.querySelector('input[type="radio"], input[type="checkbox"]');
       final labelDiv = div.querySelector('div.flex-fill');
       final labelP = labelDiv?.querySelector('p[style="text-align: left;"]');
 
       final label = labelP?.text ?? labelDiv?.text ?? '';
 
+      final inputType = input?.attributes['type'] ?? '';
+      final name = input?.attributes['name'] ?? '';
+      final value = input?.attributes['value'] ?? '';
+      final checked = input?.attributes['checked'] != null ? 'checked' : '';
+
+      final icon = div.querySelector('i.icon');
+      final answerStatus = icon?.attributes['title'] ?? '';
+
       return {
-        'name': input?.attributes['name'] ?? '',
-        'value': input?.attributes['value'] ?? '',
+        'type': inputType,
+        'name': name,
+        'value': value,
         'label': label.trim(),
-        'checked': input?.attributes['checked'] != null ? 'checked' : '',
+        'checked': checked,
+        'answerStatus': answerStatus,
       };
     }).toList();
   }

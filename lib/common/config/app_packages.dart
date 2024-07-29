@@ -197,7 +197,8 @@ export 'package:hslms/views/pages/course/content_view/quiz/activity_quiz_main_pa
 export 'package:hslms/views/pages/course/content_view/quiz/attempt_summary.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/previous_attempt_summary.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_essay.dart';
-export 'package:hslms/views/pages/course/content_view/quiz/q_type_multiplechoice.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/q_type_multichoice_checkbox.dart';
+export 'package:hslms/views/pages/course/content_view/quiz/q_type_multichoice_radio.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/q_type_truefalse.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_button.dart';
 export 'package:hslms/views/pages/course/content_view/quiz/quiz_attempt_page.dart';
