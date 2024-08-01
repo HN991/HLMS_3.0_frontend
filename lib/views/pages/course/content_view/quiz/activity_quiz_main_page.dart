@@ -22,11 +22,13 @@ import 'package:hslms/common/config/app_packages.dart'
 class ActivityQuizMainPage extends StatefulWidget {
   final int courseId;
   final int activityId;
+  final Function(bool)? onReviewStatusChanged;
 
   const ActivityQuizMainPage({
     super.key,
     required this.courseId,
     required this.activityId,
+    this.onReviewStatusChanged,
   });
 
   @override
@@ -47,6 +49,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   double sumgrades = 0;
   late Future<dynamic> _futureData;
   bool _needsRefresh = false;
+  bool? noReview;
 
   @override
   void initState() {
@@ -102,6 +105,65 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     });
   }
 
+  void _handleReviewStatusChanged(bool noReview) {
+    setState(() {
+      this.noReview = noReview;
+    });
+  }
+
+  Future<void> _showNoReviewDialog() async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: AppColors.white,
+          child: SizedBox(
+            height: 147.5,
+            width: 400.0,
+            child: Stack(
+              children: <Widget>[
+                const Padding(
+                  padding: EdgeInsets.only(top: 10.0),
+                  child: AlertDialog(
+                    icon: Icon(
+                      Icons.info_rounded,
+                      size: 30.0,
+                    ),
+                    iconColor: AppColors.chromeYellow,
+                    content: Text(
+                      AppString.youAreNotAllowedToReviewThisQuiz,
+                      style: AppText.title_16_5,
+                    ),
+                    actions: <Widget>[
+                      SizedBox.shrink(),
+                    ],
+                    backgroundColor: AppColors.white,
+                    alignment: Alignment.center,
+                    insetPadding: EdgeInsets.all(0),
+                    titlePadding: EdgeInsets.all(0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 5.0,
+                  child: IconButton(
+                    icon: const Icon(Icons.clear_rounded,
+                        size: 20.0, color: AppColors.frenchGrey),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<Map<String, int>> _fetchQuizStartData(int quizId) async {
     int newAttemptId = 0;
     int newAttemptNo = 0;
@@ -133,6 +195,16 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (noReview == true) {
+        _showNoReviewDialog();
+
+        setState(() {
+          noReview = false;
+        });
+      }
+    });
+
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,
       body: !loadQuizAttemptWindow && !loadQuizReviewWindow
@@ -154,6 +226,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                   overallGrades: overallGrades,
                   totalMark: totalMark,
                   calculatedGrade: sumgrades,
+                  onReviewStatusChanged: _handleReviewStatusChanged,
                 )
               : QuizAttemptPage(
                   courseId: widget.courseId,
@@ -188,6 +261,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     int preventNewAttempt = data['preventNewAttempt'];
     int quizId = 0;
     int allowedAttempts = 0;
+    int? reviewAttempt = 0;
 
     if (quizMainProvider.quizzes.isNotEmpty &&
         quizSubProvider.quiz.isNotEmpty) {
@@ -219,6 +293,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               ? matchingQuiz.sumgrades!
               : 0;
 
+      reviewAttempt = (matchingQuiz.reviewattempt != 0 &&
+              matchingQuiz.reviewattempt != null)
+          ? matchingQuiz.reviewattempt
+          : 0;
+
       final quizData = quizSubProvider.quiz[0];
 
       passGrade = (quizData.gradetopass != null && quizData.gradetopass != 0)
@@ -227,6 +306,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       highestGrade = (quizData.grade != null && quizData.grade != 0)
           ? quizData.grade! * 10
           : 0;
+
+      final quizClosesDateTime =
+          DateTime.fromMillisecondsSinceEpoch(matchingQuiz.timeclose! * 1000);
+
+      bool isQuizClosed = DateTime.now().isBefore(quizClosesDateTime);
 
       allowedAttempts = matchingQuiz.attempts!;
 
@@ -283,6 +367,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     },
                     overallGrade: overallGrade,
                     gradingMethod: gradingMethod,
+                    reviewAttempt: reviewAttempt,
+                    quizClosesTime: matchingQuiz.timeclose!,
                   ),
             const SizedBox(
               height: 20.0,
@@ -304,7 +390,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                   ),
                 ),
               )
-            else
+            else if (isQuizClosed == true ||
+                reviewAttempt == 65536 ||
+                reviewAttempt == 69632 ||
+                reviewAttempt == 65792 ||
+                reviewAttempt == 69888)
               QuizAttemptButton(
                 inprogressStatus: inprogressStatus,
                 userAttempts: userAttempts,
@@ -317,6 +407,13 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                 attemptId: attemptId,
                 attemptNo: attemptNo,
               )
+            else
+              (Text(
+                AppString.thisQuizIsCurrentlyNotAvailable,
+                style: AppResponsive.isDesktop(context)
+                    ? AppText.title_20_5.copyWith(color: AppColors.spaceCadet)
+                    : AppText.title_16_5.copyWith(color: AppColors.spaceCadet),
+              )),
           ],
         );
       } else {

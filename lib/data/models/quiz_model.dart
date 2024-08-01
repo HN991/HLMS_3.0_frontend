@@ -77,6 +77,8 @@ class QuizModel {
   final bool? blockedbyprevious;
   final double? maxmark;
   final String? settings;
+  final String? errorcode;
+  final String? message;
   final List<Question>? questions;
   final List<String>? preventnewattemptreasons;
 
@@ -159,6 +161,8 @@ class QuizModel {
     this.blockedbyprevious,
     this.maxmark,
     this.settings,
+    this.errorcode,
+    this.message,
     this.questions,
     this.preventnewattemptreasons,
   });
@@ -250,6 +254,8 @@ class QuizModel {
       blockedbyprevious: json["blockedbyprevious"],
       maxmark: json["maxmark"],
       settings: json["settings"],
+      errorcode: json["errorcode"],
+      message: json["message"],
       questions: questions,
       preventnewattemptreasons: json["preventnewattemptreasons"] != null
           ? List<String>.from(json["preventnewattemptreasons"].map((x) => x))

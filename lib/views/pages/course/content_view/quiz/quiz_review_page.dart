@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'package:html/parser.dart';
+import 'package:loading_indicator/loading_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         ActivityQuizMainPage,
         AppColors,
         AppDateTimeFormats,
-        AppFutureBuilder,
+        AppFutureBuilderWithReturn,
         AppString,
         QTypeMultiChoiceCheckbox,
         QTypeMultiChoiceRadio,
@@ -26,6 +27,7 @@ class QuizReviewPage extends StatefulWidget {
   final double overallGrades;
   final double totalMark;
   final num calculatedGrade;
+  final Function(bool) onReviewStatusChanged;
 
   const QuizReviewPage(
       {super.key,
@@ -35,7 +37,8 @@ class QuizReviewPage extends StatefulWidget {
       required this.previousAttemptId,
       required this.overallGrades,
       required this.totalMark,
-      required this.calculatedGrade});
+      required this.calculatedGrade,
+      required this.onReviewStatusChanged});
 
   @override
   State<QuizReviewPage> createState() => _QuizReviewPageState();
@@ -47,6 +50,7 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
   final Map<String, String?> _answers = {};
   final Map<String, List<String>> _checkboxAnswers = {};
   List<String> savedCheckboxAnswerStatuses = [];
+  bool noReview = false;
 
   @override
   void initState() {
@@ -70,7 +74,7 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
     });
   }
 
-  Future<void> _fetchData() async {
+  Future<dynamic> _fetchData() async {
     final quizAttemptReviewProvider =
         Provider.of<QuizSubProvider>(context, listen: false);
     await quizAttemptReviewProvider.fetchQuizData(
@@ -78,23 +82,56 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
       api: QuizSubApi.modQuizGetAttemptReview,
       forceFetch: true,
     );
+
+    bool preventReview = false;
+    if (quizAttemptReviewProvider.reviewAttempt.isNotEmpty) {
+      try {
+        final basicReviewInfo = quizAttemptReviewProvider.reviewAttempt.first;
+        if (basicReviewInfo.errorcode != null &&
+            basicReviewInfo.errorcode == 'noreview' &&
+            basicReviewInfo.message!
+                .contains("You are not allowed to review this quiz")) {
+          preventReview = true;
+        }
+      } catch (e) {
+        // Handle the error if necessary
+      }
+    }
+
+    setState(() {
+      noReview = preventReview;
+      widget.onReviewStatusChanged(noReview);
+    });
+
+    return {
+      'preventReview': preventReview,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
-    int startedOn = 0;
-    int completedOn = 0;
-    String grade = '';
-    String state = '';
-    String timeTaken = '';
-
     return !loadQuizSummaryWindow
         ? Scaffold(
             backgroundColor: AppColors.backgroundGrey,
             body: Center(
-              child: AppFutureBuilder(
+              child: AppFutureBuilderWithReturn<dynamic>(
                 fetchData: () => _fetchAttemptReviewDataFuture,
-                successBuilder: () {
+                successBuilder: (data) {
+                  noReview = data['preventReview'];
+
+                  if (data == null || noReview == true) {
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      toggleLoadQuizSummaryWindow();
+                      widget.onExit();
+                    });
+                    return const Center(
+                      child: LoadingIndicator(
+                        indicatorType: Indicator.ballPulse,
+                        colors: [AppColors.linkWater],
+                      ),
+                    );
+                  }
+
                   final quizAttemptReviewProvider =
                       Provider.of<QuizSubProvider>(context, listen: false);
                   if (quizAttemptReviewProvider.reviewAttempt.isNotEmpty) {
@@ -103,14 +140,13 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
 
                     // Convert grade to percentage
                     double? gradeValue = review.grade;
-                    if (gradeValue != null) {
-                      grade = (gradeValue * 10).toStringAsFixed(1);
-                    } else {
-                      grade = 'N/A';
-                    }
-                    startedOn = review.timestart!;
-                    completedOn = review.timefinish!;
-                    timeTaken = calculateTimeTaken(startedOn, completedOn);
+                    String grade = gradeValue != null
+                        ? (gradeValue * 10).toStringAsFixed(1)
+                        : 'N/A';
+                    int startedOn = review.timestart ?? 0;
+                    int completedOn = review.timefinish ?? 0;
+                    String timeTaken =
+                        calculateTimeTaken(startedOn, completedOn);
 
                     String formattedStartedOn = startedOn != 0
                         ? AppDateTimeFormats.formatTimestampToReadableDateTime(
@@ -123,7 +159,7 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                             AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
                         : '-';
 
-                    state = review.state ?? '-';
+                    String state = review.state ?? '-';
                     final questions = quizAttemptReviewProvider.reviewAttempt;
 
                     return Column(
@@ -377,7 +413,10 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
             ),
           )
         : ActivityQuizMainPage(
-            courseId: widget.courseId, activityId: widget.activityId);
+            courseId: widget.courseId,
+            activityId: widget.activityId,
+            onReviewStatusChanged: widget.onReviewStatusChanged,
+          );
   }
 
   String calculateTimeTaken(int startedOn, int completedOn) {
