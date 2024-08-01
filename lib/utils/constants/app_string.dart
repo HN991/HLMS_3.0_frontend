@@ -13,6 +13,7 @@ class AppString {
   static const attemptQuiz = 'Attempt Quiz';
   static const attemptsAllowed = 'Attempts Allowed';
   static const aug = 'Aug';
+  static const available = 'Available';
   static const averageGrade = 'Average Grade';
   static const badgesToBeAchieved = 'Badges to be achieved:';
   static const cancel = 'Cancel';
@@ -42,7 +43,7 @@ class AppString {
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
   static const enrolled = 'Enrolled';
-    static const enrollNow = 'Enroll now';
+  static const enrollNow = 'Enroll now';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
@@ -119,6 +120,7 @@ class AppString {
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
+  static const notPermitted = 'Not permitted';
   static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
   static const oct = 'Oct';
   static const opened = 'Opened';
@@ -128,6 +130,7 @@ class AppString {
   static const overDue = 'Overdue';
   static const password = 'Password';
   static const pathways = 'Pathways';
+  static const pending = 'Pending';
   static const permissionRequired = 'Permission required';
   static const pleaseTryAgainLater = 'Please try again later';
   static const pleaseNoteYourCourse =
@@ -179,6 +182,8 @@ class AppString {
   static const th = 'th';
   static const thisAttemptMustBeSubmittedBy =
       'This attempt must be submitted by';
+  static const thisQuizIsCurrentlyNotAvailable =
+      'This quiz is currently not available';
   static const thisWeek = 'This week';
   static const thisMonth = 'This month';
   static const thu = 'Thu';
@@ -211,6 +216,8 @@ class AppString {
   static const xpPoints = 'XP Points';
   static const xpToLevelUp = 'XP to Level Up';
   static const you = 'You';
+  static const youAreNotAllowedToReviewThisQuiz =
+      'You are not allowed to review this quiz';
   static const youDidNotReceiveAGrade = 'You did not receive a grade';
   static const youDoNotHaveAnyAttemptYet = 'You do not have any attempt yet';
   static const yourTextHere = 'Your text here...';

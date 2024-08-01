@@ -77,17 +77,20 @@ class ReviewInfo extends StatelessWidget {
               : AppText.title_14_4.copyWith(color: AppColors.black),
           overflow: TextOverflow.ellipsis,
         ),
-        Text(
-          '${AppString.marks} : $calculatedGrade ${AppString.outOf} $overallGrades',
-          style: AppResponsive.isDesktop(context)
-              ? AppText.title_16_4.copyWith(color: AppColors.black)
-              : AppText.title_14_4.copyWith(color: AppColors.black),
-          overflow: TextOverflow.ellipsis,
-        ),
+        if (calculatedGrade != 0.0)
+          Text(
+            '${AppString.marks} : $calculatedGrade ${AppString.outOf} $overallGrades',
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_16_4.copyWith(color: AppColors.black)
+                : AppText.title_14_4.copyWith(color: AppColors.black),
+            overflow: TextOverflow.ellipsis,
+          ),
         Padding(
           padding: const EdgeInsets.only(bottom: 18.0, left: 10.0),
           child: Text(
-            '${AppString.grade} : ${grade == 'N/A' ? AppString.youDidNotReceiveAGrade : '$grade ${AppString.outOf} $totalMark'}',
+            calculatedGrade != 0.0
+                ? '${AppString.grade} : ${grade == 'N/A' ? AppString.youDidNotReceiveAGrade : '$grade ${AppString.outOf} $totalMark'}'
+                : '',
             style: AppResponsive.isDesktop(context)
                 ? AppText.title_16_7.copyWith(color: AppColors.black)
                 : AppText.title_14_7.copyWith(color: AppColors.black),
