@@ -1,79 +1,184 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:quill_html_editor/quill_html_editor.dart' as quill;
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppString, AppText;
+    show AppColors, AppFonts, AppString, AppText, QuestionHeader;
 
-class QTypeEssay extends StatelessWidget {
+class QTypeEssay extends StatefulWidget {
+  final String? questionType;
+  final String questionText;
+  final String? selectedAnswer;
+  final int questionNo;
+  final int totalQuestions;
+  final bool isReview;
+  final bool isReadOnly;
+  final List<Map<String, String>> essayOptions;
+  final Function(String?)? onAnswerChanged;
+
   const QTypeEssay({
     super.key,
     required quill.QuillEditorController quillEditorController,
+    this.questionType,
+    required this.questionText,
+    required this.questionNo,
+    required this.totalQuestions,
+    required this.isReview,
+    this.selectedAnswer,
+    this.isReadOnly = false,
+    this.onAnswerChanged,
+    required this.essayOptions,
   }) : _quillEditorController = quillEditorController;
 
   final quill.QuillEditorController _quillEditorController;
 
   @override
+  State<QTypeEssay> createState() => _QTypeEssayState();
+}
+
+class _QTypeEssayState extends State<QTypeEssay> {
+  String? _selectedAnswer;
+  Timer? _debounce;
+
+  final customToolBarList = [
+    quill.ToolBarStyle.bold,
+    quill.ToolBarStyle.italic,
+    quill.ToolBarStyle.separator,
+    quill.ToolBarStyle.underline,
+    quill.ToolBarStyle.strike,
+    quill.ToolBarStyle.listOrdered,
+    quill.ToolBarStyle.directionLtr,
+    quill.ToolBarStyle.separator,
+    quill.ToolBarStyle.headerOne,
+    quill.ToolBarStyle.headerTwo,
+    quill.ToolBarStyle.color,
+    quill.ToolBarStyle.background,
+    quill.ToolBarStyle.separator,
+    quill.ToolBarStyle.link,
+    quill.ToolBarStyle.image,
+    quill.ToolBarStyle.video,
+    quill.ToolBarStyle.separator,
+    quill.ToolBarStyle.addTable,
+    quill.ToolBarStyle.editTable,
+    quill.ToolBarStyle.clean,
+    quill.ToolBarStyle.separator,
+    quill.ToolBarStyle.undo,
+    quill.ToolBarStyle.redo,
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedAnswer = widget.selectedAnswer;
+  }
+
+  void _startDebounce(String? text) {
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () async {
+      final updatedText = await widget._quillEditorController.getText();
+      if (_selectedAnswer != updatedText) {
+        _handleEssayAnswerChange(updatedText);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(QTypeEssay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.selectedAnswer != oldWidget.selectedAnswer) {
+      setState(() {
+        _selectedAnswer = widget.selectedAnswer;
+      });
+    }
+  }
+
+  void _handleEssayAnswerChange(String? text) {
+    if (!widget.isReadOnly) {
+      setState(() {
+        _selectedAnswer = text;
+
+        if (widget.onAnswerChanged != null) {
+          widget.onAnswerChanged!(text);
+        }
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 10.0),
+      padding: const EdgeInsets.only(left: 40.0, right: 40.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          QuestionHeader(
+            questionType: widget.questionType!,
+            questionText: widget.questionText,
+            questionNo: widget.questionNo,
+            totalQuestions: widget.totalQuestions,
+            isReview: widget.isReview,
+          ),
+          const SizedBox(height: 20.0),
           quill.ToolBar(
             toolBarColor: AppColors.twilightBlue,
             activeIconColor: AppColors.tealishBlue,
             padding: const EdgeInsets.all(8),
             iconSize: 20,
-            controller: _quillEditorController,
+            controller: widget._quillEditorController,
+            toolBarConfig: customToolBarList,
           ),
-          SingleChildScrollView(
-            child: Container(
-              height: 295.0,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: AppColors.backgroundGrey,
+          ...widget.essayOptions.map((option) {
+            return SingleChildScrollView(
+              child: Container(
+                height: 295.0,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: AppColors.backgroundGrey,
+                  ),
                 ),
-              ),
-              child: quill.QuillHtmlEditor(
-                text: AppString.yourTextHere,
-                hintText: AppString.startTyping,
-                controller: _quillEditorController,
-                isEnabled: true,
-                minHeight: 293,
-                textStyle: AppText.title_16_0.copyWith(
-                  color: AppColors.black,
-                  fontFamily: AppFonts.satoshiFontFamily,
-                ),
-                hintTextStyle: AppText.title_16_0.copyWith(
-                  color: AppColors.stormGrey,
-                  fontFamily: AppFonts.satoshiFontFamily,
-                ),
-                hintTextAlign: TextAlign.start,
-                padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                hintTextPadding:
-                    const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                child: quill.QuillHtmlEditor(
+                  text: _selectedAnswer ?? '',
+                  hintText: AppString.yourTextHere,
+                  controller: widget._quillEditorController,
+                  isEnabled: !widget.isReadOnly,
+                  minHeight: 293,
+                  textStyle: AppText.title_16_0.copyWith(
+                    color: AppColors.black,
+                    fontFamily: AppFonts.satoshiFontFamily,
+                  ),
+                  hintTextStyle: AppText.title_16_0.copyWith(
+                    color: AppColors.stormGrey,
+                    fontFamily: AppFonts.satoshiFontFamily,
+                  ),
+                  hintTextAlign: TextAlign.start,
+                  padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                  hintTextPadding:
+                      const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
 
-                // onFocusChanged: (hasFocus) => debugPrint('has focus $hasFocus'),
-                // onTextChanged: (text) =>
-                //     debugPrint('widget text change $text'),
-                // onEditorCreated: () => debugPrint('Editor has been loaded'),
-                // onEditingComplete: (s) =>
-                //     debugPrint('Editing completed $s'),
-                // onEditorResized: (height) =>
-                //     debugPrint('Editor resized $height'),
-                // onSelectionChanged: (sel) => debugPrint(
-                //     '${sel.index},${sel.length}'),
-                loadingBuilder: (context) {
-                  return const Center(
-                      child: LoadingIndicator(
-                    indicatorType: Indicator.ballPulse,
-                    colors: [AppColors.linkWater],
-                  ));
-                },
+                  onTextChanged: widget.isReadOnly ? null : _startDebounce,
+                  // onEditorResized: (height) =>
+                  //     debugPrint('Editor resized $height'),
+                  // onSelectionChanged: (sel) =>
+                  //     debugPrint('${sel.index},${sel.length}'),
+                  loadingBuilder: (context) {
+                    return const Center(
+                        child: LoadingIndicator(
+                      indicatorType: Indicator.ballPulse,
+                      colors: [AppColors.linkWater],
+                    ));
+                  },
+                ),
               ),
-            ),
-          ),
+            );
+          })
         ],
       ),
     );
