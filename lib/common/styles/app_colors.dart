@@ -42,6 +42,7 @@ class AppColors {
   static const greenTeal = Color(0xff05B757);
   static const mediumGreen = Color(0xff48B936);
   static const celadonGreen = Color(0xffa8e3a7);
+  static const nebula = Color(0xffCEDBCD);
   static const stoicWhite = Color(0xffe4eaff);
   static const ghostWhite = Color(0xfff4f6ff);
 
