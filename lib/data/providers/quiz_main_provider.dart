@@ -23,6 +23,7 @@ class QuizMainProvider extends ChangeNotifier {
   List<QuizModel> attemptSummary = []; // List to hold quiz attempt summary data
   List<QuizModel> saveAttempt = []; // List to hold quiz attempt save data
   List<QuizModel> processAttempt = []; // List to hold quiz process data
+  List<QuizModel> saveEssay = []; // List to hold essay save data
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -139,6 +140,35 @@ class QuizMainProvider extends ChangeNotifier {
         return 'mod_quiz_save_attempt';
       case QuizMainApi.modQuizProcessAttempt:
         return 'mod_quiz_process_attempt';
+    }
+  }
+
+  Future<dynamic> saveEssayData(int? attemptId, List<Map<String, String>>? data,
+      {bool forceFetch = false}) async {
+    if (!_isDataLoaded || forceFetch) {
+      _isDataLoaded = false;
+      try {
+        final token = await SessionProvider.getToken();
+
+        final params = <String, dynamic>{};
+        params['wstoken'] = token;
+        params['moodlewsrestformat'] = 'json';
+        params['wsfunction'] = 'mod_quiz_save_attempt';
+        params['attemptid'] = attemptId.toString();
+        if (data != null) {
+          for (int i = 0; i < data.length; i++) {
+            params['data[$i][name]'] = data[i]['name']!;
+            params['data[$i][value]'] = data[i]['value']!;
+          }
+        }
+
+        saveEssay = await quizService.saveEssay(params);
+      } catch (error) {
+        // print('Error fetching quiz data in provider: $error');
+      } finally {
+        _isDataLoaded = true;
+        notifyListeners();
+      }
     }
   }
 }

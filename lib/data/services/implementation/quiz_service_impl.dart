@@ -27,35 +27,27 @@ class QuizServiceImpl implements QuizService {
 
         // Handle logic based on API response structure
         if (data is List<dynamic>) {
-          // print("1st");
           return parseQuizList(data);
         } else if (data.containsKey('grade') &&
             data.containsKey('attempt') &&
             data.containsKey('questions')) {
-          // print("8th");
           return parseQuizListReview(data);
         } else if (data.containsKey('quizzes')) {
           final quizzesJson = data['quizzes'] as List<dynamic>;
-          // print("2nd");
           return parseQuizList(quizzesJson);
         } else if (data.containsKey('attempts')) {
           final quizzesJson = data['attempts'] as List<dynamic>;
-          // print("5th");
           return parseQuizList(quizzesJson);
         } else if (data.containsKey('questions')) {
           final quizzesJson = data['questions'] as List<dynamic>;
-          // print("7th");
           return parseQuizList(quizzesJson);
         } else if (data.containsKey('attempt')) {
           final quizJson = data['attempt'] as Map<String, dynamic>;
-          // print("6th");
           return [QuizModel.fromJson(quizJson)];
         }
         if (data is Map<String, dynamic>) {
-          // print("4th");
           return [QuizModel.fromJson(data)];
         } else {
-          // print("3rd");
           throw ErrorModel.fromJSon(data);
         }
       } else {
@@ -64,6 +56,28 @@ class QuizServiceImpl implements QuizService {
     } catch (e) {
       // print("An error occurred in service: $e");
       rethrow;
+    }
+  }
+
+  @override
+  Future<dynamic> saveEssay(Map<String, dynamic> data) async {
+    final url = Uri.parse("${AppApi.domain}/${AppApi.restEndpoint}");
+
+    final response = await http.post(
+      url,
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: data,
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      if (data is Map<String, dynamic>) {
+        return [QuizModel.fromJson(data)];
+      } else {
+        return ErrorModel.fromJSon(data);
+      }
+    } else {
+      throw Exception("Failed to get data: ${response.statusCode}");
     }
   }
 
@@ -87,11 +101,8 @@ class QuizServiceImpl implements QuizService {
     // QuizModel object from attempt data and set the grade
     final attemptModel = QuizModel.fromJson(attemptJson)..grade = grade;
     quizzes.add(attemptModel);
-    // Add the parsed questions
     quizzes.addAll(parseQuizList(questionsJson));
 
-    // print("Grade extracted: $grade");
-    // print("attempt extracted: $attemptJson");
     return quizzes;
   }
 }

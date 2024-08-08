@@ -89,7 +89,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       try {
         final accessInfo = quizMainProvider.quizAccessInfo.first;
         attemptFinishTime = accessInfo.endtime!;
-        // print('attempt end time: $attemptFinishTime');
       } catch (e) {
         // Handle the error if necessary
       }
@@ -132,7 +131,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     _saveCurrentPageAnswers();
     setState(() {
       currentPage = pageIndex;
-      // print('Current page changed to: $currentPage');
     });
   }
 
@@ -149,6 +147,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       final checkboxAnswer = _checkboxAnswers[questionName];
       final trueFalseOptions = extractTrueFalseOptions(q.html!);
       final multipleChoiceOptions = extractMultipleChoiceOptions(q.html!);
+      final essayOptions = extractEssayOptions(q.html!);
 
       String answerName;
 
@@ -156,6 +155,8 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         answerName = formatAnswerNames(trueFalseOptions);
       } else if (q.type == 'multichoice') {
         answerName = formatAnswerNames(multipleChoiceOptions);
+      } else if (q.type == 'essay') {
+        answerName = formatAnswerNames(essayOptions);
       } else {
         answerName = '';
       }
@@ -163,8 +164,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       if (answer != null) {
         data.add({'name': answerName, 'value': answer});
         data.add({'name': questionName, 'value': questionValue});
-        // print(
-        //     'Saving answer for $questionName $questionValue: $answer $answerName');
       }
 
       if (checkboxAnswer != null) {
@@ -174,7 +173,12 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         data.add({'name': questionName, 'value': questionValue});
       }
     }
-    if (data.isNotEmpty) {
+    if (data.isNotEmpty &&
+        (attemptSummary
+            .any((q) => q.page == currentPage && q.type == 'essay'))) {
+      await quizAttemptProvider.saveEssayData(widget.attemptId, data,
+          forceFetch: true);
+    } else {
       await quizAttemptProvider.fetchQuizData(
           api: QuizMainApi.modQuizSaveAttempt,
           attemptId: widget.attemptId,
@@ -337,12 +341,12 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                     .map((q) {
                                   final questionName =
                                       extractQuestionName(q.html!);
-                                  // final questionValue =
-                                  //     extractQuestionValue(q.html!);
                                   final trueFalseOptions =
                                       extractTrueFalseOptions(q.html!);
                                   final multipleChoiceOptions =
                                       extractMultipleChoiceOptions(q.html!);
+                                  final essayOptions =
+                                      extractEssayOptions(q.html!);
 
                                   // Check if the question has a saved answer
                                   String? savedAnswer;
@@ -375,15 +379,14 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                           orElse: () => {'value': ''},
                                         )['value'];
                                       }
+                                    } else if ((q.type == 'essay')) {
+                                      savedAnswer = essayOptions.firstWhere(
+                                        (option) => option['value'] != null,
+                                      )['value'];
                                     } else {
                                       savedAnswer = '';
                                     }
                                   }
-
-                                  // print(
-                                  //     'Rendering question: $questionName (value: $questionValue) with API saved answer: $savedAnswer (name: ${formatAnswerNames(trueFalseOptions)})');
-                                  // print(
-                                  //     'Rendering question: $questionName (value: $questionValue) with user selected answer: ${_answers[questionName]} (name: ${formatAnswerNames(trueFalseOptions)})');
 
                                   return Column(
                                     crossAxisAlignment:
@@ -454,8 +457,23 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                               ),
                                       if (q.type == 'essay')
                                         QTypeEssay(
+                                          questionType:
+                                              getDisplayTextForQuestionType(
+                                                  q.type!),
+                                          questionText:
+                                              extractQuestionText(q.html!),
+                                          questionNo: q.number!,
+                                          totalQuestions: attemptSummary.length,
+                                          onAnswerChanged: (answer) =>
+                                              _handleAnswerChanged(
+                                                  questionName, answer),
                                           quillEditorController:
                                               _quillEditorController,
+                                          selectedAnswer:
+                                              _answers[questionName] ??
+                                                  savedAnswer,
+                                          essayOptions: essayOptions,
+                                          isReview: false,
                                         ),
                                       if (q.type != 'truefalse' &&
                                           q.type != 'multichoice' &&
@@ -638,6 +656,24 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         'checked': checked,
       };
     }).toList();
+  }
+
+  List<Map<String, String>> extractEssayOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final textareaElement = document.querySelector('textarea');
+
+    if (textareaElement != null) {
+      final name = textareaElement.attributes['name'] ?? '';
+      final value = textareaElement.text.trim();
+
+      return [
+        {
+          'name': name,
+          'value': value,
+        }
+      ];
+    }
+    return [];
   }
 
   String formatAnswerNames(List<Map<String, String>> options) {
