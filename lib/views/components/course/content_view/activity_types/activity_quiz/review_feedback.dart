@@ -5,10 +5,12 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class ReviewFeedback extends StatelessWidget {
   final String feedbackText;
+  final bool? isComment;
 
   const ReviewFeedback({
     super.key,
     required this.feedbackText,
+    this.isComment = false,
   });
 
   @override
@@ -19,7 +21,9 @@ class ReviewFeedback extends StatelessWidget {
         width: double.infinity,
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.antiflashWhite,
+            color: (isComment == true)
+                ? AppColors.nebula
+                : AppColors.antiflashWhite,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Padding(

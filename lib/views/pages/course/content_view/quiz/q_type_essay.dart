@@ -38,6 +38,8 @@ class QTypeEssay extends StatefulWidget {
 }
 
 class _QTypeEssayState extends State<QTypeEssay> {
+  final quill.QuillEditorController _quillEditorControllerForReview =
+      quill.QuillEditorController();
   String? _selectedAnswer;
   Timer? _debounce;
 
@@ -56,9 +58,9 @@ class _QTypeEssayState extends State<QTypeEssay> {
     quill.ToolBarStyle.background,
     quill.ToolBarStyle.separator,
     quill.ToolBarStyle.link,
-    quill.ToolBarStyle.image,
-    quill.ToolBarStyle.video,
-    quill.ToolBarStyle.separator,
+    // quill.ToolBarStyle.image,
+    // quill.ToolBarStyle.video,
+    // quill.ToolBarStyle.separator,
     quill.ToolBarStyle.addTable,
     quill.ToolBarStyle.editTable,
     quill.ToolBarStyle.clean,
@@ -127,57 +129,96 @@ class _QTypeEssayState extends State<QTypeEssay> {
             isReview: widget.isReview,
           ),
           const SizedBox(height: 20.0),
-          quill.ToolBar(
-            toolBarColor: AppColors.twilightBlue,
-            activeIconColor: AppColors.tealishBlue,
-            padding: const EdgeInsets.all(8),
-            iconSize: 20,
-            controller: widget._quillEditorController,
-            toolBarConfig: customToolBarList,
-          ),
+          if (!widget.isReview)
+            quill.ToolBar(
+              toolBarColor: AppColors.twilightBlue,
+              activeIconColor: AppColors.tealishBlue,
+              padding: const EdgeInsets.all(8),
+              iconSize: 20,
+              controller: widget._quillEditorController,
+              toolBarConfig: customToolBarList,
+            ),
           ...widget.essayOptions.map((option) {
-            return SingleChildScrollView(
-              child: Container(
-                height: 295.0,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AppColors.backgroundGrey,
+            if (widget.isReview == true) {
+              return Padding(
+                padding: const EdgeInsets.only(left: 17.0, bottom: 20.0),
+                child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 150.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AppColors.linkWater,
+                        ),
+                      ),
+                      child: option['value'] != ''
+                          ? quill.QuillHtmlEditor(
+                              controller: _quillEditorControllerForReview,
+                              text: option['value']!,
+                              minHeight: 140,
+                              isEnabled: false,
+                              textStyle: AppText.title_16_0.copyWith(
+                                color: AppColors.black,
+                                fontFamily: AppFonts.satoshiFontFamily,
+                              ),
+                              loadingBuilder: (context) {
+                                return const Center(
+                                    child: SizedBox(
+                                  height: 140.0,
+                                  child: LoadingIndicator(
+                                    indicatorType: Indicator.ballPulse,
+                                    colors: [AppColors.linkWater],
+                                  ),
+                                ));
+                              },
+                            )
+                          : Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Container()),
+                    )),
+              );
+            } else {
+              return SingleChildScrollView(
+                child: Container(
+                  height: 295.0,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: AppColors.backgroundGrey,
+                    ),
+                  ),
+                  child: quill.QuillHtmlEditor(
+                    text: _selectedAnswer ?? '',
+                    hintText: AppString.yourTextHere,
+                    controller: widget._quillEditorController,
+                    isEnabled: !widget.isReadOnly,
+                    minHeight: 293,
+                    textStyle: AppText.title_16_0.copyWith(
+                      color: AppColors.black,
+                      fontFamily: AppFonts.satoshiFontFamily,
+                    ),
+                    hintTextStyle: AppText.title_16_0.copyWith(
+                      color: AppColors.stormGrey,
+                      fontFamily: AppFonts.satoshiFontFamily,
+                    ),
+                    hintTextAlign: TextAlign.start,
+                    padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                    hintTextPadding:
+                        const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                    onTextChanged: widget.isReadOnly ? null : _startDebounce,
+                    // onEditorResized: (height) =>
+                    //     debugPrint('Editor resized $height'),
+                    // onSelectionChanged: (sel) =>
+                    //     debugPrint('${sel.index},${sel.length}'),
+                    loadingBuilder: (context) {
+                      return const Center(
+                          child: LoadingIndicator(
+                        indicatorType: Indicator.ballPulse,
+                        colors: [AppColors.linkWater],
+                      ));
+                    },
                   ),
                 ),
-                child: quill.QuillHtmlEditor(
-                  text: _selectedAnswer ?? '',
-                  hintText: AppString.yourTextHere,
-                  controller: widget._quillEditorController,
-                  isEnabled: !widget.isReadOnly,
-                  minHeight: 293,
-                  textStyle: AppText.title_16_0.copyWith(
-                    color: AppColors.black,
-                    fontFamily: AppFonts.satoshiFontFamily,
-                  ),
-                  hintTextStyle: AppText.title_16_0.copyWith(
-                    color: AppColors.stormGrey,
-                    fontFamily: AppFonts.satoshiFontFamily,
-                  ),
-                  hintTextAlign: TextAlign.start,
-                  padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                  hintTextPadding:
-                      const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-
-                  onTextChanged: widget.isReadOnly ? null : _startDebounce,
-                  // onEditorResized: (height) =>
-                  //     debugPrint('Editor resized $height'),
-                  // onSelectionChanged: (sel) =>
-                  //     debugPrint('${sel.index},${sel.length}'),
-                  loadingBuilder: (context) {
-                    return const Center(
-                        child: LoadingIndicator(
-                      indicatorType: Indicator.ballPulse,
-                      colors: [AppColors.linkWater],
-                    ));
-                  },
-                ),
-              ),
-            );
+              );
+            }
           })
         ],
       ),

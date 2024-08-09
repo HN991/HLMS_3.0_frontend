@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:html/parser.dart';
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:provider/provider.dart';
+import 'package:quill_html_editor/quill_html_editor.dart' as quill;
 import 'package:hslms/common/config/app_packages.dart'
     show
         ActivityQuizMainPage,
@@ -10,6 +11,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppDateTimeFormats,
         AppFutureBuilderWithReturn,
         AppString,
+        QTypeEssay,
         QTypeMultiChoiceCheckbox,
         QTypeMultiChoiceRadio,
         QTypeTrueFalse,
@@ -45,6 +47,8 @@ class QuizReviewPage extends StatefulWidget {
 }
 
 class _QuizReviewPageState extends State<QuizReviewPage> {
+  final quill.QuillEditorController _quillEditorControllerForReview =
+      quill.QuillEditorController();
   bool loadQuizSummaryWindow = false;
   late Future<void> _fetchAttemptReviewDataFuture;
   final Map<String, String?> _answers = {};
@@ -198,12 +202,16 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                                       final multipleChoiceOptions =
                                           extractMultipleChoiceOptions(
                                               question.html!);
+                                      final essayOptions =
+                                          extractEssayOptions(question.html!);
 
                                       // Check if the question has a saved answer
                                       String? savedAnswer;
                                       List<String>? savedCheckboxAnswers;
 
-                                      if (question.status != 'Not answered') {
+                                      if (question.status == 'Answer saved' ||
+                                          question.status ==
+                                              'Requires grading') {
                                         if (question.type == 'truefalse') {
                                           savedAnswer =
                                               trueFalseOptions.firstWhere(
@@ -236,6 +244,10 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                                               orElse: () => {'value': ''},
                                             )['value'];
                                           }
+                                        } else if ((question.type == 'essay')) {
+                                          savedAnswer = essayOptions.firstWhere(
+                                            (option) => option['value'] != null,
+                                          )['value'];
                                         } else {
                                           savedAnswer = '';
                                         }
@@ -268,6 +280,8 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
 
                                       String feedback =
                                           extractFeedback(question.html!);
+                                      String comment =
+                                          extractComment(question.html!);
 
                                       return Column(
                                         crossAxisAlignment:
@@ -375,8 +389,46 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                                                   ),
                                               ],
                                             ),
+                                          if (question.type == 'essay')
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  color: AppColors.cleanPurple,
+                                                ),
+                                                QTypeEssay(
+                                                  questionType:
+                                                      getDisplayTextForQuestionType(
+                                                          question.type!),
+                                                  questionText:
+                                                      extractQuestionText(
+                                                          question.html!),
+                                                  questionNo: question.number!,
+                                                  totalQuestions:
+                                                      questions.length - 1,
+                                                  onAnswerChanged: (answer) =>
+                                                      _handleAnswerChanged(
+                                                          questionName, answer),
+                                                  quillEditorController:
+                                                      _quillEditorControllerForReview,
+                                                  selectedAnswer:
+                                                      _answers[questionName] ??
+                                                          savedAnswer,
+                                                  essayOptions: essayOptions,
+                                                  isReadOnly: true,
+                                                  isReview: true,
+                                                ),
+                                                if (comment.isNotEmpty)
+                                                  ReviewFeedback(
+                                                    feedbackText: comment,
+                                                    isComment: true,
+                                                  ),
+                                              ],
+                                            ),
                                           if (question.type != 'truefalse' &&
-                                              question.type != 'multichoice')
+                                              question.type != 'multichoice' &&
+                                              question.type != 'essay')
                                             Container(),
                                         ],
                                       );
@@ -518,6 +570,19 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
     }).toList();
   }
 
+  List<Map<String, String>> extractEssayOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final answerDiv = document.querySelector('div.qtype_essay_response');
+
+    if (answerDiv != null) {
+      final value = answerDiv.innerHtml.trim();
+      return [
+        {'value': value}
+      ];
+    }
+    return [];
+  }
+
   String extractFeedback(String htmlContent) {
     final document = parse(htmlContent);
     final feedbackDivs = document
@@ -526,5 +591,20 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
       return div.text.trim();
     }).toList();
     return feedbackList.join('\n\n');
+  }
+
+  String extractComment(String htmlContent) {
+    final document = parse(htmlContent);
+    final commentDivs = document.querySelectorAll('.comment');
+
+    List<String> commentList = [];
+
+    for (var div in commentDivs) {
+      final pTags = div.querySelectorAll('p');
+      final pContent =
+          pTags.isNotEmpty ? pTags.map((p) => p.text.trim()).join('\n') : '';
+      commentList.add('Comment: $pContent');
+    }
+    return commentList.join('\n\n');
   }
 }

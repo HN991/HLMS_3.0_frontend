@@ -53,7 +53,7 @@ class QuizAttemptPage extends StatefulWidget {
 
 class _QuizAttemptPageState extends State<QuizAttemptPage> {
   final NumberPaginatorController _controller = NumberPaginatorController();
-  final quill.QuillEditorController _quillEditorController =
+  final quill.QuillEditorController _quillEditorControllerForAttempt =
       quill.QuillEditorController();
   bool loadQuizSummaryWindow = false;
   bool loadQuizAttemptSummaryWindow = false;
@@ -468,7 +468,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                               _handleAnswerChanged(
                                                   questionName, answer),
                                           quillEditorController:
-                                              _quillEditorController,
+                                              _quillEditorControllerForAttempt,
                                           selectedAnswer:
                                               _answers[questionName] ??
                                                   savedAnswer,
