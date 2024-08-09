@@ -21,9 +21,9 @@ class EarnedBadgesPage extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(20.0),
         margin: !AppResponsive.isMobile(context)
-            ? const EdgeInsets.only(right: 20, bottom: 23)
+            ? const EdgeInsets.only(right: 30, bottom: 15)
             : const EdgeInsets.all(20),
-        height: 280,
+        height: 300,
         child: Column(
           children: [
             //badge head text and all view text only visible for web
