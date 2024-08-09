@@ -10,16 +10,17 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         LeaderboardProvider,
-        SessionProvider,
         UserAvatarLevel;
 
 class UserProfile extends StatelessWidget {
   final String username, userEmail, profilePicUrl;
+  final VoidCallback? onRemoveSession;
   const UserProfile({
     super.key,
     required this.username,
     required this.userEmail,
     required this.profilePicUrl,
+    this.onRemoveSession,
   });
 
   Future<String> _fetchUserLevel(BuildContext context) async {
@@ -44,11 +45,6 @@ class UserProfile extends StatelessWidget {
     return userLevel;
   }
 
-  removeSession() async {
-    SessionProvider sessionController = SessionProvider();
-    sessionController.invalidateSession();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Builder(builder: (context) {
@@ -71,7 +67,9 @@ class UserProfile extends StatelessWidget {
                     value: 0,
                     child: const Text(AppString.logout),
                     onTap: () {
-                      removeSession();
+                      if (onRemoveSession != null) {
+                        onRemoveSession!();
+                      }
                       Navigator.of(context)
                           .pushReplacementNamed(AppRoutes.login);
                     },
