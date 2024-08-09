@@ -30,7 +30,11 @@ class SocialPostTile extends StatelessWidget {
                         '${socialPost.userFirstName} ${socialPost.userLastName}',
                         style: AppText.title_20_7),
                     Text(
-                        '${socialPost.postDate} • ${socialPost.hoursAgo} ${AppString.hoursAgo}'),
+                      '${socialPost.postDate} • ${socialPost.hoursAgo} ${AppString.hoursAgo}',
+                      style: AppText.title_12_3.copyWith(
+                        color: AppColors.frenchGrey,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -55,10 +59,15 @@ class SocialPostTile extends StatelessWidget {
                       children: [
                         // const Icon(Icons.thumb_up_outlined),
                         IconButton(
-                            onPressed: () {},
-                            icon: const Icon(Icons.thumb_up_outlined)),
+                          onPressed: () {},
+                          icon: const Icon(Icons.thumb_up_outlined),
+                          color: AppColors.stormGrey,
+                        ),
                         const SizedBox(width: 16),
-                        const Icon(Icons.chat_bubble_outline_outlined),
+                        const Icon(
+                          Icons.chat_bubble_outline_outlined,
+                          color: AppColors.stormGrey,
+                        ),
                         const SizedBox(width: 8),
                       ],
                     ),
@@ -67,7 +76,11 @@ class SocialPostTile extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                        '${socialPost.likeCount} ${AppString.likes}. ${socialPost.commentCount} ${AppString.comments}'),
+                      '${socialPost.likeCount} ${AppString.likes}. ${socialPost.commentCount} ${AppString.comments}',
+                      style: AppText.title_14_1.copyWith(
+                        color: AppColors.frenchGrey,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -90,6 +103,25 @@ class SocialPostTile extends StatelessWidget {
                       hintText: '${AppString.writeAComment}....',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(
+                          color:
+                              AppColors.lightGrey, // Set the border color here
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(
+                          color:
+                              AppColors.lightGrey, // Set the border color here
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: const BorderSide(
+                          color:
+                              AppColors.lightGrey, // Set the border color here
+                          width: 2.0,
+                        ),
                       ),
                     ),
                   ),
@@ -105,7 +137,7 @@ class SocialPostTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            const Divider(color: AppColors.darkGrey)
+            const Divider(color: AppColors.lightGrey)
           ],
         ),
       ),

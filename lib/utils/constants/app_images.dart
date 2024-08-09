@@ -74,4 +74,7 @@ class AppImages {
   static const gradebookArea2 = '${_sampleImages}Gradebookarea2.png';
   static const gradebookArea3 = '${_sampleImages}Gradebookarea3.png';
   static const gradebookArea4 = '${_sampleImages}Gradebookarea4.png';
+
+  //socilwall
+  static const socilwallBanner = '${_sampleImages}socialWallImage.png';
 }

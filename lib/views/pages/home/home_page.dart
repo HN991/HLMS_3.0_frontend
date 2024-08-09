@@ -15,6 +15,8 @@ import 'package:hslms/common/config/app_packages.dart'
         MyCurrentModulePage,
         MyProgressBarPage,
         ProfileCard,
+        SocialPostProvider,
+        SocialPostTile,
         UpcomingDeadlinesPage,
         UserProvider;
 
@@ -71,6 +73,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    var socialPosts = Provider.of<SocialPostProvider>(context).socialPostList;
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
@@ -134,7 +137,7 @@ class _HomePageState extends State<HomePage> {
                                                   height:
                                                       AppResponsive.isDesktop(
                                                               context)
-                                                          ? 375
+                                                          ? 350
                                                           : 610,
                                                   // user profile card
                                                   child: const ProfileCard(),
@@ -234,6 +237,19 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 if (AppResponsive.isMobile(context))
                                   const MyProgressBarPage(),
+                                //social wall
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    children: [
+                                      ...List.generate(
+                                        socialPosts.length,
+                                        (index) => SocialPostTile(
+                                            socialPost: socialPosts[index]),
+                                      ),
+                                    ],
+                                  ),
+                                )
                               ],
                             ),
                           )
