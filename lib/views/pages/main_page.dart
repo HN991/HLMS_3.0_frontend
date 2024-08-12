@@ -9,6 +9,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppImages,
         AppProviders,
         AppResponsive,
+        AppRoutes,
         AppString,
         AppText,
         Coins,
@@ -45,6 +46,11 @@ class _MainPageState extends State<MainPage> {
   int? _courseId;
   String? _fullName;
   bool _coursesPageLoaded = false;
+
+  removeSession() async {
+    SessionProvider sessionController = SessionProvider();
+    sessionController.invalidateSession();
+  }
 
   @override
   void initState() {
@@ -117,6 +123,7 @@ class _MainPageState extends State<MainPage> {
                                 username: userProvider.fullName,
                                 userEmail: userProvider.email,
                                 profilePicUrl: userProvider.userPictureUrl,
+                                onRemoveSession: removeSession,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),
@@ -151,72 +158,96 @@ class _MainPageState extends State<MainPage> {
           ? 112
           : (MediaQuery.of(context).size.width) -
               (MediaQuery.of(context).size.width / 8),
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.only(
-            top: AppResponsive.isMobile(context) ? 32 : 0,
-            left: AppResponsive.isMobile(context) ? 24 : 0,
-            right: AppResponsive.isMobile(context) ? 24 : 0,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (AppResponsive.isMobile(context))
-                Builder(
-                  builder: (context) {
-                    final userProvider = Provider.of<UserProvider>(context);
-                    return AppFutureBuilder(
-                      fetchData: () => userProvider.fetchUserData(),
-                      successBuilder: () {
-                        return UserProfile(
-                          username: userProvider.fullName,
-                          userEmail: userProvider.email,
-                          profilePicUrl: userProvider.userPictureUrl,
-                        );
-                      },
-                      errorBuilder: (error) => Text('Error: $error'),
-                    );
-                  },
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  top: AppResponsive.isMobile(context) ? 32 : 0,
+                  left: AppResponsive.isMobile(context) ? 24 : 0,
+                  right: AppResponsive.isMobile(context) ? 24 : 0,
                 ),
-              const SizedBox(height: 12),
-              _listTile(
-                0,
-                AppImages.home,
-                AppString.home,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (AppResponsive.isMobile(context))
+                      Builder(
+                        builder: (context) {
+                          final userProvider =
+                              Provider.of<UserProvider>(context);
+                          return AppFutureBuilder(
+                            fetchData: () => userProvider.fetchUserData(),
+                            successBuilder: () {
+                              return UserProfile(
+                                username: userProvider.fullName,
+                                userEmail: userProvider.email,
+                                profilePicUrl: userProvider.userPictureUrl,
+                              );
+                            },
+                            errorBuilder: (error) => Text('Error: $error'),
+                          );
+                        },
+                      ),
+                    const SizedBox(height: 12),
+                    _listTile(
+                      0,
+                      AppImages.home,
+                      AppString.home,
+                    ),
+                    _listTile(
+                      1,
+                      AppImages.courses,
+                      AppString.courses,
+                    ),
+                    _listTile(
+                      2,
+                      AppImages.gradebook,
+                      AppString.gradebook,
+                    ),
+                    _listTile(
+                      3,
+                      AppImages.leaderboard,
+                      AppString.leaderboard,
+                    ),
+                    _listTile(
+                      4,
+                      AppImages.pathways,
+                      AppString.pathways,
+                    ),
+                    _listTile(
+                      5,
+                      AppImages.events,
+                      AppString.events,
+                    ),
+                    _listTile(
+                      6,
+                      AppImages.socialWall,
+                      AppString.socialWall,
+                    ),
+                  ],
+                ),
               ),
-              _listTile(
-                1,
-                AppImages.courses,
-                AppString.courses,
-              ),
-              _listTile(
-                2,
-                AppImages.gradebook,
-                AppString.gradebook,
-              ),
-              _listTile(
-                3,
-                AppImages.leaderboard,
-                AppString.leaderboard,
-              ),
-              _listTile(
-                4,
-                AppImages.pathways,
-                AppString.pathways,
-              ),
-              _listTile(
-                5,
-                AppImages.events,
-                AppString.events,
-              ),
-              _listTile(
-                6,
-                AppImages.socialWall,
-                AppString.socialWall,
-              ),
-            ],
+            ),
           ),
-        ),
+          if (AppResponsive.isMobile(context))
+            const Padding(
+              padding: EdgeInsets.only(left: 20.0, right: 20.0),
+              child: Divider(
+                color: AppColors.lavanderLight,
+              ),
+            ),
+          if (AppResponsive.isMobile(context))
+            Padding(
+              padding:
+                  const EdgeInsets.only(bottom: 10.0, left: 24.0, right: 24.0),
+              child: _listTile(
+                50,
+                AppImages.logout,
+                AppString.logout,
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -227,7 +258,12 @@ class _MainPageState extends State<MainPage> {
       splashColor: Colors.transparent,
       hoverColor: Colors.transparent,
       onTap: () {
-        _onItemTaped(tileIndex);
+        if (tileIndex == 50) {
+          removeSession();
+          Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+        } else {
+          _onItemTaped(tileIndex);
+        }
       },
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
