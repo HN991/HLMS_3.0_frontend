@@ -16,7 +16,11 @@ class NotificationList extends StatelessWidget {
       itemBuilder: (context, index) {
         var notification = notificationProvider.notificationList[index];
 
-        return NotificationTile(notification: notification);
+        return NotificationTile(
+          notificationTitle: notification.notificationTitle,
+          notificationBody: notification.notificationBody,
+          isNewStatus: notification.isNew!,
+        );
       },
     );
   }

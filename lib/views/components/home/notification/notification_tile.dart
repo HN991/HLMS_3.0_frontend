@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppText, NotificationData;
+import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
 
 class NotificationTile extends StatelessWidget {
+  final String notificationTitle;
+  final String notificationBody;
+  final bool isNewStatus;
+
   const NotificationTile({
     super.key,
-    required this.notification,
+    required this.notificationTitle,
+    required this.notificationBody,
+    required this.isNewStatus,
   });
-
-  final NotificationData notification;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class NotificationTile extends StatelessWidget {
                   ),
                 ),
               ),
-              if (notification.isNew!)
+              if (isNewStatus == true)
                 Positioned(
                   top: 2,
                   right: 2,
@@ -52,11 +55,11 @@ class NotificationTile extends StatelessWidget {
             ],
           ),
           title: Text(
-            notification.notificationTitle,
+            notificationTitle,
             style: AppText.title_12_4,
           ),
           subtitle: Text(
-            notification.notificationBody,
+            notificationBody,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
