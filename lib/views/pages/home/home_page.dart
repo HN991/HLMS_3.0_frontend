@@ -18,8 +18,8 @@ import 'package:hslms/common/config/app_packages.dart'
         MyProgressBarPage,
         NotificationPage,
         ProfileCard,
-        SocialPostList,
         SocialPostProvider,
+        SocialPostTile,
         UpcomingDeadlinesPage,
         UserProvider;
 
@@ -76,7 +76,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    var socialPosts = Provider.of<SocialPostProvider>(context).socialPostList;
+    var socialPostProvider = Provider.of<SocialPostProvider>(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
@@ -287,9 +287,30 @@ class _HomePageState extends State<HomePage> {
                                                     ],
                                                   ),
                                                 ),
-                                                SocialPostList(
-                                                    socialPosts: socialPosts,
-                                                    itemCount: 2),
+                                                SizedBox(
+                                                  width: MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.5,
+                                                  height: MediaQuery.of(context)
+                                                          .size
+                                                          .height *
+                                                      1,
+                                                  child: ListView.builder(
+                                                    itemCount: 2,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      var socialPost =
+                                                          socialPostProvider
+                                                                  .socialPostList[
+                                                              index];
+
+                                                      return SocialPostTile(
+                                                          socialPost:
+                                                              socialPost);
+                                                    },
+                                                  ),
+                                                )
                                               ],
                                             ),
                                           ),
@@ -338,7 +359,7 @@ class _HomePageState extends State<HomePage> {
                                                 ),
                                                 const Expanded(
                                                   child: NotificationPage(),
-                                                ), // Make sure NotficationPage is defined
+                                                ),
                                               ],
                                             ),
                                           ),

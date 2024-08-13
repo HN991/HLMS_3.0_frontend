@@ -38,6 +38,7 @@ export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
+export 'package:hslms/common/components/social_post_tile.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -266,7 +267,6 @@ export 'package:hslms/views/pages/pathway/pathways_page.dart';
 // socialwall section
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
 export 'package:hslms/views/pages/socialwall/social_post_list_section.dart';
-export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
@@ -347,6 +347,9 @@ export 'package:hslms/views/components/home/my_current_module/my_current_module_
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_header.dart';
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_graph.dart';
+
+//  notification sub section
+export 'package:hslms/views/components/home/notification/notification_tile.dart';
 
 // leaderboard section
 export 'package:hslms/views/components/leaderboard/achievement_type_points.dart';
