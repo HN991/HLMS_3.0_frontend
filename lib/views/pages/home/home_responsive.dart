@@ -33,9 +33,9 @@ class HomeResponsive {
   double getRadius(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
-      return 35;
+      return 100;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 55;
+      return 120;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 40;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
@@ -150,6 +150,56 @@ class HomeResponsive {
     } else {
       // Default for other screen sizes
       return AppText.title_12_3;
+    }
+  }
+
+  // Social wall height
+  double socialWallHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 320;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 350;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 360;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 370;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 850;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 900;
+    } else {
+      // Default for other screen sizes
+      return 430;
+    }
+  }
+
+  // Social wall width
+  double socialWallWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 320;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 350;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 360;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 370;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 850;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 900;
+    } else {
+      // Default for other screen sizes
+      return 430;
     }
   }
 }

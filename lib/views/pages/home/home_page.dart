@@ -13,6 +13,7 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursesPage,
         EarnedBadgesPage,
         GreetingWithName,
+        HomeResponsive,
         MyCoursePage,
         MyCurrentModulePage,
         MyProgressBarPage,
@@ -77,6 +78,8 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     var socialPostProvider = Provider.of<SocialPostProvider>(context);
+    final double socialWallHeight = HomeResponsive().socialWallHeight(context);
+    final double socialWallWidth = HomeResponsive().socialWallWidth(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
@@ -288,14 +291,8 @@ class _HomePageState extends State<HomePage> {
                                                   ),
                                                 ),
                                                 SizedBox(
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      0.5,
-                                                  height: MediaQuery.of(context)
-                                                          .size
-                                                          .height *
-                                                      1,
+                                                  width: socialWallWidth,
+                                                  height: socialWallHeight,
                                                   child: ListView.builder(
                                                     itemCount: 2,
                                                     itemBuilder:
