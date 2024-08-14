@@ -34,6 +34,7 @@ class AppImages {
   static const gradebook = '${_svg}gradebook.svg';
   static const home = '${_svg}home.svg';
   static const leaderboard = '${_svg}leaderboard.svg';
+  static const logout = '${_svg}logout.svg';
   static const pathways = '${_svg}learning_paths.svg';
   static const socialWall = '${_svg}social_wall.svg';
 
@@ -74,4 +75,7 @@ class AppImages {
   static const gradebookArea2 = '${_sampleImages}Gradebookarea2.png';
   static const gradebookArea3 = '${_sampleImages}Gradebookarea3.png';
   static const gradebookArea4 = '${_sampleImages}Gradebookarea4.png';
+
+  //socilwall
+  static const socilwallBanner = '${_sampleImages}socialWallImage.png';
 }

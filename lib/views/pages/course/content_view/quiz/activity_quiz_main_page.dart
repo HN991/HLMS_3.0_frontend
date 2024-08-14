@@ -15,17 +15,20 @@ import 'package:hslms/common/config/app_packages.dart'
         QuizInfo,
         QuizMainApi,
         QuizMainProvider,
+        QuizReviewPage,
         QuizSubApi,
         QuizSubProvider;
 
 class ActivityQuizMainPage extends StatefulWidget {
   final int courseId;
   final int activityId;
+  final Function(bool)? onReviewStatusChanged;
 
   const ActivityQuizMainPage({
     super.key,
     required this.courseId,
     required this.activityId,
+    this.onReviewStatusChanged,
   });
 
   @override
@@ -34,12 +37,19 @@ class ActivityQuizMainPage extends StatefulWidget {
 
 class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   bool loadQuizAttemptWindow = false;
+  bool loadQuizReviewWindow = false;
   String timeLimit = '';
+  String closesTime = '';
   int quizId = 0;
   int attemptId = 0;
   int attemptNo = 0;
+  int previousAttemptId = 0;
+  double overallGrades = 0;
+  double totalMark = 0;
+  double sumgrades = 0;
   late Future<dynamic> _futureData;
   bool _needsRefresh = false;
+  bool? noReview;
 
   @override
   void initState() {
@@ -56,10 +66,11 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     }
   }
 
-  void toggleLoadQuizAttemptWindow(
-      String timeLimit, int newAttemptId, int newAttemptNo, int quizId) {
+  void toggleLoadQuizAttemptWindow(String timeLimit, String closesTime,
+      int newAttemptId, int newAttemptNo, int quizId) {
     setState(() {
       this.timeLimit = timeLimit;
+      this.closesTime = closesTime;
       attemptId = newAttemptId;
       attemptNo = newAttemptNo;
       this.quizId = quizId;
@@ -70,12 +81,87 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     });
   }
 
+  void toggleLoadQuizReviewWindow(
+      int previousId, double totalMarks, double overallGrade, double sumGrade) {
+    setState(() {
+      previousAttemptId = previousId;
+      totalMark = totalMarks;
+      overallGrades = overallGrade;
+      sumgrades = sumGrade;
+
+      loadQuizReviewWindow = !loadQuizReviewWindow;
+      if (!loadQuizReviewWindow) {
+        _needsRefresh = true;
+      }
+    });
+  }
+
   void _handleQuizExit() {
     setState(() {
       loadQuizAttemptWindow = false;
+      loadQuizReviewWindow = false;
       _needsRefresh = true;
       _futureData = _fetchData(context, forceFetch: true);
     });
+  }
+
+  void _handleReviewStatusChanged(bool noReview) {
+    setState(() {
+      this.noReview = noReview;
+    });
+  }
+
+  Future<void> _showNoReviewDialog() async {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: AppColors.white,
+          child: SizedBox(
+            height: 147.5,
+            width: 400.0,
+            child: Stack(
+              children: <Widget>[
+                const Padding(
+                  padding: EdgeInsets.only(top: 10.0),
+                  child: AlertDialog(
+                    icon: Icon(
+                      Icons.info_rounded,
+                      size: 30.0,
+                    ),
+                    iconColor: AppColors.chromeYellow,
+                    content: Text(
+                      AppString.youAreNotAllowedToReviewThisQuiz,
+                      style: AppText.title_16_5,
+                    ),
+                    actions: <Widget>[
+                      SizedBox.shrink(),
+                    ],
+                    backgroundColor: AppColors.white,
+                    alignment: Alignment.center,
+                    insetPadding: EdgeInsets.all(0),
+                    titlePadding: EdgeInsets.all(0),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 5.0,
+                  child: IconButton(
+                    icon: const Icon(Icons.clear_rounded,
+                        size: 20.0, color: AppColors.frenchGrey),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Future<Map<String, int>> _fetchQuizStartData(int quizId) async {
@@ -109,9 +195,19 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (noReview == true) {
+        _showNoReviewDialog();
+
+        setState(() {
+          noReview = false;
+        });
+      }
+    });
+
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,
-      body: !loadQuizAttemptWindow
+      body: !loadQuizAttemptWindow && !loadQuizReviewWindow
           ? Center(
               child: AppFutureBuilderWithReturn<dynamic>(
                 fetchData: () => _futureData,
@@ -121,15 +217,27 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     AppResponsive.isDesktop(context) ? 635 : 200,
               ),
             )
-          : QuizAttemptPage(
-              courseId: widget.courseId,
-              activityId: widget.activityId,
-              timeLimit: timeLimit,
-              onExit: _handleQuizExit,
-              attemptId: attemptId,
-              attemptNo: attemptNo,
-              quizId: quizId,
-            ),
+          : loadQuizReviewWindow
+              ? QuizReviewPage(
+                  courseId: widget.courseId,
+                  activityId: widget.activityId,
+                  onExit: _handleQuizExit,
+                  previousAttemptId: previousAttemptId,
+                  overallGrades: overallGrades,
+                  totalMark: totalMark,
+                  calculatedGrade: sumgrades,
+                  onReviewStatusChanged: _handleReviewStatusChanged,
+                )
+              : QuizAttemptPage(
+                  courseId: widget.courseId,
+                  activityId: widget.activityId,
+                  timeLimit: timeLimit,
+                  onExit: _handleQuizExit,
+                  attemptId: attemptId,
+                  attemptNo: attemptNo,
+                  quizId: quizId,
+                  closesTime: closesTime,
+                ),
     );
   }
 
@@ -142,13 +250,18 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     String timeLimit = '';
     String gradingMethod = '';
     double passGrade = 0;
+    double overallGrade = 0;
+    double totalMarks = 0;
     String maxAttempts = '';
     double highestGrade = 0;
     int userAttempts = data['userAttempts'];
     int inprogressStatus = data['inprogressStatus'];
     int attemptId = data['attemptId'];
     int attemptNo = data['attemptNo'];
+    int preventNewAttempt = data['preventNewAttempt'];
     int quizId = 0;
+    int allowedAttempts = 0;
+    int? reviewAttempt = 0;
 
     if (quizMainProvider.quizzes.isNotEmpty &&
         quizSubProvider.quiz.isNotEmpty) {
@@ -171,6 +284,20 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           : '';
       gradingMethod = getGradingMethod(matchingQuiz.grademethod!);
 
+      overallGrade = (matchingQuiz.grade != null && matchingQuiz.grade != 0)
+          ? matchingQuiz.grade! * 10
+          : 0;
+
+      totalMarks =
+          (matchingQuiz.sumgrades != null && matchingQuiz.sumgrades != 0)
+              ? matchingQuiz.sumgrades!
+              : 0;
+
+      reviewAttempt = (matchingQuiz.reviewattempt != 0 &&
+              matchingQuiz.reviewattempt != null)
+          ? matchingQuiz.reviewattempt
+          : 0;
+
       final quizData = quizSubProvider.quiz[0];
 
       passGrade = (quizData.gradetopass != null && quizData.gradetopass != 0)
@@ -180,9 +307,16 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           ? quizData.grade! * 10
           : 0;
 
+      final quizClosesDateTime =
+          DateTime.fromMillisecondsSinceEpoch(matchingQuiz.timeclose! * 1000);
+
+      bool isQuizClosed = DateTime.now().isBefore(quizClosesDateTime);
+
+      allowedAttempts = matchingQuiz.attempts!;
+
       if (matchingQuiz.hasquestions != 0) {
-        maxAttempts = matchingQuiz.attempts == 0
-            ? 'Unlimited'
+        maxAttempts = allowedAttempts == 0
+            ? AppString.unlimited
             : matchingQuiz.attempts.toString();
 
         return Column(
@@ -196,6 +330,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               passGrade: passGrade,
               maxAttempts: maxAttempts,
               userAttempts: userAttempts,
+              overallGrade: overallGrade,
             ),
             const SizedBox(
               height: 30.0,
@@ -223,24 +358,62 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     ],
                   )
                 : PreviousAttemptsSummary(
-                    highestGrade: highestGrade.toStringAsFixed(2),
+                    highestGrade: highestGrade.toStringAsFixed(1),
+                    totalMarks: totalMarks,
                     quizId: quizId,
+                    onPressed: (previousAttemptId, sumGrade) {
+                      toggleLoadQuizReviewWindow(previousAttemptId,
+                          overallGrade, totalMarks, sumGrade!);
+                    },
+                    overallGrade: overallGrade,
+                    gradingMethod: gradingMethod,
+                    reviewAttempt: reviewAttempt,
+                    quizClosesTime: matchingQuiz.timeclose!,
                   ),
             const SizedBox(
               height: 20.0,
             ),
-            QuizAttemptButton(
-              inprogressStatus: inprogressStatus,
-              userAttempts: userAttempts,
-              quizId: quizId,
-              quizStartMethod: _fetchQuizStartData,
-              onPressed: (int newAttemptId, int newAttemptNo) {
-                toggleLoadQuizAttemptWindow(
-                    timeLimit, newAttemptId, newAttemptNo, quizId);
-              },
-              attemptId: attemptId,
-              attemptNo: attemptNo,
-            ),
+            if (preventNewAttempt == 1 &&
+                inprogressStatus == 0 &&
+                userAttempts == allowedAttempts)
+              SizedBox(
+                height: 55.0,
+                width: double.infinity,
+                child: Center(
+                  child: Text(
+                    AppString.noMoreAttemptsAreAllowed,
+                    style: AppResponsive.isDesktop(context)
+                        ? AppText.title_20_5
+                            .copyWith(color: AppColors.spaceCadet)
+                        : AppText.title_16_5
+                            .copyWith(color: AppColors.spaceCadet),
+                  ),
+                ),
+              )
+            else if (isQuizClosed == true ||
+                reviewAttempt == 65536 ||
+                reviewAttempt == 69632 ||
+                reviewAttempt == 65792 ||
+                reviewAttempt == 69888)
+              QuizAttemptButton(
+                inprogressStatus: inprogressStatus,
+                userAttempts: userAttempts,
+                quizId: quizId,
+                quizStartMethod: _fetchQuizStartData,
+                onPressed: (int newAttemptId, int newAttemptNo) {
+                  toggleLoadQuizAttemptWindow(timeLimit, closesTime,
+                      newAttemptId, newAttemptNo, quizId);
+                },
+                attemptId: attemptId,
+                attemptNo: attemptNo,
+              )
+            else
+              (Text(
+                AppString.thisQuizIsCurrentlyNotAvailable,
+                style: AppResponsive.isDesktop(context)
+                    ? AppText.title_20_5.copyWith(color: AppColors.spaceCadet)
+                    : AppText.title_16_5.copyWith(color: AppColors.spaceCadet),
+              )),
           ],
         );
       } else {
@@ -267,13 +440,13 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   String getGradingMethod(int method) {
     switch (method) {
       case 1:
-        return 'Highest Grade';
+        return AppString.highestGrade;
       case 2:
-        return 'Average Grade';
+        return AppString.averageGrade;
       case 3:
-        return 'First Attempt';
+        return AppString.firstAttempt;
       case 4:
-        return 'Last Attempt';
+        return AppString.lastAttempt;
       default:
         return '';
     }
@@ -287,6 +460,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
         Provider.of<QuizSubProvider>(context, listen: false);
     final quizThirdProvider =
         Provider.of<QuizSubProvider>(context, listen: false);
+    final quizFourthProvider =
+        Provider.of<QuizSubProvider>(context, listen: false);
 
     final result =
         await _fetchMainAPI(quizMainProvider, forceFetch: forceFetch);
@@ -294,6 +469,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     int inprogressStatus = 0;
     int attemptId = 0;
     int attemptNo = 0;
+    int preventNewAttempt = 0;
     if (result.quizId != 0) {
       await Future.wait([
         _fetchSecondAPI(quizSecondProvider, result.quizId,
@@ -305,13 +481,19 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           attemptId = resultMap['attemptId']!;
           attemptNo = resultMap['attemptNo']!;
         }),
+        _fetchFourthAPI(quizFourthProvider, result.quizId,
+                forceFetch: forceFetch)
+            .then((resultMap) {
+          preventNewAttempt = resultMap['preventNewAttempt']!;
+        }),
       ]);
     }
     return {
       'userAttempts': userAttempts,
       'inprogressStatus': inprogressStatus,
       'attemptId': attemptId,
-      'attemptNo': attemptNo
+      'attemptNo': attemptNo,
+      'preventNewAttempt': preventNewAttempt,
     };
   }
 
@@ -357,6 +539,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
     await provider.fetchQuizData(
       quizId: quizId,
       api: QuizSubApi.modQuizGetUserAttempts,
+      attemptStatus: 'all',
       forceFetch: forceFetch,
     );
 
@@ -386,6 +569,38 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       'inprogressStatus': inprogressStatus,
       'attemptId': attemptId,
       'attemptNo': attemptNo
+    };
+  }
+
+  Future<dynamic> _fetchFourthAPI(QuizSubProvider provider, int quizId,
+      {bool forceFetch = false}) async {
+    if (quizId == 0) {
+      return {
+        'preventNewAttempt': 0,
+      };
+    }
+    await provider.fetchQuizData(
+      quizId: quizId,
+      api: QuizSubApi.modQuizGetAttemptAccessInformationBasic,
+      forceFetch: forceFetch,
+    );
+
+    int preventNewAttempt = 0;
+    if (provider.quizAccessInfoBasic.isNotEmpty) {
+      try {
+        final basicAttemptInfo = provider.quizAccessInfoBasic.first;
+        if (basicAttemptInfo.isfinished == true &&
+            basicAttemptInfo.preventnewattemptreasons != null &&
+            basicAttemptInfo.preventnewattemptreasons!
+                .contains("No more attempts are allowed")) {
+          preventNewAttempt = 1;
+        }
+      } catch (e) {
+        // Handle the error if necessary
+      }
+    }
+    return {
+      'preventNewAttempt': preventNewAttempt,
     };
   }
 }

@@ -10,6 +10,7 @@ class AppDateTimeFormats {
   static const String dateTimeEDMMMM = 'E d MMMM, hh:mm a';
   static const String dateTimeEDMM = 'E d MM, hh:mm a';
   static const String dateTimeYYYYMMDD = 'yyyy-MM-dd, hh:mm a';
+  static const String dateTimeDDMMYY = 'dd-MM-yy, hh:mm a';
   static const String dateTimeEEEEDMMMMYYYY = 'EEEE, d MMMM yyyy, hh:mm a';
 
   static String formatDate(String dateString, String format) {

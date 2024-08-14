@@ -5,18 +5,17 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppFutureBuilder,
-        AppProviders,
         AppResponsive,
         AppString,
         ContentListWithTilesPage,
         CourseApi,
         CourseProvider;
 
-class ContentListPage extends StatelessWidget {
+class ContentListPage extends StatefulWidget {
   final int courseId;
   final String? fullName;
-  final void Function(int, int, int, String, String, String, String, String)
-      onPressed;
+  final void Function(int, int, int, String, String, String, String, String,
+      Future<void> Function()) onPressed;
 
   const ContentListPage({
     super.key,
@@ -26,84 +25,116 @@ class ContentListPage extends StatelessWidget {
   });
 
   @override
+  State<ContentListPage> createState() => _ContentListPageState();
+}
+
+class _ContentListPageState extends State<ContentListPage> {
+  late Future<void> _fetchActivityListDataFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchActivityListDataFuture = _fetchData();
+  }
+
+  Future<void> _fetchData() async {
+    final activityListProvider =
+        Provider.of<CourseProvider>(context, listen: false);
+    await activityListProvider.fetchCourseData(
+        courseId: widget.courseId,
+        api: CourseApi.coreCourseGetContents,
+        forceFetch: true);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: AppProviders.getAppProviders(),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          //content list section
-          if (!AppResponsive.isMobile(context))
-            Container(
-              padding: AppResponsive.isDesktop(context)
-                  ? const EdgeInsets.all(16)
-                  : null,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  width: 2,
-                  color: AppColors.white,
-                ),
-                borderRadius: AppResponsive.isDesktop(context)
-                    ? BorderRadius.circular(20)
-                    : null,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        //content list section
+        if (!AppResponsive.isMobile(context))
+          Container(
+            padding: AppResponsive.isDesktop(context)
+                ? const EdgeInsets.all(16)
+                : null,
+            decoration: BoxDecoration(
+              border: Border.all(
+                width: 2,
                 color: AppColors.white,
               ),
-              height: AppResponsive.isDesktop(context) ? 1000 : 400,
-              width: 400,
-              child: SizedBox(
-                child: Consumer<CourseProvider>(
-                  builder: (context, courseProvider, _) {
-                    return AppFutureBuilder(
-                      fetchData: () async {
-                        await courseProvider.fetchCourseData(
-                          courseId: courseId,
-                          api: CourseApi.coreCourseGetContents,
-                        );
-                      },
-                      successBuilder: () {
-                        if (courseProvider.courses.isNotEmpty) {
-                          return ListView.builder(
-                            itemCount: courseProvider.courses.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              final courseModule =
-                                  courseProvider.courses[index];
-                              final totalContent =
-                                  _calculateTotalContent(courseModule.modules);
-                              final totalCompleted = _calculateTotalCompleted(
-                                  courseModule.modules);
-                              final token = courseProvider.getToken();
+              borderRadius: AppResponsive.isDesktop(context)
+                  ? BorderRadius.circular(20)
+                  : null,
+              color: AppColors.white,
+            ),
+            height: AppResponsive.isDesktop(context) ? 1000 : 400,
+            width: 400,
+            child: SizedBox(
+              child: Consumer<CourseProvider>(
+                builder: (context, courseProvider, _) {
+                  return AppFutureBuilder(
+                    fetchData: () => _fetchActivityListDataFuture,
+                    successBuilder: () {
+                      if (courseProvider.courses.isNotEmpty) {
+                        return ListView.builder(
+                          itemCount: courseProvider.courses.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            final courseModule = courseProvider.courses[index];
+                            final totalContent =
+                                _calculateTotalContent(courseModule.modules);
+                            final totalCompleted =
+                                _calculateTotalCompleted(courseModule.modules);
+                            final token = courseProvider.getToken();
 
-                              return ContentListWithTilesPage(
-                                moduleId: courseModule.id,
-                                moduleName: courseModule.name!,
-                                totalContent: totalContent,
-                                totalCompleted: totalCompleted,
-                                modules: courseModule.modules!,
-                                onPressed: onPressed,
-                                courseId: courseId,
-                                token: token,
-                              );
-                            },
-                          );
-                        } else {
-                          return const Center(
-                            child: Text(AppString.noDataAvailable),
-                          );
-                        }
-                      },
-                      errorBuilder: (error) => Text('Error: $error'),
-                    );
-                  },
-                ),
+                            return ContentListWithTilesPage(
+                              moduleId: courseModule.id,
+                              moduleName: courseModule.name!,
+                              totalContent: totalContent,
+                              totalCompleted: totalCompleted,
+                              modules: courseModule.modules!,
+                              onPressed: (moduleId,
+                                  activityId,
+                                  courseId,
+                                  activityName,
+                                  activityDescription,
+                                  activityIdentification,
+                                  activityMimetype,
+                                  activityUrl) {
+                                widget.onPressed(
+                                  moduleId,
+                                  activityId,
+                                  courseId,
+                                  activityName,
+                                  activityDescription,
+                                  activityIdentification,
+                                  activityMimetype,
+                                  activityUrl,
+                                  _fetchData,
+                                );
+                              },
+                              courseId: widget.courseId,
+                              token: token,
+                            );
+                          },
+                        );
+                      } else {
+                        return const Center(
+                          child: Text(AppString.noDataAvailable),
+                        );
+                      }
+                    },
+                    errorBuilder: (error) => Text('Error: $error'),
+                  );
+                },
               ),
             ),
-          if (!AppResponsive.isMobile(context))
-            const SizedBox(
-              width: 16,
-            ),
-        ],
-      ),
+          ),
+        if (!AppResponsive.isMobile(context))
+          const SizedBox(
+            width: 16,
+          ),
+      ],
     );
   }
 }

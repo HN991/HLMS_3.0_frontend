@@ -33,9 +33,7 @@ class AchievementTypePoints extends StatelessWidget {
           SizedBox(
             width: containerWidth,
             child: Center(
-              child: FittedBox(
-                child: _buildAchievementTypePointsWidget(),
-              ),
+              child: _buildAchievementTypePointsWidget(),
             ),
           ),
         ],
@@ -46,22 +44,26 @@ class AchievementTypePoints extends StatelessWidget {
   Widget _buildAchievementTypePointsWidget() {
     if (achievementPoints is double) {
       // Handle numeric achievement points
-      return Text(
-        AppNumberFormats.numberFormatMBTQ(achievementPoints),
-        maxLines: 1,
-        overflow: TextOverflow.clip,
-        style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          AppNumberFormats.numberFormatMBTQ(achievementPoints),
+          maxLines: 1,
+          overflow: TextOverflow.clip,
+          style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+        ),
       );
     } else if (achievementPoints is String) {
-      // Handle percentage based achievement points
-      if (achievementPoints.endsWith('%')) {
-        return Text(
+      // Handle all strings
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
           achievementPoints,
           maxLines: 1,
           overflow: TextOverflow.clip,
           style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
-        );
-      }
+        ),
+      );
     } else if (achievementPoints is Image) {
       // Handle Images
       return SizedBox(

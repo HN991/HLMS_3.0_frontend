@@ -33,7 +33,7 @@ class CourseModel {
   final String? categoryname;
   // final List<dynamic>? summaryfiles;
   // final List<dynamic>? contacts;
-  // final List<String>? enrollmentmethods;
+  final List<String>? enrollmentmethods;
   final String? format;
   final int? showgrades;
   // final int? newsitems;
@@ -55,6 +55,7 @@ class CourseModel {
   final int? section;
   final int? hiddenByNumSections;
   final bool? userVisible;
+  final int? status;
   final List<Module>? modules;
 
   CourseModel({
@@ -90,6 +91,7 @@ class CourseModel {
     this.displayname,
     this.categoryid,
     this.categoryname,
+    this.enrollmentmethods,
     this.format,
     this.showgrades,
     this.overviewfiles,
@@ -98,12 +100,14 @@ class CourseModel {
     this.section,
     this.hiddenByNumSections,
     this.userVisible,
+    this.status,
     this.modules,
   });
 
   factory CourseModel.fromJson(Map<String, dynamic> json) {
     List<Overviewfile>? overviewfiles = [];
     List<Module> modules = [];
+    List<String>? enrollmentmethods = [];
 
     if (json['overviewfiles'] != null) {
       overviewfiles = List<Overviewfile>.from(json['overviewfiles']
@@ -112,6 +116,10 @@ class CourseModel {
     if (json['modules'] != null) {
       modules = List<Module>.from(
           json['modules'].map((module) => Module.fromJson(module)));
+    }
+    if (json['enrollmentmethods'] != null) {
+      enrollmentmethods = List<String>.from(
+          json['enrollmentmethods'].map((type) => type as String));
     }
     return CourseModel(
       id: json['id'] ?? 0,
@@ -146,6 +154,7 @@ class CourseModel {
       displayname: json['displayname'],
       categoryid: json['categoryid'],
       categoryname: json['categoryname'],
+      enrollmentmethods: enrollmentmethods,
       format: json['format'],
       showgrades: json['showgrades'],
       overviewfiles: overviewfiles,
@@ -154,6 +163,7 @@ class CourseModel {
       section: json['section'] ?? 0,
       hiddenByNumSections: json['hiddenbynumsections'] ?? 0,
       userVisible: _parseBool(json['uservisible']),
+      status: json['status'] ?? 0,
       modules: modules,
     );
   }
@@ -304,7 +314,7 @@ class CompletionData {
   final bool isAutomatic;
   final bool isTrackedUser;
   final bool userVisible;
-  final List<dynamic> details;
+  final List<Detail> details;
 
   CompletionData({
     required this.state,
@@ -319,9 +329,10 @@ class CompletionData {
   });
 
   factory CompletionData.fromJson(Map<String, dynamic> json) {
-    List<dynamic> details = [];
+    List<Detail>? details = [];
     if (json['details'] != null) {
-      details = List<dynamic>.from(json['details']);
+      details = List<Detail>.from(
+          json['details'].map((detail) => Detail.fromJson(detail)));
     }
     return CompletionData(
       state: json['state'] ?? 0,
@@ -333,6 +344,40 @@ class CompletionData {
       isTrackedUser: json['istrackeduser'] ?? false,
       userVisible: json['uservisible'] ?? false,
       details: details,
+    );
+  }
+}
+
+class Detail {
+  final String rulename;
+  final Rulevalue? rulevalue;
+
+  Detail({
+    required this.rulename,
+    this.rulevalue,
+  });
+
+  factory Detail.fromJson(Map<String, dynamic> json) {
+    return Detail(
+      rulename: json["rulename"],
+      rulevalue: Rulevalue.fromJson(json["rulevalue"]),
+    );
+  }
+}
+
+class Rulevalue {
+  final int status;
+  final String description;
+
+  Rulevalue({
+    required this.status,
+    required this.description,
+  });
+
+  factory Rulevalue.fromJson(Map<String, dynamic> json) {
+    return Rulevalue(
+      status: json["status"],
+      description: json["description"],
     );
   }
 }

@@ -7,4 +7,6 @@ abstract class QuizService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   });
+
+  Future<dynamic> saveEssay(Map<String, dynamic> data);
 }

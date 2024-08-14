@@ -1,26 +1,48 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppFutureBuilder,
+        AppImageUrlModifier,
+        AppImages,
         AppResponsive,
         AppString,
         AppText,
+        LeaderboardProvider,
         LeaderboardResponsive,
         RoundedUserContainer,
-        TitleName,
-        usersSampleData;
+        TitleName;
 
-class GlobalRatingPage extends StatelessWidget {
+class GlobalRatingPage extends StatefulWidget {
   const GlobalRatingPage({
     super.key,
   });
 
   @override
+  State<GlobalRatingPage> createState() => _GlobalRatingPageState();
+}
+
+class _GlobalRatingPageState extends State<GlobalRatingPage> {
+  late Future<void> _fetchRatingsDataFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchRatingsDataFuture = _fetchData();
+  }
+
+  Future<void> _fetchData() async {
+    final ratingsProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
+    await ratingsProvider.fetchLeaderboardData(forceFetch: true);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Find the index of logged user "Sabrina Holmes" from the user sample data list
-    int isLoggedUserIndex = usersSampleData
-        .indexWhere((user) => user['fullName'] == 'Sabrina Holmes');
+    final ratingsProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
 
     final double roundedUserContainerWidth =
         LeaderboardResponsive().getRoundedUserContainerWidth(context);
@@ -65,47 +87,73 @@ class GlobalRatingPage extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 child: SizedBox(
                   height: AppResponsive.isDesktop(context) ? 730.0 : 370.0,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: 20,
-                    itemBuilder: (context, index) {
-                      int itemNumber = index + 1;
+                  width: double.infinity,
+                  child: Builder(builder: (context) {
+                    return AppFutureBuilder(
+                      fetchData: () => _fetchRatingsDataFuture,
+                      successBuilder: () {
+                        final userListRatings = ratingsProvider.leaderboardXps;
+                        final itemCount = userListRatings.length < 20
+                            ? userListRatings.length
+                            : 20;
+                        if (userListRatings.isNotEmpty) {
+                          return ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: itemCount,
+                            itemBuilder: (context, index) {
+                              final usersRatings = userListRatings[index];
+                              int itemNumber = index + 1;
 
-                      return Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 15.0),
-                            child: SizedBox(
-                              width: 30.0,
-                              height: 20.0,
-                              child: FittedBox(
-                                child: Text(
-                                  '$itemNumber', // Display the item number
-                                  style: AppText.title_14_7.copyWith(
-                                    color: AppColors.spaceCadet,
+                              final token = ratingsProvider.getToken();
+
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.only(bottom: 15.0),
+                                    child: SizedBox(
+                                      width: 30.0,
+                                      height: 20.0,
+                                      child: FittedBox(
+                                        child: Text(
+                                          '$itemNumber', // Display the item number
+                                          style: AppText.title_14_7.copyWith(
+                                            color: AppColors.spaceCadet,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          RoundedUserContainer(
-                            roundedUserContainerWidth:
-                                roundedUserContainerWidth,
-                            fullName: usersSampleData[index]['fullName'],
-                            showArrow: true,
-                            xpContainerLeftPosition: xpContainerLeftPosition,
-                            roundedUserContainerBottomPadding: 17.0,
-                            xpValue: usersSampleData[index]['xp'],
-                            userImageURL: usersSampleData[index]['imageURL'],
-                            specialBackgoundColor: AppColors.titanWhite,
-                            originalIndex:
-                                index, // Pass the current index as originalIndex
-                          )
-                        ],
-                      );
-                    },
-                  ),
+                                  RoundedUserContainer(
+                                    roundedUserContainerWidth:
+                                        roundedUserContainerWidth,
+                                    fullName: usersRatings.name,
+                                    showArrow: true,
+                                    xpContainerLeftPosition:
+                                        xpContainerLeftPosition,
+                                    roundedUserContainerBottomPadding: 17.0,
+                                    xpValue: usersRatings.xp,
+                                    userImageURL: AppImageUrlModifier.modifyUrl(
+                                        usersRatings.userpic, token!),
+                                    specialBackgoundColor: AppColors.titanWhite,
+                                    originalIndex: index,
+                                    userId: usersRatings
+                                        .userid, // Pass the current index as originalIndex
+                                  )
+                                ],
+                              );
+                            },
+                          );
+                        } else {
+                          return const Center(
+                            child: Text(AppString.noDataAvailable),
+                          );
+                        }
+                      },
+                      errorBuilder: (error) => Text('Error: $error'),
+                    );
+                  }),
                 ),
               ),
             ),
@@ -143,38 +191,102 @@ class GlobalRatingPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 15.0),
-                      child: SizedBox(
-                        width: 30.0,
-                        height: 20.0,
-                        child: FittedBox(
-                          child: Text(
-                            '${isLoggedUserIndex + 1}',
-                            style: AppText.title_14_7.copyWith(
-                              color: AppColors.spaceCadet,
+                child: Builder(builder: (context) {
+                  return AppFutureBuilder(
+                    fetchData: () => _fetchRatingsDataFuture,
+                    successBuilder: () {
+                      final userRatings = ratingsProvider.leaderboardXps;
+
+                      final userId = ratingsProvider.getUserId();
+                      final userPictureUrl =
+                          ratingsProvider.getUserPictureUrl();
+                      final userName = ratingsProvider.getUserName();
+
+                      final int isLoggedUserIndex = userRatings
+                          .indexWhere((user) => user.userid == userId);
+
+                      if (isLoggedUserIndex != -1) {
+                        // Check if user is found
+                        final loggedUserDetails =
+                            userRatings[isLoggedUserIndex];
+                        final loggedUserName = loggedUserDetails.name;
+                        final loggedUserXp = loggedUserDetails.xp;
+
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: SizedBox(
+                                width: 30.0,
+                                height: 20.0,
+                                child: FittedBox(
+                                  child: Text(
+                                    '${isLoggedUserIndex + 1}',
+                                    style: AppText.title_14_7.copyWith(
+                                      color: AppColors.spaceCadet,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    RoundedUserContainer(
-                      roundedUserContainerWidth: roundedUserContainerWidth,
-                      fullName: usersSampleData[isLoggedUserIndex]['fullName'],
-                      showArrow: true,
-                      xpContainerLeftPosition: xpContainerLeftPosition,
-                      roundedUserContainerBottomPadding: 0.0,
-                      xpValue: usersSampleData[isLoggedUserIndex]['xp'],
-                      userImageURL: usersSampleData[isLoggedUserIndex]
-                          ['imageURL'],
-                      specialBackgoundColor: AppColors.twilightBlue,
-                      originalIndex: isLoggedUserIndex,
-                    )
-                  ],
-                ),
+                            RoundedUserContainer(
+                              roundedUserContainerWidth:
+                                  roundedUserContainerWidth,
+                              fullName: loggedUserName,
+                              showArrow: true,
+                              xpContainerLeftPosition: xpContainerLeftPosition,
+                              roundedUserContainerBottomPadding: 0.0,
+                              xpValue: loggedUserXp,
+                              userImageURL:
+                                  userPictureUrl ?? AppImages.defaultFemaleUser,
+                              specialBackgoundColor: AppColors.twilightBlue,
+                              originalIndex: isLoggedUserIndex,
+                              userId: loggedUserDetails.userid,
+                            )
+                          ],
+                        );
+                      } else {
+                        // Add 10xp for login
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: SizedBox(
+                                width: 30.0,
+                                height: 20.0,
+                                child: FittedBox(
+                                  child: Text(
+                                    '0',
+                                    style: AppText.title_14_7.copyWith(
+                                      color: AppColors.spaceCadet,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            RoundedUserContainer(
+                              roundedUserContainerWidth:
+                                  roundedUserContainerWidth,
+                              fullName: userName!,
+                              showArrow: true,
+                              xpContainerLeftPosition: xpContainerLeftPosition,
+                              roundedUserContainerBottomPadding: 0.0,
+                              xpValue: 10,
+                              userImageURL:
+                                  userPictureUrl ?? AppImages.defaultFemaleUser,
+                              specialBackgoundColor: AppColors.twilightBlue,
+                              originalIndex: isLoggedUserIndex,
+                              userId: userId,
+                            )
+                          ],
+                        );
+                      }
+                    },
+                    errorBuilder: (error) => Text('Error: $error'),
+                  );
+                }),
               ),
             ),
           ),

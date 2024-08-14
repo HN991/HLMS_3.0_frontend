@@ -33,6 +33,7 @@ class AppColors {
   static const pink200 = Color(0xffF48FB1);
   static const lightOrange = Color(0xffFF5C00);
   static const orangeAccent = Color(0xffFFAB40);
+  static const chromeYellow = Color(0xffFCA707);
   static const denimBlue = Color(0xff7DBBF5);
   static const dodgerBlue = Color(0xff448AFF);
   static const summerSkyBlue = Color(0xff459DF0);
@@ -41,8 +42,10 @@ class AppColors {
   static const greenTeal = Color(0xff05B757);
   static const mediumGreen = Color(0xff48B936);
   static const celadonGreen = Color(0xffa8e3a7);
+  static const nebula = Color(0xffCEDBCD);
   static const stoicWhite = Color(0xffe4eaff);
   static const ghostWhite = Color(0xfff4f6ff);
+  static const lightGrey = Color(0xffE4E8F6);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(

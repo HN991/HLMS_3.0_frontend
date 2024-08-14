@@ -30,22 +30,41 @@ class ContentTimeLineTile extends StatelessWidget {
         alignment: TimelineAlign.manual,
         lineXY: 0.1,
         beforeLineStyle: LineStyle(
-          color:
-              completionState == 1 ? AppColors.green : AppColors.antiflashWhite,
+          color: completionState == 1
+              ? AppColors.green
+              : completionState == 3
+                  ? AppColors.pink
+                  : AppColors.antiflashWhite,
         ),
         afterLineStyle: LineStyle(
-          color:
-              completionState == 1 ? AppColors.green : AppColors.antiflashWhite,
+          color: completionState == 1
+              ? AppColors.green
+              : completionState == 3
+                  ? AppColors.red
+                  : AppColors.antiflashWhite,
         ),
         indicatorStyle: IndicatorStyle(
-          color:
-              completionState == 1 ? AppColors.green : AppColors.antiflashWhite,
+          color: completionState == 1
+              ? AppColors.green
+              : completionState == 2
+                  ? AppColors.transparent
+                  : completionState == 3
+                      ? AppColors.red
+                      : AppColors.antiflashWhite,
           width: 25,
           padding: const EdgeInsets.all(8),
-          iconStyle: IconStyle(
-            iconData: completionState == 1 ? Icons.done : Icons.lock,
-            color: completionState == 1 ? AppColors.white : AppColors.grey,
-          ),
+          iconStyle: completionState == 2
+              ? null
+              : IconStyle(
+                  iconData: completionState == 1
+                      ? Icons.done
+                      : completionState == 3
+                          ? Icons.close
+                          : Icons.lock,
+                  color: completionState == 1 || completionState == 3
+                      ? AppColors.white
+                      : AppColors.grey,
+                ),
         ),
         endChild: Padding(
           padding: const EdgeInsets.all(8.0),

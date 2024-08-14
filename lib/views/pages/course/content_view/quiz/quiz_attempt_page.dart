@@ -10,10 +10,14 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppFutureBuilderWithReturn,
         AppResponsive,
+        AppString,
+        CompletionApi,
+        CompletionProvider,
         QTypeEssay,
-        QTypeMultipleChoice,
+        QTypeMultiChoiceCheckbox,
+        QTypeMultiChoiceRadio,
         QTypeTrueFalse,
-        QuestionHeader,
+        QuizAttemptSummaryPage,
         QuizExitButton,
         QuizMainApi,
         QuizMainProvider,
@@ -25,6 +29,7 @@ class QuizAttemptPage extends StatefulWidget {
   final int courseId;
   final int activityId;
   final String timeLimit;
+  final String closesTime;
   final VoidCallback onExit;
   final int quizId;
   final int attemptId;
@@ -39,6 +44,7 @@ class QuizAttemptPage extends StatefulWidget {
     required this.attemptId,
     required this.attemptNo,
     required this.quizId,
+    required this.closesTime,
   });
 
   @override
@@ -47,13 +53,20 @@ class QuizAttemptPage extends StatefulWidget {
 
 class _QuizAttemptPageState extends State<QuizAttemptPage> {
   final NumberPaginatorController _controller = NumberPaginatorController();
-  final quill.QuillEditorController _quillEditorController =
+  final quill.QuillEditorController _quillEditorControllerForAttempt =
       quill.QuillEditorController();
   bool loadQuizSummaryWindow = false;
+  bool loadQuizAttemptSummaryWindow = false;
+  bool completionState = true;
   int totalPages = 1; // Default to 1 page initially
   int currentPage = 0; // To track current page
+  int attemptFinishTime = 0;
   late Future<dynamic> _fetchAttemptAccessData;
   late Future<dynamic> _fetchAttemptSummaryData;
+
+  final Map<String, String?> _answers =
+      {}; // Map to store answers for each question
+  final Map<String, List<String>> _checkboxAnswers = {};
 
   @override
   void initState() {
@@ -63,7 +76,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
   }
 
   Future<dynamic> _fetchData() async {
-    int attemptFinishTime = 0;
     final quizMainProvider =
         Provider.of<QuizMainProvider>(context, listen: false);
 
@@ -77,7 +89,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       try {
         final accessInfo = quizMainProvider.quizAccessInfo.first;
         attemptFinishTime = accessInfo.endtime!;
-        // print('attempt end time: $attemptFinishTime');
       } catch (e) {
         // Handle the error if necessary
       }
@@ -116,19 +127,148 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     };
   }
 
+  void _handlePageChange(int pageIndex) {
+    _saveCurrentPageAnswers();
+    setState(() {
+      currentPage = pageIndex;
+    });
+  }
+
+  Future<void> _saveCurrentPageAnswers() async {
+    final quizAttemptProvider =
+        Provider.of<QuizMainProvider>(context, listen: false);
+    final attemptSummary = quizAttemptProvider.attemptSummary;
+    final List<Map<String, String>> data = [];
+
+    for (final q in attemptSummary.where((q) => q.page == currentPage)) {
+      final questionName = extractQuestionName(q.html!);
+      final questionValue = extractQuestionValue(q.html!);
+      final answer = _answers[questionName];
+      final checkboxAnswer = _checkboxAnswers[questionName];
+      final trueFalseOptions = extractTrueFalseOptions(q.html!);
+      final multipleChoiceOptions = extractMultipleChoiceOptions(q.html!);
+      final essayOptions = extractEssayOptions(q.html!);
+
+      String answerName;
+
+      if (q.type == 'truefalse') {
+        answerName = formatAnswerNames(trueFalseOptions);
+      } else if (q.type == 'multichoice') {
+        answerName = formatAnswerNames(multipleChoiceOptions);
+      } else if (q.type == 'essay') {
+        answerName = formatAnswerNames(essayOptions);
+      } else {
+        answerName = '';
+      }
+
+      if (answer != null) {
+        data.add({'name': answerName, 'value': answer});
+        data.add({'name': questionName, 'value': questionValue});
+      }
+
+      if (checkboxAnswer != null) {
+        for (final checkbox in checkboxAnswer) {
+          data.add({'name': checkbox, 'value': '1'});
+        }
+        data.add({'name': questionName, 'value': questionValue});
+      }
+    }
+    if (data.isNotEmpty &&
+        (attemptSummary
+            .any((q) => q.page == currentPage && q.type == 'essay'))) {
+      await quizAttemptProvider.saveEssayData(widget.attemptId, data,
+          forceFetch: true);
+    } else {
+      await quizAttemptProvider.fetchQuizData(
+          api: QuizMainApi.modQuizSaveAttempt,
+          attemptId: widget.attemptId,
+          data: data,
+          forceFetch: true);
+    }
+  }
+
+  void _handleAnswerChanged(String questionName, dynamic answer) {
+    setState(() {
+      if (answer is String?) {
+        _answers[questionName] = answer;
+      } else if (answer is List<String>) {
+        _checkboxAnswers[questionName] = answer;
+      }
+      // print('Answer changed for $questionName: $answer');
+    });
+  }
+
   void toggleLoadQuizSummaryWindow() {
     setState(() {
       loadQuizSummaryWindow = !loadQuizSummaryWindow;
     });
   }
 
+  void toggleLoadQuizAttemptSummaryWindow() {
+    setState(() {
+      loadQuizAttemptSummaryWindow = !loadQuizAttemptSummaryWindow;
+    });
+  }
+
+  Future<void> _saveQuizAndExitOnTimeUp() async {
+    try {
+      final quizSaveExitProvider =
+          Provider.of<QuizMainProvider>(context, listen: false);
+      final completionProvider =
+          Provider.of<CompletionProvider>(context, listen: false);
+
+      await quizSaveExitProvider.fetchQuizData(
+        attemptId: widget.attemptId,
+        api: QuizMainApi.modQuizProcessAttempt,
+        finishAttempt: 1,
+        forceFetch: true,
+        timeUp: 1,
+      );
+
+      await completionProvider.fetchCompletionData(
+        courseId: widget.courseId,
+        api: CompletionApi.coreCompletionGetActivitiesCompletionStatus,
+        forceFetch: true,
+      );
+
+      if (completionProvider.completionStatus.isNotEmpty) {
+        try {
+          final matchingActivity =
+              completionProvider.completionStatus.firstWhere(
+            (activity) => activity.cmid == widget.activityId,
+          );
+          if ((matchingActivity.details!.any((detail) =>
+              detail.rulename == 'completionpassgrade' &&
+              detail.rulevalue?.status == 3))) {
+            completionState = false;
+          }
+        } catch (e) {
+          // Handle the error if necessary
+        }
+      }
+
+      if (completionState != false) {
+        await completionProvider.fetchCompletionData(
+          cmid: widget.activityId,
+          api: CompletionApi.coreCompletionOverrideActivityCompletionStatus,
+          forceFetch: true,
+        );
+      }
+
+      widget.onExit();
+      toggleLoadQuizSummaryWindow();
+    } catch (e) {
+      // print('Error saving quiz and exiting: $e');
+    }
+  }
+
+  void _handleTimeOver() async {
+    await _saveQuizAndExitOnTimeUp();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // print('time limit: ${widget.timeLimit}'); // Remove later
-    // print('Quiz ID: ${widget.quizId}');
-    // print('Fetched attemptId in attempt page: ${widget.attemptId}');
-    // print('Fetched attemptNo in attempt page: ${widget.attemptNo}');
-    return !loadQuizSummaryWindow
+    return !loadQuizSummaryWindow && !loadQuizAttemptSummaryWindow
         ? Column(
             children: [
               Padding(
@@ -145,6 +285,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                             successBuilder: (data) {
                               return QuizTimer(
                                 endtime: data['attemptFinishTime'],
+                                onTimeOver: _handleTimeOver,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),
@@ -154,12 +295,16 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                       Row(
                         children: [
                           QuizSubmitButton(
-                            onPressed: () {},
+                            onPressed: () async {
+                              await _saveCurrentPageAnswers();
+                              toggleLoadQuizAttemptSummaryWindow();
+                            },
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 20.0),
                             child: QuizExitButton(
-                              onPressed: () {
+                              onPressed: () async {
+                                await _saveCurrentPageAnswers();
                                 widget.onExit(); // Call the exit callback
                                 toggleLoadQuizSummaryWindow();
                               },
@@ -194,28 +339,141 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                 children: attemptSummary
                                     .where((q) => q.page == currentPage)
                                     .map((q) {
+                                  final questionName =
+                                      extractQuestionName(q.html!);
+                                  final trueFalseOptions =
+                                      extractTrueFalseOptions(q.html!);
+                                  final multipleChoiceOptions =
+                                      extractMultipleChoiceOptions(q.html!);
+                                  final essayOptions =
+                                      extractEssayOptions(q.html!);
+
+                                  // Check if the question has a saved answer
+                                  String? savedAnswer;
+                                  List<String>? savedCheckboxAnswers;
+
+                                  if (q.status == 'Answer saved') {
+                                    if (q.type == 'truefalse') {
+                                      savedAnswer = trueFalseOptions.firstWhere(
+                                        (option) =>
+                                            option['checked'] == 'checked',
+                                        orElse: () => {'value': ''},
+                                      )['value'];
+                                    } else if (q.type == 'multichoice') {
+                                      if (multipleChoiceOptions.any((option) =>
+                                          option['type'] == 'checkbox')) {
+                                        savedCheckboxAnswers =
+                                            multipleChoiceOptions
+                                                .where(
+                                                    (option) =>
+                                                        option['checked'] ==
+                                                        'checked')
+                                                .map((option) =>
+                                                    option['name'] ?? '')
+                                                .toList();
+                                      } else {
+                                        savedAnswer =
+                                            multipleChoiceOptions.firstWhere(
+                                          (option) =>
+                                              option['checked'] == 'checked',
+                                          orElse: () => {'value': ''},
+                                        )['value'];
+                                      }
+                                    } else if ((q.type == 'essay')) {
+                                      savedAnswer = essayOptions.firstWhere(
+                                        (option) => option['value'] != null,
+                                      )['value'];
+                                    } else {
+                                      savedAnswer = '';
+                                    }
+                                  }
+
                                   return Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      QuestionHeader(
-                                        questionType:
-                                            getDisplayTextForQuestionType(
-                                                q.type!),
-                                        questionText:
-                                            extractQuestionText(q.html!),
-                                        questionNo: q.number!,
-                                        totalQuestions: attemptSummary.length,
-                                      ),
-                                      const SizedBox(height: 10.0),
                                       if (q.type == 'truefalse')
-                                        const QTypeTrueFalse(),
+                                        QTypeTrueFalse(
+                                          questionType:
+                                              getDisplayTextForQuestionType(
+                                                  q.type!),
+                                          questionText:
+                                              extractQuestionText(q.html!),
+                                          questionNo: q.number!,
+                                          totalQuestions: attemptSummary.length,
+                                          onAnswerChanged: (answer) =>
+                                              _handleAnswerChanged(
+                                                  questionName, answer),
+                                          selectedAnswer:
+                                              _answers[questionName] ??
+                                                  savedAnswer,
+                                          trueFalseOptions: trueFalseOptions,
+                                          isReview: false,
+                                        ),
                                       if (q.type == 'multichoice')
-                                        const QTypeMultipleChoice(),
+                                        multipleChoiceOptions.any((option) =>
+                                                option['type'] == 'checkbox')
+                                            ? QTypeMultiChoiceCheckbox(
+                                                questionType:
+                                                    getDisplayTextForQuestionType(
+                                                        q.type!),
+                                                questionText:
+                                                    extractQuestionText(
+                                                        q.html!),
+                                                questionNo: q.number!,
+                                                totalQuestions:
+                                                    attemptSummary.length,
+                                                onAnswerChanged: (answers) =>
+                                                    _handleAnswerChanged(
+                                                        questionName, answers),
+                                                selectedAnswers:
+                                                    _checkboxAnswers[
+                                                            questionName] ??
+                                                        savedCheckboxAnswers ??
+                                                        [],
+                                                multipleChoiceOptions:
+                                                    multipleChoiceOptions,
+                                                isReview: false,
+                                              )
+                                            : QTypeMultiChoiceRadio(
+                                                questionType:
+                                                    getDisplayTextForQuestionType(
+                                                        q.type!),
+                                                questionText:
+                                                    extractQuestionText(
+                                                        q.html!),
+                                                questionNo: q.number!,
+                                                totalQuestions:
+                                                    attemptSummary.length,
+                                                onAnswerChanged: (answer) =>
+                                                    _handleAnswerChanged(
+                                                        questionName, answer),
+                                                selectedAnswer:
+                                                    _answers[questionName] ??
+                                                        savedAnswer,
+                                                multipleChoiceOptions:
+                                                    multipleChoiceOptions,
+                                                isReview: false,
+                                              ),
                                       if (q.type == 'essay')
                                         QTypeEssay(
+                                          questionType:
+                                              getDisplayTextForQuestionType(
+                                                  q.type!),
+                                          questionText:
+                                              extractQuestionText(q.html!),
+                                          questionNo: q.number!,
+                                          totalQuestions: attemptSummary.length,
+                                          onAnswerChanged: (answer) =>
+                                              _handleAnswerChanged(
+                                                  questionName, answer),
                                           quillEditorController:
-                                              _quillEditorController,
+                                              _quillEditorControllerForAttempt,
+                                          selectedAnswer:
+                                              _answers[questionName] ??
+                                                  savedAnswer,
+                                          essayOptions: essayOptions,
+                                          isReview: false,
                                         ),
                                       if (q.type != 'truefalse' &&
                                           q.type != 'multichoice' &&
@@ -244,12 +502,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                   child: NumberPaginator(
                     controller: _controller,
                     numberPages: totalPages,
-                    onPageChange: (int index) {
-                      setState(() {
-                        currentPage = index;
-                        // print('Current page: $currentPage');
-                      });
-                    },
+                    onPageChange: _handlePageChange,
                     config: const NumberPaginatorUIConfig(
                       buttonPadding: EdgeInsets.all(1.0),
                       buttonSelectedForegroundColor: AppColors.white,
@@ -268,7 +521,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                       child: const Row(
                         children: [
                           Icon(Icons.chevron_left_rounded),
-                          Text("Previous"),
+                          Text(AppString.previous),
                         ],
                       ),
                     ),
@@ -280,7 +533,7 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                           : null,
                       child: const Row(
                         children: [
-                          Text("Next"),
+                          Text(AppString.next),
                           Icon(Icons.chevron_right_rounded),
                         ],
                       ),
@@ -290,22 +543,34 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
               ),
             ],
           )
-        : ActivityQuizMainPage(
-            courseId: widget.courseId,
-            activityId: widget.activityId,
-          );
+        : loadQuizAttemptSummaryWindow
+            ? QuizAttemptSummaryPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+                timeLimit: widget.timeLimit,
+                attemptFinishTime: attemptFinishTime,
+                onExit: widget.onExit,
+                closesTime: widget.closesTime,
+                attemptId: widget.attemptId,
+                quizId: widget.quizId,
+                attemptNo: widget.attemptNo,
+              )
+            : ActivityQuizMainPage(
+                courseId: widget.courseId,
+                activityId: widget.activityId,
+              );
   }
 
   String getDisplayTextForQuestionType(String questionType) {
     switch (questionType) {
       case 'truefalse':
-        return 'True/False';
+        return AppString.trueFalse;
       case 'multichoice':
-        return 'Multiple Choice';
+        return AppString.multipleChoice;
       case 'essay':
-        return 'Essay';
+        return AppString.essay;
       default:
-        return 'Unknown';
+        return AppString.unknown;
     }
   }
 
@@ -315,6 +580,110 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
     if (questionDiv != null) {
       return questionDiv.text.trim();
     }
-    return 'No question text available';
+    return AppString.noQuestionAvailable;
+  }
+
+  String extractQuestionName(String htmlContent) {
+    final document = parse(htmlContent);
+    final contentDiv = document.querySelector('div.content');
+    if (contentDiv != null) {
+      final inputElements =
+          contentDiv.querySelectorAll('input[type="hidden"][name^="q"]');
+      for (final inputElement in inputElements) {
+        final name = inputElement.attributes['name'];
+        if (name != null && name.contains(':sequencecheck')) {
+          return name;
+        }
+      }
+    }
+    return AppString.noDataAvailable;
+  }
+
+  String extractQuestionValue(String htmlContent) {
+    final document = parse(htmlContent);
+    final contentDiv = document.querySelector('div.content');
+    if (contentDiv != null) {
+      final inputElements =
+          contentDiv.querySelectorAll('input[type="hidden"][name^="q"]');
+      for (final inputElement in inputElements) {
+        final name = inputElement.attributes['name'];
+        if (name != null && name.contains(':sequencecheck')) {
+          return inputElement.attributes['value'] ?? '';
+        }
+      }
+    }
+    return AppString.noDataAvailable;
+  }
+
+  List<Map<String, String>> extractTrueFalseOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final options = document.querySelectorAll('input[type="radio"]');
+    return options.map((option) {
+      final label =
+          document.querySelector('label[for="${option.id}"]')?.text ?? '';
+      return {
+        'name': option.attributes['name'] ?? '',
+        'value': option.attributes['value'] ?? '',
+        'label': label,
+        'checked': option.attributes['checked'] ?? '',
+      };
+    }).toList();
+  }
+
+  List<Map<String, String>> extractMultipleChoiceOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final answerDivs =
+        document.querySelectorAll('.answer > .r0, .answer > .r1');
+
+    return answerDivs.map((div) {
+      final input =
+          div.querySelector('input[type="radio"], input[type="checkbox"]');
+      final labelDiv = div.querySelector('div.flex-fill');
+      final labelP = labelDiv?.querySelector('p[style="text-align: left;"]');
+
+      final label = labelP?.text ?? labelDiv?.text ?? '';
+
+      final inputType = input?.attributes['type'] ?? '';
+      final name = input?.attributes['name'] ?? '';
+      final value = input?.attributes['value'] ?? '';
+      final checked = input?.attributes['checked'] != null ? 'checked' : '';
+
+      return {
+        'type': inputType,
+        'name': name,
+        'value': value,
+        'label': label.trim(),
+        'checked': checked,
+      };
+    }).toList();
+  }
+
+  List<Map<String, String>> extractEssayOptions(String htmlContent) {
+    final document = parse(htmlContent);
+    final textareaElement = document.querySelector('textarea');
+
+    if (textareaElement != null) {
+      final name = textareaElement.attributes['name'] ?? '';
+      final value = textareaElement.text.trim();
+
+      return [
+        {
+          'name': name,
+          'value': value,
+        }
+      ];
+    }
+    return [];
+  }
+
+  String formatAnswerNames(List<Map<String, String>> options) {
+    final uniqueNames = <String>{};
+    for (final option in options) {
+      final name = option['name'] ?? '';
+      if (name.isNotEmpty) {
+        uniqueNames.add(name);
+      }
+    }
+    return uniqueNames.join(', ');
   }
 }

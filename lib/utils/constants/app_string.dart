@@ -1,6 +1,7 @@
 // Variable names should be placed in alphabetic order
 
 class AppString {
+  static const abandoned = 'Abandoned';
   static const aboutTheCourse = 'About the course';
   static const achievements = 'Achievements';
   static const achievementPoints = 'Achievement points';
@@ -12,6 +13,8 @@ class AppString {
   static const attemptQuiz = 'Attempt Quiz';
   static const attemptsAllowed = 'Attempts Allowed';
   static const aug = 'Aug';
+  static const available = 'Available';
+  static const averageGrade = 'Average Grade';
   static const badgesToBeAchieved = 'Badges to be achieved:';
   static const cancel = 'Cancel';
   static const certificate = 'Certificate';
@@ -20,8 +23,10 @@ class AppString {
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
+  static const comments = 'comments';
   static const compareAgain = 'Compare Again';
   static const completed = 'Completed';
+  static const completedOn = 'Completed on';
   static const completedLessons = 'completed lessons';
   static const completionRatio = 'Completion Ratio';
   static const continues = 'Continue';
@@ -37,6 +42,9 @@ class AppString {
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
+  static const enrolled = 'Enrolled';
+  static const enrollNow = 'Enroll now';
+  static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
   static const examResults = 'Exam results';
@@ -45,6 +53,9 @@ class AppString {
   static const feb = 'Feb';
   static const feedback = 'Feedback';
   static const findCourse = 'Find course';
+  static const finished = 'Finished';
+  static const finishReview = 'Finish review';
+  static const firstAttempt = 'First Attempt';
   static const forgotPassword = 'Forgot password?';
   static const fri = 'Fri';
   static const from = 'From:';
@@ -55,24 +66,29 @@ class AppString {
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
   static const goodMorning = 'Good morning';
+  static const goToSocialWall = 'Go to Social wall';
   static const grade = 'Grade';
   static const gradebook = 'Gradebook';
   static const gradetoPass = 'Grade to Pass';
   static const gradingMethod = 'Grading Method';
   static const highestGrade = 'Highest Grade';
   static const home = 'Home';
+  static const hoursAgo = 'hours ago';
   static const howLearningHappens = 'How learning happens';
   static const inProgress = 'In Progress';
   static const invalidLoginPleaseTryAgain = 'Invalid login, please try again';
   static const jan = 'Jan';
   static const jun = 'Jun';
   static const jul = 'Jul';
+  static const lastAttempt = 'Last Attempt';
   static const lastMonth = 'Last month';
   static const lastThreeMonth = 'Last 3 month';
   static const lastSixMonth = 'Last 6 month';
   static const leaderboard = 'Leaderboard';
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
+  static const level = 'Level';
+  static const likes = 'likes';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -86,24 +102,38 @@ class AppString {
   static const mon = 'Mon';
   static const mostPopular = 'Most Popular';
   static const mostRecent = 'Most Recent';
+  static const multipleChoice = 'Multiple Choice';
   static const myCurrentModule = 'My current module';
   static const myProgress = 'My Progress';
   static const narration = 'Narration';
   static const nd = 'nd';
   static const next = 'Next';
   static const nov = 'Nov';
+  static const noBadge = 'No badge';
+  static const noBadgeAvailable = 'No badge available';
+  static const noCoursesAvailable = 'No courses available';
   static const noDataAvailable = 'No data available';
+  static const noDeadlineProvided = 'No deadline provided';
   static const noDescriptionAvailable = 'No description available';
   static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';
+  static const noMoreAttemptsAreAllowed = 'No more attempts are allowed';
   static const noName = 'No Name';
+  static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
+  static const notification = 'Notification';
+  static const notPermitted = 'Not permitted';
+  static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
+  static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
+  static const othersReplied = 'others replied';
   static const outOf = 'out of';
-  static const oct = 'Oct';
+  static const overDue = 'Overdue';
   static const password = 'Password';
   static const pathways = 'Pathways';
+  static const pending = 'Pending';
+  static const permissionRequired = 'Permission required';
   static const pleaseTryAgainLater = 'Please try again later';
   static const pleaseNoteYourCourse =
       'Please note, your course view/completion records may take up to 10-30 minutes to update in the report.';
@@ -112,6 +142,7 @@ class AppString {
   static const question = 'Question';
   static const questRewards = 'Quest Rewards';
   static const rank = 'Rank';
+  static const rankGoal = 'Rank Goal';
   static const ratingChart = 'Rating Chart';
   static const rd = 'rd';
   static const reAttemptQuiz = 'Re-attempt quiz';
@@ -121,6 +152,7 @@ class AppString {
   static const rePass = 'Re-pass';
   static const report = 'Report';
   static const retries = 'Retries';
+  static const returnToAttempt = 'Return to Attempt';
   static const review = 'Review';
   static const reviews = 'Reviews';
   static const sat = 'Sat';
@@ -133,21 +165,33 @@ class AppString {
   static const somethingWentWrongPleaseTryAgainLater =
       'Something went wrong. Please try again later';
   static const st = 'st';
+  static const startedOn = 'Started on';
   static const startLearning = 'Start learning';
+  static const startTyping = 'Start typing...';
   static const state = 'State';
+  static const status = 'Status';
   static const submitAll = 'Submit All';
+  static const submitAllAndFinish = 'Submit All & Finish';
   static const submitted = 'Submitted';
   static const suggestions = 'Suggestions';
+  static const summaryOfAttempt = 'Summary of attempt';
   static const summaryOfYourPreviousAttempts =
       'Summary of your previous attempts';
   static const sun = 'Sun';
   static const testing = 'Testing';
+  static const thereIsNoSpecifiedSubmissionDeadlineForThisQuiz =
+      'There is no specified submission deadline for this Quiz';
   static const th = 'th';
+  static const thisAttemptMustBeSubmittedBy =
+      'This attempt must be submitted by';
+  static const thisQuizIsCurrentlyNotAvailable =
+      'This quiz is currently not available';
   static const thisWeek = 'This week';
   static const thisMonth = 'This month';
   static const thu = 'Thu';
   static const timeLimit = 'Time Limit';
   static const timeRemaining = 'Time remaining';
+  static const timeTaken = 'Time taken';
   static const title = 'HS | LMS';
   static const to = 'To:';
   static const today = 'Today';
@@ -155,6 +199,9 @@ class AppString {
   static const topEmployees = 'Top Employees';
   static const totalTimeSpent = 'Total Time Spent:';
   static const tue = 'Tue';
+  static const trueFalse = 'True/False';
+  static const unknown = 'Unknown';
+  static const unlimited = 'Unlimited';
   static const unlock = 'Unlock';
   static const unlockYourCertificate =
       'Unlock your certificate upon completion of all lessons. Keep learning to earn your certificate!';
@@ -165,7 +212,15 @@ class AppString {
   static const vs = 'VS';
   static const wed = 'Wed';
   static const whoIs = 'Who is?';
+  static const writeAComment = 'Write a comment';
   static const xp = 'XP';
+  static const xpGoal = 'XP Goal';
+  static const xpPoints = 'XP Points';
+  static const xpToLevelUp = 'XP to Level Up';
   static const you = 'You';
+  static const youAreNotAllowedToReviewThisQuiz =
+      'You are not allowed to review this quiz';
+  static const youDidNotReceiveAGrade = 'You did not receive a grade';
   static const youDoNotHaveAnyAttemptYet = 'You do not have any attempt yet';
+  static const yourTextHere = 'Your text here...';
 }

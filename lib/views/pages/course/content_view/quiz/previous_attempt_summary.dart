@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppDateTimeFormats,
+        AppFonts,
         AppFutureBuilder,
         AppResponsive,
         AppString,
@@ -13,16 +14,34 @@ import 'package:hslms/common/config/app_packages.dart'
         QuizSubApi,
         QuizSubProvider;
 
-class PreviousAttemptsSummary extends StatelessWidget {
+class PreviousAttemptsSummary extends StatefulWidget {
   final String highestGrade;
+  final String gradingMethod;
+  final double overallGrade;
+  final double totalMarks;
   final int quizId;
+  final int? reviewAttempt;
+  final int quizClosesTime;
+  final void Function(int previousAttemptId, double? sumGrade) onPressed;
 
   const PreviousAttemptsSummary({
     super.key,
     required this.highestGrade,
     required this.quizId,
+    required this.onPressed,
+    required this.overallGrade,
+    required this.totalMarks,
+    required this.gradingMethod,
+    this.reviewAttempt,
+    required this.quizClosesTime,
   });
 
+  @override
+  State<PreviousAttemptsSummary> createState() =>
+      _PreviousAttemptsSummaryState();
+}
+
+class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -43,7 +62,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
               height: 20.0,
             ),
             Text(
-              '${AppString.highestGrade} : $highestGrade / 100',
+              '${widget.gradingMethod} : ${widget.highestGrade} / ${widget.overallGrade.toStringAsFixed(1)}',
               style: AppResponsive.isDesktop(context)
                   ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
                   : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
@@ -58,7 +77,9 @@ class PreviousAttemptsSummary extends StatelessWidget {
               child: Column(
                 children: [
                   // Table headers
-                  const PreviousSummaryHeaders(),
+                  PreviousSummaryHeaders(
+                      overallGrade: widget.overallGrade,
+                      totalMarks: widget.totalMarks),
 
                   // Table rows
                   Builder(builder: (context) {
@@ -68,8 +89,9 @@ class PreviousAttemptsSummary extends StatelessWidget {
                     return AppFutureBuilder(
                       fetchData: () async {
                         await quizSummaryProvider.fetchQuizData(
-                          quizId: quizId,
+                          quizId: widget.quizId,
                           api: QuizSubApi.modQuizGetUserAttempts,
+                          attemptStatus: 'all',
                         );
                       },
                       successBuilder: () {
@@ -93,8 +115,46 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                     final calculatedGrade =
                                         attempt.sumgrades != null &&
                                                 attempt.sumgrades != 0
-                                            ? attempt.sumgrades! / 3 * 100
+                                            ? attempt.sumgrades! /
+                                                widget.totalMarks *
+                                                widget.overallGrade
                                             : 0;
+
+                                    final previousAttemptId = attempt.id;
+
+                                    final sumGrade = attempt.sumgrades;
+
+                                    final String sumGradeText =
+                                        (sumGrade != null)
+                                            ? sumGrade.toString()
+                                            : AppString.pending;
+
+                                    final attemptFinishTime =
+                                        DateTime.fromMillisecondsSinceEpoch(
+                                            attempt.timefinish! * 1000);
+
+                                    final currentTime = DateTime.now();
+
+                                    // Calculate the difference in milliseconds
+                                    final differenceInMilliseconds = currentTime
+                                        .difference(attemptFinishTime)
+                                        .inMilliseconds;
+                                    final differenceInSeconds =
+                                        differenceInMilliseconds / 1000;
+                                    final reviewBeforeTwoMin =
+                                        differenceInSeconds > 120;
+                                    final reviewAfterTwoMin =
+                                        differenceInSeconds < 120;
+
+                                    final reviewAvailableTime = widget
+                                                .quizClosesTime !=
+                                            0
+                                        ? AppDateTimeFormats
+                                            .formatTimestampToReadableDateTime(
+                                                widget.quizClosesTime,
+                                                AppDateTimeFormats
+                                                    .dateTimeDDMMYY)
+                                        : '';
 
                                     return TableRow(
                                       decoration: const BoxDecoration(
@@ -126,10 +186,10 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                             children: [
                                               Text(
                                                 attempt.state == 'finished'
-                                                    ? 'Finished'
+                                                    ? AppString.finished
                                                     : attempt.state ==
                                                             'inprogress'
-                                                        ? 'In progress'
+                                                        ? AppString.inProgress
                                                         : attempt.state ?? '-',
                                                 style: AppText.title_16_1
                                                     .copyWith(
@@ -139,7 +199,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                               if (attempt.state != 'inprogress')
                                                 Text(
                                                   '${AppString.submitted} ${AppDateTimeFormats.formatTimestampToReadableDateTime(attempt.timefinish!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)}',
-                                                  style: AppText.title_16_1
+                                                  style: AppText.title_14_1
                                                       .copyWith(
                                                           color: AppColors
                                                               .spaceCadet),
@@ -150,15 +210,36 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                         Padding(
                                           padding: const EdgeInsets.all(10.0),
                                           child: Center(
-                                            child: Text(
-                                              attempt.state == 'inprogress'
-                                                  ? '-'
-                                                  : '${attempt.sumgrades}',
-                                              style: AppText.title_16_1
-                                                  .copyWith(
-                                                      color:
-                                                          AppColors.spaceCadet),
-                                            ),
+                                            child: attempt.state == 'inprogress'
+                                                ? Text(
+                                                    '-',
+                                                    style: AppText.title_16_1
+                                                        .copyWith(
+                                                            color: AppColors
+                                                                .spaceCadet),
+                                                  )
+                                                : RichText(
+                                                    text: TextSpan(
+                                                      children: [
+                                                        TextSpan(
+                                                          text: sumGradeText,
+                                                          style: AppText
+                                                              .title_16_1
+                                                              .copyWith(
+                                                            color: sumGradeText ==
+                                                                    AppString
+                                                                        .pending
+                                                                ? AppColors
+                                                                    .ceruleanBlue
+                                                                : AppColors
+                                                                    .spaceCadet,
+                                                            fontFamily: AppFonts
+                                                                .satoshiFontFamily,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
                                           ),
                                         ),
                                         Padding(
@@ -168,7 +249,7 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                               attempt.state == 'inprogress'
                                                   ? '-'
                                                   : calculatedGrade
-                                                      .toStringAsFixed(2),
+                                                      .toStringAsFixed(1),
                                               style: AppText.title_16_1
                                                   .copyWith(
                                                       color:
@@ -179,26 +260,25 @@ class PreviousAttemptsSummary extends StatelessWidget {
                                         Padding(
                                           padding: const EdgeInsets.all(10.0),
                                           child: Center(
-                                              child: attempt.state !=
-                                                      'inprogress'
-                                                  ? TextButton(
-                                                      onPressed: () {},
-                                                      child: const Text(
-                                                        'Review',
-                                                        style: TextStyle(
-                                                          color: Colors.blue,
-                                                          fontSize: 16.0,
-                                                        ),
-                                                      ),
-                                                    )
-                                                  : Text(
-                                                      '-',
-                                                      style: AppText.title_16_1
-                                                          .copyWith(
-                                                              color: AppColors
-                                                                  .spaceCadet),
-                                                    )),
-                                        ),
+                                            child: attempt.state != 'inprogress'
+                                                ? _buildReviewWidget(
+                                                    widget.reviewAttempt!,
+                                                    previousAttemptId!,
+                                                    sumGrade ?? 0.0,
+                                                    reviewBeforeTwoMin,
+                                                    reviewAfterTwoMin,
+                                                    reviewAvailableTime,
+                                                  )
+                                                : Text(
+                                                    '-',
+                                                    style: AppText.title_16_1
+                                                        .copyWith(
+                                                      color:
+                                                          AppColors.spaceCadet,
+                                                    ),
+                                                  ),
+                                          ),
+                                        )
                                         // Padding(
                                         //   padding: const EdgeInsets.all(10.0),
                                         //   child: Text(
@@ -232,5 +312,94 @@ class PreviousAttemptsSummary extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildReviewWidget(
+    int? reviewAttempt,
+    int? previousAttemptId,
+    double? sumGrade,
+    bool? reviewBeforeTwoMin,
+    bool? reviewAfterTwoMin,
+    String? reviewAvailableTime,
+  ) {
+    // Review options
+    final noOptionEnabled = reviewAttempt == 65536;
+
+    final noReviewCode = reviewAttempt == 0;
+
+    final immediateAfterAttemptAfterTwo =
+        (reviewAttempt == 69632) && reviewBeforeTwoMin == true;
+
+    final immediateAfterAttemptBeforeTwo =
+        (reviewAttempt == 69632) && reviewBeforeTwoMin == false;
+
+    final afterQuizClosed = reviewAttempt == 65552;
+
+    final laterWithOthersAfterTwo =
+        (reviewAttempt == 65792 || reviewAttempt == 65808) &&
+            reviewAfterTwoMin == false;
+
+    final laterWithOthersBeforeTwo =
+        (reviewAttempt == 65792 || reviewAttempt == 65808) &&
+            reviewAfterTwoMin == true;
+
+    final immediateWithLater = reviewAttempt == 69888;
+
+    final allOptionsEnabled = reviewAttempt == 69904;
+
+    final immediateWithAfterClosedAfterTwo =
+        (reviewAttempt == 69632 || reviewAttempt == 69648) &&
+            reviewBeforeTwoMin == true;
+
+    final immediateWithAfterClosedBeforeTwo =
+        (reviewAttempt == 69632 || reviewAttempt == 69648) &&
+            reviewBeforeTwoMin == false;
+
+    if (noOptionEnabled ||
+        immediateAfterAttemptAfterTwo ||
+        laterWithOthersBeforeTwo) {
+      return Center(
+        child: Text(
+          AppString.notPermitted,
+          style: AppText.title_16_1.copyWith(color: AppColors.unselectedGrey),
+        ),
+      );
+    } else if (afterQuizClosed || immediateWithAfterClosedAfterTwo) {
+      return RichText(
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          style: AppText.title_14_1.copyWith(
+            color: AppColors.unselectedGrey,
+            fontFamily: AppFonts.satoshiFontFamily,
+          ),
+          children: [
+            const TextSpan(
+              text: '${AppString.available}\n',
+            ),
+            TextSpan(
+              text: reviewAvailableTime,
+            ),
+          ],
+        ),
+      );
+    } else if (noReviewCode ||
+        immediateAfterAttemptBeforeTwo ||
+        laterWithOthersAfterTwo ||
+        immediateWithLater ||
+        allOptionsEnabled ||
+        immediateWithAfterClosedBeforeTwo) {
+      return TextButton(
+        onPressed: () => widget.onPressed(
+          previousAttemptId!,
+          sumGrade ?? 0.0,
+        ),
+        child: Text(
+          AppString.review,
+          style: AppText.title_16_1.copyWith(color: AppColors.blue),
+        ),
+      );
+    } else {
+      return Container();
+    }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
@@ -8,12 +9,14 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         AppText,
         Avatar,
+        LeaderboardProvider,
         LeaderboardResponsive,
         RoundedXpContainer,
         UserFullName;
 
 class RoundedUserContainer extends StatefulWidget {
   final double roundedUserContainerWidth;
+  final String? userId;
   final String fullName;
   final bool showArrow;
   final double xpContainerLeftPosition;
@@ -38,6 +41,7 @@ class RoundedUserContainer extends StatefulWidget {
     this.originalIndex,
     this.onUserItemClick,
     this.applyHoverEffect,
+    this.userId,
   });
 
   @override
@@ -49,7 +53,12 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedUser = widget.fullName.toLowerCase() == 'sabrina holmes';
+    final ratingsProvider =
+        Provider.of<LeaderboardProvider>(context, listen: false);
+
+    final loggedUserId = ratingsProvider.getUserId();
+
+    bool isLoggedUser = widget.userId == loggedUserId;
 
     final double roundedUserContainerLeftPadding =
         LeaderboardResponsive().getRoundedUserContainerLeftPadding(context);
@@ -177,12 +186,14 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100.0),
                   child: Image.asset(
-                    widget.originalIndex == 1 ||
-                            widget.originalIndex == 3 ||
-                            widget.originalIndex == 6 ||
-                            widget.originalIndex == 8
-                        ? AppImages.downArrow
-                        : AppImages.upArrow,
+                    AppImages.upArrow,
+                    // Image.asset(
+                    //   widget.originalIndex == 1 ||
+                    //           widget.originalIndex == 3 ||
+                    //           widget.originalIndex == 6 ||
+                    //           widget.originalIndex == 8
+                    //       ? AppImages.downArrow
+                    //       : AppImages.upArrow,
                     fit: BoxFit.fill,
                     height: 35.0,
                     width: 35.0,

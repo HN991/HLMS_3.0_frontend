@@ -9,7 +9,6 @@ import 'package:hslms/common/config/app_packages.dart'
         MostPopularCoursesPage,
         MyCurrentCouresPage,
         MyRecentCoursesPage,
-        MyRecommendedCoursePage,
         TitleName;
 
 class MyCoursePage extends StatefulWidget {
@@ -30,7 +29,7 @@ class _MyCoursePageState extends State<MyCoursePage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
   }
 
   @override
@@ -47,16 +46,16 @@ class _MyCoursePageState extends State<MyCoursePage>
             if (!AppResponsive.isMobile(context))
               Expanded(
                 child: MainTabBar(
-                  tabContainerWidth: 665,
+                  tabContainerWidth: 480,
                   tabController: _tabController,
                   tabOneName: AppString.recent,
-                  tabTwoName: AppString.current,
+                  tabTwoName: AppString.enrolled,
                   tabThreeName: AppString.mostPopular,
-                  tabFourName: AppString.recommended,
+                  // tabFourName: AppString.recommended,
                   tabOneNameWidth: 101,
                   tabTwoNameWidth: 125,
                   tabThreeNameWidth: 150,
-                  tabFourNameWidth: 150,
+                  // tabFourNameWidth: 150,
                   unselectedLabelColor: AppColors.bodyText,
                 ),
               ),
@@ -86,13 +85,13 @@ class _MyCoursePageState extends State<MyCoursePage>
                   tabContainerWidth: 430,
                   tabController: _tabController,
                   tabOneName: AppString.recent,
-                  tabTwoName: AppString.current,
+                  tabTwoName: AppString.enrolled,
                   tabThreeName: AppString.mostPopular,
-                  tabFourName: AppString.recommended,
+                  // tabFourName: AppString.recommended,
                   tabOneNameWidth: 50,
                   tabTwoNameWidth: 50,
                   tabThreeNameWidth: 90,
-                  tabFourNameWidth: 100,
+                  // tabFourNameWidth: 100,
                   unselectedLabelColor: AppColors.bodyText,
                   tabFontSize: 14,
                   tabBarHeight: 30,
@@ -117,8 +116,8 @@ class _MyCoursePageState extends State<MyCoursePage>
               children: [
                 MyRecentCoursesPage(onTapped: widget.onTapped),
                 MyCurrentCouresPage(onTapped: widget.onTapped),
-                MyRecommendedCoursePage(onTapped: widget.onTapped),
                 MostPopularCoursesPage(onTapped: widget.onTapped),
+                // MyRecommendedCoursePage(onTapped: widget.onTapped),
               ],
             ),
           ),

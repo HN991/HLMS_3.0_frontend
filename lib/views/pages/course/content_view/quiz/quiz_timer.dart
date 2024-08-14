@@ -5,10 +5,12 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class QuizTimer extends StatelessWidget {
   final int endtime;
+  final VoidCallback onTimeOver;
 
   const QuizTimer({
     super.key,
     required this.endtime,
+    required this.onTimeOver,
   });
 
   @override
@@ -29,9 +31,7 @@ class QuizTimer extends StatelessWidget {
           style: AppText.title_16_6.copyWith(color: AppColors.spaceCadet),
           dangerDuration: dangerDuration,
           dangerStyle: AppText.title_16_6.copyWith(color: AppColors.pink),
-          onTimeOver: () {
-            // print("TIME OVER"); // Remove later
-          },
+          onTimeOver: onTimeOver,
         ),
       ],
     );
