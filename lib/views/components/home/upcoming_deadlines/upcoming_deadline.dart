@@ -7,8 +7,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         AppString,
         AppText,
-        CountdownTimer,
-        UpcomingDeadlineTile;
+        CountdownTimer;
 
 class UpcomingDeadline extends StatelessWidget {
   final String deadlineName;
@@ -31,10 +30,6 @@ class UpcomingDeadline extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        UpcomingDeadlineTile(
-          deadlineName: deadlineName,
-          deadlineDate: deadlineDate,
-        ),
         SizedBox(
           height: AppResponsive.isDesktop(context) ? 60 : 100,
           child: ListTile(

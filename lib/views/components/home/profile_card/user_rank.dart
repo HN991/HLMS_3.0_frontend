@@ -3,7 +3,9 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppText, AppColors, AppString;
 
 class UserRank extends StatelessWidget {
-  const UserRank({super.key});
+  final String userRank;
+
+  const UserRank({super.key, required this.userRank});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +22,11 @@ class UserRank extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: Text(
-          '${AppString.rank}: Skilled',
-          style: AppText.title_14_1.copyWith(color: AppColors.white),
+        child: FittedBox(
+          child: Text(
+            '${AppString.rank}: $userRank',
+            style: AppText.title_14_1.copyWith(color: AppColors.white),
+          ),
         ),
       ),
     );

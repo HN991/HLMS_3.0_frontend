@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         ActivityPdf,
+        ActivityQuizMainPage,
         ActivityVideo,
         AppColors,
         AppFutureBuilder,
@@ -130,10 +131,10 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                       return AppFutureBuilder(
                         fetchData: () async {
                           await completionProvider.fetchCompletionData(
-                            cmid: widget.activityId,
-                            api: CompletionApi
-                                .coreCompletionOverrideActivityCompletionStatus,
-                          );
+                              cmid: widget.activityId,
+                              api: CompletionApi
+                                  .coreCompletionOverrideActivityCompletionStatus,
+                              forceFetch: true);
                         },
                         successBuilder: () {
                           return Container(
@@ -161,8 +162,17 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
                 // 4- Quiz
                 else if (widget.activityIdentification == 'quiz')
                   Container(
-                    height: AppResponsive.isDesktop(context) ? 400 : 200,
-                    color: AppColors.pink200,
+                    height: AppResponsive.isDesktop(context) ? 635 : 200,
+                    width: double.infinity,
+                    color: AppColors.backgroundGrey,
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.fromLTRB(10.0, 20.0, 10.0, 15.0),
+                      child: ActivityQuizMainPage(
+                        courseId: widget.courseId,
+                        activityId: widget.activityId,
+                      ),
+                    ),
                   )
 
                 // 5- All other activity types
@@ -201,6 +211,7 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
     await completionProvider.fetchCompletionData(
       cmid: widget.activityId,
       api: CompletionApi.coreCompletionOverrideActivityCompletionStatus,
+      forceFetch: true,
     );
   }
 }

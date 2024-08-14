@@ -6,7 +6,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppProviders,
         BadgeProvider,
         EarnedBadgeWidget,
-        AppImages;
+        AppImages,
+        AppString;
 
 class HorizontalScrollBadgesPage extends StatelessWidget {
   const HorizontalScrollBadgesPage({super.key});
@@ -20,39 +21,43 @@ class HorizontalScrollBadgesPage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final badgeProvider = Provider.of<BadgeProvider>(context);
-            // print(courseProvider.courses);
+            final ScrollController scrollController = ScrollController();
+
             return AppFutureBuilder(
               fetchData: () async {
                 await badgeProvider.fetchBadgeData();
               },
               successBuilder: () {
-                if (badgeProvider.badges.isNotEmpty) {
-                  return ListView.builder(
+                return GestureDetector(
+                  onHorizontalDragUpdate: (details) {
+                    scrollController.jumpTo(
+                      scrollController.offset - details.delta.dx,
+                    );
+                  },
+                  child: ListView.builder(
+                    controller: scrollController,
                     scrollDirection: Axis.horizontal,
-                    itemCount: badgeProvider.badges.length,
+                    itemCount: badgeProvider.badges.isNotEmpty
+                        ? badgeProvider.badges.length
+                        : 5,
                     itemBuilder: (context, index) {
-                      final badge = badgeProvider.badges[index];
-
-                      return EarnedBadgeWidget(
-                        badgeImage: badge.badgeurl!,
-                        title: badge.name,
-                        subtitle: badge.description,
-                      );
+                      if (badgeProvider.badges.isNotEmpty) {
+                        final badge = badgeProvider.badges[index];
+                        return EarnedBadgeWidget(
+                          badgeImage: badge.badgeurl!,
+                          title: badge.name,
+                          subtitle: badge.description,
+                        );
+                      } else {
+                        return const EarnedBadgeWidget(
+                          badgeImage: AppImages.defaultBadge,
+                          title: AppString.noBadge,
+                          subtitle: AppString.noBadgeAvailable,
+                        );
+                      }
                     },
-                  );
-                } else {
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 5,
-                    itemBuilder: (context, index) {
-                      return const EarnedBadgeWidget(
-                        badgeImage: AppImages.defaultBadge,
-                        title: 'No badge',
-                        subtitle: 'No badge available',
-                      );
-                    },
-                  );
-                }
+                  ),
+                );
               },
               errorBuilder: (error) => Text('Error: $error'),
             );

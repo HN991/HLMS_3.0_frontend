@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppDateTimeFormats,
         AppFutureBuilder,
+        AppImages,
         AppProviders,
         AppString,
         CourseWidget,
@@ -24,39 +25,48 @@ class MyCurrentCouresPage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final enrolProvider = Provider.of<EnrolProvider>(context);
+            final ScrollController scrollController = ScrollController();
             // print(courseProvider.courses);
             return AppFutureBuilder(
               fetchData: () => enrolProvider.fetchEnrolData(),
               successBuilder: () {
                 if (enrolProvider.enrols.isNotEmpty) {
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: enrolProvider.enrols.length,
-                    itemBuilder: (context, index) {
-                      final enrol = enrolProvider.enrols[index];
-                      final int courseId = enrol.id;
-                      final String fullName = enrol.fullname;
-                      final enrolDueDate = enrol.deadline;
-                      final overviewFiles = enrol.overviewfiles[0];
-                      final deadline =
-                          AppDateTimeFormats.formatTimestampToReadableDate(
-                              enrolDueDate);
-                      final durationToEnd =
-                          DateTime.parse(deadline).difference(DateTime.now());
-                      String imageUrl;
-
-                      imageUrl = overviewFiles.fileurl;
-
-                      return CourseWidget(
-                        imageUrl: imageUrl,
-                        title: enrol.fullname,
-                        category: enrol.category.toString(),
-                        deadline: deadline,
-                        progress: enrol.progress.toDouble(),
-                        durationToEnd: durationToEnd,
-                        onTapped: () => onTapped(courseId, fullName),
+                  return GestureDetector(
+                    onHorizontalDragUpdate: (details) {
+                      scrollController.jumpTo(
+                        scrollController.offset - details.delta.dx,
                       );
                     },
+                    child: ListView.builder(
+                      controller: scrollController,
+                      scrollDirection: Axis.horizontal,
+                      itemCount: enrolProvider.enrols.length,
+                      itemBuilder: (context, index) {
+                        final enrol = enrolProvider.enrols[index];
+                        final int courseId = enrol.id;
+                        final String fullName = enrol.fullname;
+                        final enrolDueDate = enrol.deadline;
+                        final deadline =
+                            AppDateTimeFormats.formatTimestampToReadableDate(
+                                enrolDueDate);
+                        final durationToEnd =
+                            DateTime.parse(deadline).difference(DateTime.now());
+                        final String imageUrl = enrol.overviewfiles.isNotEmpty
+                            ? enrol.overviewfiles[0].fileurl
+                            : AppImages.banner;
+
+                        return CourseWidget(
+                          imageUrl: imageUrl,
+                          title: enrol.fullname,
+                          category: enrol.category.toString(),
+                          deadline: deadline,
+                          progress:
+                              double.parse(enrol.progress.toStringAsFixed(2)),
+                          durationToEnd: durationToEnd,
+                          onTapped: () => onTapped(courseId, fullName),
+                        );
+                      },
+                    ),
                   );
                 } else {
                   return const Center(

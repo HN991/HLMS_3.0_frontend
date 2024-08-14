@@ -8,13 +8,19 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppProviders,
         AppResponsive,
+        AppString,
+        AppText,
         CoursesPage,
         EarnedBadgesPage,
         GreetingWithName,
+        HomeResponsive,
         MyCoursePage,
         MyCurrentModulePage,
         MyProgressBarPage,
+        NotificationPage,
         ProfileCard,
+        SocialPostProvider,
+        SocialPostTile,
         UpcomingDeadlinesPage,
         UserProvider;
 
@@ -71,6 +77,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    var socialPostProvider = Provider.of<SocialPostProvider>(context);
+    final double socialWallHeight = HomeResponsive().socialWallHeight(context);
+    final double socialWallWidth = HomeResponsive().socialWallWidth(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
@@ -134,7 +143,7 @@ class _HomePageState extends State<HomePage> {
                                                   height:
                                                       AppResponsive.isDesktop(
                                                               context)
-                                                          ? 375
+                                                          ? 350
                                                           : 610,
                                                   // user profile card
                                                   child: const ProfileCard(),
@@ -234,6 +243,154 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 if (AppResponsive.isMobile(context))
                                   const MyProgressBarPage(),
+                                //social wall and notificaton
+                                if (!AppResponsive.isMobile(context))
+                                  Container(
+                                    padding: const EdgeInsets.all(16),
+                                    margin: const EdgeInsets.only(top: 20),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          flex: 3,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: AppColors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            padding: const EdgeInsets.only(
+                                                right: 50, left: 20),
+                                            height: 1000,
+                                            child: Column(
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(
+                                                      16.0),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    // crossAxisAlignment:
+                                                    //     CrossAxisAlignment.start,
+                                                    children: [
+                                                      const Text(
+                                                        AppString.socialWall,
+                                                        style:
+                                                            AppText.title_22_7,
+                                                      ),
+                                                      Text(
+                                                        AppString
+                                                            .goToSocialWall,
+                                                        style: AppText
+                                                            .title_16_7
+                                                            .copyWith(
+                                                                color: AppColors
+                                                                    .blue),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  width: socialWallWidth,
+                                                  height: socialWallHeight,
+                                                  child: ListView.builder(
+                                                    itemCount: 2,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      var socialPost =
+                                                          socialPostProvider
+                                                                  .socialPostList[
+                                                              index];
+
+                                                      return SocialPostTile(
+                                                        userFirstName:
+                                                            socialPost
+                                                                .userFirstName,
+                                                        userLastName: socialPost
+                                                            .userLastName,
+                                                        userProfilePicURL:
+                                                            socialPost
+                                                                .userProfilePicURL,
+                                                        replyUserCount:
+                                                            socialPost
+                                                                .replyUserCount
+                                                                .toString(),
+                                                        postBody:
+                                                            socialPost.postBody,
+                                                        commentCount: socialPost
+                                                            .commentCount
+                                                            .toString(),
+                                                        hoursAgo: socialPost
+                                                            .hoursAgo
+                                                            .toString(),
+                                                        likeCount: socialPost
+                                                            .likeCount
+                                                            .toString(),
+                                                        postBodyImage:
+                                                            socialPost
+                                                                .postBodyImage!,
+                                                        postDate:
+                                                            socialPost.postDate,
+                                                      );
+                                                    },
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        //notification
+                                        Expanded(
+                                          flex: 1,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: AppColors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            height: 1000,
+                                            child: Column(
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.all(
+                                                      16.0),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      const Text(
+                                                        AppString.notification,
+                                                        style:
+                                                            AppText.title_22_7,
+                                                      ),
+                                                      Text(
+                                                        AppString.viewAll,
+                                                        style: AppText
+                                                            .title_16_7
+                                                            .copyWith(
+                                                          color: AppColors.blue,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 10,
+                                                ),
+                                                const Expanded(
+                                                  child: NotificationPage(),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                               ],
                             ),
                           )

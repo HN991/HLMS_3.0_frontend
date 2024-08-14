@@ -5,8 +5,11 @@ import 'package:hslms/common/config/app_packages.dart'
     show LinearPercentIndicator, AppColors;
 
 class PercentIndicator extends StatelessWidget {
+  final double progress;
+
   const PercentIndicator({
     super.key,
+    required this.progress,
   });
 
   @override
@@ -20,7 +23,7 @@ class PercentIndicator extends StatelessWidget {
         height: 11.0,
         child: LinearPercentIndicator(
           lineHeight: 11.0,
-          percent: 0.9,
+          percent: progress,
           backgroundColor: AppColors.antiflashWhite,
           progressColor: AppColors.mediumGreen,
           barRadius: const Radius.circular(10),

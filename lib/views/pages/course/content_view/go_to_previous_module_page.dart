@@ -3,7 +3,9 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppResponsive, GoToPreviousModule, AppColors;
 
 class GoToPreviousModulePage extends StatelessWidget {
-  const GoToPreviousModulePage({super.key});
+  final String? fullName;
+
+  const GoToPreviousModulePage({super.key, this.fullName});
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,9 @@ class GoToPreviousModulePage extends StatelessWidget {
                 color: AppColors.blue,
               ),
               height: 122,
-              child: const GoToPreviousModule(),
+              child: GoToPreviousModule(
+                fullName: fullName,
+              ),
             ),
           ),
         ],
