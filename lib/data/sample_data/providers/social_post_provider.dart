@@ -16,7 +16,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      // postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.banner,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
