@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
-// import 'package:hslms/data/sample_data/models/social_post.dart';
-
-import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppImages, AppResponsive, SocialPostList, SocialPostProvider;
+    show AppImages, AppResponsive, SocialPostList;
 
 class SocialPostListSection extends StatelessWidget {
   const SocialPostListSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var socialPosts = Provider.of<SocialPostProvider>(context).socialPostList;
     return Column(
       children: [
         Center(
@@ -25,7 +21,7 @@ class SocialPostListSection extends StatelessWidget {
             ),
           ),
         ),
-        SocialPostList(socialPosts: socialPosts),
+        const SocialPostList(),
       ],
     );
   }

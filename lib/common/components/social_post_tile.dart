@@ -1,11 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, Avatar, SocialPost;
+    show AppColors, AppString, AppText, Avatar;
 
 class SocialPostTile extends StatelessWidget {
-  final SocialPost socialPost;
+  final String userFirstName;
+  final String userLastName;
+  final String postDate;
+  final String hoursAgo;
+  final String likeCount;
+  final String commentCount;
+  final String replyUserCount;
+  final String userProfilePicURL;
+  final String postBody;
+  final String? postBodyImage; // Nullable
 
-  const SocialPostTile({super.key, required this.socialPost});
+  const SocialPostTile({
+    super.key,
+    required this.userFirstName,
+    required this.userLastName,
+    required this.postDate,
+    required this.hoursAgo,
+    required this.likeCount,
+    required this.commentCount,
+    required this.replyUserCount,
+    required this.userProfilePicURL,
+    required this.postBody,
+    this.postBodyImage, // Nullable
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,18 +40,17 @@ class SocialPostTile extends StatelessWidget {
             Row(
               children: [
                 Avatar(
-                  imgUrl: socialPost.userProfilePicURL,
+                  imgUrl: userProfilePicURL,
                   size: 48,
                 ),
                 const SizedBox(width: 8),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                        '${socialPost.userFirstName} ${socialPost.userLastName}',
+                    Text('$userFirstName $userLastName',
                         style: AppText.title_20_7),
                     Text(
-                      '${socialPost.postDate} • ${socialPost.hoursAgo} ${AppString.hoursAgo}',
+                      '$postDate • $hoursAgo ${AppString.hoursAgo}',
                       style: AppText.title_12_3.copyWith(
                         color: AppColors.frenchGrey,
                       ),
@@ -41,14 +61,13 @@ class SocialPostTile extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              socialPost.postBody,
+              postBody,
               style: AppText.title_18_4,
             ),
-            if (socialPost.postBodyImage != null)
-              SizedBox(
-                height: 200,
-                child: Image.asset(socialPost.postBodyImage!),
-              ),
+            if (postBodyImage != null) ...[
+              const SizedBox(height: 20),
+              Image.network(postBodyImage!),
+            ],
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -57,7 +76,6 @@ class SocialPostTile extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        // const Icon(Icons.thumb_up_outlined),
                         IconButton(
                           onPressed: () {},
                           icon: const Icon(Icons.thumb_up_outlined),
@@ -76,7 +94,7 @@ class SocialPostTile extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                      '${socialPost.likeCount} ${AppString.likes}. ${socialPost.commentCount} ${AppString.comments}',
+                      '$likeCount ${AppString.likes}. $commentCount ${AppString.comments}',
                       style: AppText.title_14_1.copyWith(
                         color: AppColors.frenchGrey,
                       ),
@@ -86,14 +104,12 @@ class SocialPostTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            Text('${socialPost.replyUserCount} ${AppString.othersReplied}'),
+            Text('$replyUserCount ${AppString.othersReplied}'),
             const SizedBox(height: 20),
-            //add user comment box
-
             Row(
               children: [
                 Avatar(
-                  imgUrl: socialPost.userProfilePicURL,
+                  imgUrl: userProfilePicURL,
                   size: 48,
                 ),
                 const SizedBox(width: 8),
@@ -104,22 +120,19 @@ class SocialPostTile extends StatelessWidget {
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(
-                          color:
-                              AppColors.lightGrey, // Set the border color here
+                          color: AppColors.lightGrey,
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(
-                          color:
-                              AppColors.lightGrey, // Set the border color here
+                          color: AppColors.lightGrey,
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                         borderSide: const BorderSide(
-                          color:
-                              AppColors.lightGrey, // Set the border color here
+                          color: AppColors.lightGrey,
                           width: 2.0,
                         ),
                       ),

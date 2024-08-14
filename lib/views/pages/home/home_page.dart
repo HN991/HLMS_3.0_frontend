@@ -306,8 +306,35 @@ class _HomePageState extends State<HomePage> {
                                                               index];
 
                                                       return SocialPostTile(
-                                                          socialPost:
-                                                              socialPost);
+                                                        userFirstName:
+                                                            socialPost
+                                                                .userFirstName,
+                                                        userLastName: socialPost
+                                                            .userLastName,
+                                                        userProfilePicURL:
+                                                            socialPost
+                                                                .userProfilePicURL,
+                                                        replyUserCount:
+                                                            socialPost
+                                                                .replyUserCount
+                                                                .toString(),
+                                                        postBody:
+                                                            socialPost.postBody,
+                                                        commentCount: socialPost
+                                                            .commentCount
+                                                            .toString(),
+                                                        hoursAgo: socialPost
+                                                            .hoursAgo
+                                                            .toString(),
+                                                        likeCount: socialPost
+                                                            .likeCount
+                                                            .toString(),
+                                                        postBodyImage:
+                                                            socialPost
+                                                                .postBodyImage!,
+                                                        postDate:
+                                                            socialPost.postDate,
+                                                      );
                                                     },
                                                   ),
                                                 )
