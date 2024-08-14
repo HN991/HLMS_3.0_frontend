@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, SocialPostList;
+    show AppColors, SocialPostListSection;
 
 class SocialWallPage extends StatelessWidget {
   const SocialWallPage({super.key});
@@ -17,11 +17,11 @@ class SocialWallPage extends StatelessWidget {
               padding: EdgeInsets.all(16.0),
               child: Center(
                 child: SizedBox(
-                  width: 1000,
+                  // width: 1000,
                   child: SingleChildScrollView(
                     primary: false,
                     padding: EdgeInsets.only(right: 16),
-                    child: SocialPostList(),
+                    child: SocialPostListSection(),
                   ),
                 ),
               ),

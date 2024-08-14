@@ -66,6 +66,7 @@ class AppString {
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
   static const goodMorning = 'Good morning';
+  static const goToSocialWall = 'Go to Social wall';
   static const grade = 'Grade';
   static const gradebook = 'Gradebook';
   static const gradetoPass = 'Grade to Pass';
@@ -120,6 +121,7 @@ class AppString {
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
+  static const notification = 'Notification';
   static const notPermitted = 'Not permitted';
   static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
   static const oct = 'Oct';
