@@ -10,10 +10,13 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppProviders,
         AppResponsive,
+        AppString,
+        AppText,
         CompletionApi,
         CompletionProvider,
         ContentTheory,
-        ContentViewHeader;
+        ContentViewHeader,
+        CoursePageResponsive;
 
 class ContentViewSectionPage extends StatefulWidget {
   final int courseId;
@@ -54,153 +57,158 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
 
   @override
   Widget build(BuildContext context) {
-    // print('course: ${widget.courseId}');
-    // print('Module ID: ${widget.moduleId}, Activity ID: ${widget.activityId}');
-    // print('Activity Identification: ${widget.activityIdentification}');
-    // print('Activity mimetype: ${widget.activityMimetype}');
+    final double activityHeight =
+        CoursePageResponsive().getActivityHeight(context);
+    final double pdfHeight = CoursePageResponsive().getPdfHeight(context);
+    final double marginValue =
+        CoursePageResponsive().getContentViewSectionMargin(context);
 
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
-      child: Expanded(
-        flex: 3,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 500),
-          child: Container(
-            margin: const EdgeInsets.only(bottom: 20),
-            padding: AppResponsive.isDesktop(context)
-                ? const EdgeInsets.all(16)
-                : const EdgeInsets.all(0),
-            decoration: BoxDecoration(
-              border: Border.all(
-                width: 2,
-                color: AppColors.white,
-              ),
-              borderRadius: BorderRadius.circular(20),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 500),
+        child: Container(
+          margin: AppResponsive.isDesktop(context)
+              ? const EdgeInsets.only(bottom: 20)
+              : EdgeInsets.only(
+                  bottom: 2, left: marginValue, right: marginValue),
+          padding: AppResponsive.isDesktop(context)
+              ? const EdgeInsets.all(16)
+              : const EdgeInsets.all(0),
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: 2,
               color: AppColors.white,
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ContentViewHeader(
-                  activityName: widget.activityName ?? 'Activity',
+            borderRadius: BorderRadius.circular(
+                AppResponsive.isDesktop(context) ? 20 : 0),
+            color: AppColors.white,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ContentViewHeader(
+                activityName: widget.activityName ?? 'Activity',
+              ),
+
+              // Activity Types
+              // 1- Video
+              if (widget.activityIdentification == 'resource' &&
+                  widget.activityMimetype == 'video/mp4')
+                Builder(
+                  builder: (context) {
+                    final completionProvider =
+                        Provider.of<CompletionProvider>(context, listen: false);
+                    return AppFutureBuilder(
+                      fetchData: () async {},
+                      successBuilder: () {
+                        return Container(
+                          height: activityHeight,
+                          color: AppColors.white,
+                          child: ActivityVideo(
+                            videoURL: widget.activityUrl ?? '',
+                            videoProgress: (double progress) {
+                              if (progress == 1) {
+                                fetchData(completionProvider);
+                              }
+                            },
+                          ),
+                        );
+                      },
+                      errorBuilder: (error) => Text('Error: $error'),
+                      loadingIndicatorHeight: activityHeight,
+                    );
+                  },
+                )
+
+              // 2- Pdf
+              else if (widget.activityIdentification == 'resource' &&
+                  widget.activityMimetype == 'application/pdf')
+                Builder(
+                  builder: (context) {
+                    final completionProvider =
+                        Provider.of<CompletionProvider>(context, listen: false);
+                    return AppFutureBuilder(
+                      fetchData: () async {
+                        await completionProvider.fetchCompletionData(
+                            cmid: widget.activityId,
+                            api: CompletionApi
+                                .coreCompletionOverrideActivityCompletionStatus,
+                            forceFetch: true);
+                      },
+                      successBuilder: () {
+                        return Container(
+                          height: pdfHeight,
+                          color: AppColors.white,
+                          child: ActivityPdf(pdfURL: widget.activityUrl ?? ''),
+                        );
+                      },
+                      errorBuilder: (error) => Text('Error: $error'),
+                      loadingIndicatorHeight: pdfHeight,
+                    );
+                  },
+                )
+
+              // 3- URL
+              else if (widget.activityIdentification == 'url')
+                Container(
+                  height: activityHeight,
+                  color: AppColors.celadonGreen,
+                )
+
+              // 4- Quiz
+              else if (widget.activityIdentification == 'quiz')
+                Container(
+                  height: AppResponsive.isDesktop(context) ? 635 : 250,
+                  width: double.infinity,
+                  color: AppColors.backgroundGrey,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(10.0, 20.0, 10.0, 15.0),
+                    child: ActivityQuizMainPage(
+                      courseId: widget.courseId,
+                      activityId: widget.activityId,
+                    ),
+                  ),
+                )
+
+              // 5- All other activity types
+              else
+                Container(
+                  height: activityHeight,
+                  color: AppColors.backgroundGrey,
                 ),
 
-                // Activity Types
-                // 1- Video
-                if (widget.activityIdentification == 'resource' &&
-                    widget.activityMimetype == 'video/mp4')
-                  Builder(
-                    builder: (context) {
-                      final completionProvider =
-                          Provider.of<CompletionProvider>(context,
-                              listen: false);
-                      return AppFutureBuilder(
-                        fetchData: () async {},
-                        successBuilder: () {
-                          return Container(
-                            height:
-                                AppResponsive.isDesktop(context) ? 500 : 200,
-                            color: AppColors.white,
-                            child: ActivityVideo(
-                              videoURL: widget.activityUrl ?? '',
-                              videoProgress: (double progress) {
-                                if (progress == 1) {
-                                  fetchData(completionProvider);
-                                }
-                              },
-                            ),
-                          );
-                        },
-                        errorBuilder: (error) => Text('Error: $error'),
-                        loadingIndicatorHeight:
-                            AppResponsive.isDesktop(context) ? 500 : 200,
-                      );
-                    },
-                  )
+              //theory
+              if (AppResponsive.isDesktop(context))
+                ContentTheory(
+                    activityDescription: widget.activityDescription ??
+                        AppString.noDescriptionAvailable),
 
-                // 2- Pdf
-                else if (widget.activityIdentification == 'resource' &&
-                    widget.activityMimetype == 'application/pdf')
-                  Builder(
-                    builder: (context) {
-                      final completionProvider =
-                          Provider.of<CompletionProvider>(context,
-                              listen: false);
-                      return AppFutureBuilder(
-                        fetchData: () async {
-                          await completionProvider.fetchCompletionData(
-                              cmid: widget.activityId,
-                              api: CompletionApi
-                                  .coreCompletionOverrideActivityCompletionStatus,
-                              forceFetch: true);
-                        },
-                        successBuilder: () {
-                          return Container(
-                            height:
-                                AppResponsive.isDesktop(context) ? 630 : 200,
-                            color: AppColors.white,
-                            child:
-                                ActivityPdf(pdfURL: widget.activityUrl ?? ''),
-                          );
-                        },
-                        errorBuilder: (error) => Text('Error: $error'),
-                        loadingIndicatorHeight:
-                            AppResponsive.isDesktop(context) ? 630 : 200,
-                      );
-                    },
-                  )
-
-                // 3- URL
-                else if (widget.activityIdentification == 'url')
-                  Container(
-                    height: AppResponsive.isDesktop(context) ? 400 : 200,
-                    color: AppColors.celadonGreen,
-                  )
-
-                // 4- Quiz
-                else if (widget.activityIdentification == 'quiz')
-                  Container(
-                    height: AppResponsive.isDesktop(context) ? 635 : 200,
-                    width: double.infinity,
-                    color: AppColors.backgroundGrey,
-                    child: Padding(
-                      padding:
-                          const EdgeInsets.fromLTRB(10.0, 20.0, 10.0, 15.0),
-                      child: ActivityQuizMainPage(
-                        courseId: widget.courseId,
-                        activityId: widget.activityId,
-                      ),
-                    ),
-                  )
-
-                // 5- All other activity types
-                else
-                  Container(
-                    height: AppResponsive.isDesktop(context) ? 400 : 200,
-                    color: AppColors.backgroundGrey,
+              if (!AppResponsive.isDesktop(context))
+                Theme(
+                  data: Theme.of(context).copyWith(
+                    dividerColor: AppColors.transparent,
                   ),
-
-                //theory
-                if (!AppResponsive.isMobile(context))
-                  ContentTheory(
-                      activityDescription: widget.activityDescription ??
-                          'No description available'), // Not added to the appstring for the moment
-                //mobile view
-                if (AppResponsive.isMobile(context))
-                  Column(
+                  child: ExpansionTile(
+                    childrenPadding: const EdgeInsets.symmetric(vertical: 0.0),
+                    title: Text(
+                      AppString.description,
+                      style: AppText.title_14_7.copyWith(color: AppColors.blue),
+                    ),
                     children: [
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      ContentTheory(
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+                        child: ContentTheory(
                           activityDescription: widget.activityDescription ??
-                              'No description available'), // Not added to the appstring for the moment
+                              AppString.noDescriptionAvailable,
+                        ),
+                      ),
                     ],
-                  )
-              ],
-            ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

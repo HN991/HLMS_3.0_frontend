@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppResponsive,
+        ChapterHeader,
         ContentListPage,
         ContentViewSectionPage,
         GoToPreviousModulePage,
@@ -62,7 +63,10 @@ class _ContentViewPageState extends State<ContentViewPage> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(25.0),
+          padding: AppResponsive.isDesktop(context)
+              ? const EdgeInsets.all(25.0)
+              : EdgeInsets.fromLTRB(
+                  AppResponsive.isTablet(context) ? 10.0 : 0, 10.0, 12.0, 10.0),
           child: Column(
             children: [
               //previous section
@@ -73,66 +77,74 @@ class _ContentViewPageState extends State<ContentViewPage> {
                   )
                 ],
               ),
-              const SizedBox(
-                height: 20,
+              SizedBox(
+                height: AppResponsive.isDesktop(context) ? 20 : 15,
               ),
               //content list
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: AppResponsive.isDesktop(context)
+                    ? MainAxisAlignment.start
+                    : MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ContentListPage(
-                    courseId: widget.courseId,
-                    fullName: widget.fullName,
-                    onPressed: (
-                      int moduleId,
-                      int activityId,
-                      int courseId,
-                      String activityName,
-                      String activityDescription,
-                      String activityIdentification,
-                      String activityMimetype,
-                      String activityUrl,
-                      Future<void> Function() fetchData,
-                    ) async {
-                      if (!initialDataLoaded) {
-                        setInitialDataLoaded();
-                      }
-
-                      await fetchData();
-
-                      updateActivityData(
-                        moduleId,
-                        activityId,
-                        courseId,
-                        activityName,
-                        activityDescription,
-                        activityIdentification,
-                        activityMimetype,
-                        activityUrl,
-                      );
-                    },
-                  ),
-                  if (!AppResponsive.isMobile(context))
+                  if (AppResponsive.isDesktop(context)) buildContentList(),
+                  if (AppResponsive.isDesktop(context))
                     const SizedBox(
                       width: 16,
                     ),
                   //content view section
                   // Load IntroContentViewSectionPage only at the first time
                   if (initialDataLoaded)
-                    ContentViewSectionPage(
-                      courseId: widget.courseId,
-                      fullName: widget.fullName,
-                      moduleId: moduleId ?? 0,
-                      activityId: activityId ?? 0,
-                      activityName: activityName ?? '',
-                      activityDescription: activityDescription ?? '',
-                      activityIdentification: activityIdentification ?? '',
-                      activityMimetype: activityMimetype ?? '',
-                      activityUrl: activityUrl ?? '',
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          ContentViewSectionPage(
+                            courseId: widget.courseId,
+                            fullName: widget.fullName,
+                            moduleId: moduleId ?? 0,
+                            activityId: activityId ?? 0,
+                            activityName: activityName ?? '',
+                            activityDescription: activityDescription ?? '',
+                            activityIdentification:
+                                activityIdentification ?? '',
+                            activityMimetype: activityMimetype ?? '',
+                            activityUrl: activityUrl ?? '',
+                          ),
+                          if (!AppResponsive.isDesktop(context))
+                            const ChapterHeader(
+                              bottomMargin: 1.0,
+                            ),
+                          if (!AppResponsive.isDesktop(context))
+                            Padding(
+                              padding: AppResponsive.isTablet(context)
+                                  ? const EdgeInsets.only(left: 14.0)
+                                  : const EdgeInsets.only(left: 0),
+                              child: buildContentList(),
+                            ),
+                        ],
+                      ),
                     )
                   else
-                    const IntroContentViewSectionPage(),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const IntroContentViewSectionPage(),
+                          if (!AppResponsive.isDesktop(context))
+                            const ChapterHeader(
+                              bottomMargin: 2.0,
+                            ),
+                          if (!AppResponsive.isDesktop(context))
+                            Padding(
+                              padding: AppResponsive.isTablet(context)
+                                  ? const EdgeInsets.only(left: 14.0)
+                                  : const EdgeInsets.only(left: 0),
+                              child: buildContentList(),
+                            ),
+                        ],
+                      ),
+                    ),
                 ],
               ),
 
@@ -146,6 +158,41 @@ class _ContentViewPageState extends State<ContentViewPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget buildContentList() {
+    return ContentListPage(
+      courseId: widget.courseId,
+      fullName: widget.fullName,
+      onPressed: (
+        int moduleId,
+        int activityId,
+        int courseId,
+        String activityName,
+        String activityDescription,
+        String activityIdentification,
+        String activityMimetype,
+        String activityUrl,
+        Future<void> Function() fetchData,
+      ) async {
+        if (!initialDataLoaded) {
+          setInitialDataLoaded();
+        }
+
+        await fetchData();
+
+        updateActivityData(
+          moduleId,
+          activityId,
+          courseId,
+          activityName,
+          activityDescription,
+          activityIdentification,
+          activityMimetype,
+          activityUrl,
+        );
+      },
     );
   }
 }

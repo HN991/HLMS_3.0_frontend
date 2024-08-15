@@ -273,7 +273,6 @@ export 'package:hslms/views/components/course/module/module_progress_icon.dart';
 export 'package:hslms/views/components/course/overview/learning_card.dart';
 export 'package:hslms/views/components/course/overview/about_the_course.dart';
 export 'package:hslms/views/components/course/overview/how_learning_happens.dart';
-
 // review sub section
 export 'package:hslms/views/components/course/review/review_card.dart';
 export 'package:hslms/views/components/course/review/reviews.dart';
@@ -299,6 +298,7 @@ export 'package:hslms/views/components/course/content_view/activity_types/activi
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/review_feedback.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/review_info.dart';
 // content_view_section part
+export 'package:hslms/views/components/course/content_view/content_view_section/chapter_header.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_theory.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/content_view_header.dart';
 export 'package:hslms/views/components/course/content_view/content_view_section/intro_content_view_section_page.dart';

@@ -20,6 +20,7 @@ class AppString {
   static const certificate = 'Certificate';
   static const certificatePending = 'Certificate Pending';
   static const certification = 'Certification';
+  static const chapters = 'Chapters';
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
@@ -38,6 +39,7 @@ class AppString {
   static const current = 'Current';
   static const deadline = 'Deadline: ';
   static const dec = 'Dec';
+    static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';

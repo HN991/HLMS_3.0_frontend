@@ -9,6 +9,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppString,
         ContentListWithTilesPage,
         CourseApi,
+        CoursePageResponsive,
         CourseProvider;
 
 class ContentListPage extends StatefulWidget {
@@ -48,88 +49,92 @@ class _ContentListPageState extends State<ContentListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final double listWidth =
+        CoursePageResponsive().getContentListWidth(context);
+
     return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisAlignment: AppResponsive.isDesktop(context)
+          ? MainAxisAlignment.start
+          : MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         //content list section
-        if (!AppResponsive.isMobile(context))
-          Container(
-            padding: AppResponsive.isDesktop(context)
-                ? const EdgeInsets.all(16)
-                : null,
-            decoration: BoxDecoration(
-              border: Border.all(
-                width: 2,
-                color: AppColors.white,
-              ),
-              borderRadius: AppResponsive.isDesktop(context)
-                  ? BorderRadius.circular(20)
-                  : null,
+        Container(
+          padding: AppResponsive.isDesktop(context)
+              ? const EdgeInsets.all(16)
+              : null,
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: 2,
               color: AppColors.white,
             ),
-            height: AppResponsive.isDesktop(context) ? 1000 : 400,
-            width: 400,
-            child: SizedBox(
-              child: Consumer<CourseProvider>(
-                builder: (context, courseProvider, _) {
-                  return AppFutureBuilder(
-                    fetchData: () => _fetchActivityListDataFuture,
-                    successBuilder: () {
-                      if (courseProvider.courses.isNotEmpty) {
-                        return ListView.builder(
-                          itemCount: courseProvider.courses.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            final courseModule = courseProvider.courses[index];
-                            final totalContent =
-                                _calculateTotalContent(courseModule.modules);
-                            final totalCompleted =
-                                _calculateTotalCompleted(courseModule.modules);
-                            final token = courseProvider.getToken();
+            borderRadius: AppResponsive.isDesktop(context)
+                ? BorderRadius.circular(20)
+                : null,
+            color: AppColors.white,
+          ),
+          height: AppResponsive.isDesktop(context) ? 1000 : 400,
+          width: listWidth,
+          child: SizedBox(
+            child: Consumer<CourseProvider>(
+              builder: (context, courseProvider, _) {
+                return AppFutureBuilder(
+                  fetchData: () => _fetchActivityListDataFuture,
+                  successBuilder: () {
+                    if (courseProvider.courses.isNotEmpty) {
+                      return ListView.builder(
+                        itemCount: courseProvider.courses.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          final courseModule = courseProvider.courses[index];
+                          final totalContent =
+                              _calculateTotalContent(courseModule.modules);
+                          final totalCompleted =
+                              _calculateTotalCompleted(courseModule.modules);
+                          final token = courseProvider.getToken();
 
-                            return ContentListWithTilesPage(
-                              moduleId: courseModule.id,
-                              moduleName: courseModule.name!,
-                              totalContent: totalContent,
-                              totalCompleted: totalCompleted,
-                              modules: courseModule.modules!,
-                              onPressed: (moduleId,
-                                  activityId,
-                                  courseId,
-                                  activityName,
-                                  activityDescription,
-                                  activityIdentification,
-                                  activityMimetype,
-                                  activityUrl) {
-                                widget.onPressed(
-                                  moduleId,
-                                  activityId,
-                                  courseId,
-                                  activityName,
-                                  activityDescription,
-                                  activityIdentification,
-                                  activityMimetype,
-                                  activityUrl,
-                                  _fetchData,
-                                );
-                              },
-                              courseId: widget.courseId,
-                              token: token,
-                            );
-                          },
-                        );
-                      } else {
-                        return const Center(
-                          child: Text(AppString.noDataAvailable),
-                        );
-                      }
-                    },
-                    errorBuilder: (error) => Text('Error: $error'),
-                  );
-                },
-              ),
+                          return ContentListWithTilesPage(
+                            moduleId: courseModule.id,
+                            moduleName: courseModule.name!,
+                            totalContent: totalContent,
+                            totalCompleted: totalCompleted,
+                            modules: courseModule.modules!,
+                            onPressed: (moduleId,
+                                activityId,
+                                courseId,
+                                activityName,
+                                activityDescription,
+                                activityIdentification,
+                                activityMimetype,
+                                activityUrl) {
+                              widget.onPressed(
+                                moduleId,
+                                activityId,
+                                courseId,
+                                activityName,
+                                activityDescription,
+                                activityIdentification,
+                                activityMimetype,
+                                activityUrl,
+                                _fetchData,
+                              );
+                            },
+                            courseId: widget.courseId,
+                            token: token,
+                          );
+                        },
+                      );
+                    } else {
+                      return const Center(
+                        child: Text(AppString.noDataAvailable),
+                      );
+                    }
+                  },
+                  errorBuilder: (error) => Text('Error: $error'),
+                );
+              },
             ),
           ),
+        ),
         if (!AppResponsive.isMobile(context))
           const SizedBox(
             width: 16,

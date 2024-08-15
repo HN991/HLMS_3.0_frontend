@@ -10,10 +10,8 @@ class GoToPreviousModulePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // height: 100,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        // border: Border.all(width: 1),
         color: AppColors.white,
         boxShadow: const [
           BoxShadow(
@@ -29,9 +27,7 @@ class GoToPreviousModulePage extends StatelessWidget {
             //back arrow
             Expanded(
               child: Container(
-                // margin: const EdgeInsets.all(10),
                 color: AppColors.white,
-                // height: 100,
                 child: Center(
                   child: IconButton(
                     icon: const Icon(
@@ -52,7 +48,7 @@ class GoToPreviousModulePage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 color: AppColors.blue,
               ),
-              height: 122,
+              height: AppResponsive.isDesktop(context) ? 122 : 78,
               child: GoToPreviousModule(
                 fullName: fullName,
               ),

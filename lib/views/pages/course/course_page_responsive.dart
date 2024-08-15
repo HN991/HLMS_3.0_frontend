@@ -555,4 +555,80 @@ class CoursePageResponsive {
       return 1.3;
     }
   }
+
+  double getIntroContentViewImageHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 270;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return 375;
+    } else {
+      // Default for other screen sizes
+      return 725;
+    }
+  }
+
+  double getContentListWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.9;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.7;
+    } else {
+      // Default for other screen sizes
+      return 400;
+    }
+  }
+
+  double getActivityHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 250;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return 375;
+    } else {
+      // Default for other screen sizes
+      return 500;
+    }
+  }
+
+  double getPdfHeight(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return 400;
+    } else {
+      // Default for other screen sizes
+      return 630;
+    }
+  }
+
+  double getContentViewSectionMargin(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 6;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 40;
+    } else if (AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return 79;
+    } else {
+      // Default for other screen sizes
+      return 0;
+    }
+  }
 }

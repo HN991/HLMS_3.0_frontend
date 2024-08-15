@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:timeline_tile/timeline_tile.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppText, ContentName;
+    show AppColors, AppResponsive, AppText, ContentName;
 
 class ContentTimeLineTile extends StatelessWidget {
   final bool isFirst;
@@ -23,7 +23,7 @@ class ContentTimeLineTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 51,
       child: TimelineTile(
         isFirst: isFirst,
         isLast: isLast,
@@ -76,7 +76,9 @@ class ContentTimeLineTile extends StatelessWidget {
                   onPressed: onPressed,
                   child: Text(
                     activityName ?? '',
-                    style: AppText.title_16_4.copyWith(color: AppColors.black),
+                    style: AppResponsive.isDesktop(context)
+                        ? AppText.title_16_4.copyWith(color: AppColors.black)
+                        : AppText.title_15_5.copyWith(color: AppColors.black),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
