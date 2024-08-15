@@ -123,6 +123,7 @@ class _MainPageState extends State<MainPage> {
                                 username: userProvider.fullName,
                                 userEmail: userProvider.email,
                                 profilePicUrl: userProvider.userPictureUrl,
+                                onRemoveSession: removeSession,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),

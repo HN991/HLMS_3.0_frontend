@@ -46,6 +46,7 @@ class AppColors {
   static const nebula = Color(0xffCEDBCD);
   static const stoicWhite = Color(0xffe4eaff);
   static const ghostWhite = Color(0xfff4f6ff);
+  static const lightGrey = Color(0xffE4E8F6);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(

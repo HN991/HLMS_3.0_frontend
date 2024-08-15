@@ -38,6 +38,7 @@ export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
+export 'package:hslms/common/components/social_post_tile.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -105,6 +106,7 @@ export 'package:hslms/data/sample_data/users_sample_data.dart';
 export 'package:hslms/data/sample_data/models/badge_data.dart';
 export 'package:hslms/data/sample_data/models/my_course_data.dart';
 export 'package:hslms/data/sample_data/models/my_current_module_data.dart';
+export 'package:hslms/data/sample_data/models/notification_data.dart';
 export 'package:hslms/data/sample_data/models/social_post.dart';
 export 'package:hslms/data/sample_data/models/upcoming_deadlines_model.dart';
 //all_course_data sub section
@@ -125,6 +127,7 @@ export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_progress_bar_provider.dart';
+export 'package:hslms/data/sample_data/providers/notification_provider.dart';
 export 'package:hslms/data/sample_data/providers/social_post_provider.dart';
 export 'package:hslms/data/sample_data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/sample_data/providers/video_player_provider.dart';
@@ -225,6 +228,7 @@ export 'package:hslms/views/pages/home/home_page.dart';
 export 'package:hslms/views/pages/home/home_responsive.dart';
 export 'package:hslms/views/pages/home/my_current_module_page.dart';
 export 'package:hslms/views/pages/home/my_progress_bar_page.dart';
+export 'package:hslms/views/pages/home/notification_page.dart';
 export 'package:hslms/views/pages/home/profile_card.dart';
 export 'package:hslms/views/pages/home/upcoming_deadlines_page.dart';
 export 'package:hslms/views/pages/home/upcoming_deadline_tile.dart';
@@ -237,6 +241,8 @@ export 'package:hslms/views/pages/home/my_courses/my_recommended_course_page.dar
 //earned_badges sub section
 export 'package:hslms/views/pages/home/earned_badges/earned_badges_page.dart';
 export 'package:hslms/views/pages/home/earned_badges/horizontal_scroll_badges_page.dart';
+//notification sub section
+export 'package:hslms/views/pages/home/notification/notification_list.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -260,7 +266,7 @@ export 'package:hslms/views/pages/pathway/pathways_page.dart';
 
 // socialwall section
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
-export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
+export 'package:hslms/views/pages/socialwall/social_post_list_section.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
@@ -341,6 +347,9 @@ export 'package:hslms/views/components/home/my_current_module/my_current_module_
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_header.dart';
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_graph.dart';
+
+//  notification sub section
+export 'package:hslms/views/components/home/notification/notification_tile.dart';
 
 // leaderboard section
 export 'package:hslms/views/components/leaderboard/achievement_type_points.dart';
