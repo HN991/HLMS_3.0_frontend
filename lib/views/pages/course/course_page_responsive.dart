@@ -619,7 +619,7 @@ class CoursePageResponsive {
       return 500;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       if (diagonalSize >= 6.7) {
-        return 500;
+        return 503;
       } else if (diagonalSize >= 5.7 && diagonalSize < 6.7) {
         return 530;
       } else {

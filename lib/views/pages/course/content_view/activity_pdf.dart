@@ -61,7 +61,7 @@ class _ActivityPdfState extends State<ActivityPdf> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(),
+                  const CircularProgressIndicator(),
                   Text(
                     AppString.loading,
                     style: AppText.title_12_3
