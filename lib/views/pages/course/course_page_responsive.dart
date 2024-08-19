@@ -1,4 +1,6 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
+
 import 'package:hslms/common/config/app_packages.dart'
     show AppCustomResponsive, AppText;
 
@@ -602,14 +604,31 @@ class CoursePageResponsive {
   }
 
   double getPdfHeight(BuildContext context) {
-    if (AppCustomResponsive.isMobileSmall(context) ||
-        AppCustomResponsive.isMobileMedium(context) ||
-        AppCustomResponsive.isMobileLarge(context)) {
-      return 300;
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double pixelDensity = MediaQuery.of(context).devicePixelRatio;
+
+    double diagonalSize =
+        (screenWidth / pixelDensity) * (screenWidth / pixelDensity) +
+            (screenHeight / pixelDensity) * (screenHeight / pixelDensity);
+    diagonalSize = sqrt(diagonalSize) / pixelDensity;
+
+    if (AppCustomResponsive.isMobileSmall(context)) {
+      return 400;
+    } else if (AppCustomResponsive.isMobileMedium(context)) {
+      return 500;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      if (diagonalSize >= 6.7) {
+        return 500;
+      } else if (diagonalSize >= 5.7 && diagonalSize < 6.7) {
+        return 530;
+      } else {
+        return screenHeight * 0.72;
+      }
     } else if (AppCustomResponsive.isTabletSmall(context) ||
         AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletLarge(context)) {
-      return 400;
+      return 500;
     } else {
       // Default for other screen sizes
       return 630;

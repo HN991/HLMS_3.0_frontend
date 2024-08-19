@@ -154,6 +154,7 @@ export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
 export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
+export 'package:hslms/data/services/implementation/pdf_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
@@ -289,6 +290,7 @@ export 'package:hslms/views/components/course/content_view/go_to_previous_module
 // activity types part
 export 'package:hslms/views/components/course/content_view/activity_types/activity_pdf.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_video.dart';
+export 'package:hslms/views/components/course/content_view/activity_types/pdf_header.dart';
 // activity quiz sub-part
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/attempt_summary_headers.dart';
 export 'package:hslms/views/components/course/content_view/activity_types/activity_quiz/attempt_summary_info.dart';
