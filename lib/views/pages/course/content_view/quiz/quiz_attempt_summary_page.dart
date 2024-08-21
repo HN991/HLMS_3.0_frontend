@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         ActivityQuizMainPage,
         AppColors,
+        AppResponsive,
         AttemptSummary,
         CompletionApi,
         CompletionProvider,
@@ -123,9 +124,10 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
         ? Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 15.0),
+                padding: EdgeInsets.only(
+                    bottom: AppResponsive.isDesktop(context) ? 15.0 : 10.0),
                 child: SizedBox(
-                  height: 35.0,
+                  height: AppResponsive.isDesktop(context) ? 35.0 : 25.0,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -143,7 +145,7 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                             ),
                             child: QuizExitButton(
                               onPressed: () {
-                                widget.onExit(); // Call the exit callback
+                                widget.onExit();
                                 toggleLoadQuizSummaryWindow();
                               },
                             ),
@@ -160,7 +162,9 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                   child: Container(
                     color: AppColors.white,
                     child: Padding(
-                      padding: const EdgeInsets.all(20.0),
+                      padding: AppResponsive.isDesktop(context)
+                          ? const EdgeInsets.all(20.0)
+                          : const EdgeInsets.all(10.0),
                       child: AttemptSummary(
                         timeLimit: widget.timeLimit,
                         attemptFinishTime: widget.attemptFinishTime,
@@ -172,9 +176,11 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(top: 15.0),
+                padding: AppResponsive.isDesktop(context)
+                    ? const EdgeInsets.only(top: 15.0)
+                    : const EdgeInsets.only(top: 10.0),
                 child: SizedBox(
-                  height: 38.0,
+                  height: AppResponsive.isDesktop(context) ? 38.0 : 28.0,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

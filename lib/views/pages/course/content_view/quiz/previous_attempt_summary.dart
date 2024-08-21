@@ -47,25 +47,29 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
     return Container(
       color: AppColors.white,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(10.0, 15.0, 10.0, 15.0),
+        padding: AppResponsive.isDesktop(context)
+            ? const EdgeInsets.fromLTRB(10.0, 15.0, 10.0, 15.0)
+            : const EdgeInsets.fromLTRB(5.0, 15.0, 5.0, 15.0),
         child: Column(
           children: [
             Text(
-              AppString.summaryOfYourPreviousAttempts,
+              AppResponsive.isDesktop(context)
+                  ? AppString.summaryOfYourPreviousAttempts
+                  : AppString.summaryOfPreviousAttempts,
               style: AppResponsive.isDesktop(context)
                   ? AppText.title_24_7.copyWith(color: AppColors.black)
-                  : AppText.title_18_7.copyWith(color: AppColors.black),
+                  : AppText.title_17_7.copyWith(color: AppColors.black),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(
-              height: 20.0,
+            SizedBox(
+              height: AppResponsive.isDesktop(context) ? 20.0 : 10.0,
             ),
             Text(
               '${widget.gradingMethod} : ${widget.highestGrade} / ${widget.overallGrade.toStringAsFixed(1)}',
               style: AppResponsive.isDesktop(context)
                   ? AppText.title_16_4.copyWith(color: AppColors.spaceCadet)
-                  : AppText.title_14_4.copyWith(color: AppColors.spaceCadet),
+                  : AppText.title_13_4.copyWith(color: AppColors.spaceCadet),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -73,7 +77,7 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
               height: 15.0,
             ),
             SizedBox(
-              height: 235.0,
+              height: AppResponsive.isDesktop(context) ? 235.0 : 190.0,
               child: Column(
                 children: [
                   // Table headers
@@ -102,14 +106,21 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                             child: SingleChildScrollView(
                               physics: const ClampingScrollPhysics(),
                               child: Table(
-                                columnWidths: const {
-                                  0: FlexColumnWidth(0.9),
-                                  1: FlexColumnWidth(3.1),
-                                  2: FlexColumnWidth(1),
-                                  3: FlexColumnWidth(1),
-                                  4: FlexColumnWidth(1.4),
-                                  // 5: FlexColumnWidth(3),
-                                },
+                                columnWidths: AppResponsive.isDesktop(context)
+                                    ? const {
+                                        0: FlexColumnWidth(0.9),
+                                        1: FlexColumnWidth(3.1),
+                                        2: FlexColumnWidth(1),
+                                        3: FlexColumnWidth(1),
+                                        4: FlexColumnWidth(1.4),
+                                        // 5: FlexColumnWidth(3),
+                                      }
+                                    : const {
+                                        0: FlexColumnWidth(1.4),
+                                        1: FlexColumnWidth(2),
+                                        2: FlexColumnWidth(1.5),
+                                        3: FlexColumnWidth(2.1),
+                                      },
                                 children: [
                                   ...quiz.map((attempt) {
                                     final calculatedGrade =
@@ -167,19 +178,29 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                                       ),
                                       children: [
                                         Padding(
-                                          padding: const EdgeInsets.all(10.0),
+                                          padding:
+                                              AppResponsive.isDesktop(context)
+                                                  ? const EdgeInsets.all(10.0)
+                                                  : const EdgeInsets.all(6.0),
                                           child: Center(
                                             child: Text(
                                               '${attempt.attempt}',
-                                              style: AppText.title_16_1
-                                                  .copyWith(
+                                              style: AppResponsive.isDesktop(
+                                                      context)
+                                                  ? AppText.title_16_1.copyWith(
+                                                      color:
+                                                          AppColors.spaceCadet)
+                                                  : AppText.title_12_3.copyWith(
                                                       color:
                                                           AppColors.spaceCadet),
                                             ),
                                           ),
                                         ),
                                         Padding(
-                                          padding: const EdgeInsets.all(10.0),
+                                          padding:
+                                              AppResponsive.isDesktop(context)
+                                                  ? const EdgeInsets.all(10.0)
+                                                  : const EdgeInsets.all(6.0),
                                           child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
@@ -191,74 +212,99 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                                                             'inprogress'
                                                         ? AppString.inProgress
                                                         : attempt.state ?? '-',
-                                                style: AppText.title_16_1
-                                                    .copyWith(
-                                                        color: AppColors
-                                                            .spaceCadet),
-                                              ),
-                                              if (attempt.state != 'inprogress')
-                                                Text(
-                                                  '${AppString.submitted} ${AppDateTimeFormats.formatTimestampToReadableDateTime(attempt.timefinish!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)}',
-                                                  style: AppText.title_14_1
-                                                      .copyWith(
-                                                          color: AppColors
-                                                              .spaceCadet),
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(10.0),
-                                          child: Center(
-                                            child: attempt.state == 'inprogress'
-                                                ? Text(
-                                                    '-',
-                                                    style: AppText.title_16_1
+                                                style: AppResponsive.isDesktop(
+                                                        context)
+                                                    ? AppText.title_16_1
+                                                        .copyWith(
+                                                            color: AppColors
+                                                                .spaceCadet)
+                                                    : AppText.title_12_3
                                                         .copyWith(
                                                             color: AppColors
                                                                 .spaceCadet),
-                                                  )
-                                                : RichText(
-                                                    text: TextSpan(
-                                                      children: [
-                                                        TextSpan(
-                                                          text: sumGradeText,
-                                                          style: AppText
-                                                              .title_16_1
-                                                              .copyWith(
-                                                            color: sumGradeText ==
-                                                                    AppString
-                                                                        .pending
-                                                                ? AppColors
-                                                                    .ceruleanBlue
-                                                                : AppColors
-                                                                    .spaceCadet,
-                                                            fontFamily: AppFonts
-                                                                .satoshiFontFamily,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
+                                              ),
+                                              if (AppResponsive.isDesktop(
+                                                  context))
+                                                if (attempt.state !=
+                                                    'inprogress')
+                                                  Text(
+                                                    '${AppString.submitted} ${AppDateTimeFormats.formatTimestampToReadableDateTime(attempt.timefinish!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)}',
+                                                    style: AppText.title_14_1
+                                                        .copyWith(
+                                                            color: AppColors
+                                                                .spaceCadet),
                                                   ),
+                                            ],
                                           ),
                                         ),
+                                        if (AppResponsive.isDesktop(context))
+                                          Padding(
+                                            padding:
+                                                AppResponsive.isDesktop(context)
+                                                    ? const EdgeInsets.all(10.0)
+                                                    : const EdgeInsets.all(6.0),
+                                            child: Center(
+                                              child: attempt.state ==
+                                                      'inprogress'
+                                                  ? Text(
+                                                      '-',
+                                                      style: AppText.title_16_1
+                                                          .copyWith(
+                                                              color: AppColors
+                                                                  .spaceCadet),
+                                                    )
+                                                  : RichText(
+                                                      text: TextSpan(
+                                                        children: [
+                                                          TextSpan(
+                                                            text: sumGradeText,
+                                                            style: AppText
+                                                                .title_16_1
+                                                                .copyWith(
+                                                              color: sumGradeText ==
+                                                                      AppString
+                                                                          .pending
+                                                                  ? AppColors
+                                                                      .ceruleanBlue
+                                                                  : AppColors
+                                                                      .spaceCadet,
+                                                              fontFamily: AppFonts
+                                                                  .satoshiFontFamily,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                            ),
+                                          ),
+
                                         Padding(
-                                          padding: const EdgeInsets.all(10.0),
+                                          padding:
+                                              AppResponsive.isDesktop(context)
+                                                  ? const EdgeInsets.all(10.0)
+                                                  : const EdgeInsets.all(6.0),
                                           child: Center(
                                             child: Text(
                                               attempt.state == 'inprogress'
                                                   ? '-'
                                                   : calculatedGrade
                                                       .toStringAsFixed(1),
-                                              style: AppText.title_16_1
-                                                  .copyWith(
+                                              style: AppResponsive.isDesktop(
+                                                      context)
+                                                  ? AppText.title_16_1.copyWith(
+                                                      color:
+                                                          AppColors.spaceCadet)
+                                                  : AppText.title_12_3.copyWith(
                                                       color:
                                                           AppColors.spaceCadet),
                                             ),
                                           ),
                                         ),
                                         Padding(
-                                          padding: const EdgeInsets.all(10.0),
+                                          padding:
+                                              AppResponsive.isDesktop(context)
+                                                  ? const EdgeInsets.all(10.0)
+                                                  : const EdgeInsets.all(6.0),
                                           child: Center(
                                             child: attempt.state != 'inprogress'
                                                 ? _buildReviewWidget(
@@ -271,11 +317,19 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                                                   )
                                                 : Text(
                                                     '-',
-                                                    style: AppText.title_16_1
-                                                        .copyWith(
-                                                      color:
-                                                          AppColors.spaceCadet,
-                                                    ),
+                                                    style:
+                                                        AppResponsive.isDesktop(
+                                                                context)
+                                                            ? AppText.title_16_1
+                                                                .copyWith(
+                                                                color: AppColors
+                                                                    .spaceCadet,
+                                                              )
+                                                            : AppText.title_12_3
+                                                                .copyWith(
+                                                                color: AppColors
+                                                                    .spaceCadet,
+                                                              ),
                                                   ),
                                           ),
                                         )
@@ -297,8 +351,16 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                             ),
                           );
                         } else {
-                          return const Center(
-                            child: Text(AppString.noDataAvailable),
+                          return Center(
+                            child: Text(
+                              AppString.noDataAvailable,
+                              style: AppResponsive.isDesktop(context)
+                                  ? AppText.title_14_7
+                                      .copyWith(color: AppColors.spaceCadet)
+                                  : AppText.title_12_7.copyWith(
+                                      color: AppColors.spaceCadet,
+                                    ),
+                            ),
                           );
                         }
                       },
@@ -361,17 +423,24 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
       return Center(
         child: Text(
           AppString.notPermitted,
-          style: AppText.title_16_1.copyWith(color: AppColors.unselectedGrey),
+          style: AppResponsive.isDesktop(context)
+              ? AppText.title_16_1.copyWith(color: AppColors.unselectedGrey)
+              : AppText.title_12_3.copyWith(color: AppColors.unselectedGrey),
         ),
       );
     } else if (afterQuizClosed || immediateWithAfterClosedAfterTwo) {
       return RichText(
         textAlign: TextAlign.center,
         text: TextSpan(
-          style: AppText.title_14_1.copyWith(
-            color: AppColors.unselectedGrey,
-            fontFamily: AppFonts.satoshiFontFamily,
-          ),
+          style: AppResponsive.isDesktop(context)
+              ? AppText.title_14_1.copyWith(
+                  color: AppColors.unselectedGrey,
+                  fontFamily: AppFonts.satoshiFontFamily,
+                )
+              : AppText.title_11_3.copyWith(
+                  color: AppColors.unselectedGrey,
+                  fontFamily: AppFonts.satoshiFontFamily,
+                ),
           children: [
             const TextSpan(
               text: '${AppString.available}\n',
@@ -389,13 +458,19 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
         allOptionsEnabled ||
         immediateWithAfterClosedBeforeTwo) {
       return TextButton(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(0, 0),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
         onPressed: () => widget.onPressed(
           previousAttemptId!,
           sumGrade ?? 0.0,
         ),
         child: Text(
           AppString.review,
-          style: AppText.title_16_1.copyWith(color: AppColors.blue),
+          style: AppResponsive.isDesktop(context)
+              ? AppText.title_16_1.copyWith(color: AppColors.blue)
+              : AppText.title_12_3.copyWith(color: AppColors.blue),
         ),
       );
     } else {

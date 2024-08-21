@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, QuestionHeader;
+    show AppColors, AppResponsive, AppText, QuestionHeader;
 
 class QTypeMultiChoiceRadio extends StatefulWidget {
   final String? questionType;
@@ -66,9 +66,15 @@ class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceRadio> {
 
   @override
   Widget build(BuildContext context) {
-    double bottomPadding = widget.isReview == true ? 15.0 : 30.0;
+    double bottomPadding = widget.isReview == true
+        ? AppResponsive.isDesktop(context)
+            ? 15.0
+            : 7.0
+        : 30.0;
     return Padding(
-      padding: EdgeInsets.only(left: 40.0, bottom: bottomPadding),
+      padding: EdgeInsets.only(
+          left: AppResponsive.isDesktop(context) ? 40.0 : 5.0,
+          bottom: bottomPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -79,14 +85,18 @@ class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceRadio> {
             totalQuestions: widget.totalQuestions,
             isReview: widget.isReview,
           ),
-          const SizedBox(height: 10.0),
+          SizedBox(height: AppResponsive.isDesktop(context) ? 10.0 : 5.0),
           ...widget.multipleChoiceOptions.map((option) {
             bool isSelected = widget.selectedAnswer == option['value'];
             double leftPadding = widget.isReadOnly &&
                     widget.answerStatus != 'Not answered' &&
                     isSelected
-                ? 30.0
-                : 53.3;
+                ? AppResponsive.isDesktop(context)
+                    ? 30.0
+                    : 10.0
+                : AppResponsive.isDesktop(context)
+                    ? 53.3
+                    : 34.0;
             return Padding(
               padding: EdgeInsets.only(left: leftPadding),
               child: Row(
@@ -100,11 +110,20 @@ class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceRadio> {
                   ],
                   Expanded(
                     child: RadioListTile<String>(
-                      title: Text(option['label'] ?? ''),
+                      title: Text(
+                        option['label'] ?? '',
+                        style: AppResponsive.isDesktop(context)
+                            ? AppText.title_16_5
+                            : AppText.title_14_5,
+                      ),
                       value: option['value']!,
                       groupValue: _selectedAnswer,
                       activeColor: AppColors.tealishBlue,
                       splashRadius: 13.0,
+                      contentPadding: AppResponsive.isDesktop(context)
+                          ? const EdgeInsets.only(left: 15.0)
+                          : const EdgeInsets.only(left: 7.0),
+                      dense: true,
                       selected: _selectedAnswer == option['value'],
                       onChanged: widget.isReadOnly
                           ? null

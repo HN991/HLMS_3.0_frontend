@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppResponsive, AppString, AppText;
 
 class QuizReturnButton extends StatelessWidget {
   final void Function() onPressed;
@@ -16,7 +16,7 @@ class QuizReturnButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 164.0,
+      width: AppResponsive.isDesktop(context) ? 164.0 : 150,
       child: MaterialButton(
         color: AppColors.blue,
         hoverColor: AppColors.denimBlue,
@@ -32,7 +32,9 @@ class QuizReturnButton extends StatelessWidget {
         child: Center(
           child: Text(
             isReview ? AppString.finishReview : AppString.returnToAttempt,
-            style: AppText.title_16_7.copyWith(color: AppColors.white),
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_16_7.copyWith(color: AppColors.white)
+                : AppText.title_14_7.copyWith(color: AppColors.white),
           ),
         ),
       ),

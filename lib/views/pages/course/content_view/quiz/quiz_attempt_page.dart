@@ -194,7 +194,6 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
       } else if (answer is List<String>) {
         _checkboxAnswers[questionName] = answer;
       }
-      // print('Answer changed for $questionName: $answer');
     });
   }
 
@@ -272,9 +271,10 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
         ? Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(bottom: 15.0),
+                padding: EdgeInsets.only(
+                    bottom: AppResponsive.isDesktop(context) ? 15.0 : 10.0),
                 child: SizedBox(
-                  height: 35.0,
+                  height: AppResponsive.isDesktop(context) ? 35.0 : 25.0,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -301,7 +301,10 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                             },
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 20.0),
+                            padding: EdgeInsets.only(
+                                left: AppResponsive.isDesktop(context)
+                                    ? 20.0
+                                    : 10.0),
                             child: QuizExitButton(
                               onPressed: () async {
                                 await _saveCurrentPageAnswers();
@@ -323,7 +326,9 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                     color: AppColors.white,
                     child: SingleChildScrollView(
                       child: Padding(
-                        padding: const EdgeInsets.all(20.0),
+                        padding: AppResponsive.isDesktop(context)
+                            ? const EdgeInsets.all(20.0)
+                            : const EdgeInsets.all(10.0),
                         child: Builder(builder: (context) {
                           return AppFutureBuilderWithReturn<dynamic>(
                             fetchData: () => _fetchAttemptSummaryData,
@@ -495,10 +500,13 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(top: 7.0),
+                padding: EdgeInsets.only(
+                    top: AppResponsive.isDesktop(context) ? 7.0 : 5.0),
                 child: SizedBox(
-                  height: 34.0,
-                  width: MediaQuery.of(context).size.width * 0.25,
+                  height: AppResponsive.isDesktop(context) ? 34.0 : 31.0,
+                  width: AppResponsive.isDesktop(context)
+                      ? MediaQuery.of(context).size.width * 0.25
+                      : MediaQuery.of(context).size.width * 0.85,
                   child: NumberPaginator(
                     controller: _controller,
                     numberPages: totalPages,

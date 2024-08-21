@@ -16,7 +16,9 @@ class ReviewFeedback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 45.0, bottom: 20.0),
+      padding: AppResponsive.isDesktop(context)
+          ? const EdgeInsets.only(left: 45.0, bottom: 20.0)
+          : const EdgeInsets.only(left: 8.0, bottom: 10.0),
       child: SizedBox(
         width: double.infinity,
         child: Container(

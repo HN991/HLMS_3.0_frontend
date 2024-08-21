@@ -92,7 +92,7 @@ class AppString {
   static const lessons = 'Lessons';
   static const level = 'Level';
   static const likes = 'likes';
-    static const loading = 'Loading';
+  static const loading = 'Loading';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -179,6 +179,7 @@ class AppString {
   static const submitted = 'Submitted';
   static const suggestions = 'Suggestions';
   static const summaryOfAttempt = 'Summary of attempt';
+  static const summaryOfPreviousAttempts = 'Summary of previous attempts';
   static const summaryOfYourPreviousAttempts =
       'Summary of your previous attempts';
   static const sun = 'Sun';
