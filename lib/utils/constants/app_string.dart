@@ -20,6 +20,7 @@ class AppString {
   static const certificate = 'Certificate';
   static const certificatePending = 'Certificate Pending';
   static const certification = 'Certification';
+  static const chapters = 'Chapters';
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
@@ -36,8 +37,10 @@ class AppString {
   static const courses = 'Courses';
   static const coursesCompleted = 'Courses Completed';
   static const current = 'Current';
+  static const currentPage = 'Current Page';
   static const deadline = 'Deadline: ';
   static const dec = 'Dec';
+  static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
@@ -89,6 +92,7 @@ class AppString {
   static const lessons = 'Lessons';
   static const level = 'Level';
   static const likes = 'likes';
+    static const loading = 'Loading';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -197,6 +201,7 @@ class AppString {
   static const today = 'Today';
   static const toLevelUp = ' to level up';
   static const topEmployees = 'Top Employees';
+  static const totalPages = 'Total Pages';
   static const totalTimeSpent = 'Total Time Spent:';
   static const tue = 'Tue';
   static const trueFalse = 'True/False';

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:chewie/chewie.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, VideoPlayerController;
+    show AppColors, AppString, AppText, VideoPlayerController;
 
 class ActivityVideo extends StatefulWidget {
   final String videoURL;
@@ -18,12 +19,22 @@ class ActivityVideo extends StatefulWidget {
 class _ActivityVideoState extends State<ActivityVideo> {
   late final ChewieController controller;
   late final VideoPlayerController videoPlayerController;
+  bool isVideoInitialized = false;
 
   @override
   void initState() {
     super.initState();
     videoPlayerController =
         VideoPlayerController.networkUrl(Uri.parse(widget.videoURL));
+
+    videoPlayerController.initialize().then((_) {
+      if (mounted) {
+        setState(() {
+          isVideoInitialized = true;
+        });
+      }
+    });
+
     controller = ChewieController(
       videoPlayerController: videoPlayerController,
       aspectRatio: 16 / 9,
@@ -31,18 +42,28 @@ class _ActivityVideoState extends State<ActivityVideo> {
       autoPlay: false,
       looping: false,
       errorBuilder: (context, errorMessage) {
-        return Center(
+        return const Center(
           child: Text(
-            errorMessage,
-            style: const TextStyle(color: AppColors.antiflashWhite),
+            AppString.pleaseTryAgainLater,
+            style: TextStyle(color: AppColors.antiflashWhite),
           ),
         );
       },
+      allowFullScreen: true,
+      fullScreenByDefault: false,
+      deviceOrientationsOnEnterFullScreen: [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ],
+      deviceOrientationsAfterFullScreen: [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ],
     );
 
     // Track progress
     videoPlayerController.addListener(() {
-      if (videoPlayerController.value.isPlaying) {
+      if (mounted && videoPlayerController.value.isPlaying) {
         Duration currentPosition = videoPlayerController.value.position;
         Duration totalDuration = videoPlayerController.value.duration;
         double progress = currentPosition.inSeconds / totalDuration.inSeconds;
@@ -63,7 +84,19 @@ class _ActivityVideoState extends State<ActivityVideo> {
         ),
         width: double.infinity,
         child: Center(
-          child: Chewie(controller: controller),
+          child: isVideoInitialized
+              ? Chewie(controller: controller)
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const CircularProgressIndicator(),
+                    Text(
+                      AppString.loading,
+                      style: AppText.title_12_3
+                          .copyWith(color: AppColors.antiflashWhite),
+                    ),
+                  ],
+                ),
         ),
       ),
     );
@@ -71,7 +104,7 @@ class _ActivityVideoState extends State<ActivityVideo> {
 
   @override
   void dispose() {
-    controller.videoPlayerController.dispose();
+    videoPlayerController.dispose();
     controller.dispose();
     super.dispose();
   }

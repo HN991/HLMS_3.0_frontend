@@ -38,7 +38,10 @@ class ContentListWithTilesPage extends StatelessWidget {
       width: 360,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.grey.withAlpha(200)),
+        border: Border.all(
+            color: AppResponsive.isDesktop(context)
+                ? AppColors.grey.withAlpha(200)
+                : AppColors.white),
       ),
       margin: AppResponsive.isDesktop(context)
           ? const EdgeInsets.symmetric(vertical: 5)
@@ -113,7 +116,8 @@ int _getCompletionState(modules) {
     int completionState = 0;
     for (var module in modules) {
       if ((module.completion == 2) &&
-          (module.completionData?.state == 0 || module.completionData?.state == 3) &&
+          (module.completionData?.state == 0 ||
+              module.completionData?.state == 3) &&
           (module.completionData?.details.isNotEmpty) &&
           (module.completionData?.details.any((detail) =>
               detail.rulename == 'completionpassgrade' &&
