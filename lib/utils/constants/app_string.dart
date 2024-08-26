@@ -57,6 +57,7 @@ class AppString {
   static const feedback = 'Feedback';
   static const findCourse = 'Find course';
   static const finished = 'Finished';
+  static const finishAttempt = 'Finish Attempt';
   static const finishReview = 'Finish review';
   static const firstAttempt = 'First Attempt';
   static const forgotPassword = 'Forgot password?';

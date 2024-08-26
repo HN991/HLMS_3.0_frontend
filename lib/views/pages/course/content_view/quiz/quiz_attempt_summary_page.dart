@@ -190,8 +190,8 @@ class _QuizAttemptSummaryPageState extends State<QuizAttemptSummaryPage> {
                         },
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(
-                          left: 30.0,
+                        padding: EdgeInsets.only(
+                          left: AppResponsive.isDesktop(context) ? 30.0 : 15.0,
                         ),
                         child: QuizFinishButton(
                           onPressed: () async {

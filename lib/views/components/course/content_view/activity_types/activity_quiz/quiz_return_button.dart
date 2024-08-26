@@ -16,7 +16,7 @@ class QuizReturnButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: AppResponsive.isDesktop(context) ? 164.0 : 150,
+      width: AppResponsive.isDesktop(context) ? 164.0 : 130.5,
       child: MaterialButton(
         color: AppColors.blue,
         hoverColor: AppColors.denimBlue,
@@ -34,7 +34,7 @@ class QuizReturnButton extends StatelessWidget {
             isReview ? AppString.finishReview : AppString.returnToAttempt,
             style: AppResponsive.isDesktop(context)
                 ? AppText.title_16_7.copyWith(color: AppColors.white)
-                : AppText.title_14_7.copyWith(color: AppColors.white),
+                : AppText.title_12_7.copyWith(color: AppColors.white),
           ),
         ),
       ),

@@ -272,9 +272,9 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
             children: [
               Padding(
                 padding: EdgeInsets.only(
-                    bottom: AppResponsive.isDesktop(context) ? 15.0 : 10.0),
+                    bottom: AppResponsive.isDesktop(context) ? 15.0 : 7.0),
                 child: SizedBox(
-                  height: AppResponsive.isDesktop(context) ? 35.0 : 25.0,
+                  height: AppResponsive.isDesktop(context) ? 35.0 : 13.0,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -292,33 +292,20 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                           );
                         }),
                       if (widget.timeLimit == '') Container(),
-                      Row(
-                        children: [
-                          QuizSubmitButton(
-                            onPressed: () async {
-                              await _saveCurrentPageAnswers();
-                              toggleLoadQuizAttemptSummaryWindow();
-                            },
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(
-                                left: AppResponsive.isDesktop(context)
-                                    ? 20.0
-                                    : 10.0),
-                            child: QuizExitButton(
-                              onPressed: () async {
-                                await _saveCurrentPageAnswers();
-                                widget.onExit(); // Call the exit callback
-                                toggleLoadQuizSummaryWindow();
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
+                      if (AppResponsive.isDesktop(context))
+                        _buildQuizActionButtons(),
                     ],
                   ),
                 ),
               ),
+              if (!AppResponsive.isDesktop(context))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 9.0),
+                  child: SizedBox(
+                    height: 25.0,
+                    child: _buildQuizActionButtons(),
+                  ),
+                ),
               Expanded(
                 child: SizedBox(
                   width: double.infinity,
@@ -526,10 +513,11 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                 _controller.prev();
                               })
                           : null,
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Icon(Icons.chevron_left_rounded),
-                          Text(AppString.previous),
+                          const Icon(Icons.chevron_left_rounded),
+                          if (AppResponsive.isDesktop(context))
+                            const Text(AppString.previous),
                         ],
                       ),
                     ),
@@ -539,10 +527,11 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                                 _controller.next();
                               })
                           : null,
-                      child: const Row(
+                      child: Row(
                         children: [
-                          Text(AppString.next),
-                          Icon(Icons.chevron_right_rounded),
+                          if (AppResponsive.isDesktop(context))
+                            const Text(AppString.next),
+                          const Icon(Icons.chevron_right_rounded),
                         ],
                       ),
                     ),
@@ -567,6 +556,32 @@ class _QuizAttemptPageState extends State<QuizAttemptPage> {
                 courseId: widget.courseId,
                 activityId: widget.activityId,
               );
+  }
+
+  Widget _buildQuizActionButtons() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        QuizSubmitButton(
+          onPressed: () async {
+            await _saveCurrentPageAnswers();
+            toggleLoadQuizAttemptSummaryWindow();
+          },
+        ),
+        Padding(
+          padding: EdgeInsets.only(
+            left: AppResponsive.isDesktop(context) ? 20.0 : 10.0,
+          ),
+          child: QuizExitButton(
+            onPressed: () async {
+              await _saveCurrentPageAnswers();
+              widget.onExit(); // Call the exit callback
+              toggleLoadQuizSummaryWindow();
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   String getDisplayTextForQuestionType(String questionType) {

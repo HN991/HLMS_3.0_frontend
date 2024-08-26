@@ -14,7 +14,7 @@ class QuizFinishButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: AppResponsive.isDesktop(context) ? 169.0 : 152,
+      width: AppResponsive.isDesktop(context) ? 169.0 : 111.5,
       child: MaterialButton(
         color: AppColors.pink,
         hoverColor: AppColors.cleanPurple,
@@ -29,10 +29,12 @@ class QuizFinishButton extends StatelessWidget {
         onPressed: onPressed,
         child: Center(
           child: Text(
-            AppString.submitAllAndFinish,
+            AppResponsive.isMobile(context)
+                ? AppString.finishAttempt
+                : AppString.submitAllAndFinish,
             style: AppResponsive.isDesktop(context)
                 ? AppText.title_16_7.copyWith(color: AppColors.white)
-                : AppText.title_14_7.copyWith(color: AppColors.white),
+                : AppText.title_12_7.copyWith(color: AppColors.white),
           ),
         ),
       ),
