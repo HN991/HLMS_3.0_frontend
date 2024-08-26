@@ -86,7 +86,9 @@ class ReviewInfo extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         Padding(
-          padding: const EdgeInsets.only(bottom: 18.0, left: 10.0),
+          padding: EdgeInsets.only(
+              bottom: AppResponsive.isDesktop(context) ? 18.0 : 10.0,
+              left: 10.0),
           child: Text(
             calculatedGrade != 0.0
                 ? '${AppString.grade} : ${grade == 'N/A' ? AppString.youDidNotReceiveAGrade : '$grade ${AppString.outOf} $totalMark'}'

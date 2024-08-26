@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:chewie/chewie.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, VideoPlayerController;
+    show AppColors, AppResponsive, AppString, AppText, VideoPlayerController;
 
 class ActivityVideo extends StatefulWidget {
   final String videoURL;
@@ -79,7 +79,9 @@ class _ActivityVideoState extends State<ActivityVideo> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: AppResponsive.isDesktop(context)
+              ? BorderRadius.circular(10)
+              : BorderRadius.circular(0),
           color: AppColors.black,
         ),
         width: double.infinity,

@@ -34,7 +34,7 @@ class QuizInfo extends StatelessWidget {
               value: openedTime,
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_7
-                  : AppText.title_14_7,
+                  : AppText.title_13_7,
               userAttempts: userAttempts),
         if (closesTime != '')
           QuizInfoItem(
@@ -42,7 +42,7 @@ class QuizInfo extends StatelessWidget {
               value: closesTime,
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_7
-                  : AppText.title_14_7,
+                  : AppText.title_13_7,
               userAttempts: userAttempts),
         if (timeLimit != '')
           QuizInfoItem(
@@ -50,7 +50,7 @@ class QuizInfo extends StatelessWidget {
               value: timeLimit,
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_7
-                  : AppText.title_14_7,
+                  : AppText.title_13_7,
               userAttempts: userAttempts),
         if (maxAttempts != '1')
           QuizInfoItem(
@@ -58,7 +58,7 @@ class QuizInfo extends StatelessWidget {
               value: gradingMethod,
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_4
-                  : AppText.title_14_4,
+                  : AppText.title_13_4,
               userAttempts: userAttempts),
         if (passGrade != 0) //Will change later
           QuizInfoItem(
@@ -66,7 +66,7 @@ class QuizInfo extends StatelessWidget {
               value: passGrade.toStringAsFixed(1),
               fontStyle: AppResponsive.isDesktop(context)
                   ? AppText.title_16_7
-                  : AppText.title_14_7,
+                  : AppText.title_13_7,
               userAttempts: userAttempts,
               suffixText: '${AppString.outOf} $overallGrade'),
         QuizInfoItem(
@@ -74,7 +74,7 @@ class QuizInfo extends StatelessWidget {
             value: maxAttempts,
             fontStyle: AppResponsive.isDesktop(context)
                 ? AppText.title_16_4
-                : AppText.title_14_4,
+                : AppText.title_13_4,
             userAttempts: userAttempts),
       ],
     );

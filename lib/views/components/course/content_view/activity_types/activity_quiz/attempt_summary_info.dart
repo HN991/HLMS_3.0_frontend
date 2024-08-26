@@ -32,7 +32,7 @@ class AttemptSummaryInfo extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 20.0),
+        SizedBox(height: AppResponsive.isDesktop(context) ? 20.0 : 10.0),
         if (timeLimit.isNotEmpty)
           Text.rich(
             TextSpan(

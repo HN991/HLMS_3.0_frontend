@@ -10,7 +10,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppDateTimeFormats,
         AppFutureBuilderWithReturn,
+        AppResponsive,
         AppString,
+        AppText,
         QTypeEssay,
         QTypeMultiChoiceCheckbox,
         QTypeMultiChoiceRadio,
@@ -143,7 +145,7 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                         quizAttemptReviewProvider.reviewAttempt.first;
 
                     // Convert grade to percentage
-                    double? gradeValue = review.grade;
+                    dynamic gradeValue = review.grade;
                     String grade = gradeValue != null
                         ? (gradeValue * 10).toStringAsFixed(1)
                         : 'N/A';
@@ -153,14 +155,23 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                         calculateTimeTaken(startedOn, completedOn);
 
                     String formattedStartedOn = startedOn != 0
-                        ? AppDateTimeFormats.formatTimestampToReadableDateTime(
-                            startedOn, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+                        ? AppResponsive.isDesktop(context)
+                            ? AppDateTimeFormats
+                                .formatTimestampToReadableDateTime(startedOn,
+                                    AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+                            : AppDateTimeFormats
+                                .formatTimestampToReadableDateTime(startedOn,
+                                    AppDateTimeFormats.dateTimeYYYYMMDD)
                         : '-';
 
                     String formattedCompletedOn = completedOn != 0
-                        ? AppDateTimeFormats.formatTimestampToReadableDateTime(
-                            completedOn,
-                            AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+                        ? AppResponsive.isDesktop(context)
+                            ? AppDateTimeFormats
+                                .formatTimestampToReadableDateTime(completedOn,
+                                    AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+                            : AppDateTimeFormats
+                                .formatTimestampToReadableDateTime(completedOn,
+                                    AppDateTimeFormats.dateTimeYYYYMMDD)
                         : '-';
 
                     String state = review.state ?? '-';
@@ -185,7 +196,9 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                               color: AppColors.white,
                               child: SingleChildScrollView(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(20.0),
+                                  padding: AppResponsive.isDesktop(context)
+                                      ? const EdgeInsets.all(20.0)
+                                      : const EdgeInsets.only(right: 7.0),
                                   child: Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
@@ -209,7 +222,10 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                                       String? savedAnswer;
                                       List<String>? savedCheckboxAnswers;
 
-                                      if (question.status == 'Answer saved' ||
+                                      if (question.status == 'Correct' ||
+                                          question.status ==
+                                              'Partially correct' ||
+                                          question.status == 'Incorrect' ||
                                           question.status ==
                                               'Requires grading') {
                                         if (question.type == 'truefalse') {
@@ -440,9 +456,13 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 15.0),
+                          padding: EdgeInsets.only(
+                              top: AppResponsive.isDesktop(context)
+                                  ? 15.0
+                                  : 10.0),
                           child: SizedBox(
-                            height: 30.0,
+                            height:
+                                AppResponsive.isDesktop(context) ? 30.0 : 23.0,
                             child: QuizReturnButton(
                               onPressed: () {
                                 widget.onExit();
@@ -455,8 +475,13 @@ class _QuizReviewPageState extends State<QuizReviewPage> {
                       ],
                     );
                   } else {
-                    return const Center(
-                      child: Text(AppString.noDataAvailable),
+                    return Center(
+                      child: Text(
+                        AppString.noDataAvailable,
+                        style: AppResponsive.isDesktop(context)
+                            ? AppText.title_20_7
+                            : AppText.title_17_7,
+                      ),
                     );
                   }
                 },

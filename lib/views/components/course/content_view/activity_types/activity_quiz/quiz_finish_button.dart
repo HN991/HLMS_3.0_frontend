@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppResponsive, AppString, AppText;
 
 class QuizFinishButton extends StatelessWidget {
   final void Function() onPressed;
@@ -14,7 +14,7 @@ class QuizFinishButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 169.0,
+      width: AppResponsive.isDesktop(context) ? 169.0 : 111.5,
       child: MaterialButton(
         color: AppColors.pink,
         hoverColor: AppColors.cleanPurple,
@@ -29,8 +29,12 @@ class QuizFinishButton extends StatelessWidget {
         onPressed: onPressed,
         child: Center(
           child: Text(
-            AppString.submitAllAndFinish,
-            style: AppText.title_16_7.copyWith(color: AppColors.white),
+            AppResponsive.isMobile(context)
+                ? AppString.finishAttempt
+                : AppString.submitAllAndFinish,
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_16_7.copyWith(color: AppColors.white)
+                : AppText.title_12_7.copyWith(color: AppColors.white),
           ),
         ),
       ),

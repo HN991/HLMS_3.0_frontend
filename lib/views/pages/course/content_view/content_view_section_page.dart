@@ -161,7 +161,7 @@ class _ContentViewSectionPageState extends State<ContentViewSectionPage> {
               // 4- Quiz
               else if (widget.activityIdentification == 'quiz')
                 Container(
-                  height: AppResponsive.isDesktop(context) ? 635 : 250,
+                  height: AppResponsive.isDesktop(context) ? 635 : 514,
                   width: double.infinity,
                   color: AppColors.backgroundGrey,
                   child: Padding(

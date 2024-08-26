@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:quill_html_editor/quill_html_editor.dart' as quill;
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppString, AppText, QuestionHeader;
+    show AppColors, AppFonts, AppResponsive, AppString, AppText, QuestionHeader;
 
 class QTypeEssay extends StatefulWidget {
   final String? questionType;
@@ -117,7 +117,10 @@ class _QTypeEssayState extends State<QTypeEssay> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 40.0, right: 40.0),
+      padding: EdgeInsets.only(
+        left: AppResponsive.isDesktop(context) ? 40.0 : 5.0,
+        right: AppResponsive.isDesktop(context) ? 40.0 : 5.0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -128,20 +131,24 @@ class _QTypeEssayState extends State<QTypeEssay> {
             totalQuestions: widget.totalQuestions,
             isReview: widget.isReview,
           ),
-          const SizedBox(height: 20.0),
+          SizedBox(height: AppResponsive.isDesktop(context) ? 20.0 : 10.0),
           if (!widget.isReview)
             quill.ToolBar(
               toolBarColor: AppColors.twilightBlue,
               activeIconColor: AppColors.tealishBlue,
-              padding: const EdgeInsets.all(8),
-              iconSize: 20,
+              padding: AppResponsive.isDesktop(context)
+                  ? const EdgeInsets.all(8)
+                  : const EdgeInsets.all(5),
+              iconSize: AppResponsive.isDesktop(context) ? 20 : 17,
               controller: widget._quillEditorController,
               toolBarConfig: customToolBarList,
             ),
           ...widget.essayOptions.map((option) {
             if (widget.isReview == true) {
               return Padding(
-                padding: const EdgeInsets.only(left: 17.0, bottom: 20.0),
+                padding: EdgeInsets.only(
+                    left: AppResponsive.isDesktop(context) ? 17.0 : 12.0,
+                    bottom: 20.0),
                 child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 150.0),
                     child: Container(
@@ -179,7 +186,7 @@ class _QTypeEssayState extends State<QTypeEssay> {
             } else {
               return SingleChildScrollView(
                 child: Container(
-                  height: 295.0,
+                  height: AppResponsive.isDesktop(context) ? 295 : 207,
                   decoration: BoxDecoration(
                     border: Border.all(
                       color: AppColors.backgroundGrey,
@@ -190,7 +197,7 @@ class _QTypeEssayState extends State<QTypeEssay> {
                     hintText: AppString.yourTextHere,
                     controller: widget._quillEditorController,
                     isEnabled: !widget.isReadOnly,
-                    minHeight: 293,
+                    minHeight: AppResponsive.isDesktop(context) ? 293 : 205,
                     textStyle: AppText.title_16_0.copyWith(
                       color: AppColors.black,
                       fontFamily: AppFonts.satoshiFontFamily,
@@ -200,9 +207,12 @@ class _QTypeEssayState extends State<QTypeEssay> {
                       fontFamily: AppFonts.satoshiFontFamily,
                     ),
                     hintTextAlign: TextAlign.start,
-                    padding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                    hintTextPadding:
-                        const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                    padding: AppResponsive.isDesktop(context)
+                        ? const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0)
+                        : const EdgeInsets.fromLTRB(7.0, 5.0, 7.0, 5.0),
+                    hintTextPadding: AppResponsive.isDesktop(context)
+                        ? const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0)
+                        : const EdgeInsets.fromLTRB(7.0, 5.0, 7.0, 5.0),
                     onTextChanged: widget.isReadOnly ? null : _startDebounce,
                     // onEditorResized: (height) =>
                     //     debugPrint('Editor resized $height'),

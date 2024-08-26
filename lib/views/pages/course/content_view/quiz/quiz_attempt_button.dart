@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppResponsive, AppString, AppText;
 
 class QuizAttemptButton extends StatefulWidget {
   final int userAttempts;
@@ -50,13 +50,15 @@ class _QuizAttemptButtonState extends State<QuizAttemptButton> {
     }
 
     return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.2,
+      width: AppResponsive.isDesktop(context)
+          ? MediaQuery.of(context).size.width * 0.2
+          : MediaQuery.of(context).size.width * 0.7,
       child: MaterialButton(
         color: AppColors.blue,
         hoverColor: AppColors.denimBlue,
         highlightColor: AppColors.blue,
         splashColor: AppColors.transparent,
-        height: 55.0,
+        height: AppResponsive.isDesktop(context) ? 55.0 : 33.0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(100.0),
         ),
@@ -82,7 +84,9 @@ class _QuizAttemptButtonState extends State<QuizAttemptButton> {
         child: Center(
           child: Text(
             attemptButtonText,
-            style: AppText.title_20_7.copyWith(color: AppColors.white),
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_20_7.copyWith(color: AppColors.white)
+                : AppText.title_14_7.copyWith(color: AppColors.white),
           ),
         ),
       ),

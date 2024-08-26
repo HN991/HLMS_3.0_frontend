@@ -4,6 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show AppColors, AppFonts, AppString, SessionWrapper;
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const SessionWrapper());
 }
 
