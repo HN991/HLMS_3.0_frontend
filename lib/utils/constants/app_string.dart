@@ -65,7 +65,6 @@ class AppString {
   static const from = 'From:';
   static const getCertificate = 'Get Certificate';
   static const getStarted = 'Get started';
-  static const globalRating = 'Global rating';
   static const gotIt = 'Got it';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
@@ -117,12 +116,12 @@ class AppString {
   static const noBadge = 'No badge';
   static const noBadgeAvailable = 'No badge available';
   static const noCoursesAvailable = 'No courses available';
-  static const noMatchingCoursesFound = 'No matching courses found';
   static const noDataAvailable = 'No data available';
   static const noDeadlineProvided = 'No deadline provided';
   static const noDescriptionAvailable = 'No description available';
   static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';
+  static const noMatchingCoursesFound = 'No matching courses found';
   static const noMoreAttemptsAreAllowed = 'No more attempts are allowed';
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
@@ -163,7 +162,7 @@ class AppString {
   static const reviews = 'Reviews';
   static const sat = 'Sat';
   static const search = 'Search';
-  static const selectOpponent = 'Select opponent';
+  static const selectColleague = 'Select Colleague';
   static const selectYourBestProgramme = 'Select Your Best Programme';
   static const sep = 'Sep';
   static const share = 'Share:';
@@ -203,7 +202,7 @@ class AppString {
   static const to = 'To:';
   static const today = 'Today';
   static const toLevelUp = ' to level up';
-  static const topEmployees = 'Top Employees';
+  static const topLearners = 'Top Learners';
   static const totalPages = 'Total Pages';
   static const totalTimeSpent = 'Total Time Spent:';
   static const tue = 'Tue';

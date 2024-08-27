@@ -66,7 +66,7 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                   Row(
                     children: [
                       TitleName(
-                        title: AppString.globalRating,
+                        title: AppString.leaderboard,
                         fontStyle: !AppResponsive.isMobile(context)
                             ? AppText.title_24_7
                             : AppText.title_20_7,

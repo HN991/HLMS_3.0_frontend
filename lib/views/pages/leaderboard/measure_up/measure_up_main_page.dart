@@ -309,7 +309,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
               child: Align(
                 alignment: Alignment.topLeft,
                 child: TitleName(
-                  title: AppString.selectOpponent,
+                  title: AppString.selectColleague,
                   fontStyle: !AppResponsive.isMobile(context)
                       ? AppText.title_24_7
                       : AppText.title_20_7,
