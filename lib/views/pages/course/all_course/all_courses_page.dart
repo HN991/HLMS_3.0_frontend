@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
@@ -12,8 +13,10 @@ import 'package:hslms/common/config/app_packages.dart'
         AppText,
         CategoryWidget,
         CompanyProvider,
+        Course,
         CourseApi,
         CourseCardPage,
+        CourseModel,
         CoursePageResponsive,
         CourseProvider,
         CoursesPage,
@@ -38,6 +41,8 @@ class AllCoursesPage extends StatefulWidget {
 }
 
 class _AllCoursesPageState extends State<AllCoursesPage> {
+  final TextEditingController _searchController = TextEditingController();
+  Timer? _debounce;
   bool showSecondWindow = false;
   int? courseId;
   String? fullName;
@@ -48,6 +53,30 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
       this.courseId = courseId;
       this.fullName = fullName;
     });
+  }
+
+  void _onSearchChanged(String value) {
+    if (value.isNotEmpty || _searchController.text.isNotEmpty) {
+      if (_debounce?.isActive ?? false) _debounce?.cancel();
+      _debounce = Timer(const Duration(milliseconds: 500), () {
+        setState(() {});
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.addListener(() {
+      _onSearchChanged(_searchController.text);
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _debounce?.cancel();
+    super.dispose();
   }
 
   @override
@@ -115,23 +144,35 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                   Padding(
                                     padding: const EdgeInsets.all(16.0),
                                     child: TextField(
+                                      controller: _searchController,
                                       style: AppText.title_14_1,
-                                      decoration: const InputDecoration(
+                                      decoration: InputDecoration(
                                         fillColor: AppColors.lavanderLight,
                                         filled: true,
                                         hintText: AppString.findCourse,
-                                        prefixIcon: Icon(Icons.search_rounded),
-                                        border: OutlineInputBorder(
-                                            borderSide: BorderSide.none,
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(50))),
+                                        prefixIcon:
+                                            const Icon(Icons.search_rounded),
+                                        suffixIcon:
+                                            _searchController.text.isNotEmpty
+                                                ? IconButton(
+                                                    icon: const Icon(
+                                                        Icons.clear_rounded),
+                                                    onPressed: () {
+                                                      _searchController.clear();
+                                                      setState(() {});
+                                                    },
+                                                  )
+                                                : null,
+                                        border: const OutlineInputBorder(
+                                          borderSide: BorderSide.none,
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(50)),
+                                        ),
                                         isDense: true,
-                                        contentPadding: EdgeInsets.symmetric(
-                                            horizontal: 20.0),
+                                        contentPadding:
+                                            const EdgeInsets.symmetric(
+                                                horizontal: 20.0),
                                       ),
-                                      onChanged: (value) {
-                                        // Handle search functionality here
-                                      },
                                     ),
                                   ),
                                   Padding(
@@ -267,12 +308,28 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                             }
                                           },
                                           successBuilder: () {
+                                            String searchText =
+                                                _searchController.text
+                                                    .toLowerCase();
+
+                                            List<CourseModel>
+                                                filteredCategoryCourses;
+                                            List<Course> filteredCompanyCourses;
+
                                             // If a category is selected
                                             if (selectedCategoryNotifier
                                                     .selectedCategoryId !=
                                                 0) {
-                                              if (courseProvider
-                                                  .categoryCourses.isNotEmpty) {
+                                              filteredCategoryCourses =
+                                                  courseProvider.categoryCourses
+                                                      .where((course) => course
+                                                          .fullname!
+                                                          .toLowerCase()
+                                                          .contains(searchText))
+                                                      .toList();
+
+                                              if (filteredCategoryCourses
+                                                  .isNotEmpty) {
                                                 return GridView.builder(
                                                   gridDelegate:
                                                       SliverGridDelegateWithFixedCrossAxisCount(
@@ -286,8 +343,9 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     childAspectRatio:
                                                         courseCardchildAspectRatio,
                                                   ),
-                                                  itemCount: courseProvider
-                                                      .categoryCourses.length,
+                                                  itemCount:
+                                                      filteredCategoryCourses
+                                                          .length,
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
@@ -299,17 +357,26 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                         toggleShowSecondWindow(
                                                             courseId, fullName);
                                                       },
-                                                      courseData: courseProvider
-                                                          .categoryCourses[index],
+                                                      courseData:
+                                                          filteredCategoryCourses[
+                                                              index],
                                                       token: token,
                                                       enrolProvider:
                                                           enrolProvider,
                                                     );
                                                   },
                                                 );
+                                              } else if (_searchController
+                                                  .text.isNotEmpty) {
+                                                return const Center(
+                                                  child: Text(
+                                                    AppString
+                                                        .noMatchingCoursesFound,
+                                                  ),
+                                                );
                                               } else {
                                                 return const Center(
-                                                    child: Text(AppString
+                                                  child: Text(AppString
                                                       .noCoursesAvailable),
                                                 );
                                               }
@@ -318,8 +385,17 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                               final companyProvider =
                                                   Provider.of<CompanyProvider>(
                                                       context);
-                                              if (companyProvider
-                                                  .allCourses.isNotEmpty) {
+
+                                              filteredCompanyCourses =
+                                                  companyProvider.allCourses
+                                                      .where((course) => course
+                                                          .fullname
+                                                          .toLowerCase()
+                                                          .contains(searchText))
+                                                      .toList();
+
+                                              if (filteredCompanyCourses
+                                                  .isNotEmpty) {
                                                 return GridView.builder(
                                                   gridDelegate:
                                                       SliverGridDelegateWithFixedCrossAxisCount(
@@ -333,8 +409,9 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     childAspectRatio:
                                                         courseCardchildAspectRatio,
                                                   ),
-                                                  itemCount: companyProvider
-                                                      .allCourses.length,
+                                                  itemCount:
+                                                      filteredCompanyCourses
+                                                          .length,
                                                   itemBuilder:
                                                       (BuildContext context,
                                                           int index) {
@@ -348,8 +425,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                             courseId, fullName);
                                                       },
                                                       courseData:
-                                                          companyProvider
-                                                                  .allCourses[
+                                                          filteredCompanyCourses[
                                                               index],
                                                       token: token,
                                                       enrolProvider:
@@ -359,10 +435,18 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                                                     );
                                                   },
                                                 );
+                                              } else if (_searchController
+                                                  .text.isNotEmpty) {
+                                                return const Center(
+                                                  child: Text(
+                                                    AppString
+                                                        .noMatchingCoursesFound,
+                                                  ),
+                                                );
                                               } else {
                                                 return const Center(
                                                   child: Text(AppString
-                                                      .noDataAvailable),
+                                                      .noCoursesAvailable),
                                                 );
                                               }
                                             }
