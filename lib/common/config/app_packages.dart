@@ -270,7 +270,7 @@ export 'package:hslms/views/pages/login/user_profile.dart';
 
 // pathway section
 export 'package:hslms/views/pages/pathway/pathways_page.dart';
-export 'package:hslms/views/pages/pathway/pathways_resonsive.dart';
+export 'package:hslms/views/pages/pathway/pathways_responsive.dart';
 
 // socialwall section
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
