@@ -33,9 +33,9 @@ class HomeResponsive {
   double getRadius(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
-      return 100;
+      return 50;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 120;
+      return 60;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 40;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
@@ -60,9 +60,9 @@ class HomeResponsive {
   double centerContainerSize(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
-      return 35;
+      return 85;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 95;
+      return 103;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 40;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
@@ -87,11 +87,11 @@ class HomeResponsive {
   double timerWidth(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
         AppCustomResponsive.isMobileMedium(context)) {
-      return 35;
+      return 175;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 95;
+      return 180;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 40;
+      return 100;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
       return 45;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
@@ -126,7 +126,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return 435;
+      return 450;
     } else {
       // Default for other screen sizes
       return 430;

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppColors,
-        AppImages,
-        AppResponsive,
-        AppString,
-        AppText,
-        CountdownTimer;
+    show AppColors, AppImages, AppResponsive, AppString, CountdownTimer;
 
 class ContinueAndCoundownTimer extends StatelessWidget {
   final void Function() onTapped;
   final Duration? durationToEnd;
+  final TextStyle? continueAndCoundownTimerTextStyle;
+  final TextStyle? continueTextStyle;
+  final TextStyle? timerFontStyle;
 
   const ContinueAndCoundownTimer({
     super.key,
     required this.durationToEnd,
     required this.onTapped,
+    this.continueAndCoundownTimerTextStyle,
+    this.continueTextStyle,
+    this.timerFontStyle,
   });
 
   @override
@@ -32,6 +32,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
               children: [_buildCountdownTimer(durationToEnd!)],
             ),
           Container(
+            // width: 150,
             margin: EdgeInsets.only(
                 top: AppResponsive.isMobile(context) ? 0 : 5, left: 5),
             padding: const EdgeInsets.symmetric(
@@ -49,19 +50,19 @@ class ContinueAndCoundownTimer extends StatelessWidget {
                   padding: EdgeInsets.symmetric(
                     horizontal: AppResponsive.isMobile(context) ? 10.0 : 20,
                   ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Row(
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.play_arrow_rounded,
                         color: AppColors.white,
                       ),
-                      SizedBox(
-                        width: 10,
+                      const SizedBox(
+                        width: 3,
                       ),
                       Text(
                         AppString.continues,
-                        style: TextStyle(color: AppColors.white),
+                        style: continueTextStyle,
                       ),
                     ],
                   ),
@@ -81,19 +82,20 @@ class ContinueAndCoundownTimer extends StatelessWidget {
         child: CountdownTimer(
           duration: durationToEnd,
           warningTime: 24,
-          timerFontStyle: AppText.title_16_7,
-          timerHorizontalPadding: 15,
+          timerFontStyle: timerFontStyle!,
+          timerHorizontalPadding: 5,
           timerVerticalPadding: 4,
           warningImageURL: AppImages.fire,
           warningImageSize: 24,
         ),
       );
     } else {
-      return const Padding(
-        padding: EdgeInsets.only(left: 25),
+      return Padding(
+        padding: const EdgeInsets.only(left: 25),
         child: Text(
           '${AppString.timeRemaining} : N/A',
-          style: TextStyle(color: AppColors.black),
+          style: continueAndCoundownTimerTextStyle,
+          // style: TextStyle(color: AppColors.black),
         ),
       );
     }
