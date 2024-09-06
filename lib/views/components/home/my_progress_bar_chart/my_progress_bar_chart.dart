@@ -8,6 +8,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppFutureBuilder,
         AppProviders,
+        AppResponsive,
         AppString,
         AppText,
         MonthlyCompletion,
@@ -34,15 +35,23 @@ class MyProgressBarChart extends StatelessWidget {
                   final userProgress = userProgressProvider.userProgress.first;
                   final barData =
                       _generateBarData(userProgress.monthlyCompletion);
+                  final a =
+                      userProgressProvider.userProgress.first.monthlyCompletion;
+
+                  //get max value of completed
+                  final maxValue = a
+                      .reduce((curr, next) =>
+                          curr.completed > next.completed ? curr : next)
+                      .completed;
                   return BarChart(
                     BarChartData(
                       barGroups: barData,
                       borderData: FlBorderData(show: false),
                       titlesData: FlTitlesData(
                         show: true,
-                        leftTitles: const AxisTitles(
+                        leftTitles: AxisTitles(
                           sideTitles: SideTitles(
-                            interval: 4,
+                            interval: maxValue / 4,
                             showTitles: true,
                             reservedSize: 50,
                           ),
@@ -52,14 +61,15 @@ class MyProgressBarChart extends StatelessWidget {
                         topTitles: const AxisTitles(
                             sideTitles: SideTitles(showTitles: false)),
                         bottomTitles: AxisTitles(
+                          axisNameWidget: const Text(AppString.month),
                           sideTitles: SideTitles(
                               reservedSize: 50,
                               showTitles: true,
                               getTitlesWidget: getBottomTitles),
                         ),
                       ),
-                      gridData: const FlGridData(
-                        horizontalInterval: 4,
+                      gridData: FlGridData(
+                        horizontalInterval: maxValue / 4,
                         show: true,
                         drawVerticalLine: false,
                       ),
@@ -101,6 +111,9 @@ class MyProgressBarChart extends StatelessWidget {
   }
 
   List<BarChartGroupData> _generateBarData(List<MonthlyCompletion> progress) {
+    final maxValue = progress
+        .reduce((curr, next) => curr.completed > next.completed ? curr : next)
+        .completed;
     return progress.map((item) {
       return BarChartGroupData(
         x: item.month - 1, // x value starts from 0
@@ -111,7 +124,7 @@ class MyProgressBarChart extends StatelessWidget {
             width: 10,
             backDrawRodData: BackgroundBarChartRodData(
               show: true,
-              toY: 20,
+              toY: maxValue.toDouble(),
               color: AppColors.white,
             ),
           ),
@@ -151,15 +164,58 @@ class MyProgressBarChart extends StatelessWidget {
     }
   }
 
+  int getMonthNumber(int month) {
+    switch (month) {
+      case 1:
+        return 1;
+      case 2:
+        return 2;
+      case 3:
+        return 3;
+      case 4:
+        return 4;
+      case 5:
+        return 5;
+      case 6:
+        return 6;
+      case 7:
+        return 7;
+      case 8:
+        return 8;
+      case 9:
+        return 9;
+      case 10:
+        return 10;
+      case 11:
+        return 11;
+      case 12:
+        return 12;
+      default:
+        return 0;
+    }
+  }
+
   Widget getBottomTitles(double value, TitleMeta meta) {
     final monthName =
         getMonthName(value.toInt() + 1); // +1 because value is zero-based
-    final text = Text(
-      monthName,
-      style: AppText.title_14_4,
-    );
+    final monthNumber =
+        getMonthNumber(value.toInt() + 1); // +1 because value is zero-based
 
-    return SideTitleWidget(axisSide: meta.axisSide, child: text);
+    return Builder(
+      builder: (context) {
+        final text = AppResponsive.isMobile(context)
+            ? Text(
+                monthNumber.toString(),
+                style: AppText.title_12_4,
+              )
+            : Text(
+                monthName,
+                style: AppText.title_12_4,
+              );
+
+        return SideTitleWidget(axisSide: meta.axisSide, child: text);
+      },
+    );
   }
 
   BarTooltipItem? getToolTipData(BarChartGroupData group, int groupIndex,
