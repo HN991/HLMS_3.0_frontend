@@ -58,6 +58,7 @@ dependencies:
   quill_html_editor: ^2.2.7
   time_remaining: ^2.0.0+1
   html: ^0.15.4
+  pdfx: ^2.6.0
 
 dev_dependencies:
   flutter_test:

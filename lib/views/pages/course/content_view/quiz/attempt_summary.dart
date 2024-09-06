@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppFutureBuilder,
+        AppResponsive,
         AppString,
         AppText,
         AttemptSummaryHeaders,
@@ -60,8 +61,10 @@ class _AttemptSummaryState extends State<AttemptSummary> {
           closesTime: widget.closesTime,
         ),
         SizedBox(
-          height: 362.0,
-          width: MediaQuery.of(context).size.width * 0.4,
+          height: AppResponsive.isDesktop(context) ? 362.0 : 292.0,
+          width: AppResponsive.isDesktop(context)
+              ? MediaQuery.of(context).size.width * 0.4
+              : MediaQuery.of(context).size.width * 0.7,
           child: Column(
             children: [
               // Table headers
@@ -101,8 +104,11 @@ class _AttemptSummaryState extends State<AttemptSummary> {
                                     child: Center(
                                       child: Text(
                                         '${attempt.number}',
-                                        style: AppText.title_16_1.copyWith(
-                                            color: AppColors.spaceCadet),
+                                        style: AppResponsive.isDesktop(context)
+                                            ? AppText.title_16_1.copyWith(
+                                                color: AppColors.spaceCadet)
+                                            : AppText.title_14_1.copyWith(
+                                                color: AppColors.spaceCadet),
                                       ),
                                     ),
                                   ),
@@ -111,8 +117,11 @@ class _AttemptSummaryState extends State<AttemptSummary> {
                                     child: Center(
                                       child: Text(
                                         '${attempt.status}',
-                                        style: AppText.title_16_1.copyWith(
-                                            color: AppColors.spaceCadet),
+                                        style: AppResponsive.isDesktop(context)
+                                            ? AppText.title_16_1.copyWith(
+                                                color: AppColors.spaceCadet)
+                                            : AppText.title_13_4.copyWith(
+                                                color: AppColors.spaceCadet),
                                       ),
                                     ),
                                   ),

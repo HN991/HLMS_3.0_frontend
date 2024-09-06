@@ -122,26 +122,30 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
             width: 400.0,
             child: Stack(
               children: <Widget>[
-                const Padding(
-                  padding: EdgeInsets.only(top: 10.0),
+                Padding(
+                  padding: AppResponsive.isDesktop(context)
+                      ? const EdgeInsets.only(top: 10.0)
+                      : const EdgeInsets.only(top: 6.0),
                   child: AlertDialog(
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.info_rounded,
                       size: 30.0,
                     ),
                     iconColor: AppColors.chromeYellow,
                     content: Text(
                       AppString.youAreNotAllowedToReviewThisQuiz,
-                      style: AppText.title_16_5,
+                      style: AppResponsive.isDesktop(context)
+                          ? AppText.title_16_5
+                          : AppText.title_14_5,
                     ),
-                    actions: <Widget>[
+                    actions: const <Widget>[
                       SizedBox.shrink(),
                     ],
                     backgroundColor: AppColors.white,
                     alignment: Alignment.center,
-                    insetPadding: EdgeInsets.all(0),
-                    titlePadding: EdgeInsets.all(0),
-                    shape: RoundedRectangleBorder(
+                    insetPadding: const EdgeInsets.all(0),
+                    titlePadding: const EdgeInsets.all(0),
+                    shape: const RoundedRectangleBorder(
                       borderRadius: BorderRadius.zero,
                     ),
                   ),
@@ -167,7 +171,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
   Future<Map<String, int>> _fetchQuizStartData(int quizId) async {
     int newAttemptId = 0;
     int newAttemptNo = 0;
-    // try {
+
     final quizMainProvider =
         Provider.of<QuizMainProvider>(context, listen: false);
 
@@ -184,9 +188,6 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
         // Handle the error if necessary
       }
     }
-    // } on Exception catch (e) {
-    //   print('Error fetching quiz data in UI: $e');
-    // }
     return {
       'attemptId': newAttemptId,
       'attemptNo': newAttemptNo,
@@ -214,7 +215,7 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                 successBuilder: (data) => _buildContent(context, data),
                 errorBuilder: (error) => Center(child: Text('Error: $error')),
                 loadingIndicatorHeight:
-                    AppResponsive.isDesktop(context) ? 635 : 200,
+                    AppResponsive.isDesktop(context) ? 635 : 500,
               ),
             )
           : loadQuizReviewWindow
@@ -272,12 +273,20 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
       quizId = matchingQuiz.id!;
 
       openedTime = matchingQuiz.timeopen != null && matchingQuiz.timeopen != 0
-          ? AppDateTimeFormats.formatTimestampToReadableDateTime(
-              matchingQuiz.timeopen!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+          ? AppResponsive.isDesktop(context)
+              ? AppDateTimeFormats.formatTimestampToReadableDateTime(
+                  matchingQuiz.timeopen!,
+                  AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+              : AppDateTimeFormats.formatTimestampToReadableDateTime(
+                  matchingQuiz.timeopen!, AppDateTimeFormats.dateTimeYYYYMMDD)
           : '';
       closesTime = matchingQuiz.timeclose != null && matchingQuiz.timeclose != 0
-          ? AppDateTimeFormats.formatTimestampToReadableDateTime(
-              matchingQuiz.timeclose!, AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+          ? AppResponsive.isDesktop(context)
+              ? AppDateTimeFormats.formatTimestampToReadableDateTime(
+                  matchingQuiz.timeclose!,
+                  AppDateTimeFormats.dateTimeEEEEDMMMMYYYY)
+              : AppDateTimeFormats.formatTimestampToReadableDateTime(
+                  matchingQuiz.timeclose!, AppDateTimeFormats.dateTimeYYYYMMDD)
           : '';
       timeLimit = matchingQuiz.timelimit != 0
           ? AppDateTimeFormats.formatTimeLimit(matchingQuiz.timelimit!)
@@ -332,19 +341,20 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
               userAttempts: userAttempts,
               overallGrade: overallGrade,
             ),
-            const SizedBox(
-              height: 30.0,
+            SizedBox(
+              height: AppResponsive.isDesktop(context) ? 30.0 : 10.0,
             ),
             userAttempts == 0
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.quiz_rounded,
                         color: AppColors.frenchGrey,
-                        size: 50,
+                        size: AppResponsive.isDesktop(context) ? 50 : 35,
                       ),
-                      const SizedBox(width: 30),
+                      SizedBox(
+                          width: AppResponsive.isDesktop(context) ? 30 : 15),
                       Text(
                         AppString.youDoNotHaveAnyAttemptYet,
                         style: AppResponsive.isDesktop(context)
@@ -370,8 +380,8 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
                     reviewAttempt: reviewAttempt,
                     quizClosesTime: matchingQuiz.timeclose!,
                   ),
-            const SizedBox(
-              height: 20.0,
+            SizedBox(
+              height: AppResponsive.isDesktop(context) ? 20.0 : 10.0,
             ),
             if (preventNewAttempt == 1 &&
                 inprogressStatus == 0 &&
@@ -417,20 +427,24 @@ class _ActivityQuizMainPageState extends State<ActivityQuizMainPage> {
           ],
         );
       } else {
-        return const Center(
+        return Center(
           child: Text(
             AppString.noQuestionsHaveBeenAddedYet,
-            style: AppText.title_24_7,
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_24_7
+                : AppText.title_18_7,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
         );
       }
     }
-    return const Center(
+    return Center(
       child: Text(
         AppString.noDataAvailable,
-        style: AppText.title_24_7,
+        style: AppResponsive.isDesktop(context)
+            ? AppText.title_24_7
+            : AppText.title_18_7,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),

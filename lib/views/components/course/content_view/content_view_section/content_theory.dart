@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show Html;
+import 'package:hslms/common/config/app_packages.dart' show AppResponsive, Html;
 
 class ContentTheory extends StatelessWidget {
   final String activityDescription;
@@ -12,9 +12,10 @@ class ContentTheory extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(top: 20),
-      constraints: const BoxConstraints(
-        maxHeight: 300,
+      padding:
+          EdgeInsets.only(top: AppResponsive.isDesktop(context) ? 20.0 : 0.0),
+      constraints: BoxConstraints(
+        maxHeight: AppResponsive.isDesktop(context) ? 300 : 200,
       ),
       child: SingleChildScrollView(
         child: Column(

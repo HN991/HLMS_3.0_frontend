@@ -12,7 +12,7 @@ class ContentViewHeader extends StatelessWidget {
     return Container(
       padding: AppResponsive.isDesktop(context)
           ? const EdgeInsets.only(bottom: 10)
-          : const EdgeInsets.all(0),
+          : const EdgeInsets.symmetric(horizontal: 10.0, vertical: 3.5),
       color: AppColors.white,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -20,9 +20,11 @@ class ContentViewHeader extends StatelessWidget {
         children: [
           //header
           Expanded(
-            child: Text(activityName, style: AppText.title_30_7),
+            child: Text(activityName,
+                style: AppResponsive.isDesktop(context)
+                    ? AppText.title_30_7
+                    : AppText.title_14_7),
           ),
-          //toggle buttons
         ],
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppResponsive, AppText;
 
 class GoToPreviousModule extends StatelessWidget {
   final String? fullName;
@@ -26,14 +27,22 @@ class GoToPreviousModule extends StatelessWidget {
               //     color: Colors.white,
               //   ),
               // ),
-              const SizedBox(
-                height: 15,
+              if (AppResponsive.isDesktop(context))
+                const SizedBox(
+                  height: 15,
+                ),
+              Text(
+                fullName!,
+                style: AppResponsive.isDesktop(context)
+                    ? AppText.title_18_7.copyWith(color: AppColors.white)
+                    : AppText.title_16_7.copyWith(color: AppColors.white),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
               ),
-              Text(fullName!,
-                  style: AppText.title_18_7.copyWith(color: AppColors.white)),
-              const SizedBox(
-                height: 5,
-              ),
+              if (AppResponsive.isDesktop(context))
+                const SizedBox(
+                  height: 5,
+                ),
               // Expanded(
               //   child: Text(
               //     'Common Problems Associated with Distributed Databases',

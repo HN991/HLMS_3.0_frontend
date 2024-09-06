@@ -20,6 +20,7 @@ class AppString {
   static const certificate = 'Certificate';
   static const certificatePending = 'Certificate Pending';
   static const certification = 'Certification';
+  static const chapters = 'Chapters';
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
@@ -36,8 +37,10 @@ class AppString {
   static const courses = 'Courses';
   static const coursesCompleted = 'Courses Completed';
   static const current = 'Current';
+  static const currentPage = 'Current Page';
   static const deadline = 'Deadline: ';
   static const dec = 'Dec';
+  static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
   static const downloadMyCoursesReport = 'Download My Courses Report';
   static const downloadReport = 'Download Report';
@@ -54,6 +57,7 @@ class AppString {
   static const feedback = 'Feedback';
   static const findCourse = 'Find course';
   static const finished = 'Finished';
+  static const finishAttempt = 'Finish Attempt';
   static const finishReview = 'Finish review';
   static const firstAttempt = 'First Attempt';
   static const forgotPassword = 'Forgot password?';
@@ -61,7 +65,6 @@ class AppString {
   static const from = 'From:';
   static const getCertificate = 'Get Certificate';
   static const getStarted = 'Get started';
-  static const globalRating = 'Global rating';
   static const gotIt = 'Got it';
   static const goodAfternoon = 'Good afternoon';
   static const goodEvening = 'Good evening';
@@ -90,6 +93,7 @@ class AppString {
   static const lessons = 'Lessons';
   static const level = 'Level';
   static const likes = 'likes';
+  static const loading = 'Loading';
   static const login = 'Log in';
   static const login_ = 'Log In';
   static const logout = 'Logout';
@@ -119,6 +123,7 @@ class AppString {
   static const noDescriptionAvailable = 'No description available';
   static const noDueDate = 'No Due Date';
   static const noExamsToThisCourse = '📚 No Exams to this course';
+  static const noMatchingCoursesFound = 'No matching courses found';
   static const noMoreAttemptsAreAllowed = 'No more attempts are allowed';
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
@@ -159,7 +164,7 @@ class AppString {
   static const reviews = 'Reviews';
   static const sat = 'Sat';
   static const search = 'Search';
-  static const selectOpponent = 'Select opponent';
+  static const selectColleague = 'Select Colleague';
   static const selectYourBestProgramme = 'Select Your Best Programme';
   static const sep = 'Sep';
   static const share = 'Share:';
@@ -177,6 +182,7 @@ class AppString {
   static const submitted = 'Submitted';
   static const suggestions = 'Suggestions';
   static const summaryOfAttempt = 'Summary of attempt';
+  static const summaryOfPreviousAttempts = 'Summary of previous attempts';
   static const summaryOfYourPreviousAttempts =
       'Summary of your previous attempts';
   static const sun = 'Sun';
@@ -198,7 +204,8 @@ class AppString {
   static const to = 'To:';
   static const today = 'Today';
   static const toLevelUp = ' to level up';
-  static const topEmployees = 'Top Employees';
+  static const topLearners = 'Top Learners';
+  static const totalPages = 'Total Pages';
   static const totalTimeSpent = 'Total Time Spent:';
   static const tue = 'Tue';
   static const trueFalse = 'True/False';

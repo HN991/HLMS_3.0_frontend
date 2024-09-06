@@ -63,7 +63,7 @@ class _TopEmployeePageState extends State<TopEmployeePage> {
                 Row(
                   children: [
                     TitleName(
-                      title: AppString.topEmployees,
+                      title: AppString.topLearners,
                       fontStyle: !AppResponsive.isMobile(context)
                           ? AppText.title_30_7
                           : AppText.title_26_7,
