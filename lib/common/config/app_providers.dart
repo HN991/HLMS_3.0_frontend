@@ -16,6 +16,8 @@ import 'package:hslms/common/config/app_packages.dart'
         GradebookServiceImpl,
         LeaderboardProvider,
         LeaderboardServiceImpl,
+        LearningPathProvider,
+        LearningPathServiceImpl,
         NotificationProvider,
         QuizMainProvider,
         QuizServiceImpl,
@@ -66,6 +68,9 @@ class AppProviders {
       ),
       ChangeNotifierProvider<NotificationProvider>(
         create: (_) => NotificationProvider(),
+      ),
+      ChangeNotifierProvider<LearningPathProvider>(
+        create: (_) => LearningPathProvider(LearningPathServiceImpl()),
       ),
     ];
   }

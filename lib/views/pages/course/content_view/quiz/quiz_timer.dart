@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppText, TimeRemaining;
+    show AppColors, AppImages, AppResponsive, AppText, TimeRemaining;
 
 class QuizTimer extends StatelessWidget {
   final int endtime;
@@ -25,12 +25,16 @@ class QuizTimer extends StatelessWidget {
         Image.asset(
           AppImages.alarm,
         ),
-        const SizedBox(width: 13.0),
+        SizedBox(width: AppResponsive.isDesktop(context) ? 13.0 : 5.0),
         TimeRemaining(
           duration: duration,
-          style: AppText.title_16_6.copyWith(color: AppColors.spaceCadet),
+          style: AppResponsive.isDesktop(context)
+              ? AppText.title_16_6.copyWith(color: AppColors.spaceCadet)
+              : AppText.title_12_5.copyWith(color: AppColors.spaceCadet),
           dangerDuration: dangerDuration,
-          dangerStyle: AppText.title_16_6.copyWith(color: AppColors.pink),
+          dangerStyle: AppResponsive.isDesktop(context)
+              ? AppText.title_16_6.copyWith(color: AppColors.pink)
+              : AppText.title_12_5.copyWith(color: AppColors.pink),
           onTimeOver: onTimeOver,
         ),
       ],

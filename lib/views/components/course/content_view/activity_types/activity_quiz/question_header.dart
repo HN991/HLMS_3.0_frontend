@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppResponsive, AppString, AppText;
 
 class QuestionHeader extends StatelessWidget {
   final String? questionType;
@@ -31,24 +31,33 @@ class QuestionHeader extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20.0, 8.0, 20.0, 8.0),
               child: Text(
                 questionType!,
-                style: AppText.title_16_7.copyWith(color: AppColors.spaceCadet),
+                style: AppResponsive.isDesktop(context)
+                    ? AppText.title_16_7.copyWith(color: AppColors.spaceCadet)
+                    : AppText.title_14_7.copyWith(color: AppColors.spaceCadet),
               ),
             ),
           ),
-        const SizedBox(height: 15.0),
+        SizedBox(height: AppResponsive.isDesktop(context) ? 15.0 : 10.0),
         Padding(
-          padding: const EdgeInsets.only(left: 20.0),
+          padding: EdgeInsets.only(
+              left: AppResponsive.isDesktop(context) ? 20.0 : 10.0),
           child: Text(
             '${AppString.question} $questionNo /$totalQuestions',
-            style: AppText.title_20_7.copyWith(color: AppColors.ceruleanBlue),
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_20_7.copyWith(color: AppColors.ceruleanBlue)
+                : AppText.title_16_7.copyWith(color: AppColors.ceruleanBlue),
           ),
         ),
-        const SizedBox(height: 10.0),
+        SizedBox(height: AppResponsive.isDesktop(context) ? 10.0 : 5.0),
         Padding(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+          padding: EdgeInsets.only(
+              left: AppResponsive.isDesktop(context) ? 20.0 : 10.0,
+              right: AppResponsive.isDesktop(context) ? 20.0 : 10.0),
           child: Text(
             questionText,
-            style: AppText.title_16_5.copyWith(color: AppColors.black),
+            style: AppResponsive.isDesktop(context)
+                ? AppText.title_16_5.copyWith(color: AppColors.black)
+                : AppText.title_14_5.copyWith(color: AppColors.black),
           ),
         ),
       ],

@@ -18,6 +18,7 @@ class AppColors {
   static const antiflashWhite = Color(0xffF5F6FA);
   static const aliceBlue = Color(0xffECF6FF);
   static const twilightBlue = Color(0xffEEFDFF);
+  static const pattensBlue = Color(0xffE5F1FF);
   static const silverGray = Color(0xfff1f3f6);
   static const linkWater = Color(0xffC7CAD9);
   static const metallicSilver = Color(0xffAAA7B0);

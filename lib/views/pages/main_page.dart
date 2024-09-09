@@ -75,7 +75,9 @@ class _MainPageState extends State<MainPage> {
         const AllCoursesPage(),
       const GradebookPage(),
       const LeaderboardPage(),
-      const PathwaysPage(),
+      PathwaysPage(
+        onTapped: (courseId, fullName) {},
+      ),
       const EventsPage(),
       const SocialWallPage(),
     ];

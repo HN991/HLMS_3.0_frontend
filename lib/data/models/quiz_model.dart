@@ -32,8 +32,8 @@ class QuizModel {
   final int? reviewoverallfeedback;
   final int? questionsperpage;
   final String? navmethod;
-  final double? sumgrades;
-  double? grade;
+  final dynamic sumgrades;
+  dynamic grade;
   final String? browsersecurity;
   final int? delay1;
   final int? delay2;
@@ -75,7 +75,7 @@ class QuizModel {
   final int? number;
   final dynamic status;
   final bool? blockedbyprevious;
-  final double? maxmark;
+  final dynamic maxmark;
   final String? settings;
   final String? errorcode;
   final String? message;
@@ -207,9 +207,8 @@ class QuizModel {
       reviewoverallfeedback: json["reviewoverallfeedback"],
       questionsperpage: json["questionsperpage"],
       navmethod: json["navmethod"],
-      sumgrades: json["sumgrades"],
-      grade:
-          (json["grade"] is double) ? json["grade"] : json["grade"]?.toString(),
+      sumgrades: _parseType(json["sumgrades"]),
+      grade: _parseType(json["grade"]),
       browsersecurity: json["browsersecurity"],
       delay1: json["delay1"],
       delay2: json["delay2"],
@@ -222,7 +221,7 @@ class QuizModel {
       hasfeedback: json["hasfeedback"],
       hasquestions: json["hasquestions"],
       hasgrade: json["hasgrade"],
-      gradetopass: json["gradetopass"] ?? 0,
+      gradetopass: _parseType(json["gradetopass"]),
       quiz: json["quiz"],
       userid: json["userid"],
       attempt: json["attempt"],
@@ -249,10 +248,9 @@ class QuizModel {
       hasautosavedstep: json["hasautosavedstep"],
       flagged: json["flagged"],
       number: json["number"],
-      status:
-          json["status"] is bool ? json["status"] : json["status"]?.toString(),
+      status: _parseStatus(json["status"]),
       blockedbyprevious: json["blockedbyprevious"],
-      maxmark: json["maxmark"],
+      maxmark: _parseType(json["maxmark"]),
       settings: json["settings"],
       errorcode: json["errorcode"],
       message: json["message"],
@@ -261,6 +259,16 @@ class QuizModel {
           ? List<String>.from(json["preventnewattemptreasons"].map((x) => x))
           : null,
     );
+  }
+
+  static dynamic _parseStatus(dynamic value) {
+    if (value is bool) {
+      return value;
+    } else if (value is String || value is int || value is double) {
+      return value.toString();
+    } else {
+      return null;
+    }
   }
 }
 
@@ -279,7 +287,7 @@ class Question {
   final String status;
   final bool blockedbyprevious;
   final String mark;
-  final double maxmark;
+  final dynamic maxmark;
   final String? settings;
 
   Question({
@@ -316,7 +324,7 @@ class Question {
       status: json["status"],
       blockedbyprevious: json["blockedbyprevious"],
       mark: json["mark"],
-      maxmark: json["maxmark"]?.toDouble(),
+      maxmark: _parseType(json["maxmark"]),
       settings: json["settings"],
     );
   }
@@ -337,7 +345,7 @@ class Attempt {
   final int timemodified;
   final int timemodifiedoffline;
   final dynamic timecheckstate;
-  final double sumgrades;
+  final dynamic sumgrades;
   final int gradednotificationsenttime;
 
   Attempt({
@@ -375,8 +383,20 @@ class Attempt {
       timemodified: json["timemodified"],
       timemodifiedoffline: json["timemodifiedoffline"],
       timecheckstate: json["timecheckstate"],
-      sumgrades: json["sumgrades"]?.toDouble(),
+      sumgrades: _parseType(json["sumgrades"]),
       gradednotificationsenttime: json["gradednotificationsenttime"],
     );
+  }
+}
+
+dynamic _parseType(dynamic value) {
+  if (value is int) {
+    return value.toDouble();
+  } else if (value is double) {
+    return value;
+  } else if (value is String) {
+    return double.tryParse(value);
+  } else {
+    return null;
   }
 }

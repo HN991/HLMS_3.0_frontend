@@ -5,11 +5,11 @@ class CourseTitleAndCategory extends StatelessWidget {
   const CourseTitleAndCategory({
     super.key,
     required this.title,
-    required this.category,
+    this.category,
   });
 
   final String title;
-  final String category;
+  final String? category;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +36,10 @@ class CourseTitleAndCategory extends StatelessWidget {
                 right: Radius.circular(25),
               ),
             ),
-            child: Text(category,
-                style: AppText.title_12_4.copyWith(color: AppColors.black)),
+            child: Text(
+              category ?? " ", // Default to "k" if category is null
+              style: AppText.title_12_4.copyWith(color: AppColors.black),
+            ),
           )
         ],
       ),

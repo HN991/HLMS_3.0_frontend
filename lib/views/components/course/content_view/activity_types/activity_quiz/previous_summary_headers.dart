@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, HeaderItem;
+    show AppColors, AppResponsive, AppString, HeaderItem;
 
 class PreviousSummaryHeaders extends StatelessWidget {
   final double overallGrade;
@@ -16,14 +16,21 @@ class PreviousSummaryHeaders extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Table(
-      columnWidths: const {
-        0: FlexColumnWidth(0.9),
-        1: FlexColumnWidth(3.1),
-        2: FlexColumnWidth(1),
-        3: FlexColumnWidth(1),
-        4: FlexColumnWidth(1.4),
-        // 5: FlexColumnWidth(3),
-      },
+      columnWidths: AppResponsive.isDesktop(context)
+          ? const {
+              0: FlexColumnWidth(0.9),
+              1: FlexColumnWidth(3.1),
+              2: FlexColumnWidth(1),
+              3: FlexColumnWidth(1),
+              4: FlexColumnWidth(1.4),
+              // 5: FlexColumnWidth(3),
+            }
+          : const {
+              0: FlexColumnWidth(1.4),
+              1: FlexColumnWidth(2),
+              2: FlexColumnWidth(1.5),
+              3: FlexColumnWidth(2.1),
+            },
       children: [
         TableRow(
           decoration: const BoxDecoration(color: AppColors.antiflashWhite),
@@ -39,12 +46,13 @@ class PreviousSummaryHeaders extends StatelessWidget {
                 text: AppString.state,
               ),
             ),
-            TableCell(
-              child: HeaderItem(
-                text: '${AppString.marks} / $totalMarks',
-                centered: true,
+            if (AppResponsive.isDesktop(context))
+              TableCell(
+                child: HeaderItem(
+                  text: '${AppString.marks} / $totalMarks',
+                  centered: true,
+                ),
               ),
-            ),
             TableCell(
               child: HeaderItem(
                 text: '${AppString.grade} / $overallGrade',
