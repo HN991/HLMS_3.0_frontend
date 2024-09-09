@@ -5,6 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppDateTimeFormats,
         AppResponsive,
+        AppText,
         CompletedAndRepass,
         ContinueAndCoundownTimer,
         CourseBanner,
@@ -41,11 +42,18 @@ class CourseWidget extends StatelessWidget {
         : null;
     final double progressBarWidth = HomeResponsive().progressBarWidth(context);
     return Container(
-      width: !AppResponsive.isMobile(context) ? 450 : 335,
-      color: AppColors.transparent,
-      child: Card(
-        color: AppColors.antiflashWhite,
-        margin: const EdgeInsets.only(right: 15),
+      margin: const EdgeInsets.all(5),
+      width: !AppResponsive.isMobile(context) ? 455 : 335,
+      child: Container(
+        decoration: BoxDecoration(
+          // border: Border.all(
+          //   color: AppColors.grey,
+          //   width: 1.0,
+          // ),
+          borderRadius: BorderRadius.circular(10),
+          color: AppColors.stoicWhite,
+        ),
+        // margin: const EdgeInsets.only(right: 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -72,11 +80,19 @@ class CourseWidget extends StatelessWidget {
             if (progress != 100)
               ContinueAndCoundownTimer(
                 durationToEnd: durationToEnd,
+                continueAndCoundownTimerTextStyle: AppText.title_12_3,
                 onTapped: onTapped,
+                continueTextStyle:
+                    AppText.title_14_4.copyWith(color: AppColors.white),
+                timerFontStyle: AppText.title_14_6,
               ),
             if (progress == 100)
               CompletedAndRepass(
                 onTapped: onTapped,
+                completedTextStyle:
+                    AppText.title_14_4.copyWith(color: AppColors.white),
+                rePassTextStyle:
+                    AppText.title_14_4.copyWith(color: AppColors.white),
               ),
           ],
         ),
