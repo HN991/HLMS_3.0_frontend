@@ -88,6 +88,7 @@ class AppString {
   static const lastThreeMonth = 'Last 3 month';
   static const lastSixMonth = 'Last 6 month';
   static const leaderboard = 'Leaderboard';
+  static const learningPath = 'Learning Path';
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const level = 'Level';
@@ -98,12 +99,13 @@ class AppString {
   static const logout = 'Logout';
   static const markAsDone = 'Mark as done';
   static const marks = 'Marks';
-  static const mar = 'March';
+  static const mar = 'Mar';
   static const may = 'May';
   static const measureUp = 'Measure Up';
   static const module = 'Module';
   static const modules = 'Modules';
   static const mon = 'Mon';
+  static const month = 'Month';
   static const mostPopular = 'Most Popular';
   static const mostRecent = 'Most Recent';
   static const multipleChoice = 'Multiple Choice';

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 // Variable names should be placed in correct order
 class AppText {
+  static const title_8_3 = TextStyle(
+    fontSize: 8,
+  );
   static const title_11_3 = TextStyle(
     fontSize: 11,
     fontWeight: FontWeight.w300,

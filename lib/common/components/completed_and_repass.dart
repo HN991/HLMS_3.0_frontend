@@ -4,10 +4,14 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class CompletedAndRepass extends StatelessWidget {
   final void Function() onTapped;
+  final TextStyle? rePassTextStyle;
+  final TextStyle? completedTextStyle;
 
   const CompletedAndRepass({
     super.key,
     required this.onTapped,
+    this.rePassTextStyle,
+    this.completedTextStyle,
   });
 
   @override
@@ -26,22 +30,22 @@ class CompletedAndRepass extends StatelessWidget {
             decoration: BoxDecoration(
                 color: AppColors.mediumGreen,
                 borderRadius: BorderRadius.circular(30)),
-            child: const Center(
+            child: Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.done,
                       color: AppColors.white,
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     Text(
                       AppString.completed,
-                      style: TextStyle(color: AppColors.white),
+                      style: completedTextStyle,
                     ),
                   ],
                 ),
@@ -59,21 +63,21 @@ class CompletedAndRepass extends StatelessWidget {
             child: Center(
               child: InkWell(
                 onTap: onTapped,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.play_arrow_rounded,
                         color: AppColors.white,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 10,
                       ),
                       Text(
                         AppString.rePass,
-                        style: TextStyle(color: AppColors.white),
+                        style: rePassTextStyle,
                       ),
                     ],
                   ),
