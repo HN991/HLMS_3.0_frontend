@@ -345,7 +345,7 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
                                         // ),
                                       ],
                                     );
-                                  }).toList(),
+                                  }),
                                 ],
                               ),
                             ),

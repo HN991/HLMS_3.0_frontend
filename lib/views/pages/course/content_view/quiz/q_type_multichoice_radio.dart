@@ -133,7 +133,7 @@ class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceRadio> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

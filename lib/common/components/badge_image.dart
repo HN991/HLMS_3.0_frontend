@@ -10,12 +10,12 @@ class BadgeImage extends StatelessWidget {
   final bool? showBorder; // Optional parameter for showing the border
 
   const BadgeImage({
-    Key? key,
+    super.key,
     required this.badgeProgress,
     required this.badgeImage,
     required this.badgeWidth,
     this.showBorder,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

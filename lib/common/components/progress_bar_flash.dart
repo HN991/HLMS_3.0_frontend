@@ -12,14 +12,14 @@ class ProgressBarFlash extends StatelessWidget {
   final double flashSize;
 
   const ProgressBarFlash({
-    Key? key,
+    super.key,
     required this.progressBarWidth,
     required this.progressBarHeight,
     required this.percentage,
     required this.progressColor,
     required this.progressBackgroundColor,
     required this.flashSize,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

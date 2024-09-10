@@ -25,7 +25,7 @@ class CourseCard extends StatefulWidget {
   final String hasCertificate;
 
   const CourseCard({
-    Key? key,
+    super.key,
     required this.courseModules,
     required this.completeModules,
     required this.courseTitle,
@@ -36,7 +36,7 @@ class CourseCard extends StatefulWidget {
     required this.courseExamData,
     required this.certificateButtonText,
     required this.hasCertificate,
-  }) : super(key: key);
+  });
 
   @override
   State<CourseCard> createState() => _CourseCardState();

@@ -5,8 +5,8 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class UpcomingDeadlinesPage extends StatelessWidget {
   const UpcomingDeadlinesPage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

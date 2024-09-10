@@ -10,12 +10,12 @@ class CategoryWidget extends StatefulWidget {
   final Function(int) onTap;
 
   const CategoryWidget({
-    Key? key,
+    super.key,
     required this.category,
     required this.indentationLevel,
     required this.selectedCategoryId,
     required this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   State<CategoryWidget> createState() => _CategoryExpansionTileState();
@@ -166,7 +166,7 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                 selectedCategoryId: widget.selectedCategoryId,
                 onTap: widget.onTap,
               );
-            }).toList(),
+            }),
         ],
       ),
     );

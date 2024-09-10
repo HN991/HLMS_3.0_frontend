@@ -24,13 +24,13 @@ class CourseCardPage extends StatelessWidget {
   final CourseProvider? courseProvider;
 
   const CourseCardPage({
-    Key? key,
+    super.key,
     required this.courseData,
     required this.onPressed,
     this.token,
     this.courseProvider,
     this.enrolProvider,
-  }) : super(key: key);
+  });
 
   Future<Map<String, dynamic>> _fetchCourseDetails(
       BuildContext context, dynamic courseData) async {

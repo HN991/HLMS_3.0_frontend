@@ -15,8 +15,8 @@ import 'package:provider/provider.dart';
 
 class UpcomingDeadlineTile extends StatelessWidget {
   const UpcomingDeadlineTile({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

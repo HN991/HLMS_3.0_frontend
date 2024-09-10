@@ -9,8 +9,8 @@ class LearningCard extends StatelessWidget {
   const LearningCard({
     required this.overviewTitle,
     required this.overviewContent,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

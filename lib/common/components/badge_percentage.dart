@@ -10,12 +10,12 @@ class BadgePercentage extends StatelessWidget {
   final String? badgeUsage;
 
   const BadgePercentage({
-    Key? key,
+    super.key,
     required this.badgeProgress,
     required this.badgeImage,
     required this.badgeWidth,
     this.badgeUsage,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -5,9 +5,9 @@ import 'package:hslms/common/config/app_packages.dart'
 class GetCertificateScreen extends StatelessWidget {
   final bool isCertificatePending;
   const GetCertificateScreen({
-    Key? key,
+    super.key,
     required this.isCertificatePending,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

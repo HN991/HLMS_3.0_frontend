@@ -9,11 +9,11 @@ class RoundedFlash extends StatelessWidget {
   final double progressBarWidth;
 
   const RoundedFlash({
-    Key? key,
+    super.key,
     required this.flashSize,
     required this.percentage,
     required this.progressBarWidth,
-  }) : super(key: key);
+  });
 
   double positionFactor(double percentage) {
     if (percentage == 100) {

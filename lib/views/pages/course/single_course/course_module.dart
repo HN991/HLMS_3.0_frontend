@@ -17,11 +17,10 @@ class CourseModule extends StatelessWidget {
   final int courseId;
   final String? fullName;
   const CourseModule(
-      {Key? key,
+      {super.key,
       required this.onPressed,
       required this.courseId,
-      this.fullName})
-      : super(key: key);
+      this.fullName});
 
   @override
   Widget build(BuildContext context) {

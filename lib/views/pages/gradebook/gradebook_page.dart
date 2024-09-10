@@ -24,7 +24,7 @@ import 'package:hslms/common/config/app_packages.dart'
 import 'package:provider/provider.dart';
 
 class GradebookPage extends StatefulWidget {
-  const GradebookPage({Key? key}) : super(key: key);
+  const GradebookPage({super.key});
 
   @override
   State<GradebookPage> createState() => _GradebookPageState();

@@ -17,11 +17,11 @@ class CourseOverview extends StatelessWidget {
   final int courseId;
 
   const CourseOverview({
-    Key? key,
+    super.key,
     required this.courseOverviewDescription,
     required this.courseOverviewSampleData,
     required this.courseId,
-  }) : super(key: key);
+  });
 
   Future<Map<String, dynamic>> _fetchCourseDetails(
       BuildContext context, int courseId) async {

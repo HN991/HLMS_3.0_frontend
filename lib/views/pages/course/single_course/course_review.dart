@@ -14,12 +14,12 @@ class CourseReview extends StatelessWidget {
   final String courseReviewDescription;
 
   const CourseReview({
-    Key? key,
+    super.key,
     required this.reviewRate,
     required this.noOfReviews,
     required this.courseReviewDescription,
     required this.courseReviewSampleData,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -15,13 +15,13 @@ class ReviewCard extends StatelessWidget {
   final String reviewBio;
 
   const ReviewCard({
-    Key? key,
+    super.key,
     required this.reviewImage,
     required this.reviewUserName,
     required this.reviewDuration,
     required this.reviewRating,
     required this.reviewBio,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

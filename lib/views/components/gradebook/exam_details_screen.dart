@@ -8,11 +8,11 @@ class ExamDetailsScreen extends StatelessWidget {
   final List<dynamic> courseExamData;
 
   const ExamDetailsScreen({
-    Key? key,
+    super.key,
     required this.courseTitle,
     // required this.exams,
     required this.courseExamData,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
