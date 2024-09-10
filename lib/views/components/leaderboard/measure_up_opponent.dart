@@ -10,7 +10,7 @@ import 'package:hslms/common/config/app_packages.dart'
         UserAvatarLevel;
 
 class MeasureUpOpponent extends StatelessWidget {
-  const MeasureUpOpponent({Key? key}) : super(key: key);
+  const MeasureUpOpponent({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -19,8 +19,8 @@ class ModuleDefaultButton extends StatelessWidget {
     required this.onPressed,
     required this.fontSize,
     required this.style,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

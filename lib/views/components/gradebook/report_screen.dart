@@ -9,7 +9,7 @@ import 'package:hslms/common/config/app_packages.dart'
         ScrollableCleanCalendar;
 
 class ReportScreen extends StatelessWidget {
-  const ReportScreen({Key? key}) : super(key: key);
+  const ReportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

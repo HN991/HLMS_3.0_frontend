@@ -7,10 +7,10 @@ class MyCurrentModuleProgress extends StatelessWidget {
   final int totalModuleCount;
   final int completedModuleCount;
   const MyCurrentModuleProgress({
-    Key? key,
+    super.key,
     required this.totalModuleCount,
     required this.completedModuleCount,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

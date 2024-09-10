@@ -11,14 +11,14 @@ class ModuleProgressIcon extends StatelessWidget {
   final String? iconUsage;
 
   const ModuleProgressIcon({
-    Key? key,
+    super.key,
     required this.totalModuleCount,
     required this.completedModuleCount,
     required this.backgroundColor,
     required this.iconColor,
     required this.centerContainerColor,
     this.iconUsage,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

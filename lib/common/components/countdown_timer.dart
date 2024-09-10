@@ -11,7 +11,7 @@ class CountdownTimer extends StatelessWidget {
   final TextStyle timerFontStyle;
 
   const CountdownTimer({
-    Key? key,
+    super.key,
     required this.duration,
     required this.warningTime,
     required this.timerHorizontalPadding,
@@ -19,7 +19,7 @@ class CountdownTimer extends StatelessWidget {
     required this.warningImageSize,
     required this.timerFontStyle,
     required this.warningImageURL,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

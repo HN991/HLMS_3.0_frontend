@@ -11,9 +11,9 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class HowLearningHapeens extends StatelessWidget {
   const HowLearningHapeens({
-    Key? key,
+    super.key,
     required this.courseOverviewSampleData,
-  }) : super(key: key);
+  });
 
   final List<Map<String, dynamic>> courseOverviewSampleData;
 

@@ -17,13 +17,13 @@ class UpcomingDeadline extends StatelessWidget {
   final bool isLastdeadline;
 
   const UpcomingDeadline({
-    Key? key,
+    super.key,
     required this.deadlineName,
     required this.deadlineDate,
     required this.durationToEnd,
     required this.isPastDeadline,
     required this.isLastdeadline,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

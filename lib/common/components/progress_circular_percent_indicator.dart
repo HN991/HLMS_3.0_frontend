@@ -14,7 +14,7 @@ class ProgressCircularPercentIndicator extends StatelessWidget {
   final Widget centerChild;
 
   const ProgressCircularPercentIndicator({
-    Key? key,
+    super.key,
     required this.radius,
     required this.lineWidth,
     required this.percent,
@@ -24,7 +24,7 @@ class ProgressCircularPercentIndicator extends StatelessWidget {
     required this.centerContainerWidth,
     required this.centerChild,
     required this.centerContainerColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

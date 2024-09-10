@@ -13,13 +13,13 @@ class AppFutureBuilder extends StatelessWidget {
   final Color? loadingIndicatorColor;
 
   const AppFutureBuilder({
-    Key? key,
+    super.key,
     required this.fetchData,
     required this.successBuilder,
     required this.errorBuilder,
     this.loadingIndicatorHeight,
     this.loadingIndicatorColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,13 +57,13 @@ class AppFutureBuilderWithReturn<T> extends StatelessWidget {
   final Color? loadingIndicatorColor;
 
   const AppFutureBuilderWithReturn({
-    Key? key,
+    super.key,
     required this.fetchData,
     required this.successBuilder,
     required this.errorBuilder,
     this.loadingIndicatorHeight,
     this.loadingIndicatorColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
