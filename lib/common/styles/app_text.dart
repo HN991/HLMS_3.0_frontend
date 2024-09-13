@@ -5,9 +5,21 @@ class AppText {
   static const title_8_3 = TextStyle(
     fontSize: 8,
   );
+  static const title_10_7 = TextStyle(
+    fontSize: 10,
+    fontWeight: FontWeight.w700,
+  );
   static const title_11_3 = TextStyle(
     fontSize: 11,
     fontWeight: FontWeight.w300,
+  );
+  static const title_11_5 = TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight.w500,
+  );
+  static const title_11_7 = TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
   );
   static const title_12_3 = TextStyle(
     fontSize: 12,
@@ -36,6 +48,10 @@ class AppText {
   static const title_13_7 = TextStyle(
     fontSize: 13,
     fontWeight: FontWeight.w700,
+  );
+  static const title_13_8 = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w800,
   );
   static const title_14_1 = TextStyle(
     fontSize: 14,

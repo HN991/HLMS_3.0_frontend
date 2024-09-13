@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, LeaderboardResponsive;
+    show
+        AppColors,
+        AppCustomResponsive,
+        AppResponsive,
+        AppString,
+        AppText,
+        LeaderboardResponsive;
 
 class Vs extends StatelessWidget {
   const Vs({
@@ -24,6 +30,8 @@ class Vs extends StatelessWidget {
         LeaderboardResponsive().getFirstAngleLineHeight(context);
     final double vsCircleTopPosition =
         LeaderboardResponsive().getVsCircleTopPosition(context);
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
 
     return SizedBox(
       width: vsWidth,
@@ -57,8 +65,8 @@ class Vs extends StatelessWidget {
           Positioned(
             top: vsCircleTopPosition,
             child: Container(
-              height: 55.0,
-              width: 55,
+              height: !isMobileTab ? 55.0 : 43.0,
+              width: !isMobileTab ? 55.0 : 43.0,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
@@ -69,8 +77,10 @@ class Vs extends StatelessWidget {
               child: Center(
                 child: Text(
                   AppString.vs,
-                  style:
-                      AppText.title_20_7.copyWith(color: AppColors.spaceCadet),
+                  style: !isMobileTab
+                      ? AppText.title_20_7.copyWith(color: AppColors.spaceCadet)
+                      : AppText.title_16_6
+                          .copyWith(color: AppColors.spaceCadet),
                 ),
               ),
             ),

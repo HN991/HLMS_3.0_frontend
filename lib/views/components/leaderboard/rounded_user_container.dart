@@ -6,6 +6,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppImages,
+        AppResponsive,
         AppString,
         AppText,
         Avatar,
@@ -60,6 +61,9 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
 
     bool isLoggedUser = widget.userId == loggedUserId;
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     final double roundedUserContainerLeftPadding =
         LeaderboardResponsive().getRoundedUserContainerLeftPadding(context);
 
@@ -85,16 +89,17 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
                 child: widget.onUserItemClick != null
                     ? InkWell(
                         onTap: widget.onUserItemClick,
-                        child: buildRoundedUserContainer(isLoggedUser),
+                        child: buildRoundedUserContainer(
+                            isLoggedUser, isMobileTab),
                       )
-                    : buildRoundedUserContainer(isLoggedUser),
+                    : buildRoundedUserContainer(isLoggedUser, isMobileTab),
               )
-            : buildRoundedUserContainer(isLoggedUser),
+            : buildRoundedUserContainer(isLoggedUser, isMobileTab),
       ),
     );
   }
 
-  Container buildRoundedUserContainer(bool isLoggedUser) {
+  Container buildRoundedUserContainer(bool isLoggedUser, isMobileTab) {
     return Container(
       width: widget.roundedUserContainerWidth,
       decoration: BoxDecoration(
@@ -122,7 +127,7 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
           if (isLoggedUser)
             Avatar(
               imgUrl: widget.userImageURL,
-              size: 56.0,
+              size: !isMobileTab ? 56.0 : 40.0,
               showBorder: true,
               avatarBorderWidth: 1.0,
               avatarBorderColor: AppColors.ceruleanBlue,
@@ -131,32 +136,47 @@ class _RoundedUserContainerState extends State<RoundedUserContainer> {
           if (!isLoggedUser)
             Avatar(
               imgUrl: widget.userImageURL,
-              size: 56.0,
+              size: !isMobileTab ? 56.0 : 40.0,
               bgColor: AppColors.titanWhite,
             ),
           Positioned(
-            top: isLoggedUser ? 10.0 : 16.0,
+            top: isLoggedUser
+                ? !isMobileTab
+                    ? 10.0
+                    : 5.0
+                : !isMobileTab
+                    ? 16.0
+                    : 10.0,
             left: 65.0,
             child: SizedBox(
               width: LeaderboardResponsive().getUserFullNameWidth(context),
               child: UserFullName(
                 userFullName: widget.fullName,
                 fullNameColor: AppColors.spaceCadet,
-                fontStyle:
-                    isLoggedUser ? AppText.title_14_8 : AppText.title_16_8,
+                fontStyle: isLoggedUser
+                    ? !isMobileTab
+                        ? AppText.title_14_8
+                        : AppText.title_13_8
+                    : !isMobileTab
+                        ? AppText.title_16_8
+                        : AppText.title_13_8,
                 textAlignment: TextAlign.start,
               ),
             ),
           ),
           if (isLoggedUser)
             Positioned(
-              top: 30.0,
+              top: !isMobileTab ? 30.0 : 22.0,
               left: 65.0,
               child: Text(
                 AppString.you,
-                style: AppText.title_12_3.copyWith(
-                  color: AppColors.bodyText,
-                ),
+                style: !isMobileTab
+                    ? AppText.title_12_3.copyWith(
+                        color: AppColors.bodyText,
+                      )
+                    : AppText.title_11_3.copyWith(
+                        color: AppColors.bodyText,
+                      ),
               ),
             ),
           if (!(AppCustomResponsive.isTabletSmall(context) ||

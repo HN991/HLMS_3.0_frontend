@@ -51,6 +51,8 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
     final measureUpComparisonProvider =
         Provider.of<LeaderboardProvider>(context, listen: false);
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
     final double measureUpComparisonButtonWidth =
         LeaderboardResponsive().getMeasureUpComparisonButtonWidth(context);
     final double leftPadding =
@@ -80,7 +82,8 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
               ],
             ),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(leftPadding, 18.0, 3.0, 15.0),
+              padding: EdgeInsets.fromLTRB(leftPadding,
+                  !isMobileTab ? 18.0 : 10.0, !isMobileTab ? 10.0 : 12.0, 0.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
@@ -88,222 +91,108 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
                     children: [
                       TitleName(
                         title: AppString.measureUp,
-                        fontStyle: !AppResponsive.isMobile(context)
+                        fontStyle: !isMobileTab
                             ? AppText.title_24_7
                             : AppText.title_20_7,
                       ),
                     ],
                   ),
-                  if (!(AppCustomResponsive.isTabletSmall(context) ||
-                      AppCustomResponsive.isMobileLarge(context) ||
-                      AppCustomResponsive.isMobileMedium(context) ||
-                      AppCustomResponsive.isMobileSmall(context)))
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 25.0,
-                      ),
-                      child: Builder(builder: (context) {
-                        return AppFutureBuilder(
-                          fetchData: () => _fetchMeasureUpComparisonDataFuture,
-                          successBuilder: () {
-                            final measureUpComparisonUser =
-                                measureUpComparisonProvider.leaderboardXps;
-                            final userId =
-                                measureUpComparisonProvider.getUserId();
-                            final userPictureUrl =
-                                measureUpComparisonProvider.getUserPictureUrl();
-                            final userName =
-                                measureUpComparisonProvider.getUserName();
-                            final token =
-                                measureUpComparisonProvider.getToken();
-
-                            final int isLoggedUserIndex =
-                                measureUpComparisonUser.indexWhere(
-                                    (user) => user.userid == userId);
-
-                            Widget loggedUserComparison;
-                            if (isLoggedUserIndex != -1) {
-                              final loggedUserDetails =
-                                  measureUpComparisonUser[isLoggedUserIndex];
-                              final totalUserXp = loggedUserDetails.xp +
-                                  loggedUserDetails.balanceValue;
-                              final double progress = double.parse(
-                                  loggedUserDetails.progress
-                                      .toStringAsFixed(1));
-                              final loggedUserDetailsMap =
-                                  leaderboardModelToMap(loggedUserDetails);
-
-                              loggedUserComparison = UserAchievementComparison(
-                                userFullName: userName!,
-                                profilePicUrl: userPictureUrl!,
-                                userLevel: loggedUserDetails.lvl,
-                                firstXpValue: loggedUserDetails.xp,
-                                secondXpValue: totalUserXp,
-                                percentage: progress,
-                                userData: loggedUserDetailsMap,
-                              );
-                            } else {
-                              // Add 10xp for login
-                              loggedUserComparison = UserAchievementComparison(
-                                userFullName: userName!,
-                                profilePicUrl: userPictureUrl!,
-                                userLevel: '1',
-                                firstXpValue: 10,
-                                secondXpValue: 126,
-                                percentage: 8,
-                                userData: {
-                                  'userid': userId,
-                                  'lvl': 1,
-                                  'xp': 10,
-                                  'balanceValue': 116,
-                                  'progress': 8,
-                                  'levelName': 'Beginner',
-                                },
-                              );
-                            }
-
-                            final totalOpponentXp =
-                                widget.selectedUserData!['xp'] +
-                                    widget.selectedUserData!['balanceValue'];
-
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                loggedUserComparison,
-                                if (widget.selectedUserData != null)
-                                  UserAchievementComparison(
-                                    userFullName:
-                                        widget.selectedUserData!['fullName'],
-                                    profilePicUrl:
-                                        AppImageUrlModifier.modifyUrl(
-                                            widget
-                                                .selectedUserData!['imageURL'],
-                                            token!),
-                                    userLevel: widget.selectedUserData!['lvl']
-                                        .toString(),
-                                    firstXpValue:
-                                        widget.selectedUserData!['xp'],
-                                    secondXpValue: totalOpponentXp,
-                                    percentage:
-                                        widget.selectedUserData!['progress'],
-                                    userData: widget.selectedUserData!,
-                                  ),
-                              ],
-                            );
-                          },
-                          errorBuilder: (error) => Text('Error: $error'),
-                          loadingIndicatorHeight: 560.0,
-                        );
-                      }),
-                    ),
-                  if (AppCustomResponsive.isTabletSmall(context) ||
-                      AppCustomResponsive.isMobileLarge(context) ||
-                      AppCustomResponsive.isMobileMedium(context) ||
-                      AppCustomResponsive.isMobileSmall(context))
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 25.0,
-                      ),
-                      child: Builder(builder: (context) {
-                        return AppFutureBuilder(
-                          fetchData: () => _fetchMeasureUpComparisonDataFuture,
-                          successBuilder: () {
-                            final measureUpComparisonUser =
-                                measureUpComparisonProvider.leaderboardXps;
-                            final userId =
-                                measureUpComparisonProvider.getUserId();
-                            final userPictureUrl =
-                                measureUpComparisonProvider.getUserPictureUrl();
-                            final userName =
-                                measureUpComparisonProvider.getUserName();
-                            final token =
-                                measureUpComparisonProvider.getToken();
-
-                            final int isLoggedUserIndex =
-                                measureUpComparisonUser.indexWhere(
-                                    (user) => user.userid == userId);
-
-                            Widget loggedUserComparison;
-                            if (isLoggedUserIndex != -1) {
-                              final loggedUserDetails =
-                                  measureUpComparisonUser[isLoggedUserIndex];
-                              final totalUserXp = loggedUserDetails.xp +
-                                  loggedUserDetails.balanceValue;
-                              final double progress = double.parse(
-                                  loggedUserDetails.progress
-                                      .toStringAsFixed(1));
-                              final loggedUserDetailsMap =
-                                  leaderboardModelToMap(loggedUserDetails);
-
-                              loggedUserComparison = UserAchievementComparison(
-                                userFullName: userName!,
-                                profilePicUrl: userPictureUrl!,
-                                userLevel: loggedUserDetails.lvl,
-                                firstXpValue: loggedUserDetails.xp,
-                                secondXpValue: totalUserXp,
-                                percentage: progress,
-                                userData: loggedUserDetailsMap,
-                              );
-                            } else {
-                              // Add 10xp for login
-                              loggedUserComparison = UserAchievementComparison(
-                                userFullName: userName!,
-                                profilePicUrl: userPictureUrl!,
-                                userLevel: '1',
-                                firstXpValue: 10,
-                                secondXpValue: 126,
-                                percentage: 8,
-                                userData: {
-                                  'userid': userId,
-                                  'lvl': 1,
-                                  'xp': 10,
-                                  'balanceValue': 116,
-                                  'progress': 8,
-                                  'levelName': 'Beginner',
-                                },
-                              );
-                            }
-
-                            final totalOpponentXp =
-                                widget.selectedUserData!['xp'] +
-                                    widget.selectedUserData!['balanceValue'];
-
-                            return Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                loggedUserComparison,
-                                if (widget.selectedUserData != null)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 8.0),
-                                    child: UserAchievementComparison(
-                                      userFullName:
-                                          widget.selectedUserData!['fullName'],
-                                      profilePicUrl:
-                                          AppImageUrlModifier.modifyUrl(
-                                              widget.selectedUserData![
-                                                  'imageURL'],
-                                              token!),
-                                      userLevel: widget.selectedUserData!['lvl']
-                                          .toString(),
-                                      firstXpValue:
-                                          widget.selectedUserData!['xp'],
-                                      secondXpValue: totalOpponentXp,
-                                      percentage:
-                                          widget.selectedUserData!['progress'],
-                                      userData: widget.selectedUserData!,
-                                    ),
-                                  ),
-                              ],
-                            );
-                          },
-                          errorBuilder: (error) => Text('Error: $error'),
-                          loadingIndicatorHeight: 1130.0,
-                        );
-                      }),
-                    ),
                   Padding(
-                    padding: const EdgeInsets.only(
-                      top: 20.0,
+                    padding: EdgeInsets.only(
+                      top: !isMobileTab ? 25.0 : 5.0,
+                      right: !isMobileTab ? 7.0 : 0.0,
+                    ),
+                    child: Builder(builder: (context) {
+                      return AppFutureBuilder(
+                        fetchData: () => _fetchMeasureUpComparisonDataFuture,
+                        successBuilder: () {
+                          final measureUpComparisonUser =
+                              measureUpComparisonProvider.leaderboardXps;
+                          final userId =
+                              measureUpComparisonProvider.getUserId();
+                          final userPictureUrl =
+                              measureUpComparisonProvider.getUserPictureUrl();
+                          final userName =
+                              measureUpComparisonProvider.getUserName();
+                          final token = measureUpComparisonProvider.getToken();
+
+                          final int isLoggedUserIndex = measureUpComparisonUser
+                              .indexWhere((user) => user.userid == userId);
+
+                          Widget loggedUserComparison;
+                          if (isLoggedUserIndex != -1) {
+                            final loggedUserDetails =
+                                measureUpComparisonUser[isLoggedUserIndex];
+                            final totalUserXp = loggedUserDetails.xp +
+                                loggedUserDetails.balanceValue;
+                            final double progress = double.parse(
+                                loggedUserDetails.progress.toStringAsFixed(1));
+                            final loggedUserDetailsMap =
+                                leaderboardModelToMap(loggedUserDetails);
+
+                            loggedUserComparison = UserAchievementComparison(
+                              userFullName: userName!,
+                              profilePicUrl: userPictureUrl!,
+                              userLevel: loggedUserDetails.lvl,
+                              firstXpValue: loggedUserDetails.xp,
+                              secondXpValue: totalUserXp,
+                              percentage: progress,
+                              userData: loggedUserDetailsMap,
+                            );
+                          } else {
+                            // Add 10xp for login
+                            loggedUserComparison = UserAchievementComparison(
+                              userFullName: userName!,
+                              profilePicUrl: userPictureUrl!,
+                              userLevel: '1',
+                              firstXpValue: 10,
+                              secondXpValue: 126,
+                              percentage: 8,
+                              userData: {
+                                'userid': userId,
+                                'lvl': 1,
+                                'xp': 10,
+                                'balanceValue': 116,
+                                'progress': 8,
+                                'levelName': 'Beginner',
+                              },
+                            );
+                          }
+
+                          final totalOpponentXp =
+                              widget.selectedUserData!['xp'] +
+                                  widget.selectedUserData!['balanceValue'];
+
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              loggedUserComparison,
+                              if (widget.selectedUserData != null)
+                                UserAchievementComparison(
+                                  userFullName:
+                                      widget.selectedUserData!['fullName'],
+                                  profilePicUrl: AppImageUrlModifier.modifyUrl(
+                                      widget.selectedUserData!['imageURL'],
+                                      token!),
+                                  userLevel: widget.selectedUserData!['lvl']
+                                      .toString(),
+                                  firstXpValue: widget.selectedUserData!['xp'],
+                                  secondXpValue: totalOpponentXp,
+                                  percentage:
+                                      widget.selectedUserData!['progress'],
+                                  userData: widget.selectedUserData!,
+                                ),
+                            ],
+                          );
+                        },
+                        errorBuilder: (error) => Text('Error: $error'),
+                        loadingIndicatorHeight: !isMobileTab ? 560.0 : 448,
+                      );
+                    }),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: !isMobileTab ? 20.0 : 5.0,
                     ),
                     child: SizedBox(
                       width: measureUpComparisonButtonWidth,
@@ -312,7 +201,7 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
                         hoverColor: AppColors.denimBlue,
                         highlightColor: AppColors.blue,
                         splashColor: AppColors.transparent,
-                        height: 55.0,
+                        height: !isMobileTab ? 55.0 : 35.0,
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(100.0),
@@ -324,8 +213,11 @@ class _MeasureUpComparisonPageState extends State<MeasureUpComparisonPage> {
                         child: Center(
                           child: Text(
                             AppString.compareAgain,
-                            style: AppText.title_16_5
-                                .copyWith(color: AppColors.white),
+                            style: !isMobileTab
+                                ? AppText.title_16_5
+                                    .copyWith(color: AppColors.white)
+                                : AppText.title_14_5
+                                    .copyWith(color: AppColors.white),
                           ),
                         ),
                       ),

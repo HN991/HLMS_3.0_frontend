@@ -69,9 +69,9 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                   Expanded(
                     flex: 11,
                     child: Padding(
-                      padding: AppResponsive.isDesktop(context)
+                      padding: !AppResponsive.isMobile(context)
                           ? const EdgeInsets.fromLTRB(30.0, 30.0, 10.0, 30.0)
-                          : const EdgeInsets.all(30.0),
+                          : const EdgeInsets.fromLTRB(6.0, 15.0, 20.0, 15.0),
                       child: Container(
                         decoration: BoxDecoration(
                           boxShadow: [

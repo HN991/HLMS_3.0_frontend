@@ -10,14 +10,11 @@ class LeaderboardResponsive {
     } else if (AppCustomResponsive.isTabletMedium(context)) {
       return 4;
     } else if (AppCustomResponsive.isLaptopLarge(context) ||
-        AppCustomResponsive.isLaptopMedium(context)) {
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
       return 3;
-    } else if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isTabletSmall(context)) {
-      return 2;
-    } else if (AppCustomResponsive.isMobileMedium(context) ||
-        AppCustomResponsive.isMobileSmall(context)) {
-      return 1;
     } else {
       // Default for mobile screen sizes
       return 2;
@@ -25,10 +22,13 @@ class LeaderboardResponsive {
   }
 
   double getVsWidth(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context) ||
+    if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
         AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 70;
+      return 50;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 64.0;
     } else {
       // Default for other screen sizes
       return 130;
@@ -36,14 +36,12 @@ class LeaderboardResponsive {
   }
 
   double getFirstAngleLinePosition(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 0.0;
-    } else if (AppCustomResponsive.isTabletSmall(context) ||
-        AppCustomResponsive.isMobileLarge(context)) {
-      return 40.0;
-    } else if (AppCustomResponsive.isMobileMedium(context) ||
+    if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 9.0;
+      return 0.0;
     } else {
       // Default for other screen sizes
       return 28.0;
@@ -52,12 +50,11 @@ class LeaderboardResponsive {
 
   double getSecondAngleLineLeftPosition(BuildContext context) {
     if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
         AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 25.0;
-    } else if (AppCustomResponsive.isTabletSmall(context) ||
-        AppCustomResponsive.isMobileLarge(context)) {
-      return 53.0;
+      return 18.0;
     } else {
       // Default for other screen sizes
       return 56.0;
@@ -72,7 +69,7 @@ class LeaderboardResponsive {
       return 350.0;
     } else {
       // Default for other screen sizes
-      return 669.0;
+      return 265.0;
     }
   }
 
@@ -248,8 +245,9 @@ class LeaderboardResponsive {
   double getMeasureUpComparisonButtonWidth(BuildContext context) {
     if (AppCustomResponsive.isTabletLarge(context)) {
       return 600.0;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 210.0;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
+      return 310.0;
     } else {
       // Default for other screen sizes
       return 480.0;
@@ -258,10 +256,11 @@ class LeaderboardResponsive {
 
   double getMeasureUpComparisonLeftPadding(BuildContext context) {
     if (AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletSmall(context) ||
         AppCustomResponsive.isMobileLarge(context) ||
         AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 14.0;
+      return 12.0;
     } else {
       // Default for other screen sizes
       return 20.0;
@@ -281,11 +280,10 @@ class LeaderboardResponsive {
   }
 
   double getAchievementTypePointsContainerWidth(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isMobileLarge(context) ||
-        AppCustomResponsive.isMobileMedium(context) ||
-        AppCustomResponsive.isMobileSmall(context)) {
-      return 61.0;
+    if (AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isTabletSmall(context)) {
+      return 55.5;
     } else {
       // Default for other screen sizes
       return 65.0;
@@ -293,13 +291,17 @@ class LeaderboardResponsive {
   }
 
   double getUserAchievementComparisonContainerWidth(BuildContext context) {
-    if (AppCustomResponsive.isLaptopSmall(context) ||
-        AppCustomResponsive.isMobileLarge(context) ||
-        AppCustomResponsive.isMobileMedium(context) ||
+    if (AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 194.8;
+      return 125.0;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 135.0;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 250.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 150.0;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 157.0;
     } else {
       // Default for other screen sizes
       return 215.0;
@@ -311,7 +313,7 @@ class LeaderboardResponsive {
         AppCustomResponsive.isMobileLarge(context) ||
         AppCustomResponsive.isMobileMedium(context) ||
         AppCustomResponsive.isMobileSmall(context)) {
-      return 523.0;
+      return 235.0;
     } else {
       // Default for other screen sizes
       return 330.0;
@@ -326,7 +328,7 @@ class LeaderboardResponsive {
       return 235.0;
     } else {
       // Default for other screen sizes
-      return 130.0;
+      return 185.0;
     }
   }
 
@@ -338,7 +340,7 @@ class LeaderboardResponsive {
       return 105.0;
     } else {
       // Default for other screen sizes
-      return 40.0;
+      return 75.0;
     }
   }
 
@@ -362,7 +364,7 @@ class LeaderboardResponsive {
       return 151.0;
     } else {
       // Default for other screen sizes
-      return 87.0;
+      return 115.0;
     }
   }
 
@@ -374,7 +376,7 @@ class LeaderboardResponsive {
       return 99.0;
     } else {
       // Default for other screen sizes
-      return 35.0;
+      return 73.0;
     }
   }
 
@@ -386,7 +388,7 @@ class LeaderboardResponsive {
       return 235.0;
     } else {
       // Default for other screen sizes
-      return 220.0;
+      return 185.0;
     }
   }
 
@@ -398,7 +400,7 @@ class LeaderboardResponsive {
       return 730.0;
     } else {
       // Default for other screen sizes
-      return 1301.0;
+      return 560.0;
     }
   }
 }

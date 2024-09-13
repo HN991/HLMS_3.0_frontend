@@ -4,6 +4,8 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AchievementTypePoints,
         AppColors,
+        AppCustomResponsive,
+        AppResponsive,
         AppString,
         AppText,
         LeaderboardResponsive,
@@ -37,6 +39,9 @@ class UserAchievementComparison extends StatelessWidget {
     final double containerWidth = LeaderboardResponsive()
         .getUserAchievementComparisonContainerWidth(context);
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -45,7 +50,7 @@ class UserAchievementComparison extends StatelessWidget {
           borderRadius: BorderRadius.circular(10.0),
           child: Container(
             color: AppColors.antiflashWhite,
-            height: 561.0,
+            height: !isMobileTab ? 561.0 : 448.0,
             width: containerWidth,
             child: Padding(
               padding: const EdgeInsets.only(right: 3.0),
@@ -62,15 +67,18 @@ class UserAchievementComparison extends StatelessWidget {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Padding(
-                      padding: const EdgeInsets.only(
+                      padding: EdgeInsets.only(
                         left: 12.0,
-                        top: 37.0,
+                        top: !isMobileTab ? 37.0 : 15.0,
                         bottom: 4.0,
                       ),
                       child: Text(
                         AppString.achievementPoints,
-                        style: AppText.title_18_7
-                            .copyWith(color: AppColors.spaceCadet),
+                        style: !isMobileTab
+                            ? AppText.title_18_7
+                                .copyWith(color: AppColors.spaceCadet)
+                            : AppText.title_13_7
+                                .copyWith(color: AppColors.spaceCadet),
                       ),
                     ),
                   ),
@@ -101,7 +109,7 @@ class UserAchievementComparison extends StatelessWidget {
                   //   achievementPoints: userData?['achievementsNo'] ?? 0,
                   // ),
                   AchievementTypePoints(
-                    achievementType: AppString.xpToLevelUp,
+                    achievementType: AppString.levelUpXp,
                     achievementPoints: balanceXp ?? 0,
                   ),
                   //    AchievementTypePoints(
