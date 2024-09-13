@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppCustomResponsive, AppResponsive, AppText;
 
 class BadgeDetails extends StatelessWidget {
   final String badgeTitle;
@@ -22,17 +23,20 @@ class BadgeDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return enableGesture == true
         ? Tooltip(
             message: '$badgeTitle - $badgeSubTitle',
             child: GestureDetector(
-              child: _buildBadgeDetails(),
+              child: _buildBadgeDetails(isMobileTab),
             ),
           )
-        : _buildBadgeDetails();
+        : _buildBadgeDetails(isMobileTab);
   }
 
-  Widget _buildBadgeDetails() {
+  Widget _buildBadgeDetails(bool isMobileTab) {
     return Column(
       children: [
         Padding(
@@ -41,12 +45,16 @@ class BadgeDetails extends StatelessWidget {
             badgeTitle,
             maxLines: 1,
             overflow: TextOverflow.clip,
-            style: AppText.title_14_7.copyWith(color: badgeTitleColor),
+            style: !isMobileTab
+                ? AppText.title_14_7.copyWith(color: badgeTitleColor)
+                : AppText.title_12_7.copyWith(color: badgeTitleColor),
           ),
         ),
         Text(
           badgeSubTitle,
-          style: AppText.title_12_4.copyWith(color: badgeSubTitleColor),
+          style: !isMobileTab
+              ? AppText.title_12_4.copyWith(color: badgeSubTitleColor)
+              : AppText.title_11_3.copyWith(color: badgeSubTitleColor),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppFutureBuilder,
         AppImageUrlModifier,
         AppImages,
@@ -44,6 +45,8 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
     final ratingsProvider =
         Provider.of<LeaderboardProvider>(context, listen: false);
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
     final double roundedUserContainerWidth =
         LeaderboardResponsive().getRoundedUserContainerWidth(context);
     final double xpContainerLeftPosition =
@@ -59,7 +62,9 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
             color: AppColors.white,
             height: 70.0,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(28.0, 18.0, 3.0, 0.0),
+              padding: !isMobileTab
+                  ? const EdgeInsets.fromLTRB(28.0, 18.0, 3.0, 0.0)
+                  : const EdgeInsets.fromLTRB(12.0, 18.0, 3.0, 0.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
@@ -67,7 +72,7 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                     children: [
                       TitleName(
                         title: AppString.leaderboard,
-                        fontStyle: !AppResponsive.isMobile(context)
+                        fontStyle: !isMobileTab
                             ? AppText.title_24_7
                             : AppText.title_20_7,
                       )
@@ -81,12 +86,12 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
           // Global rating user list
           Container(
             color: AppColors.white,
-            height: AppResponsive.isDesktop(context) ? 730.0 : 370.0,
+            height: AppResponsive.isDesktop(context) ? 730.0 : 270.0,
             child: Scrollbar(
               child: SingleChildScrollView(
                 scrollDirection: Axis.vertical,
                 child: SizedBox(
-                  height: AppResponsive.isDesktop(context) ? 730.0 : 370.0,
+                  height: AppResponsive.isDesktop(context) ? 730.0 : 270.0,
                   width: double.infinity,
                   child: Builder(builder: (context) {
                     return AppFutureBuilder(
@@ -118,28 +123,38 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                       child: FittedBox(
                                         child: Text(
                                           '$itemNumber', // Display the item number
-                                          style: AppText.title_14_7.copyWith(
-                                            color: AppColors.spaceCadet,
-                                          ),
+                                          style: !isMobileTab
+                                              ? AppText.title_14_7.copyWith(
+                                                  color: AppColors.spaceCadet,
+                                                )
+                                              : AppText.title_13_7.copyWith(
+                                                  color: AppColors.spaceCadet,
+                                                ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                  RoundedUserContainer(
-                                    roundedUserContainerWidth:
-                                        roundedUserContainerWidth,
-                                    fullName: usersRatings.name,
-                                    showArrow: true,
-                                    xpContainerLeftPosition:
-                                        xpContainerLeftPosition,
-                                    roundedUserContainerBottomPadding: 17.0,
-                                    xpValue: usersRatings.xp,
-                                    userImageURL: AppImageUrlModifier.modifyUrl(
-                                        usersRatings.userpic, token!),
-                                    specialBackgoundColor: AppColors.titanWhite,
-                                    originalIndex: index,
-                                    userId: usersRatings
-                                        .userid, // Pass the current index as originalIndex
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                        right: !isMobileTab ? 0.0 : 5.0),
+                                    child: RoundedUserContainer(
+                                      roundedUserContainerWidth:
+                                          roundedUserContainerWidth,
+                                      fullName: usersRatings.name,
+                                      showArrow: true,
+                                      xpContainerLeftPosition:
+                                          xpContainerLeftPosition,
+                                      roundedUserContainerBottomPadding: 17.0,
+                                      xpValue: usersRatings.xp,
+                                      userImageURL:
+                                          AppImageUrlModifier.modifyUrl(
+                                              usersRatings.userpic, token!),
+                                      specialBackgoundColor:
+                                          AppColors.titanWhite,
+                                      originalIndex: index,
+                                      userId: usersRatings
+                                          .userid, // Pass the current index as originalIndex
+                                    ),
                                   )
                                 ],
                               );
@@ -176,6 +191,7 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                 ),
               ],
             ),
+            width: double.infinity,
             child: ClipRRect(
               borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(10.0),
@@ -223,26 +239,35 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                 child: FittedBox(
                                   child: Text(
                                     '${isLoggedUserIndex + 1}',
-                                    style: AppText.title_14_7.copyWith(
-                                      color: AppColors.spaceCadet,
-                                    ),
+                                    style: !isMobileTab
+                                        ? AppText.title_14_7.copyWith(
+                                            color: AppColors.spaceCadet,
+                                          )
+                                        : AppText.title_13_7.copyWith(
+                                            color: AppColors.spaceCadet,
+                                          ),
                                   ),
                                 ),
                               ),
                             ),
-                            RoundedUserContainer(
-                              roundedUserContainerWidth:
-                                  roundedUserContainerWidth,
-                              fullName: loggedUserName,
-                              showArrow: true,
-                              xpContainerLeftPosition: xpContainerLeftPosition,
-                              roundedUserContainerBottomPadding: 0.0,
-                              xpValue: loggedUserXp,
-                              userImageURL:
-                                  userPictureUrl ?? AppImages.defaultFemaleUser,
-                              specialBackgoundColor: AppColors.twilightBlue,
-                              originalIndex: isLoggedUserIndex,
-                              userId: loggedUserDetails.userid,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                  right: !isMobileTab ? 0.0 : 5.0),
+                              child: RoundedUserContainer(
+                                roundedUserContainerWidth:
+                                    roundedUserContainerWidth,
+                                fullName: loggedUserName,
+                                showArrow: true,
+                                xpContainerLeftPosition:
+                                    xpContainerLeftPosition,
+                                roundedUserContainerBottomPadding: 0.0,
+                                xpValue: loggedUserXp,
+                                userImageURL: userPictureUrl ??
+                                    AppImages.defaultFemaleUser,
+                                specialBackgoundColor: AppColors.twilightBlue,
+                                originalIndex: isLoggedUserIndex,
+                                userId: loggedUserDetails.userid,
+                              ),
                             )
                           ],
                         );
@@ -259,26 +284,35 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                 child: FittedBox(
                                   child: Text(
                                     '0',
-                                    style: AppText.title_14_7.copyWith(
-                                      color: AppColors.spaceCadet,
-                                    ),
+                                    style: !isMobileTab
+                                        ? AppText.title_14_7.copyWith(
+                                            color: AppColors.spaceCadet,
+                                          )
+                                        : AppText.title_13_7.copyWith(
+                                            color: AppColors.spaceCadet,
+                                          ),
                                   ),
                                 ),
                               ),
                             ),
-                            RoundedUserContainer(
-                              roundedUserContainerWidth:
-                                  roundedUserContainerWidth,
-                              fullName: userName!,
-                              showArrow: true,
-                              xpContainerLeftPosition: xpContainerLeftPosition,
-                              roundedUserContainerBottomPadding: 0.0,
-                              xpValue: 10,
-                              userImageURL:
-                                  userPictureUrl ?? AppImages.defaultFemaleUser,
-                              specialBackgoundColor: AppColors.twilightBlue,
-                              originalIndex: isLoggedUserIndex,
-                              userId: userId,
+                            Padding(
+                              padding: EdgeInsets.only(
+                                  right: !isMobileTab ? 0.0 : 5.0),
+                              child: RoundedUserContainer(
+                                roundedUserContainerWidth:
+                                    roundedUserContainerWidth,
+                                fullName: userName!,
+                                showArrow: true,
+                                xpContainerLeftPosition:
+                                    xpContainerLeftPosition,
+                                roundedUserContainerBottomPadding: 0.0,
+                                xpValue: 10,
+                                userImageURL: userPictureUrl ??
+                                    AppImages.defaultFemaleUser,
+                                specialBackgoundColor: AppColors.twilightBlue,
+                                originalIndex: isLoggedUserIndex,
+                                userId: userId,
+                              ),
                             )
                           ],
                         );

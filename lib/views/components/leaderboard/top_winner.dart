@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppImages,
+        AppResponsive,
         AppText,
         AvatarGlow,
         LeaderboardResponsive,
@@ -28,12 +30,16 @@ class TopWinner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     LinearGradient xpGradient = AppColors.linearGradient7;
+
     final double height = LeaderboardResponsive().getTopWinnerHeight(context);
 
     return SizedBox(
         height: height,
-        width: 208.0,
+        width: !isMobileTab ? 208.0 : 95,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -41,33 +47,35 @@ class TopWinner extends StatelessWidget {
               winnerProfileImage: winnerProfileImage,
             ),
             Positioned(
-              left: 50.0,
+              left: !isMobileTab ? 50.0 : 6.0,
               child: Padding(
-                  padding: const EdgeInsets.only(top: 100.0),
+                  padding: EdgeInsets.only(top: !isMobileTab ? 100.0 : 82.0),
                   child: TopEmployeePositionCircle(
                       positionLevel: positionLevel, color: xpGradient)),
             ),
             Padding(
-                padding: const EdgeInsets.only(top: 143.0),
+                padding: EdgeInsets.only(top: !isMobileTab ? 143.0 : 118.0),
                 child: UserFullName(
                   userFullName: fullName,
                   fullNameColor: AppColors.spaceCadet,
-                  fontStyle: AppText.title_18_8,
+                  fontStyle:
+                      !isMobileTab ? AppText.title_18_8 : AppText.title_13_8,
                   enableGesture: true,
                 )),
             AvatarGlow(
               glowColor: AppColors.orangeAccent,
-              glowCount: 2,
+              glowCount: !isMobileTab ? 2 : 1,
               duration: const Duration(milliseconds: 6000),
               repeat: false,
               child: Padding(
-                  padding: const EdgeInsets.only(top: 170.0),
+                  padding: EdgeInsets.only(top: !isMobileTab ? 170.0 : 140.0),
                   child: RoundedXpContainer(
-                    xpContainerHeight: 28.0,
-                    xpContainerWidth: 106.0,
+                    xpContainerHeight: !isMobileTab ? 28.0 : 24.0,
+                    xpContainerWidth: !isMobileTab ? 106.0 : 90.0,
                     xpValue: xpValue,
                     flashIconUrl: AppImages.flashWhite,
-                    xpFontStyle: AppText.title_15_6,
+                    xpFontStyle:
+                        !isMobileTab ? AppText.title_15_6 : AppText.title_13_5,
                     xpContainerColor: xpGradient,
                   )),
             ),

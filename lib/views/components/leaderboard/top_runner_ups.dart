@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppImages,
+        AppResponsive,
         AppText,
         Avatar,
         LeaderboardResponsive,
@@ -27,43 +29,46 @@ class TopRunnerUps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     final double height =
         LeaderboardResponsive().getTopRunnerUpsHeight(context);
 
     return SizedBox(
       height: height,
-      width: 192.5,
+      width: !isMobileTab ? 192.5 : 80.0,
       child: Stack(alignment: Alignment.bottomCenter, children: [
         Padding(
-            padding: const EdgeInsets.only(bottom: 65.0),
+            padding: EdgeInsets.only(bottom: !isMobileTab ? 65.0 : 53.0),
             child: Avatar(
               imgUrl: runnerUpsProfileImage,
-              size: 88.0,
+              size: !isMobileTab ? 88.0 : 65.0,
               bgColor: AppColors.lavanderLight,
             )),
         Positioned(
-          left: 50.0,
+          left: !isMobileTab ? 50.0 : 8.0,
           child: Padding(
-              padding: const EdgeInsets.only(bottom: 65.0),
+              padding: EdgeInsets.only(bottom: !isMobileTab ? 65.0 : 53.0),
               child: TopEmployeePositionCircle(
                 positionLevel: positionLevel,
                 color: AppColors.blue,
               )),
         ),
         Padding(
-            padding: const EdgeInsets.only(bottom: 30.0),
+            padding: EdgeInsets.only(bottom: !isMobileTab ? 30.0 : 28.0),
             child: UserFullName(
               userFullName: fullName,
               fullNameColor: AppColors.spaceCadet,
-              fontStyle: AppText.title_14_7,
+              fontStyle: !isMobileTab ? AppText.title_14_7 : AppText.title_11_7,
               enableGesture: true,
             )),
         RoundedXpContainer(
-          xpContainerHeight: 28.0,
-          xpContainerWidth: 90.0,
+          xpContainerHeight: !isMobileTab ? 28.0 : 24.0,
+          xpContainerWidth: !isMobileTab ? 90.0 : 80.0,
           xpValue: xpValue,
           flashIconUrl: AppImages.flashGradient,
-          xpFontStyle: AppText.title_14_6,
+          xpFontStyle: !isMobileTab ? AppText.title_14_6 : AppText.title_12_5,
           xpContainerColor: AppColors.spaceCadet,
         ),
       ]),

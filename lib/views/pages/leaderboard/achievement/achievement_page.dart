@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppFutureBuilder,
         AppImages,
         AppResponsive,
@@ -24,8 +25,11 @@ class AchievementPage extends StatelessWidget {
   Widget build(BuildContext context) {
     LeaderboardResponsive leaderboardResponsive = LeaderboardResponsive();
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Container(
-      height: 500.0,
+      height: !isMobileTab ? 500.0 : 437.0,
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: const BorderRadius.all(
@@ -41,7 +45,9 @@ class AchievementPage extends StatelessWidget {
         ],
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20.0, 20.0, 3.0, 28.0),
+        padding: !isMobileTab
+            ? const EdgeInsets.fromLTRB(20.0, 20.0, 3.0, 28.0)
+            : const EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 28.0),
         child: Align(
           alignment: Alignment.topLeft,
           child: Column(
@@ -50,9 +56,8 @@ class AchievementPage extends StatelessWidget {
                 children: [
                   TitleName(
                     title: AppString.achievements,
-                    fontStyle: !AppResponsive.isMobile(context)
-                        ? AppText.title_24_7
-                        : AppText.title_20_7,
+                    fontStyle:
+                        !isMobileTab ? AppText.title_24_7 : AppText.title_20_7,
                   ),
                 ],
               ),
@@ -103,15 +108,20 @@ class AchievementPage extends StatelessWidget {
 
                                             return Expanded(
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8.0),
+                                                padding: EdgeInsets.fromLTRB(
+                                                    !isMobileTab ? 0 : 8.0,
+                                                    8.0,
+                                                    !isMobileTab ? 14 : 8.0,
+                                                    8.0),
                                                 child: Column(
                                                   children: [
                                                     BadgePercentage(
                                                       badgeProgress:
                                                           badgeProgress,
                                                       badgeImage: badgeImage,
-                                                      badgeWidth: 110.0,
+                                                      badgeWidth: !isMobileTab
+                                                          ? 110
+                                                          : 70.0,
                                                       badgeUsage: 'leaderboard',
                                                     ),
                                                     BadgeDetails(
@@ -164,15 +174,20 @@ class AchievementPage extends StatelessWidget {
 
                                           return Expanded(
                                             child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                              padding: EdgeInsets.fromLTRB(
+                                                  !isMobileTab ? 0 : 8.0,
+                                                  8.0,
+                                                  !isMobileTab ? 14 : 8.0,
+                                                  8.0),
                                               child: Column(
                                                 children: [
                                                   BadgePercentage(
                                                     badgeProgress:
                                                         badgeProgress,
                                                     badgeImage: badgeImage,
-                                                    badgeWidth: 110.0,
+                                                    badgeWidth: !isMobileTab
+                                                        ? 110
+                                                        : 70.0,
                                                     badgeUsage: 'leaderboard',
                                                   ),
                                                   BadgeDetails(

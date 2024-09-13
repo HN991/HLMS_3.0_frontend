@@ -92,6 +92,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const level = 'Level';
+  static const levelUpXp = 'Level Up XP';
   static const likes = 'likes';
   static const loading = 'Loading';
   static const login = 'Log in';
@@ -225,7 +226,6 @@ class AppString {
   static const xp = 'XP';
   static const xpGoal = 'XP Goal';
   static const xpPoints = 'XP Points';
-  static const xpToLevelUp = 'XP to Level Up';
   static const you = 'You';
   static const youAreNotAllowedToReviewThisQuiz =
       'You are not allowed to review this quiz';

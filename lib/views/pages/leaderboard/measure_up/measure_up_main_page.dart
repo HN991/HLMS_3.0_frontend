@@ -76,6 +76,9 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
   Widget build(BuildContext context) {
     final measureUpProvider = Provider.of<LeaderboardProvider>(context);
 
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     final double compareContainerWidth =
         LeaderboardResponsive().getCompareContainerWidth(context);
 
@@ -113,7 +116,9 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20.0, 18.0, 3.0, 15.0),
+              padding: !isMobileTab
+                  ? const EdgeInsets.fromLTRB(20.0, 18.0, 3.0, 15.0)
+                  : EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 10.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
@@ -121,93 +126,18 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                     children: [
                       TitleName(
                         title: AppString.measureUp,
-                        fontStyle: !AppResponsive.isMobile(context)
+                        fontStyle: !isMobileTab
                             ? AppText.title_24_7
                             : AppText.title_20_7,
                       ),
                     ],
                   ),
-                  if (!(AppCustomResponsive.isTabletSmall(context) ||
-                      AppCustomResponsive.isMobileLarge(context) ||
-                      AppCustomResponsive.isMobileMedium(context) ||
-                      AppCustomResponsive.isMobileSmall(context)))
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 25.0,
-                      ),
-                      child: Builder(builder: (context) {
-                        return AppFutureBuilder(
-                          fetchData: () => _fetchMeasureUpDataFuture,
-                          successBuilder: () {
-                            final measureUpUser =
-                                measureUpProvider.leaderboardXps;
-
-                            final userId = measureUpProvider.getUserId();
-                            final userPictureUrl =
-                                measureUpProvider.getUserPictureUrl();
-                            final userName = measureUpProvider.getUserName();
-
-                            final int isLoggedUserIndex = measureUpUser
-                                .indexWhere((user) => user.userid == userId);
-
-                            if (isLoggedUserIndex != -1) {
-                              final loggedUserDetails =
-                                  measureUpUser[isLoggedUserIndex];
-                              final totalXp = loggedUserDetails.xp +
-                                  loggedUserDetails.balanceValue;
-                              final double progress = double.parse(
-                                  loggedUserDetails.progress
-                                      .toStringAsFixed(1));
-
-                              return Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  MeasureUpUser(
-                                    profilePicUrl: userPictureUrl ??
-                                        AppImages.defaultFemaleUser,
-                                    userLevel: loggedUserDetails.lvl,
-                                    userFullName: userName!,
-                                    firstXpValue: loggedUserDetails.xp,
-                                    secondXpValue: totalXp,
-                                    percentage: progress,
-                                  ),
-                                  const Vs(),
-                                  const MeasureUpOpponent(),
-                                ],
-                              );
-                            } else {
-                              // Add 10xp for login
-                              return Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  MeasureUpUser(
-                                    profilePicUrl: userPictureUrl ??
-                                        AppImages.defaultFemaleUser,
-                                    userLevel: '1',
-                                    userFullName: userName!,
-                                    firstXpValue: 10,
-                                    secondXpValue: 126,
-                                    percentage: 8,
-                                  ),
-                                  const Vs(),
-                                  const MeasureUpOpponent(),
-                                ],
-                              );
-                            }
-                          },
-                          errorBuilder: (error) => Text('Error: $error'),
-                        );
-                      }),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: !isMobileTab ? 25.0 : 0.0,
+                      right: !isMobileTab ? 26 : 0.0,
                     ),
-                  if (AppCustomResponsive.isTabletSmall(context) ||
-                      AppCustomResponsive.isMobileLarge(context) ||
-                      AppCustomResponsive.isMobileMedium(context) ||
-                      AppCustomResponsive.isMobileSmall(context))
-                    Builder(builder: (context) {
+                    child: Builder(builder: (context) {
                       return AppFutureBuilder(
                         fetchData: () => _fetchMeasureUpDataFuture,
                         successBuilder: () {
@@ -221,6 +151,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
 
                           final int isLoggedUserIndex = measureUpUser
                               .indexWhere((user) => user.userid == userId);
+
                           if (isLoggedUserIndex != -1) {
                             final loggedUserDetails =
                                 measureUpUser[isLoggedUserIndex];
@@ -228,7 +159,10 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                                 loggedUserDetails.balanceValue;
                             final double progress = double.parse(
                                 loggedUserDetails.progress.toStringAsFixed(1));
-                            return Column(
+
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 MeasureUpUser(
                                   profilePicUrl: userPictureUrl ??
@@ -239,24 +173,15 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                                   secondXpValue: totalXp,
                                   percentage: progress,
                                 ),
-                                const Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsets.only(top: 18.0),
-                                      child: Vs(),
-                                    ),
-                                    MeasureUpOpponent(),
-                                  ],
-                                ),
+                                const Vs(),
+                                const MeasureUpOpponent(),
                               ],
                             );
                           } else {
                             // Add 10xp for login
-                            return Column(
-                              // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              // crossAxisAlignment: CrossAxisAlignment.end,
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 MeasureUpUser(
                                   profilePicUrl: userPictureUrl ??
@@ -267,17 +192,8 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                                   secondXpValue: 126,
                                   percentage: 8,
                                 ),
-                                const Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsets.only(top: 18.0),
-                                      child: Vs(),
-                                    ),
-                                    MeasureUpOpponent(),
-                                  ],
-                                ),
+                                const Vs(),
+                                const MeasureUpOpponent(),
                               ],
                             );
                           }
@@ -285,6 +201,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                         errorBuilder: (error) => Text('Error: $error'),
                       );
                     }),
+                  ),
                 ]),
               ),
             ),
@@ -292,7 +209,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
 
           // Select opponent section
           Container(
-            height: 70.0,
+            height: !isMobileTab ? 70.0 : 60.0,
             decoration: BoxDecoration(
               color: AppColors.white,
               boxShadow: [
@@ -305,14 +222,15 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 28.0),
+              padding: !isMobileTab
+                  ? const EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 28.0)
+                  : const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 0.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: TitleName(
                   title: AppString.selectColleague,
-                  fontStyle: !AppResponsive.isMobile(context)
-                      ? AppText.title_24_7
-                      : AppText.title_20_7,
+                  fontStyle:
+                      !isMobileTab ? AppText.title_24_7 : AppText.title_20_7,
                 ),
               ),
             ),
@@ -320,7 +238,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
 
           // User list
           Container(
-            height: 330.0,
+            height: !isMobileTab ? 330.0 : 265.0,
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: const BorderRadius.only(
@@ -381,10 +299,17 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                                             child: FittedBox(
                                               child: Text(
                                                 '$itemNumber',
-                                                style:
-                                                    AppText.title_14_7.copyWith(
-                                                  color: AppColors.spaceCadet,
-                                                ),
+                                                style: !isMobileTab
+                                                    ? AppText.title_14_7
+                                                        .copyWith(
+                                                        color: AppColors
+                                                            .spaceCadet,
+                                                      )
+                                                    : AppText.title_13_7
+                                                        .copyWith(
+                                                        color: AppColors
+                                                            .spaceCadet,
+                                                      ),
                                               ),
                                             ),
                                           ),
