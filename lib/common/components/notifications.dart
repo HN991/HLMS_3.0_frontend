@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppResponsive, AppText;
 
 class Notifications extends StatelessWidget {
   final String notificationsCount;
@@ -13,26 +14,33 @@ class Notifications extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        const Icon(Icons.notifications_rounded),
-        Positioned(
-          right: 0,
-          top: 0,
-          child: Container(
-            width: 12,
-            height: 12,
-            decoration: const BoxDecoration(
-              color: AppColors.red,
-              shape: BoxShape.circle,
-            ),
-            child: FittedBox(
-              alignment: Alignment.center,
-              child: Text(
-                notificationsCount,
-                style: AppText.title_14_7.copyWith(color: AppColors.white),
+        Icon(
+          Icons.notifications_rounded,
+          size: !AppResponsive.isMobile(context) ? 30 : 35,
+          color: !AppResponsive.isMobile(context)
+              ? null
+              : AppColors.unselectedGrey,
+        ),
+        if (!AppResponsive.isMobile(context))
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Container(
+              width: 12,
+              height: 12,
+              decoration: const BoxDecoration(
+                color: AppColors.red,
+                shape: BoxShape.circle,
+              ),
+              child: FittedBox(
+                alignment: Alignment.center,
+                child: Text(
+                  notificationsCount,
+                  style: AppText.title_14_7.copyWith(color: AppColors.white),
+                ),
               ),
             ),
-          ),
-        )
+          )
       ],
     );
   }

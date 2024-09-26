@@ -5,10 +5,11 @@ import 'package:hslms/common/config/app_packages.dart'
         AppColors,
         AppCustomResponsive,
         AppImages,
-        // AppResponsive,
+        AppResponsive,
         AppString,
         AppText,
-        CourseBanner;
+        CourseBanner,
+        CoursePageResponsive;
 
 class AllCourseCard extends StatelessWidget {
   final String fullname;
@@ -34,11 +35,21 @@ class AllCourseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab =
+        AppResponsive.isMobile(context) || AppResponsive.isTablet(context);
+    final double courseCardWidth =
+        CoursePageResponsive().getCourseCardWidth(context);
+    final double courseCardHeight =
+        CoursePageResponsive().getCourseCardHeight(context);
+
     return Container(
-      padding: const EdgeInsets.all(8.0),
+      padding: EdgeInsets.only(bottom: !isMobileTab ? 15.0 : 5.0),
+      height: courseCardHeight,
+      width: courseCardWidth,
       child: Card(
         surfaceTintColor: AppColors.white,
         color: AppColors.white,
+        elevation: 0,
         child: Padding(
           padding: const EdgeInsets.all(0.0),
           child: SingleChildScrollView(
@@ -47,13 +58,13 @@ class AllCourseCard extends StatelessWidget {
               children: [
                 CourseBanner(
                   imageHeight: AppCustomResponsive.isLaptopSmall(context)
-                      ? 75
+                      ? 118
                       : AppCustomResponsive.isTabletLarge(context)
                           ? 100
-                          : 135,
+                          : 145,
                   imageUrl: imageUrl,
                 ),
-                const SizedBox(height: 8.0),
+                const SizedBox(height: 12.0),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
@@ -64,14 +75,14 @@ class AllCourseCard extends StatelessWidget {
                         child: Text(
                           fullname,
                           style: AppCustomResponsive.isLaptopSmall(context)
-                              ? AppText.title_12_4
-                              : AppCustomResponsive.isTabletLarge(context)
-                                  ? AppText.title_14_8
+                              ? AppText.title_16_8
+                              : isMobileTab
+                                  ? AppText.title_16_5
                                   : AppText.title_18_8,
                           maxLines: 2,
                         ),
                       ),
-                      const SizedBox(height: 10.0),
+                      const SizedBox(height: 15.0),
                       Row(
                         children: [
                           Image.asset(
@@ -83,23 +94,46 @@ class AllCourseCard extends StatelessWidget {
                             style: const TextStyle(color: AppColors.frenchGrey),
                           ),
                           const SizedBox(width: 15.0),
-                          if (hasCertificate == 'Yes')
-                            Row(
-                              children: [
-                                Image.asset(
-                                  AppImages.certificateIcon,
-                                ),
-                                const SizedBox(width: 5.0),
-                                const Text(
-                                  AppString.certificate,
-                                  style: TextStyle(color: AppColors.frenchGrey),
-                                ),
-                              ],
-                            ),
+                          if (!AppCustomResponsive.isTabletMedium(context))
+                            if (hasCertificate == 'Yes')
+                              Row(
+                                children: [
+                                  Image.asset(
+                                    AppImages.certificateIcon,
+                                  ),
+                                  const SizedBox(width: 5.0),
+                                  const Text(
+                                    AppString.certificate,
+                                    style:
+                                        TextStyle(color: AppColors.frenchGrey),
+                                  ),
+                                ],
+                              ),
                         ],
                       ),
-                      // if (!AppResponsive.isMobile(context))
-                      const SizedBox(height: 15.0),
+                      if (AppCustomResponsive.isTabletMedium(context))
+                        if (hasCertificate == 'Yes')
+                          Column(
+                            children: [
+                              const SizedBox(height: 3.0),
+                              Row(
+                                children: [
+                                  Image.asset(
+                                    AppImages.certificateIcon,
+                                  ),
+                                  const SizedBox(width: 5.0),
+                                  const Text(
+                                    AppString.certificate,
+                                    style:
+                                        TextStyle(color: AppColors.frenchGrey),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          )
+                        else
+                          const SizedBox(height: 25.0),
+                      SizedBox(height: !isMobileTab ? 30.0 : 10.0),
                       Center(
                         child: Container(
                           width: 500,

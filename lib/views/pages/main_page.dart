@@ -111,27 +111,33 @@ class _MainPageState extends State<MainPage> {
                           Notifications(notificationsCount: '1'),
                           SizedBox(width: 24),
                         ],
+                      )
+                    else
+                      const Padding(
+                        padding: EdgeInsets.only(right: 20.0),
+                        child: Notifications(notificationsCount: '1'),
                       ),
 
-                    if (!AppResponsive.isMobile(context))
-                      Builder(
-                        builder: (context) {
-                          final userProvider =
-                              Provider.of<UserProvider>(context);
-                          return AppFutureBuilder(
-                            fetchData: () => userProvider.fetchUserData(),
-                            successBuilder: () {
-                              return UserProfile(
-                                username: userProvider.fullName,
-                                userEmail: userProvider.email,
-                                profilePicUrl: userProvider.userPictureUrl,
-                                onRemoveSession: removeSession,
-                              );
-                            },
-                            errorBuilder: (error) => Text('Error: $error'),
-                          );
-                        },
-                      ),
+                    Builder(
+                      builder: (context) {
+                        final userProvider = Provider.of<UserProvider>(context);
+                        return AppFutureBuilder(
+                          fetchData: () => userProvider.fetchUserData(),
+                          successBuilder: () {
+                            return UserProfile(
+                              username: userProvider.fullName,
+                              userEmail: userProvider.email,
+                              profilePicUrl: userProvider.userPictureUrl,
+                              onRemoveSession: removeSession,
+                              showUserDetails: !AppResponsive.isMobile(context)
+                                  ? false
+                                  : true,
+                            );
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                        );
+                      },
+                    ),
                   ],
                 ),
                 drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
@@ -156,23 +162,37 @@ class _MainPageState extends State<MainPage> {
     return Drawer(
       backgroundColor: AppColors.antiflashWhite,
       elevation: 0,
-      width: !AppResponsive.isMobile(context)
-          ? 112
-          : (MediaQuery.of(context).size.width) -
-              (MediaQuery.of(context).size.width / 8),
+      width: !AppResponsive.isMobile(context) ? 112 : 305,
       child: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.only(
-                  top: AppResponsive.isMobile(context) ? 32 : 0,
+                  top: AppResponsive.isMobile(context) ? 25 : 0,
                   left: AppResponsive.isMobile(context) ? 24 : 0,
                   right: AppResponsive.isMobile(context) ? 24 : 0,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 220.0),
+                      child: SizedBox(
+                        width: 35.0,
+                        height: 30.0,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Icon(
+                            Icons.close_rounded,
+                            color: AppColors.frenchGrey,
+                            size: 30.0,
+                          ),
+                        ),
+                      ),
+                    ),
                     if (AppResponsive.isMobile(context))
                       Builder(
                         builder: (context) {
@@ -185,6 +205,7 @@ class _MainPageState extends State<MainPage> {
                                 username: userProvider.fullName,
                                 userEmail: userProvider.email,
                                 profilePicUrl: userProvider.userPictureUrl,
+                                showUserDetails: false,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),

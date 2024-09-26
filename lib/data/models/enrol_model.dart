@@ -15,7 +15,7 @@ class EnrolModel {
   final bool completionhascriteria;
   final bool completionusertracked;
   final int category;
-  final double progress;
+  final dynamic progress;
   final bool completed;
   final int startdate;
   final int enddate;
@@ -61,45 +61,45 @@ class EnrolModel {
     required this.deadline,
   });
 
-  EnrolModel.fromJson(Map<String, dynamic> json)
-      : id = json['id'] as int,
-        shortname = json["shortname"],
-        fullname = json["fullname"],
-        displayname = json["displayname"],
-        enrolledusercount = json["enrolledusercount"],
-        idnumber = json["idnumber"],
-        visible = json["visible"],
-        summary = json["summary"],
-        summaryformat = json["summaryformat"],
-        format = json["format"],
-        showgrades = json["showgrades"],
-        lang = json["lang"],
-        enablecompletion = json["enablecompletion"],
-        completionhascriteria = json["completionhascriteria"],
-        completionusertracked = json["completionusertracked"],
-        category = json["category"],
-        progress = json["progress"] as double? ?? 0,
-        completed = json["completed"],
-        startdate = json["startdate"],
-        enddate = json["enddate"],
-        marker = json["marker"],
-        lastaccess = json["lastaccess"],
-        isfavourite = json["isfavourite"],
-        hidden = json["hidden"],
-        overviewfiles = (json['overviewfiles'] as List<dynamic>)
-            .map((overviewfiles) => Overviewfile(
-                  filename: overviewfiles["filename"],
-                  filepath: overviewfiles["filepath"],
-                  filesize: overviewfiles["filesize"],
-                  fileurl: overviewfiles["fileurl"],
-                  timemodified: overviewfiles["timemodified"],
-                  mimetype: overviewfiles["mimetype"],
-                ))
-            .toList(),
-        showactivitydates = json["showactivitydates"],
-        showcompletionconditions = json["showcompletionconditions"],
-        deadline = json["deadline"],
-        timemodified = json["timemodified"];
+  factory EnrolModel.fromJson(Map<String, dynamic> json) {
+    List<Overviewfile>? overviewfiles = [];
+    if (json['overviewfiles'] != null) {
+      overviewfiles = List<Overviewfile>.from(json['overviewfiles']
+          .map((overviewfile) => Overviewfile.fromJson(overviewfile)));
+    }
+
+    return EnrolModel(
+      id: json['id'] as int,
+      shortname: json["shortname"],
+      fullname: json["fullname"],
+      displayname: json["displayname"],
+      enrolledusercount: json["enrolledusercount"],
+      idnumber: json["idnumber"],
+      visible: json["visible"],
+      summary: json["summary"],
+      summaryformat: json["summaryformat"],
+      format: json["format"],
+      showgrades: json["showgrades"],
+      lang: json["lang"],
+      enablecompletion: json["enablecompletion"],
+      completionhascriteria: json["completionhascriteria"],
+      completionusertracked: json["completionusertracked"],
+      category: json["category"],
+      progress: _parseType(json["progress"]),
+      completed: json["completed"],
+      startdate: json["startdate"],
+      enddate: json["enddate"],
+      marker: json["marker"],
+      lastaccess: json["lastaccess"],
+      isfavourite: json["isfavourite"],
+      hidden: json["hidden"],
+      overviewfiles: overviewfiles,
+      showactivitydates: json["showactivitydates"],
+      showcompletionconditions: json["showcompletionconditions"],
+      deadline: json["deadline"],
+      timemodified: json["timemodified"],
+    );
+  }
 }
 
 class Overviewfile {
@@ -118,4 +118,27 @@ class Overviewfile {
     required this.timemodified,
     required this.mimetype,
   });
+
+  factory Overviewfile.fromJson(Map<String, dynamic> json) {
+    return Overviewfile(
+      filename: json["filename"],
+      filepath: json["filepath"],
+      filesize: json["filesize"],
+      fileurl: json["fileurl"],
+      timemodified: json["timemodified"],
+      mimetype: json["mimetype"],
+    );
+  }
+}
+
+dynamic _parseType(dynamic value) {
+  if (value is int) {
+    return value.toDouble();
+  } else if (value is double) {
+    return value;
+  } else if (value is String) {
+    return double.tryParse(value);
+  } else {
+    return null;
+  }
 }

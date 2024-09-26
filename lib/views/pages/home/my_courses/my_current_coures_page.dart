@@ -55,13 +55,16 @@ class MyCurrentCouresPage extends StatelessWidget {
                             ? enrol.overviewfiles[0].fileurl
                             : AppImages.banner;
 
+                        final progress = enrol.progress != null
+                            ? double.parse(enrol.progress!.toStringAsFixed(2))
+                            : 0.0;
+
                         return CourseWidget(
                           imageUrl: imageUrl,
                           title: enrol.fullname,
                           category: enrol.category.toString(),
                           deadline: deadline,
-                          progress:
-                              double.parse(enrol.progress.toStringAsFixed(2)),
+                          progress: progress,
                           durationToEnd: durationToEnd,
                           onTapped: () => onTapped(courseId, fullName),
                         );
