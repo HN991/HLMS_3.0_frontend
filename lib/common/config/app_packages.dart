@@ -328,6 +328,7 @@ export 'package:hslms/views/components/course/content_view/module_with_content_l
 export 'package:hslms/views/components/course/all_course/all_course_banner.dart';
 export 'package:hslms/views/components/course/all_course/all_course_card.dart';
 export 'package:hslms/views/components/course/all_course/category_tile_widget.dart';
+export 'package:hslms/views/components/course/all_course/course_search_bar.dart';
 
 // home section
 export 'package:hslms/views/components/home/greeting_with_name.dart';

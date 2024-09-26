@@ -83,16 +83,16 @@ class _MyCoursePageState extends State<MyCoursePage>
             child: Row(
               children: [
                 MainTabBar(
-                  tabContainerWidth: 430,
+                  tabContainerWidth: 403,
                   tabController: _tabController,
                   tabOneName: AppString.recent,
                   tabTwoName: AppString.enrolled,
                   tabThreeName: AppString.mostPopular,
                   tabFourName: AppString.learningPath,
-                  tabOneNameWidth: 50,
-                  tabTwoNameWidth: 50,
-                  tabThreeNameWidth: 90,
-                  tabFourNameWidth: 100,
+                  tabOneNameWidth: 45,
+                  tabTwoNameWidth: 53,
+                  tabThreeNameWidth: 85,
+                  tabFourNameWidth: 89,
                   unselectedLabelColor: AppColors.bodyText,
                   tabFontSize: 14,
                   tabBarHeight: 30,
