@@ -118,7 +118,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
             child: Padding(
               padding: !isMobileTab
                   ? const EdgeInsets.fromLTRB(20.0, 18.0, 3.0, 15.0)
-                  : EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 10.0),
+                  : const EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 10.0),
               child: Align(
                 alignment: Alignment.topLeft,
                 child: Column(children: [
@@ -223,7 +223,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
             ),
             child: Padding(
               padding: !isMobileTab
-                  ? const EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 28.0)
+                  ? const EdgeInsets.fromLTRB(20.0, 12.0, 3.0, 26.0)
                   : const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 0.0),
               child: Align(
                 alignment: Alignment.topLeft,

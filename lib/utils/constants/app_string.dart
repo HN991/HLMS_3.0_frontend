@@ -129,9 +129,10 @@ class AppString {
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
-  static const notification = 'Notification';
+  static const notification = 'Notifications';
   static const notPermitted = 'Not permitted';
-  static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
+  static const noUpcommingEvents =
+      'No events are scheduled for the next 7 days';
   static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
@@ -215,8 +216,8 @@ class AppString {
   static const unlock = 'Unlock';
   static const unlockYourCertificate =
       'Unlock your certificate upon completion of all lessons. Keep learning to earn your certificate!';
-  static const upcomingEvent =
-      'Upcoming Event'; //this related to upcoming deadline
+  static const upcomingEvents =
+      'Upcoming Events'; //this related to upcoming deadline
   static const username = 'Username';
   static const viewAll = 'View all';
   static const vs = 'VS';
