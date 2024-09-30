@@ -13,6 +13,11 @@ class AppColors {
   static const transparent = Color(0x00FFFFFF);
 
   static const lavanderLight = Color(0xffDFE2EC);
+  static const aquaHaze = Color(0xffF0F3FF);
+  static const stoicWhite = Color(0xffe4eaff);
+  static const ghostWhite = Color(0xfff4f6ff);
+  static const lightGrey = Color(0xffE4E8F6);
+  static const paleGrey = Color(0xffF4F5F9);
   static const backgroundGrey = Color(0xffEEF2FF);
   static const titanWhite = Color(0xffF0EEFF);
   static const antiflashWhite = Color(0xffF5F6FA);
@@ -44,9 +49,7 @@ class AppColors {
   static const mediumGreen = Color(0xff48B936);
   static const celadonGreen = Color(0xffa8e3a7);
   static const nebula = Color(0xffCEDBCD);
-  static const stoicWhite = Color(0xffe4eaff);
-  static const ghostWhite = Color(0xfff4f6ff);
-  static const lightGrey = Color(0xffE4E8F6);
+
   static const darkOrchid = Color(0xff8F47C7);
   static const whiteSmoke = Color(0xffECEBEB);
 

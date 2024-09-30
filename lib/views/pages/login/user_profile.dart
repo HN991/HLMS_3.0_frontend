@@ -15,12 +15,14 @@ import 'package:hslms/common/config/app_packages.dart'
 class UserProfile extends StatelessWidget {
   final String username, userEmail, profilePicUrl;
   final VoidCallback? onRemoveSession;
+  final bool? showUserDetails;
   const UserProfile({
     super.key,
     required this.username,
     required this.userEmail,
     required this.profilePicUrl,
     this.onRemoveSession,
+    this.showUserDetails = true,
   });
 
   Future<String> _fetchUserLevel(BuildContext context) async {
@@ -55,7 +57,7 @@ class UserProfile extends StatelessWidget {
 
           return Container(
             margin: EdgeInsets.only(
-              right: AppResponsive.isMobile(context) ? 10 : 30,
+              right: AppResponsive.isMobile(context) ? 0 : 30,
             ),
             child: PopupMenuButton(
               enabled: !AppResponsive.isMobile(context),
@@ -96,34 +98,35 @@ class UserProfile extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(width: 4),
-                  SizedBox(
-                    width: 115,
-                    height: 38,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        FittedBox(
-                          child: Text(
-                            username,
-                            maxLines: 1,
-                            style: AppText.title_14_4.copyWith(
-                              color: AppColors.spaceCadet,
+                  if (showUserDetails == false)
+                    SizedBox(
+                      width: 115,
+                      height: 38,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          FittedBox(
+                            child: Text(
+                              username,
+                              maxLines: 1,
+                              style: AppText.title_14_4.copyWith(
+                                color: AppColors.spaceCadet,
+                              ),
                             ),
                           ),
-                        ),
-                        FittedBox(
-                          child: Text(
-                            userEmail,
-                            maxLines: 1,
-                            style: AppText.title_12_4.copyWith(
-                              color: AppColors.frenchGrey,
+                          FittedBox(
+                            child: Text(
+                              userEmail,
+                              maxLines: 1,
+                              style: AppText.title_12_4.copyWith(
+                                color: AppColors.frenchGrey,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
                   const SizedBox(width: 8),
                   if (!AppResponsive.isMobile(context))
                     Container(

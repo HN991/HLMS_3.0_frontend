@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppResponsive, CourseModel, AppColors;
+    show AppColors, AppResponsive, AppText, CourseModel;
 
 class CategoryWidget extends StatefulWidget {
   final CourseModel category;
@@ -41,8 +41,8 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
     bool isLastItem = children == null || children.isEmpty;
     bool isSelected = categoryId == widget.selectedCategoryId;
 
-    bool isMobile = AppResponsive.isMobile(context) ||
-        AppResponsive.isTablet(context); // Check if it's mobile
+    bool isMobile =
+        AppResponsive.isMobile(context) || AppResponsive.isTablet(context);
 
     return GestureDetector(
       onTap: () {
@@ -55,21 +55,20 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
       },
       child: Column(
         children: [
-          if (isMobile) // Only add border if it's mobile
+          if (isMobile)
             Container(
               margin: const EdgeInsets.only(bottom: 10),
               decoration: BoxDecoration(
+                color: AppColors.white,
                 border: Border.all(
-                  color: AppColors.grey, // Choose your border color
-                  width: 1.0, // Choose the border width
+                  color: AppColors.white,
+                  width: 1.0,
                 ),
-                borderRadius:
-                    BorderRadius.circular(8.0), // Choose border radius
+                borderRadius: BorderRadius.circular(8.0),
               ),
               child: ListTile(
                 title: Padding(
                   padding: EdgeInsets.only(
-                    // left: 16.0 * widget.indentationLevel,
                     right: isLastItem && !showExpansionIcon ? 36.0 : 0,
                   ),
                   child: Row(
@@ -78,10 +77,13 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                       Expanded(
                         child: Text(
                           '$title',
-                          style: TextStyle(
-                              color: isSelected
-                                  ? AppColors.blue
-                                  : AppColors.bodyText),
+                          style: isSelected
+                              ? AppText.title_14_6.copyWith(
+                                  color: AppColors.blue,
+                                )
+                              : AppText.title_14_6.copyWith(
+                                  color: AppColors.bodyText,
+                                ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 2,
                         ),
@@ -91,6 +93,7 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                         style: TextStyle(
                           color:
                               isSelected ? AppColors.blue : AppColors.bodyText,
+                          fontSize: 14.0,
                         ),
                       ),
                     ],
@@ -99,61 +102,69 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                 trailing: children != null && children.isNotEmpty
                     ? _isExpanded
                         ? Icon(
-                            Icons.expand_less,
+                            Icons.arrow_back_ios,
                             color: isSelected
                                 ? AppColors.blue
-                                : AppColors.bodyText,
+                                : AppColors.frenchGrey,
+                            size: 18.0,
                           )
                         : Icon(
-                            Icons.expand_more,
+                            Icons.arrow_forward_ios,
                             color: isSelected
                                 ? AppColors.blue
-                                : AppColors.bodyText,
+                                : AppColors.frenchGrey,
+                            size: 18.0,
                           )
                     : null,
               ),
             )
-          else // If not mobile, display ListTile without border
+          else
             ListTile(
-              title: Padding(
-                padding: EdgeInsets.only(
-                  left: 16.0 * widget.indentationLevel,
-                  right: isLastItem && !showExpansionIcon ? 36.0 : 0,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Expanded(
-                      child: Text(
-                        '$title',
-                        style: TextStyle(
-                            color: isSelected
-                                ? AppColors.blue
-                                : AppColors.bodyText),
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 2,
-                      ),
+              contentPadding: EdgeInsets.only(
+                left: 16.0 * widget.indentationLevel,
+                right: isLastItem && !showExpansionIcon ? 37.0 : 5,
+              ),
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      '$title',
+                      style: isSelected
+                          ? AppText.title_14_6.copyWith(
+                              color: AppColors.blue,
+                            )
+                          : AppText.title_14_6.copyWith(
+                              color: AppColors.bodyText,
+                            ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
                     ),
-                    Text(
-                      courseCount.toString(),
-                      style: TextStyle(
-                        color: isSelected ? AppColors.blue : AppColors.bodyText,
-                      ),
-                    )
-                  ],
-                ),
+                  ),
+                  Text(
+                    courseCount.toString(),
+                    style: TextStyle(
+                      color: isSelected ? AppColors.blue : AppColors.bodyText,
+                      fontSize: 14.0,
+                    ),
+                  )
+                ],
               ),
               trailing: children != null && children.isNotEmpty
                   ? _isExpanded
                       ? Icon(
                           Icons.expand_less,
-                          color:
-                              isSelected ? AppColors.blue : AppColors.bodyText,
+                          color: isSelected
+                              ? AppColors.blue
+                              : AppColors.frenchGrey,
+                          size: 18.0,
                         )
                       : Icon(
                           Icons.expand_more,
-                          color:
-                              isSelected ? AppColors.blue : AppColors.bodyText,
+                          color: isSelected
+                              ? AppColors.blue
+                              : AppColors.frenchGrey,
+                          size: 18.0,
                         )
                   : null,
             ),

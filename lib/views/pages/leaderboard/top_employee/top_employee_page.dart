@@ -58,8 +58,8 @@ class _TopEmployeePageState extends State<TopEmployeePage> {
         height: height,
         child: Padding(
           padding: !isMobileTab
-              ? EdgeInsets.fromLTRB(28.0, 28.0, 3.0, 28.0)
-              : EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 10.0),
+              ? const EdgeInsets.fromLTRB(28.0, 28.0, 3.0, 28.0)
+              : const EdgeInsets.fromLTRB(12.0, 10.0, 12.0, 10.0),
           child: Align(
             alignment: Alignment.topLeft,
             child: Column(

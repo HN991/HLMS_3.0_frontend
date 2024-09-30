@@ -485,24 +485,20 @@ class CoursePageResponsive {
 
   double getCourseCategoryListHeight(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context)) {
-      return 300;
+      return 306;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
-      return 500;
+      return 437;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 680;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 230;
-    } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 250;
-    } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 280;
-    } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 190;
+      return MediaQuery.of(context).size.height * 0.615;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletLarge(context)) {
+      return 500;
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
-        AppCustomResponsive.isMonitor(context)) {
-      return 600;
-    } else if (AppCustomResponsive.isLaptopLarge(context)) {
-      return 550;
+        AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return 680;
     } else {
       // Default for other screen sizes
       return 600;
@@ -536,25 +532,15 @@ class CoursePageResponsive {
     }
   }
 
-  double getCourseCardChildAspectRatio(BuildContext context) {
-    if (AppCustomResponsive.isMonitor(context)) {
-      return 1.7;
-    } else if (AppCustomResponsive.isLaptopLarge(context) ||
-        AppCustomResponsive.isLaptopMedium(context) ||
-        AppCustomResponsive.isTabletLarge(context) ||
-        AppCustomResponsive.isTabletMedium(context) ||
+  int getCourseCountPerRow(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context) ||
         AppCustomResponsive.isTabletSmall(context)) {
-      return 1.3;
-    } else if (AppCustomResponsive.isLaptopSmall(context)) {
       return 1;
-    } else if (AppCustomResponsive.isMobileSmall(context) ||
-        AppCustomResponsive.isMobileMedium(context)) {
-      return 1.1;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 1.16;
     } else {
       // Default for other screen sizes
-      return 1.3;
+      return 3;
     }
   }
 
@@ -645,6 +631,68 @@ class CoursePageResponsive {
     } else if (AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletLarge(context)) {
       return 79;
+    } else {
+      // Default for other screen sizes
+      return 0;
+    }
+  }
+
+  double getCourseCardWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.2181;
+    } else if (AppCustomResponsive.isLaptopMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.2054;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return MediaQuery.of(context).size.width * 0.1894;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.2702;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.2675;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return MediaQuery.of(context).size.width * 0.6805;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.9140;
+    } else if (AppCustomResponsive.isMobileMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.9120;
+    } else {
+      // Default for other screen sizes
+      return MediaQuery.of(context).size.width * 0.8968;
+    }
+  }
+
+  double getCourseCardHeight(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context)) {
+      return 363;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 338;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 289;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 359;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 334;
+    } else if (AppCustomResponsive.isMobileMedium(context)) {
+      return 335;
+    } else {
+      // Default for other screen sizes
+      return 333;
+    }
+  }
+
+  double getAllCourseLeftMargin(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context)) {
+      return 5.0;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 16.0;
+    } else if (AppCustomResponsive.isTabletMedium(context) ||
+        AppCustomResponsive.isTabletSmall(context)) {
+      return 13.0;
     } else {
       // Default for other screen sizes
       return 0;

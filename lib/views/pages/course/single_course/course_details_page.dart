@@ -239,7 +239,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                 CourseOverview(
                   courseId: widget.courseId,
                   courseOverviewDescription:
-                      'Databases are a type of system for storing data in an organized manner. Understanding the inner workings of databases and knowing about paradigms used in different types of databases is crucial for organizing information.',
+                      'Welcome to this course! You will gain essential knowledge and skills through engaging activities such as videos, quizzes, documents etc. Whether you are a beginner or looking to deepen your expertise, this course is designed to support your learning journey. Let us get started!',
                   courseOverviewSampleData: courseOverviewSampleData,
                 ),
                 // CourseReview(
