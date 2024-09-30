@@ -21,15 +21,15 @@ class MyLearningPathPage extends StatefulWidget {
 }
 
 class _MyLearningPathPageState extends State<MyLearningPathPage> {
-  int countIncompleteCourses(learningPath) {
-    // Count courses with completed == 0
-    return learningPath.stepDetails!.fold<int>(
-      0,
-      (previousValue, step) =>
-          previousValue +
-          step.courseDetails.where((course) => course.completed == 0).length,
-    );
-  }
+  // int countIncompleteCourses(learningPath) {
+  //   // Count courses with completed == 0
+  //   return learningPath.stepDetails!.fold<int>(
+  //     0,
+  //     (previousValue, step) =>
+  //         previousValue +
+  //         step.courseDetails.where((course) => course.completed == 0).length,
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
