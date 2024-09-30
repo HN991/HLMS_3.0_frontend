@@ -12,12 +12,26 @@ import 'package:hslms/common/config/app_packages.dart'
         AppText,
         LearningPathProvider,
         LearningPathWidget,
+        MilestonePage,
         PathwaysResponsive;
 
-class PathwaysPage extends StatelessWidget {
-  final void Function(int, String?) onTapped;
+class PathwaysPage extends StatefulWidget {
+  const PathwaysPage({super.key});
 
-  const PathwaysPage({super.key, required this.onTapped});
+  @override
+  State<PathwaysPage> createState() => _PathwaysPageState();
+}
+
+class _PathwaysPageState extends State<PathwaysPage> {
+  bool showSecondWindow = false;
+  int? courseId;
+  String? fullName;
+  void toggleShowSecondWindow(int courseId) {
+    setState(() {
+      showSecondWindow = !showSecondWindow;
+      this.courseId = courseId;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,88 +39,94 @@ class PathwaysPage extends StatelessWidget {
         PathwaysResponsive().getLearningPathCardChildAspectRatio(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
-      child: SizedBox(
-        child: Builder(
-          builder: (context) {
-            final learningPathProvider =
-                Provider.of<LearningPathProvider>(context);
-            final ScrollController scrollController = ScrollController();
+      child: !showSecondWindow
+          ? SizedBox(
+              child: Builder(
+                builder: (context) {
+                  final learningPathProvider =
+                      Provider.of<LearningPathProvider>(context);
+                  final ScrollController scrollController = ScrollController();
 
-            return AppFutureBuilder(
-              fetchData: () => learningPathProvider.fetchLearningPathData(),
-              successBuilder: () {
-                if (learningPathProvider.learningPaths.isNotEmpty) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text(
-                          AppString.learningPath,
-                          style: AppText.title_24_7,
-                        ),
-                      ),
-                      Expanded(
-                        child: GestureDetector(
-                          onHorizontalDragUpdate: (details) {
-                            scrollController.jumpTo(
-                              scrollController.offset - details.delta.dx,
-                            );
-                          },
-                          child: GridView.builder(
-                            controller: scrollController,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: AppResponsive.isMobile(context)
-                                  ? 1
-                                  : 4, // Number of columns in the grid
-                              crossAxisSpacing: 10.0, // Space between columns
-                              mainAxisSpacing: 10.0, // Space between rows
-                              childAspectRatio:
-                                  learningPathCardchildAspectRatio, // Aspect ratio of each item
+                  return AppFutureBuilder(
+                    fetchData: () =>
+                        learningPathProvider.fetchLearningPathData(),
+                    successBuilder: () {
+                      if (learningPathProvider.learningPaths.isNotEmpty) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Text(
+                                AppString.learningPath,
+                                style: AppText.title_24_7,
+                              ),
                             ),
-                            itemCount:
-                                learningPathProvider.learningPaths.length,
-                            itemBuilder: (context, index) {
-                              final learningPath =
-                                  learningPathProvider.learningPaths[index];
-                              final int courseId = learningPath.id;
-                              final String fullName = learningPath.name;
-                              // final enrolDueDate = enrol.deadline;
-                              // final deadline = AppDateTimeFormats
-                              //     .formatTimestampToReadableDate(enrolDueDate);
-                              // final durationToEnd = DateTime.parse(deadline)
-                              //     .difference(DateTime.now());
-                              // final String imageUrl =
-                              //     enrol.overviewfiles.isNotEmpty
-                              //         ? enrol.overviewfiles[0].fileurl
-                              //         : AppImages.banner;
+                            Expanded(
+                              child: GestureDetector(
+                                onHorizontalDragUpdate: (details) {
+                                  scrollController.jumpTo(
+                                    scrollController.offset - details.delta.dx,
+                                  );
+                                },
+                                child: GridView.builder(
+                                  controller: scrollController,
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: AppResponsive.isMobile(
+                                            context)
+                                        ? 1
+                                        : 4, // Number of columns in the grid
+                                    crossAxisSpacing:
+                                        10.0, // Space between columns
+                                    mainAxisSpacing: 10.0, // Space between rows
+                                    childAspectRatio:
+                                        learningPathCardchildAspectRatio, // Aspect ratio of each item
+                                  ),
+                                  itemCount:
+                                      learningPathProvider.learningPaths.length,
+                                  itemBuilder: (context, index) {
+                                    final learningPath = learningPathProvider
+                                        .learningPaths[index];
 
-                              return LearningPathWidget(
-                                imageUrl: AppImages.banner,
-                                title: fullName,
-                                durationToEnd: learningPath.duration,
-                                onTapped: () => onTapped(courseId, fullName),
-                                completedMilestones: 4,
-                                totalMilestones: 5,
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
+                                    final int courseId = learningPath.id;
+                                    final String fullName = learningPath.name;
+                                    final String imageUrl =
+                                        learningPath.img.isNotEmpty
+                                            ? learningPath.img
+                                            : AppImages.learningpathDefault;
+
+                                    return LearningPathWidget(
+                                      courseId: courseId,
+                                      imageUrl: imageUrl,
+                                      title: fullName,
+                                      durationToEnd: learningPath.duration,
+                                      onTapped: (int courseId) {
+                                        toggleShowSecondWindow(courseId);
+                                      },
+                                      completedMilestones: 1,
+                                      totalMilestones: 2,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      } else {
+                        return const Center(
+                          child: Text(AppString.noDataAvailable),
+                        );
+                      }
+                    },
+                    errorBuilder: (error) => Text('Error: $error'),
                   );
-                } else {
-                  return const Center(
-                    child: Text(AppString.noDataAvailable),
-                  );
-                }
-              },
-              errorBuilder: (error) => Text('Error: $error'),
-            );
-          },
-        ),
-      ),
+                },
+              ),
+            )
+          : MilestonePage(
+              filterId: courseId!,
+            ),
     );
   }
 }

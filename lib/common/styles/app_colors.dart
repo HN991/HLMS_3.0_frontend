@@ -47,6 +47,8 @@ class AppColors {
   static const stoicWhite = Color(0xffe4eaff);
   static const ghostWhite = Color(0xfff4f6ff);
   static const lightGrey = Color(0xffE4E8F6);
+  static const darkOrchid = Color(0xff8F47C7);
+  static const whiteSmoke = Color(0xffECEBEB);
 
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(

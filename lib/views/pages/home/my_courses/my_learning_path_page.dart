@@ -11,10 +11,25 @@ import 'package:hslms/common/config/app_packages.dart'
         LearningPathProvider,
         LearningPathWidget;
 
-class MyLearningPathPage extends StatelessWidget {
+class MyLearningPathPage extends StatefulWidget {
   final void Function(int, String?) onTapped;
 
   const MyLearningPathPage({super.key, required this.onTapped});
+
+  @override
+  State<MyLearningPathPage> createState() => _MyLearningPathPageState();
+}
+
+class _MyLearningPathPageState extends State<MyLearningPathPage> {
+  int countIncompleteCourses(learningPath) {
+    // Count courses with completed == 0
+    return learningPath.stepDetails!.fold<int>(
+      0,
+      (previousValue, step) =>
+          previousValue +
+          step.courseDetails.where((course) => course.completed == 0).length,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,23 +62,19 @@ class MyLearningPathPage extends StatelessWidget {
                             learningPathProvider.learningPaths[index];
                         final int courseId = learningPath.id;
                         final String fullName = learningPath.name;
-                        // final enrolDueDate = enrol.deadline;
-                        // final deadline =
-                        //     AppDateTimeFormats.formatTimestampToReadableDate(
-                        //         enrolDueDate);
-                        // final durationToEnd =
-                        //     DateTime.parse(deadline).difference(DateTime.now());
+                        final int setCount = learningPath.stepDetails!.length;
                         final String imageUrl = learningPath.img.isNotEmpty
                             ? learningPath.img
-                            : AppImages.banner;
+                            : AppImages.learningpathDefault;
 
                         return LearningPathWidget(
+                          courseId: courseId,
                           imageUrl: imageUrl,
                           title: fullName,
                           durationToEnd: learningPath.duration,
-                          onTapped: () => onTapped(courseId, fullName),
-                          completedMilestones: 4,
-                          totalMilestones: 5,
+                          onTapped: (int courseId) {},
+                          completedMilestones: setCount - 1,
+                          totalMilestones: setCount,
                         );
                       },
                     ),

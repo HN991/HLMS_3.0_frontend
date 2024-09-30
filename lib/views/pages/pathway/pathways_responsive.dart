@@ -33,7 +33,7 @@ class PathwaysResponsive {
         AppCustomResponsive.isTabletSmall(context)) {
       return 60;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
-      return 85;
+      return 80;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 60;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
