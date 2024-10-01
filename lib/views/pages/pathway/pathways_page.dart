@@ -13,7 +13,8 @@ import 'package:hslms/common/config/app_packages.dart'
         LearningPathProvider,
         LearningPathWidget,
         MilestonePage,
-        PathwaysResponsive;
+        PathwaysResponsive,
+        StepDetails;
 
 class PathwaysPage extends StatefulWidget {
   const PathwaysPage({super.key});
@@ -96,6 +97,17 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                             ? learningPath.img
                                             : AppImages.learningpathDefault;
 
+                                    final stepDetails =
+                                        learningPath.stepDetails != null
+                                            ? List<StepDetails>.from(
+                                                learningPath.stepDetails!)
+                                            : <StepDetails>[];
+
+                                    final completedMilestones =
+                                        completedMilestonesCount(stepDetails);
+
+                                    final totalMilestones = stepDetails.length;
+
                                     return LearningPathWidget(
                                       courseId: courseId,
                                       imageUrl: imageUrl,
@@ -104,8 +116,8 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                       onTapped: (int courseId) {
                                         toggleShowSecondWindow(courseId);
                                       },
-                                      completedMilestones: 1,
-                                      totalMilestones: 2,
+                                      completedMilestones: completedMilestones,
+                                      totalMilestones: totalMilestones,
                                     );
                                   },
                                 ),
@@ -129,4 +141,22 @@ class _PathwaysPageState extends State<PathwaysPage> {
             ),
     );
   }
+}
+
+int completedMilestonesCount(List<StepDetails> stepDetails) {
+  int completedMilestones = 0;
+
+  for (final step in stepDetails) {
+    final totalCourses = step.courseDetails?.length ?? 0;
+    final completedCourses =
+        step.courseDetails?.where((course) => course.completed == 1).length ??
+            0;
+
+    // If all courses in the step are completed, consider the step (milestone) completed
+    if (totalCourses > 0 && completedCourses == totalCourses) {
+      completedMilestones++;
+    }
+  }
+
+  return completedMilestones;
 }

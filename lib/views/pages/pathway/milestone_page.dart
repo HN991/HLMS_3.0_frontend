@@ -74,37 +74,39 @@ class MilestonePage extends StatelessWidget {
                                               fontStyle: AppText.title_30_7,
                                             ),
                                             if (learningPath.enrolMethod == 1)
-                                              ElevatedButton(
-                                                onPressed: () {},
-                                                style: TextButton.styleFrom(
-                                                  backgroundColor:
-                                                      AppColors.mediumRedViolet,
-                                                  elevation: 2,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            100),
+                                              SizedBox(
+                                                height: 50,
+                                                width: 250,
+                                                child: ElevatedButton(
+                                                  onPressed: () {},
+                                                  style: TextButton.styleFrom(
+                                                    backgroundColor:
+                                                        AppColors.chromeYellow,
+                                                    elevation: 2,
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              100),
+                                                    ),
                                                   ),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: [
-                                                    Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              left: 10),
-                                                      child: Text(
-                                                        AppString.enrollNow,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Text(
+                                                        AppString
+                                                            .enrollInToLearningPath,
                                                         style: AppText
                                                             .title_16_5
                                                             .copyWith(
                                                           color:
-                                                              AppColors.white,
+                                                              AppColors.black,
                                                         ),
                                                       ),
-                                                    ),
-                                                  ],
+                                                    ],
+                                                  ),
                                                 ),
                                               ),
                                           ],
@@ -114,8 +116,11 @@ class MilestonePage extends StatelessWidget {
                                           color: AppColors.whiteSmoke,
                                           width: double.infinity,
                                           height: 150,
-                                          child: Text(
-                                            learningPath.description,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Text(
+                                              learningPath.description,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -139,8 +144,7 @@ class MilestonePage extends StatelessWidget {
                                   itemBuilder: (context, index) {
                                     final step =
                                         learningPath.stepDetails![index];
-                                    // Variable to keep track of milestones with 100% completion
-                                    int completedMilestonesCount = 0;
+
                                     // Calculate total courses and completed courses for each milestone
                                     final totalCourses =
                                         step.courseDetails.length;
@@ -155,11 +159,6 @@ class MilestonePage extends StatelessWidget {
                                             ? completedCourses / totalCourses
                                             : 0; // Handle division by zero
 
-                                    // Check if the milestone is 100% complete
-                                    if (milestonePercentage == 0) {
-                                      completedMilestonesCount++;
-                                    }
-
                                     return Container(
                                       width: 300,
                                       margin: const EdgeInsets.symmetric(
@@ -170,10 +169,6 @@ class MilestonePage extends StatelessWidget {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                              completedMilestonesCount
-                                                  .toString(),
-                                              style: AppText.title_16_5),
                                           Text(step.stepName,
                                               style: AppText.title_16_5),
                                           const SizedBox(

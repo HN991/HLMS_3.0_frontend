@@ -49,6 +49,7 @@ class AppString {
   static const earnedBadges = 'Earned badges';
   static const enrolled = 'Enrolled';
   static const enrollNow = 'Enroll now';
+  static const enrollInToLearningPath = 'Enroll in to Learning path';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
