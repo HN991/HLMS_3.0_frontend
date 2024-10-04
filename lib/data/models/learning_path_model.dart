@@ -34,7 +34,7 @@ class LearningPathModel {
       companyId: json["companyId"] ?? 0,
       description: json["description"] ?? '',
       enrolMethod: json["enrolMethod"] ?? 0,
-      duration: json["duration"] ?? 0,
+      duration: json["duration"],
       img: json["img"] ?? '',
       status: json["status"] ?? 0,
       stepDetails: stepDetails,
