@@ -32,6 +32,28 @@ class LearningPathServiceImpl implements LearningPathService {
     }
   }
 
+  @override
+  Future<dynamic> sendLearningPathEnrolled(Map<String, dynamic> data) async {
+    final url = Uri.parse("${AppApi.domain}/${AppApi.restEndpoint}");
+
+    final response = await http.post(
+      url,
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: data,
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      if (data is List<dynamic>) {
+        return parseLearningPathsList(data);
+      } else {
+        return ErrorModel.fromJSon(data);
+      }
+    } else {
+      throw Exception("Failed to get data: ${response.statusCode}");
+    }
+  }
+
   List<LearningPathModel> parseLearningPathsList(List<dynamic> learningPath) {
     if (learningPath.isNotEmpty) {
       return learningPath

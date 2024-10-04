@@ -9,6 +9,8 @@ class AppString {
   static const all = 'All';
   static const allCourses = 'All courses';
   static const apr = 'Apr';
+  static const areYouSureYouWantToEnrollInThisLearningPath =
+      'Are you sure you want to enroll in this learning path?';
   static const attempt = 'Attempt';
   static const attemptQuiz = 'Attempt Quiz';
   static const attemptsAllowed = 'Attempts Allowed';
@@ -30,6 +32,8 @@ class AppString {
   static const completedOn = 'Completed on';
   static const completedLessons = 'completed lessons';
   static const completionRatio = 'Completion Ratio';
+  static const confirm = 'Confirm';
+  static const confirmEnrollment = 'Confirm Enrollment';
   static const continues = 'Continue';
   static const continueLastAttempt = 'Continue last attempt';
   static const courseCertificate = 'Course Certificate';
@@ -39,8 +43,8 @@ class AppString {
   static const coursesCompletion = 'Course Completion';
   static const current = 'Current';
   static const currentPage = 'Current Page';
-  static const deadline = 'Deadline: ';
   static const days = 'Days';
+  static const deadline = 'Deadline: ';
   static const dec = 'Dec';
   static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
@@ -48,8 +52,8 @@ class AppString {
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
   static const enrolled = 'Enrolled';
-  static const enrollNow = 'Enroll now';
   static const enrollInToLearningPath = 'Enroll in to Learning path';
+  static const enrollNow = 'Enroll now';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';

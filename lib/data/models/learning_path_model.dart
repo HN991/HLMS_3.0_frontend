@@ -31,12 +31,12 @@ class LearningPathModel {
     return LearningPathModel(
       id: json["id"],
       name: json["name"] ?? '',
-      companyId: json["companyId"],
+      companyId: json["companyId"] ?? 0,
       description: json["description"] ?? '',
-      enrolMethod: json["enrolMethod"],
-      duration: json["duration"],
+      enrolMethod: json["enrolMethod"] ?? 0,
+      duration: json["duration"] ?? 0,
       img: json["img"] ?? '',
-      status: json["status"],
+      status: json["status"] ?? 0,
       stepDetails: stepDetails,
     );
   }
