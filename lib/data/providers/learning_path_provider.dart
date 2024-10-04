@@ -7,7 +7,7 @@ import 'package:hslms/common/config/app_packages.dart'
         LearningPathService,
         SessionProvider;
 
-enum LearningPathApi { localLearningpathList }
+enum LearningPathApi { localLearningpath }
 
 class LearningPathProvider extends ChangeNotifier {
   final LearningPathService learningPathService;
@@ -20,7 +20,7 @@ class LearningPathProvider extends ChangeNotifier {
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchLearningPathData({
-    LearningPathApi api = LearningPathApi.localLearningpathList,
+    LearningPathApi api = LearningPathApi.localLearningpath,
     bool forceFetch = false,
   }) async {
     if (!_isDataLoaded || forceFetch) {
@@ -32,7 +32,7 @@ class LearningPathProvider extends ChangeNotifier {
         late Map<String, String> parameters;
 
         switch (api) {
-          case LearningPathApi.localLearningpathList:
+          case LearningPathApi.localLearningpath:
             parameters = {
               'userid': userId,
               'companyid': companyId.toString(),
@@ -61,8 +61,8 @@ class LearningPathProvider extends ChangeNotifier {
 
   String _getWSFunction(LearningPathApi api) {
     switch (api) {
-      case LearningPathApi.localLearningpathList:
-        return 'local_learningpath_list';
+      case LearningPathApi.localLearningpath:
+        return 'local_learningpath';
     }
   }
 }

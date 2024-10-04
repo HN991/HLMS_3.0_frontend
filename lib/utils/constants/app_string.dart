@@ -36,9 +36,11 @@ class AppString {
   static const courseOverview = 'Course overview';
   static const courses = 'Courses';
   static const coursesCompleted = 'Courses Completed';
+  static const coursesCompletion = 'Course Completion';
   static const current = 'Current';
   static const currentPage = 'Current Page';
   static const deadline = 'Deadline: ';
+  static const days = 'Days';
   static const dec = 'Dec';
   static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
@@ -47,6 +49,7 @@ class AppString {
   static const earnedBadges = 'Earned badges';
   static const enrolled = 'Enrolled';
   static const enrollNow = 'Enroll now';
+  static const enrollInToLearningPath = 'Enroll in to Learning path';
   static const essay = 'Essay';
   static const events = 'Events';
   static const examName = 'Exam name';
@@ -179,6 +182,7 @@ class AppString {
   static const startTyping = 'Start typing...';
   static const state = 'State';
   static const status = 'Status';
+  static const step = 'Step';
   static const submitAll = 'Submit All';
   static const submitAllAndFinish = 'Submit All & Finish';
   static const submitted = 'Submitted';

@@ -21,10 +21,10 @@ class LearningPathWidget extends StatelessWidget {
 
   // final double progress;
   final Duration? durationToEnd;
-  final void Function() onTapped;
+  final void Function(int) onTapped;
   final int totalMilestones;
   final int completedMilestones;
-
+  final int courseId;
   const LearningPathWidget({
     super.key,
     required this.imageUrl,
@@ -35,6 +35,7 @@ class LearningPathWidget extends StatelessWidget {
     required this.onTapped,
     required this.totalMilestones,
     required this.completedMilestones,
+    required this.courseId,
   });
 
   @override
@@ -45,8 +46,8 @@ class LearningPathWidget extends StatelessWidget {
         : null;
 
     // final double progressBarWidth = HomeResponsive().progressBarWidth(context);
-    final double learningPathProgressWidth =
-        PathwaysResponsive().getLearningPathProgressWidth(context);
+    // final double learningPathProgressWidth =
+    //     PathwaysResponsive().getLearningPathProgressWidth(context);
     final TextStyle learningPathTimeRemainingStyle =
         PathwaysResponsive().getLearningPathTimeRemainingStyle(context);
     final TextStyle learningPathContinueTextStyle =
@@ -88,14 +89,15 @@ class LearningPathWidget extends StatelessWidget {
                   ),
                   // Add TimelineTile to show milestones
                   Container(
-                    width: double.infinity,
+                    // width: double.infinity,
+                    // color: AppColors.red,
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     margin: const EdgeInsets.only(right: 8),
                     child: Row(
                       children: [
                         for (int index = 0; index < totalMilestones; index++)
                           Container(
-                            width: learningPathProgressWidth,
+                            width: 400 / totalMilestones,
                             height: 20,
                             decoration: const BoxDecoration(
                                 // color: Colors.amberAccent,
@@ -103,8 +105,9 @@ class LearningPathWidget extends StatelessWidget {
                             child: TimelineTile(
                               axis: TimelineAxis.horizontal,
                               isFirst: index == -1,
-                              isLast: index == totalMilestones,
+                              isLast: index == totalMilestones - 1,
                               indicatorStyle: IndicatorStyle(
+                                indicatorXY: 1,
                                 height:
                                     13, // Increased the height for visibility
                                 color: index < completedMilestones
@@ -112,13 +115,6 @@ class LearningPathWidget extends StatelessWidget {
                                     : AppColors.grey,
                               ),
                               beforeLineStyle: LineStyle(
-                                color: index < completedMilestones
-                                    ? AppColors.green
-                                    : AppColors.grey,
-                                thickness:
-                                    4, // Set thickness for better visibility
-                              ),
-                              afterLineStyle: LineStyle(
                                 color: index < completedMilestones
                                     ? AppColors.green
                                     : AppColors.grey,
@@ -136,7 +132,11 @@ class LearningPathWidget extends StatelessWidget {
                 ContinueAndCoundownTimer(
                   timerFontStyle: AppText.title_12_7,
                   durationToEnd: durationToEnd,
-                  onTapped: onTapped,
+                  onTapped: () {
+                    onTapped(
+                      courseId,
+                    );
+                  },
                   continueAndCoundownTimerTextStyle:
                       learningPathTimeRemainingStyle,
                   continueTextStyle: learningPathContinueTextStyle.copyWith(
@@ -144,7 +144,11 @@ class LearningPathWidget extends StatelessWidget {
                 ),
               if (totalMilestones == completedMilestones)
                 CompletedAndRepass(
-                  onTapped: onTapped,
+                  onTapped: () {
+                    onTapped(
+                      courseId,
+                    );
+                  },
                   rePassTextStyle: learningPathrePassTextStyle.copyWith(
                       color: AppColors.white),
                   completedTextStyle: learningPathCompletedTextStyle.copyWith(

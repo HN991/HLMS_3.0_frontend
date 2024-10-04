@@ -50,6 +50,9 @@ class AppColors {
   static const celadonGreen = Color(0xffa8e3a7);
   static const nebula = Color(0xffCEDBCD);
 
+  static const darkOrchid = Color(0xff8F47C7);
+  static const whiteSmoke = Color(0xffECEBEB);
+
 //Liner Gradient Colors
   static const linearGradient1 = LinearGradient(
     colors: [
