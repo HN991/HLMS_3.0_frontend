@@ -64,7 +64,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
       body: Container(
         color: !AppResponsive.isMobile(context)
             ? AppColors.backgroundGrey
-            : AppColors.ghostWhite,
+            : AppColors.paleGrey,
         child: CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -81,7 +81,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                               30.0,
                               !AppResponsive.isTablet(context) ? 10.0 : 20.0,
                               30.0)
-                          : const EdgeInsets.fromLTRB(6.0, 15.0, 20.0, 15.0),
+                          : const EdgeInsets.fromLTRB(21.0, 15.0, 20.0, 15.0),
                       child: Container(
                         decoration: BoxDecoration(
                           boxShadow: isMobileTab
