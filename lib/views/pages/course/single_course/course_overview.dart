@@ -58,7 +58,9 @@ class CourseOverview extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backgroundGrey,
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 30.0, horizontal: 20.0),
+        padding: AppResponsive.isMobile(context)
+            ? const EdgeInsets.symmetric(vertical: 13.0, horizontal: 10.0)
+            : const EdgeInsets.symmetric(vertical: 30.0, horizontal: 20.0),
         child: SingleChildScrollView(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

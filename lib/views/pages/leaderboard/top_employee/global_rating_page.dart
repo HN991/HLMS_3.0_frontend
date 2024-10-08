@@ -121,8 +121,9 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                       width: 30.0,
                                       height: 20.0,
                                       child: FittedBox(
+                                        alignment: Alignment.centerRight,
                                         child: Text(
-                                          '$itemNumber', // Display the item number
+                                          '$itemNumber',
                                           style: !isMobileTab
                                               ? AppText.title_14_7.copyWith(
                                                   color: AppColors.spaceCadet,
@@ -136,7 +137,8 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                   ),
                                   Padding(
                                     padding: EdgeInsets.only(
-                                        right: !isMobileTab ? 0.0 : 5.0),
+                                        right: !isMobileTab ? 15.0 : 14.0,
+                                        left: !isMobileTab ? 0.0 : 7.0),
                                     child: RoundedUserContainer(
                                       roundedUserContainerWidth:
                                           roundedUserContainerWidth,
@@ -232,11 +234,12 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 15.0),
+                              padding: const EdgeInsets.only(bottom: 3.0),
                               child: SizedBox(
                                 width: 30.0,
                                 height: 20.0,
                                 child: FittedBox(
+                                  alignment: Alignment.centerRight,
                                   child: Text(
                                     '${isLoggedUserIndex + 1}',
                                     style: !isMobileTab
@@ -252,7 +255,8 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                             ),
                             Padding(
                               padding: EdgeInsets.only(
-                                  right: !isMobileTab ? 0.0 : 5.0),
+                                  right: !isMobileTab ? 15.0 : 14.0,
+                                  left: !isMobileTab ? 0.0 : 7.0),
                               child: RoundedUserContainer(
                                 roundedUserContainerWidth:
                                     roundedUserContainerWidth,

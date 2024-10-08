@@ -459,9 +459,9 @@ class _PreviousAttemptsSummaryState extends State<PreviousAttemptsSummary> {
         immediateWithAfterClosedBeforeTwo) {
       return TextButton(
         style: TextButton.styleFrom(
-          minimumSize: const Size(0, 0),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        ),
+            minimumSize: const Size(0, 0),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: const EdgeInsetsDirectional.symmetric(vertical: 0.0)),
         onPressed: () => widget.onPressed(
           previousAttemptId!,
           sumGrade ?? 0.0,

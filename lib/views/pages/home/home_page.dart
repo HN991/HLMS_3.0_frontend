@@ -90,7 +90,7 @@ class _HomePageState extends State<HomePage> {
                     child: Padding(
                       padding: !AppResponsive.isMobile(context)
                           ? const EdgeInsets.all(16.0)
-                          : const EdgeInsets.only(top: 10),
+                          : const EdgeInsets.only(top: 10, left: 15),
                       child: CustomScrollView(
                         slivers: [
                           SliverFillRemaining(

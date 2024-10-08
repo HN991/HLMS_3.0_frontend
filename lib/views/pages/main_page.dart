@@ -143,7 +143,8 @@ class _MainPageState extends State<MainPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.only(left: 15),
+                      padding: EdgeInsets.only(
+                          left: !AppResponsive.isMobile(context) ? 15 : 0),
                       child:
                           !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),

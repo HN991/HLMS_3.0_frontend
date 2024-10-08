@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show CoursePageResponsive;
+    show AppResponsive, CoursePageResponsive;
 
 class ModuleDefaultButton extends StatelessWidget {
   final String commonButtonText;
@@ -36,9 +36,11 @@ class ModuleDefaultButton extends StatelessWidget {
         side: BorderSide(color: borderColor),
         textStyle: style.copyWith(color: textColor, fontSize: fontSize),
         minimumSize: Size(buttonWidth, buttonHeight),
-        padding: EdgeInsets.zero,
+        padding: EdgeInsets.symmetric(
+            vertical: AppResponsive.isMobile(context) ? 5 : 10.0,
+            horizontal: 20.0),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24.0),
+          borderRadius: BorderRadius.circular(30.0),
         ),
         elevation: 0,
       ),

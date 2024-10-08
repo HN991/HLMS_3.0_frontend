@@ -3,8 +3,9 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppResponsive,
-        AppText,
         AppString,
+        AppText,
+        HomeResponsive,
         MyCompletedModuleProgress,
         MyCurrentModuleProgress;
 
@@ -32,6 +33,10 @@ class MyCurrentModuleWidget extends StatelessWidget {
         ? stripHtmlTags(title)
         : AppString.noDescriptionAvailable;
 
+    final double radius = HomeResponsive().getRadius(context);
+    final double centerContainerSize =
+        HomeResponsive().centerContainerSize(context);
+
     return Container(
       padding:
           AppResponsive.isDesktop(context) ? const EdgeInsets.all(20) : null,
@@ -55,10 +60,17 @@ class MyCurrentModuleWidget extends StatelessWidget {
             MyCurrentModuleProgress(
               completedModuleCount: completedModuleCount,
               totalModuleCount: totalModuleCount,
+              radius: radius,
+              centerContainerSize: centerContainerSize,
             ),
           if (totalModuleCount == completedModuleCount)
             MyCompletedModuleProgress(
-                completedModuleCount: completedModuleCount),
+              completedModuleCount: completedModuleCount,
+              radius: radius,
+              centerContainerSize: centerContainerSize,
+              lineWidth: 5.0,
+              iconSize: 50.0,
+            ),
           //my current module details
           Expanded(
             flex: 5,
@@ -99,14 +111,6 @@ class MyCurrentModuleWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  // Text(
-                  //   subtitle,
-                  //   style: AppText.title_14_4.copyWith(
-                  //     color: totalModuleCount != completedModuleCount
-                  //         ? AppColors.white
-                  //         : AppColors.black,
-                  //   ),
-                  // ),
                   Text(
                     '$completedModuleCount/$totalModuleCount',
                     style: AppText.title_18_7.copyWith(
