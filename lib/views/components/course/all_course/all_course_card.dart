@@ -75,10 +75,10 @@ class AllCourseCard extends StatelessWidget {
                         child: Text(
                           fullname,
                           style: AppCustomResponsive.isLaptopSmall(context)
-                              ? AppText.title_16_8
+                              ? AppText.title_16_7
                               : isMobileTab
                                   ? AppText.title_16_5
-                                  : AppText.title_18_8,
+                                  : AppText.title_18_7,
                           maxLines: 2,
                         ),
                       ),

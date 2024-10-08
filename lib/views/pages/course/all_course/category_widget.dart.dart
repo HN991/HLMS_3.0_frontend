@@ -78,10 +78,10 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                         child: Text(
                           '$title',
                           style: isSelected
-                              ? AppText.title_14_6.copyWith(
+                              ? AppText.title_14_5.copyWith(
                                   color: AppColors.blue,
                                 )
-                              : AppText.title_14_6.copyWith(
+                              : AppText.title_14_5.copyWith(
                                   color: AppColors.bodyText,
                                 ),
                           overflow: TextOverflow.ellipsis,
@@ -131,10 +131,10 @@ class _CategoryExpansionTileState extends State<CategoryWidget> {
                     child: Text(
                       '$title',
                       style: isSelected
-                          ? AppText.title_14_6.copyWith(
+                          ? AppText.title_14_5.copyWith(
                               color: AppColors.blue,
                             )
-                          : AppText.title_14_6.copyWith(
+                          : AppText.title_14_5.copyWith(
                               color: AppColors.bodyText,
                             ),
                       overflow: TextOverflow.ellipsis,

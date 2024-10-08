@@ -102,13 +102,13 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
       ],
       child: Scaffold(
         backgroundColor:
-            isMobileTab ? AppColors.ghostWhite : AppColors.backgroundGrey,
+            isMobileTab ? AppColors.paleGrey : AppColors.backgroundGrey,
         drawer: isMobileTab
             ? Drawer(
                 width: 305.0,
                 backgroundColor: AppColors.paleGrey,
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 20),
+                  padding: const EdgeInsets.only(top: 20, left: 15.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -144,7 +144,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                             splashColor: AppColors.transparent,
                             highlightColor: AppColors.transparent,
                             child: Container(
-                              width: 291,
+                              width: 275,
                               height: 55,
                               decoration: BoxDecoration(
                                   color: AppColors.white,
@@ -195,7 +195,9 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                   children: [
                     if (isMobileTab)
                       Container(
-                        color: AppColors.antiflashWhite,
+                        color: AppResponsive.isMobile(context)
+                            ? AppColors.white
+                            : AppColors.antiflashWhite,
                         child: Row(
                           children: [
                             Expanded(
@@ -313,372 +315,388 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
                           if (AppResponsive.isDesktop(context))
                             const SizedBox(width: 18),
                           Expanded(
-                            child: Container(
-                              decoration: const BoxDecoration(),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                        margin: EdgeInsets.only(
-                                          left: allCourseLeftMargin,
-                                          top: !isMobileTab ? 0 : 10.0,
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Text(
-                                              "${AppString.all} ${AppString.courses} ",
-                                              style: !isMobileTab
-                                                  ? AppText.title_32_bold
-                                                  : AppText.title_24_7,
-                                            ),
-                                            const Icon(
-                                              Icons.brightness_1,
-                                              size: 5.0,
-                                              color: AppColors.frenchGrey,
-                                            ),
-                                            Consumer<CompanyProvider>(
-                                              builder: (context,
-                                                  companyProvider, _) {
-                                                int allCoursesCount =
-                                                    companyProvider
-                                                        .allCourses.length;
-                                                return Text(
-                                                  ' $allCoursesCount',
-                                                  style: !isMobileTab
-                                                      ? AppText.title_32_0
-                                                          .copyWith(
-                                                              color: AppColors
-                                                                  .frenchGrey)
-                                                      : AppText.title_20_5
-                                                          .copyWith(
-                                                              color: AppColors
-                                                                  .frenchGrey),
-                                                );
-                                              },
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 15),
-                                  Expanded(
-                                    child: Consumer<SelectedCategoryNotifier>(
-                                      builder: (context,
-                                          selectedCategoryNotifier, _) {
-                                        final courseProvider =
-                                            Provider.of<CourseProvider>(
-                                                context);
-                                        final selectedCategoryNotifier =
-                                            Provider.of<
-                                                    SelectedCategoryNotifier>(
-                                                context,
-                                                listen: false);
-                                        final enrolProvider =
-                                            Provider.of<EnrolProvider>(context,
-                                                listen: false);
-                                        enrolProvider.fetchEnrolData();
-                                        return Padding(
-                                          padding: EdgeInsets.only(
-                                              left: AppResponsive.isTablet(
-                                                      context)
-                                                  ? 15.0
-                                                  : 0,
-                                              right: AppResponsive.isDesktop(
-                                                      context)
-                                                  ? 10.0
-                                                  : 0),
-                                          child: AppFutureBuilder(
-                                            fetchData: () async {
-                                              if (selectedCategoryNotifier
-                                                      .selectedCategoryId !=
-                                                  0) {
-                                                // If a category is selected
-                                                await courseProvider
-                                                    .fetchCourseData(
-                                                  categoryId:
-                                                      selectedCategoryNotifier
-                                                          .selectedCategoryId,
-                                                  api: CourseApi
-                                                      .coreCourseGetCoursesByField,
-                                                );
-                                              } else {
-                                                await Provider.of<
-                                                            CompanyProvider>(
-                                                        context,
-                                                        listen: false)
-                                                    .fetchCompanyData();
-                                              }
-                                            },
-                                            successBuilder: () {
-                                              String searchText =
-                                                  _searchController.text
-                                                      .toLowerCase();
-
-                                              List<CourseModel>
-                                                  filteredCategoryCourses;
-                                              List<Course>
-                                                  filteredCompanyCourses;
-
-                                              // If a category is selected
-                                              if (selectedCategoryNotifier
-                                                      .selectedCategoryId !=
-                                                  0) {
-                                                filteredCategoryCourses =
-                                                    courseProvider
-                                                        .categoryCourses
-                                                        .where((course) =>
-                                                            course.fullname!
-                                                                .toLowerCase()
-                                                                .contains(
-                                                                    searchText))
-                                                        .toList();
-
-                                                if (filteredCategoryCourses
-                                                    .isNotEmpty) {
-                                                  return LayoutBuilder(builder:
-                                                      (context, constraints) {
-                                                    int totalRows =
-                                                        (filteredCategoryCourses
-                                                                    .length /
-                                                                courseCountPerRow)
-                                                            .ceil();
-
-                                                    return ListView.builder(
-                                                        itemCount: totalRows,
-                                                        itemBuilder: (context,
-                                                            rowIndex) {
-                                                          int startIndex =
-                                                              rowIndex *
-                                                                  courseCountPerRow;
-                                                          int endIndex =
-                                                              (rowIndex + 1) *
-                                                                  courseCountPerRow;
-                                                          endIndex = endIndex >
-                                                                  filteredCategoryCourses
-                                                                      .length
-                                                              ? filteredCategoryCourses
-                                                                  .length
-                                                              : endIndex;
-
-                                                          int itemsInRow =
-                                                              endIndex -
-                                                                  startIndex;
-                                                          MainAxisAlignment
-                                                              rowAlignment;
-                                                          if (itemsInRow ==
-                                                              courseCountPerRow) {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .spaceBetween;
-                                                          } else if (itemsInRow ==
-                                                              2) {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .spaceBetween;
-                                                          } else {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .start;
-                                                          }
-
-                                                          List<Widget>
-                                                              rowItems =
-                                                              List.generate(
-                                                                  itemsInRow,
-                                                                  (i) {
-                                                            final courseIndex =
-                                                                startIndex + i;
-                                                            final token =
-                                                                courseProvider
-                                                                    .getToken();
-                                                            return CourseCardPage(
-                                                              onPressed:
-                                                                  (courseId,
-                                                                      fullName) {
-                                                                toggleShowSecondWindow(
-                                                                    courseId,
-                                                                    fullName);
-                                                              },
-                                                              courseData:
-                                                                  filteredCategoryCourses[
-                                                                      courseIndex],
-                                                              token: token,
-                                                              enrolProvider:
-                                                                  enrolProvider,
-                                                            );
-                                                          });
-
-                                                          if (itemsInRow == 2) {
-                                                            rowItems.add(SizedBox(
-                                                                width:
-                                                                    courseCardWidth));
-                                                          }
-
-                                                          return Row(
-                                                            mainAxisAlignment: !(AppResponsive
-                                                                        .isMobile(
-                                                                            context) ||
-                                                                    AppCustomResponsive
-                                                                        .isTabletSmall(
-                                                                            context))
-                                                                ? rowAlignment
-                                                                : MainAxisAlignment
-                                                                    .center,
-                                                            children: rowItems,
-                                                          );
-                                                        });
-                                                  });
-                                                } else if (_searchController
-                                                    .text.isNotEmpty) {
-                                                  return const Center(
-                                                    child: Text(
-                                                      AppString
-                                                          .noMatchingCoursesFound,
-                                                    ),
-                                                  );
-                                                } else {
-                                                  return const Center(
-                                                    child: Text(AppString
-                                                        .noCoursesAvailable),
-                                                  );
-                                                }
-                                              } else {
-                                                // If no category is selected
-                                                final companyProvider = Provider
-                                                    .of<CompanyProvider>(
-                                                        context);
-
-                                                filteredCompanyCourses =
-                                                    companyProvider.allCourses
-                                                        .where((course) =>
-                                                            course.fullname
-                                                                .toLowerCase()
-                                                                .contains(
-                                                                    searchText))
-                                                        .toList();
-
-                                                if (filteredCompanyCourses
-                                                    .isNotEmpty) {
-                                                  return LayoutBuilder(builder:
-                                                      (context, constraints) {
-                                                    int totalRows =
-                                                        (filteredCompanyCourses
-                                                                    .length /
-                                                                courseCountPerRow)
-                                                            .ceil();
-
-                                                    return ListView.builder(
-                                                        itemCount: totalRows,
-                                                        itemBuilder: (context,
-                                                            rowIndex) {
-                                                          int startIndex =
-                                                              rowIndex *
-                                                                  courseCountPerRow;
-                                                          int endIndex =
-                                                              (rowIndex + 1) *
-                                                                  courseCountPerRow;
-                                                          endIndex = endIndex >
-                                                                  filteredCompanyCourses
-                                                                      .length
-                                                              ? filteredCompanyCourses
-                                                                  .length
-                                                              : endIndex;
-
-                                                          int itemsInRow =
-                                                              endIndex -
-                                                                  startIndex;
-                                                          MainAxisAlignment
-                                                              rowAlignment;
-                                                          if (itemsInRow ==
-                                                              courseCountPerRow) {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .spaceBetween;
-                                                          } else if (itemsInRow ==
-                                                              2) {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .spaceBetween;
-                                                          } else {
-                                                            rowAlignment =
-                                                                MainAxisAlignment
-                                                                    .start;
-                                                          }
-
-                                                          List<Widget>
-                                                              rowItems =
-                                                              List.generate(
-                                                                  itemsInRow,
-                                                                  (i) {
-                                                            final courseIndex =
-                                                                startIndex + i;
-                                                            final token =
-                                                                companyProvider
-                                                                    .getToken();
-                                                            return CourseCardPage(
-                                                              onPressed:
-                                                                  (courseId,
-                                                                      fullName) {
-                                                                toggleShowSecondWindow(
-                                                                    courseId,
-                                                                    fullName);
-                                                              },
-                                                              courseData:
-                                                                  filteredCompanyCourses[
-                                                                      courseIndex],
-                                                              token: token,
-                                                              enrolProvider:
-                                                                  enrolProvider,
-                                                            );
-                                                          });
-
-                                                          if (itemsInRow == 2) {
-                                                            rowItems.add(SizedBox(
-                                                                width:
-                                                                    courseCardWidth));
-                                                          }
-
-                                                          return Row(
-                                                            mainAxisAlignment: !(AppResponsive
-                                                                        .isMobile(
-                                                                            context) ||
-                                                                    AppCustomResponsive
-                                                                        .isTabletSmall(
-                                                                            context))
-                                                                ? rowAlignment
-                                                                : MainAxisAlignment
-                                                                    .center,
-                                                            children: rowItems,
-                                                          );
-                                                        });
-                                                  });
-                                                } else if (_searchController
-                                                    .text.isNotEmpty) {
-                                                  return const Center(
-                                                    child: Text(
-                                                      AppString
-                                                          .noMatchingCoursesFound,
-                                                    ),
-                                                  );
-                                                } else {
-                                                  return const Center(
-                                                    child: Text(AppString
-                                                        .noCoursesAvailable),
-                                                  );
-                                                }
-                                              }
-                                            },
-                                            errorBuilder: (error) =>
-                                                Text('Error: $error'),
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                  left: AppResponsive.isMobile(context)
+                                      ? 15.0
+                                      : 0),
+                              child: Container(
+                                decoration: const BoxDecoration(),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Container(
+                                          margin: EdgeInsets.only(
+                                            left: allCourseLeftMargin,
+                                            top: !isMobileTab ? 0 : 10.0,
                                           ),
-                                        );
-                                      },
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                "${AppString.all} ${AppString.courses} ",
+                                                style: !isMobileTab
+                                                    ? AppText.title_32_bold
+                                                    : AppText.title_24_7,
+                                              ),
+                                              const Icon(
+                                                Icons.brightness_1,
+                                                size: 5.0,
+                                                color: AppColors.frenchGrey,
+                                              ),
+                                              Consumer<CompanyProvider>(
+                                                builder: (context,
+                                                    companyProvider, _) {
+                                                  int allCoursesCount =
+                                                      companyProvider
+                                                          .allCourses.length;
+                                                  return Text(
+                                                    ' $allCoursesCount',
+                                                    style: !isMobileTab
+                                                        ? AppText.title_32_0
+                                                            .copyWith(
+                                                                color: AppColors
+                                                                    .frenchGrey)
+                                                        : AppText.title_20_5
+                                                            .copyWith(
+                                                                color: AppColors
+                                                                    .frenchGrey),
+                                                  );
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 15),
+                                    Expanded(
+                                      child: Consumer<SelectedCategoryNotifier>(
+                                        builder: (context,
+                                            selectedCategoryNotifier, _) {
+                                          final courseProvider =
+                                              Provider.of<CourseProvider>(
+                                                  context);
+                                          final selectedCategoryNotifier =
+                                              Provider.of<
+                                                      SelectedCategoryNotifier>(
+                                                  context,
+                                                  listen: false);
+                                          final enrolProvider =
+                                              Provider.of<EnrolProvider>(
+                                                  context,
+                                                  listen: false);
+                                          enrolProvider.fetchEnrolData();
+                                          return Padding(
+                                            padding: EdgeInsets.only(
+                                                left: AppResponsive.isTablet(
+                                                        context)
+                                                    ? 15.0
+                                                    : 0,
+                                                right: AppResponsive.isDesktop(
+                                                        context)
+                                                    ? 10.0
+                                                    : 0),
+                                            child: AppFutureBuilder(
+                                              fetchData: () async {
+                                                if (selectedCategoryNotifier
+                                                        .selectedCategoryId !=
+                                                    0) {
+                                                  // If a category is selected
+                                                  await courseProvider
+                                                      .fetchCourseData(
+                                                    categoryId:
+                                                        selectedCategoryNotifier
+                                                            .selectedCategoryId,
+                                                    api: CourseApi
+                                                        .coreCourseGetCoursesByField,
+                                                  );
+                                                } else {
+                                                  await Provider.of<
+                                                              CompanyProvider>(
+                                                          context,
+                                                          listen: false)
+                                                      .fetchCompanyData();
+                                                }
+                                              },
+                                              successBuilder: () {
+                                                String searchText =
+                                                    _searchController.text
+                                                        .toLowerCase();
+
+                                                List<CourseModel>
+                                                    filteredCategoryCourses;
+                                                List<Course>
+                                                    filteredCompanyCourses;
+
+                                                // If a category is selected
+                                                if (selectedCategoryNotifier
+                                                        .selectedCategoryId !=
+                                                    0) {
+                                                  filteredCategoryCourses =
+                                                      courseProvider
+                                                          .categoryCourses
+                                                          .where((course) =>
+                                                              course.fullname!
+                                                                  .toLowerCase()
+                                                                  .contains(
+                                                                      searchText))
+                                                          .toList();
+
+                                                  if (filteredCategoryCourses
+                                                      .isNotEmpty) {
+                                                    return LayoutBuilder(
+                                                        builder: (context,
+                                                            constraints) {
+                                                      int totalRows =
+                                                          (filteredCategoryCourses
+                                                                      .length /
+                                                                  courseCountPerRow)
+                                                              .ceil();
+
+                                                      return ListView.builder(
+                                                          itemCount: totalRows,
+                                                          itemBuilder: (context,
+                                                              rowIndex) {
+                                                            int startIndex =
+                                                                rowIndex *
+                                                                    courseCountPerRow;
+                                                            int endIndex =
+                                                                (rowIndex + 1) *
+                                                                    courseCountPerRow;
+                                                            endIndex = endIndex >
+                                                                    filteredCategoryCourses
+                                                                        .length
+                                                                ? filteredCategoryCourses
+                                                                    .length
+                                                                : endIndex;
+
+                                                            int itemsInRow =
+                                                                endIndex -
+                                                                    startIndex;
+                                                            MainAxisAlignment
+                                                                rowAlignment;
+                                                            if (itemsInRow ==
+                                                                courseCountPerRow) {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween;
+                                                            } else if (itemsInRow ==
+                                                                2) {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween;
+                                                            } else {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .start;
+                                                            }
+
+                                                            List<Widget>
+                                                                rowItems =
+                                                                List.generate(
+                                                                    itemsInRow,
+                                                                    (i) {
+                                                              final courseIndex =
+                                                                  startIndex +
+                                                                      i;
+                                                              final token =
+                                                                  courseProvider
+                                                                      .getToken();
+                                                              return CourseCardPage(
+                                                                onPressed:
+                                                                    (courseId,
+                                                                        fullName) {
+                                                                  toggleShowSecondWindow(
+                                                                      courseId,
+                                                                      fullName);
+                                                                },
+                                                                courseData:
+                                                                    filteredCategoryCourses[
+                                                                        courseIndex],
+                                                                token: token,
+                                                                enrolProvider:
+                                                                    enrolProvider,
+                                                              );
+                                                            });
+
+                                                            if (itemsInRow ==
+                                                                2) {
+                                                              rowItems.add(SizedBox(
+                                                                  width:
+                                                                      courseCardWidth));
+                                                            }
+
+                                                            return Row(
+                                                              mainAxisAlignment: !(AppResponsive
+                                                                          .isMobile(
+                                                                              context) ||
+                                                                      AppCustomResponsive
+                                                                          .isTabletSmall(
+                                                                              context))
+                                                                  ? rowAlignment
+                                                                  : MainAxisAlignment
+                                                                      .center,
+                                                              children:
+                                                                  rowItems,
+                                                            );
+                                                          });
+                                                    });
+                                                  } else if (_searchController
+                                                      .text.isNotEmpty) {
+                                                    return const Center(
+                                                      child: Text(
+                                                        AppString
+                                                            .noMatchingCoursesFound,
+                                                      ),
+                                                    );
+                                                  } else {
+                                                    return const Center(
+                                                      child: Text(AppString
+                                                          .noCoursesAvailable),
+                                                    );
+                                                  }
+                                                } else {
+                                                  // If no category is selected
+                                                  final companyProvider =
+                                                      Provider.of<
+                                                              CompanyProvider>(
+                                                          context);
+
+                                                  filteredCompanyCourses =
+                                                      companyProvider.allCourses
+                                                          .where((course) =>
+                                                              course.fullname
+                                                                  .toLowerCase()
+                                                                  .contains(
+                                                                      searchText))
+                                                          .toList();
+
+                                                  if (filteredCompanyCourses
+                                                      .isNotEmpty) {
+                                                    return LayoutBuilder(
+                                                        builder: (context,
+                                                            constraints) {
+                                                      int totalRows =
+                                                          (filteredCompanyCourses
+                                                                      .length /
+                                                                  courseCountPerRow)
+                                                              .ceil();
+
+                                                      return ListView.builder(
+                                                          itemCount: totalRows,
+                                                          itemBuilder: (context,
+                                                              rowIndex) {
+                                                            int startIndex =
+                                                                rowIndex *
+                                                                    courseCountPerRow;
+                                                            int endIndex =
+                                                                (rowIndex + 1) *
+                                                                    courseCountPerRow;
+                                                            endIndex = endIndex >
+                                                                    filteredCompanyCourses
+                                                                        .length
+                                                                ? filteredCompanyCourses
+                                                                    .length
+                                                                : endIndex;
+
+                                                            int itemsInRow =
+                                                                endIndex -
+                                                                    startIndex;
+                                                            MainAxisAlignment
+                                                                rowAlignment;
+                                                            if (itemsInRow ==
+                                                                courseCountPerRow) {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween;
+                                                            } else if (itemsInRow ==
+                                                                2) {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween;
+                                                            } else {
+                                                              rowAlignment =
+                                                                  MainAxisAlignment
+                                                                      .start;
+                                                            }
+
+                                                            List<Widget>
+                                                                rowItems =
+                                                                List.generate(
+                                                                    itemsInRow,
+                                                                    (i) {
+                                                              final courseIndex =
+                                                                  startIndex +
+                                                                      i;
+                                                              final token =
+                                                                  companyProvider
+                                                                      .getToken();
+                                                              return CourseCardPage(
+                                                                onPressed:
+                                                                    (courseId,
+                                                                        fullName) {
+                                                                  toggleShowSecondWindow(
+                                                                      courseId,
+                                                                      fullName);
+                                                                },
+                                                                courseData:
+                                                                    filteredCompanyCourses[
+                                                                        courseIndex],
+                                                                token: token,
+                                                                enrolProvider:
+                                                                    enrolProvider,
+                                                              );
+                                                            });
+
+                                                            if (itemsInRow ==
+                                                                2) {
+                                                              rowItems.add(SizedBox(
+                                                                  width:
+                                                                      courseCardWidth));
+                                                            }
+
+                                                            return Row(
+                                                              mainAxisAlignment: !(AppResponsive
+                                                                          .isMobile(
+                                                                              context) ||
+                                                                      AppCustomResponsive
+                                                                          .isTabletSmall(
+                                                                              context))
+                                                                  ? rowAlignment
+                                                                  : MainAxisAlignment
+                                                                      .center,
+                                                              children:
+                                                                  rowItems,
+                                                            );
+                                                          });
+                                                    });
+                                                  } else if (_searchController
+                                                      .text.isNotEmpty) {
+                                                    return const Center(
+                                                      child: Text(
+                                                        AppString
+                                                            .noMatchingCoursesFound,
+                                                      ),
+                                                    );
+                                                  } else {
+                                                    return const Center(
+                                                      child: Text(AppString
+                                                          .noCoursesAvailable),
+                                                    );
+                                                  }
+                                                }
+                                              },
+                                              errorBuilder: (error) =>
+                                                  Text('Error: $error'),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -771,7 +789,9 @@ class CategoryOpenDrawerButton extends StatelessWidget {
             height: 47,
             padding: const EdgeInsets.all(12),
             decoration: ShapeDecoration(
-              color: AppColors.antiflashWhite,
+              color: AppResponsive.isMobile(context)
+                  ? AppColors.white
+                  : AppColors.antiflashWhite,
               shape: RoundedRectangleBorder(
                 side:
                     const BorderSide(width: 1, color: AppColors.lavanderLight),
