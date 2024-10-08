@@ -26,13 +26,16 @@ class _CourseSearchBarState extends State<CourseSearchBar> {
     return Padding(
       padding: !AppResponsive.isMobile(context)
           ? const EdgeInsets.all(16.0)
-          : const EdgeInsets.fromLTRB(0.0, 10.0, 8.0, 8.0),
+          : const EdgeInsets.fromLTRB(14.0, 10.0, 8.0, 8.0),
       child: TextField(
         controller: widget.searchController,
         style: AppText.title_14_1,
         decoration: InputDecoration(
-          fillColor:
-              !isMobileTab ? AppColors.antiflashWhite : AppColors.stoicWhite,
+          fillColor: AppResponsive.isDesktop(context)
+              ? AppColors.antiflashWhite
+              : AppResponsive.isTablet(context)
+                  ? AppColors.stoicWhite
+                  : AppColors.aquaHaze,
           filled: true,
           hintText: AppString.findCourse,
           hintStyle: AppText.title_14_1.copyWith(color: AppColors.frenchGrey),

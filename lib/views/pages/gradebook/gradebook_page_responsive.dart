@@ -53,18 +53,17 @@ class GradebookPageResponsive {
   double getGradebookCourseCardDetailsWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
         AppCustomResponsive.isLaptopLarge(context)) {
-      return 934.0;
+      return MediaQuery.of(context).size.width * 0.5555;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      return 834.0;
+      return MediaQuery.of(context).size.width * 0.5128;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 734.0;
+      return MediaQuery.of(context).size.width * 0.5128;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 595.0;
+      return MediaQuery.of(context).size.width * 0.4782;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 495.0;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 710.0;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.4788;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
       return 1200.0;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 800.0;
@@ -76,19 +75,14 @@ class GradebookPageResponsive {
 
   double getGradebookCourseCardDetailsHeight(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
-        AppCustomResponsive.isLaptopLarge(context)) {
-      return 210.0;
-    } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      return 210.0;
-    } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 210.0;
-    } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 210.0;
-    } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 232.0;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 710.0;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isTabletMedium(context)) {
+      return 170.0;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
       return 1200.0;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 800.0;
@@ -101,19 +95,14 @@ class GradebookPageResponsive {
   // ignore: non_constant_identifier_names
   double GradebookCourseCardCertificateWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
-        AppCustomResponsive.isLaptopLarge(context)) {
-      return 420.0;
-    } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      return 420.0;
-    } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 320.0;
-    } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 220.0;
-    } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 200.0;
-    } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 160.0;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isTabletMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.24;
+    } else if (AppCustomResponsive.isTabletSmall(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
       return 1200.0;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return 800.0;
@@ -150,24 +139,75 @@ class GradebookPageResponsive {
   double getGradebookCourseCardProgressBarWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
         AppCustomResponsive.isLaptopLarge(context)) {
-      return 674.0;
+      return MediaQuery.of(context).size.width * 0.39747;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      return 574.0;
+      return MediaQuery.of(context).size.width * 0.3372;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 474.0;
+      return MediaQuery.of(context).size.width * 0.3152;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 334.0;
+      return MediaQuery.of(context).size.width * 0.2254;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 234.0;
+      return MediaQuery.of(context).size.width * 0.2432;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 250.0;
+      return MediaQuery.of(context).size.width * 0.6307;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 430.0;
+      return MediaQuery.of(context).size.width * 0.848;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
-      return 334.0;
+      return MediaQuery.of(context).size.width * 0.84;
+    } else {
+      return MediaQuery.of(context).size.width * 0.818;
+    }
+  }
+
+  double getGroupButtonSpacing(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context) ||
+        AppCustomResponsive.isTabletLarge(context) ||
+        AppCustomResponsive.isTabletMedium(context)) {
+      return 15.0;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return MediaQuery.of(context).size.width * 0.051;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.079;
+    } else if (AppCustomResponsive.isMobileMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.08;
     } else {
       // Default for other screen sizes
-      return 520.0;
+      return MediaQuery.of(context).size.width * 0.03;
+    }
+  }
+
+  double getCertificateBtnWidth(BuildContext context) {
+    if (AppCustomResponsive.isMonitor(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopSmall(context)) {
+      return MediaQuery.of(context).size.width * 0.17;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return MediaQuery.of(context).size.width * 0.209;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.4;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return MediaQuery.of(context).size.width * 0.5;
+    } else if (AppCustomResponsive.isMobileLarge(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return MediaQuery.of(context).size.width * 0.7;
+    } else {
+      // Default for other screen sizes
+      return MediaQuery.of(context).size.width * 0.645;
+    }
+  }
+
+  double getDateRangeBoxWidth(BuildContext context) {
+    if (AppCustomResponsive.isTabletSmall(context)) {
+      return 210.0;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 162.0;
+    } else {
+      // Default for other screen sizes
+      return 130.0;
     }
   }
 }

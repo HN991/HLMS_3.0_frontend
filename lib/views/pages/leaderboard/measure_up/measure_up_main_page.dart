@@ -292,7 +292,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
-                                              bottom: 15.0),
+                                              bottom: 3.0),
                                           child: SizedBox(
                                             width: 30.0,
                                             height: 20.0,

@@ -15,6 +15,8 @@ class TitleName extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
+      maxLines: 1,
+      overflow: TextOverflow.clip,
       style: TextStyle(
         fontSize: fontStyle.fontSize,
         fontWeight: fontStyle.fontWeight,

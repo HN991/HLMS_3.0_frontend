@@ -6,9 +6,9 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppImages,
         AppProviders,
+        AppResponsive,
         AppString,
         AppText,
-        BadgeDetails,
         BadgeImage,
         BadgeProvider,
         CoursePageResponsive,
@@ -25,13 +25,15 @@ class Certification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
-
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
     final double width =
         CoursePageResponsive().getOverviewCertificationWidth(context);
     final double height =
         CoursePageResponsive().getOverviewCertificationHeight(context);
-    // final double badgeHeight =
-    //     CoursePageResponsive().getOverviewBadgeHeight(context);
+    final double certificateWidth =
+        CoursePageResponsive().getCertificateWidth(context);
+
     return Container(
       width: width,
       height: height,
@@ -52,16 +54,15 @@ class Certification extends StatelessWidget {
                   : AppText.title_18_7.copyWith(
                       color: AppColors.spaceCadet,
                     )),
-          const SizedBox(width: 20.0),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Image.asset(
               AppImages.certificate,
-              width: isLaptopLarge ? 1200 : 549,
+              width: certificateWidth,
               height: isLaptopLarge ? 200.0 : 143.0,
             ),
           ),
-          const SizedBox(height: 60.0),
+          const SizedBox(height: 50.0),
           Text(
             AppString.badgesToBeAchieved,
             style: isLaptopLarge
@@ -70,11 +71,11 @@ class Certification extends StatelessWidget {
                     color: AppColors.spaceCadet,
                   ),
           ),
-          const SizedBox(height: 16.0),
+          const SizedBox(height: 0.0),
           MultiProvider(
             providers: AppProviders.getAppProviders(),
             child: SizedBox(
-              height: 200,
+              height: isMobileTab ? 150 : 200,
               child: Builder(
                 builder: (context) {
                   final badgeProvider = Provider.of<BadgeProvider>(context);
@@ -97,7 +98,7 @@ class Certification extends StatelessWidget {
                             final badge = filteredBadges[index];
 
                             return Container(
-                              width: 130,
+                              width: isMobileTab ? 120 : 160,
                               color: AppColors.transparent,
                               margin: const EdgeInsets.all(8),
                               child: Card(
@@ -111,17 +112,17 @@ class Certification extends StatelessWidget {
                                     BadgeImage(
                                       badgeImage: badge.badgeurl!,
                                       badgeProgress: 100,
-                                      badgeWidth: 100,
+                                      badgeWidth: 200,
                                       showBorder: true,
                                     ),
-                                    BadgeDetails(
-                                      enableGesture: true,
-                                      badgeDetailsTopPadding: 10,
-                                      badgeTitle: badge.name,
-                                      badgeSubTitle: badge.description,
-                                      badgeSubTitleColor: AppColors.black,
-                                      badgeTitleColor: AppColors.black,
-                                    ),
+                                    // BadgeDetails(
+                                    //   enableGesture: true,
+                                    //   badgeDetailsTopPadding: 10,
+                                    //   badgeTitle: badge.name,
+                                    //   badgeSubTitle: badge.description,
+                                    //   badgeSubTitleColor: AppColors.black,
+                                    //   badgeTitleColor: AppColors.black,
+                                    // ),
                                   ],
                                 ),
                               ),
@@ -131,10 +132,10 @@ class Certification extends StatelessWidget {
                       } else {
                         return ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: 5,
+                          itemCount: 2,
                           itemBuilder: (context, index) {
                             return Container(
-                              width: 130,
+                              width: isMobileTab ? 120 : 160,
                               color: AppColors.transparent,
                               margin: const EdgeInsets.all(8),
                               child: const Card(
@@ -148,17 +149,17 @@ class Certification extends StatelessWidget {
                                     BadgeImage(
                                       badgeImage: AppImages.defaultBadge,
                                       badgeProgress: 100,
-                                      badgeWidth: 100,
+                                      badgeWidth: 200,
                                       showBorder: true,
                                     ),
-                                    BadgeDetails(
-                                      enableGesture: true,
-                                      badgeDetailsTopPadding: 10,
-                                      badgeTitle: AppString.noBadge,
-                                      badgeSubTitle: AppString.noBadgeAvailable,
-                                      badgeSubTitleColor: AppColors.black,
-                                      badgeTitleColor: AppColors.black,
-                                    ),
+                                    // BadgeDetails(
+                                    //   enableGesture: true,
+                                    //   badgeDetailsTopPadding: 10,
+                                    //   badgeTitle: AppString.noBadge,
+                                    //   badgeSubTitle: AppString.noBadgeAvailable,
+                                    //   badgeSubTitleColor: AppColors.black,
+                                    //   badgeTitleColor: AppColors.black,
+                                    // ),
                                   ],
                                 ),
                               ),
