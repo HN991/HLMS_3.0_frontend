@@ -265,7 +265,23 @@ class _MilestonePageState extends State<MilestonePage> {
                                                     ? completedCourses /
                                                         totalCourses
                                                     : 0; // Handle division by zero
-
+// Check if the previous milestone is completed (except for the first milestone)
+                                            bool isPreviousMilestoneCompleted =
+                                                index == 0 ||
+                                                    (learningPath
+                                                            .stepDetails![
+                                                                index - 1]
+                                                            .courseDetails!
+                                                            .where((course) =>
+                                                                course
+                                                                    .completed ==
+                                                                1)
+                                                            .length ==
+                                                        learningPath
+                                                            .stepDetails![
+                                                                index - 1]
+                                                            .courseDetails!
+                                                            .length);
                                             return Container(
                                               width: 300,
                                               margin:
@@ -439,9 +455,11 @@ class _MilestonePageState extends State<MilestonePage> {
                                                                             const SizedBox(width: 10),
                                                                             Expanded(
                                                                               child: InkWell(
-                                                                                onTap: () {
-                                                                                  toggleShowSecondWindow(int.parse(course.courseId), course.courseName!);
-                                                                                },
+                                                                                onTap: isPreviousMilestoneCompleted
+                                                                                    ? () {
+                                                                                        toggleShowSecondWindow(int.parse(course.courseId), course.courseName!);
+                                                                                      }
+                                                                                    : null, // Disable tap if the previous milestone isn't completed
                                                                                 // splashColor: AppColors.lightGrey, // Ripple effect color
                                                                                 highlightColor: AppColors.red.withOpacity(0.2), // Highlight on click
                                                                                 child: Padding(
