@@ -9,13 +9,19 @@ import 'package:hslms/common/config/app_packages.dart'
         AppProviders,
         AppString,
         LearningPathProvider,
-        LearningPathWidget;
+        LearningPathWidget,
+        StepDetails;
 
-class MyLearningPathPage extends StatelessWidget {
+class MyLearningPathPage extends StatefulWidget {
   final void Function(int, String?) onTapped;
 
   const MyLearningPathPage({super.key, required this.onTapped});
 
+  @override
+  State<MyLearningPathPage> createState() => _MyLearningPathPageState();
+}
+
+class _MyLearningPathPageState extends State<MyLearningPathPage> {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -47,23 +53,27 @@ class MyLearningPathPage extends StatelessWidget {
                             learningPathProvider.learningPaths[index];
                         final int courseId = learningPath.id;
                         final String fullName = learningPath.name;
-                        // final enrolDueDate = enrol.deadline;
-                        // final deadline =
-                        //     AppDateTimeFormats.formatTimestampToReadableDate(
-                        //         enrolDueDate);
-                        // final durationToEnd =
-                        //     DateTime.parse(deadline).difference(DateTime.now());
                         final String imageUrl = learningPath.img.isNotEmpty
                             ? learningPath.img
-                            : AppImages.banner;
+                            : AppImages.learningpathDefault;
+
+                        final stepDetails = learningPath.stepDetails != null
+                            ? List<StepDetails>.from(learningPath.stepDetails!)
+                            : <StepDetails>[];
+
+                        final completedMilestones =
+                            completedMilestonesCount(stepDetails);
+
+                        final totalMilestones = stepDetails.length;
 
                         return LearningPathWidget(
+                          courseId: courseId,
                           imageUrl: imageUrl,
                           title: fullName,
                           durationToEnd: learningPath.duration,
-                          onTapped: () => onTapped(courseId, fullName),
-                          completedMilestones: 4,
-                          totalMilestones: 5,
+                          onTapped: (int courseId) {},
+                          completedMilestones: completedMilestones,
+                          totalMilestones: totalMilestones,
                         );
                       },
                     ),
@@ -81,4 +91,22 @@ class MyLearningPathPage extends StatelessWidget {
       ),
     );
   }
+}
+
+int completedMilestonesCount(List<StepDetails> stepDetails) {
+  int completedMilestones = 0;
+
+  for (final step in stepDetails) {
+    final totalCourses = step.courseDetails?.length ?? 0;
+    final completedCourses =
+        step.courseDetails?.where((course) => course.completed == 1).length ??
+            0;
+
+    // If all courses in the step are completed, consider the step (milestone) completed
+    if (totalCourses > 0 && completedCourses == totalCourses) {
+      completedMilestones++;
+    }
+  }
+
+  return completedMilestones;
 }

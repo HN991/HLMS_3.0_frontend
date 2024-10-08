@@ -31,70 +31,91 @@ class LearningPathModel {
     return LearningPathModel(
       id: json["id"],
       name: json["name"] ?? '',
-      companyId: json["companyId"],
+      companyId: json["companyId"] ?? 0,
       description: json["description"] ?? '',
-      enrolMethod: json["enrolMethod"],
+      enrolMethod: json["enrolMethod"] ?? 0,
       duration: json["duration"],
       img: json["img"] ?? '',
-      status: json["status"],
+      status: json["status"] ?? 0,
       stepDetails: stepDetails,
     );
   }
 }
 
 class StepDetails {
+  final String stepId;
   final String stepName;
   final String description;
   final int stepsOrder;
   final int duration;
   final int completionMethods;
   final String completionData;
-  final List<dynamic>? userProgress;
+  final List<dynamic>? courseDetails;
 
   StepDetails({
+    required this.stepId,
     required this.stepName,
     required this.description,
     required this.stepsOrder,
     required this.duration,
     required this.completionMethods,
     required this.completionData,
-    this.userProgress,
+    this.courseDetails,
   });
 
   factory StepDetails.fromJson(Map<String, dynamic> json) {
-    List<UserProgress> userProgress = [];
-    if (json['userProgress'] != null) {
-      userProgress = List<UserProgress>.from(json['userProgress']
-          .map((userProgres) => UserProgress.fromJson(userProgres)));
+    List<CourseDetail> courseDetails = [];
+    if (json['courseDetails'] != null) {
+      courseDetails = List<CourseDetail>.from(json['courseDetails']
+          .map((courseDetail) => CourseDetail.fromJson(courseDetail)));
     }
     return StepDetails(
+      stepId: json['stepId'] ?? '',
       stepName: json['stepName'] ?? '',
       description: json['description'] ?? '',
-      stepsOrder: json['stepsOrder'],
-      duration: json['duration'],
-      completionMethods: json['completionMethods'],
+      stepsOrder: json['stepsOrder'] ?? 0,
+      duration: json['duration'] ?? 0,
+      completionMethods: json['completionMethods'] ?? 0,
       completionData: json['completionData'] ?? '',
-      userProgress: userProgress,
+      courseDetails: courseDetails,
     );
   }
 }
 
-class UserProgress {
-  final String progress;
-  final int status;
-  final String completedtime;
+class CourseDetail {
+  String courseId;
+  String courseName;
+  String sequence;
+  dynamic timeenrolled;
+  dynamic timestarted;
+  dynamic timecompleted;
+  int enrolled;
+  int started;
+  int completed;
 
-  UserProgress({
-    required this.progress,
-    required this.status,
-    required this.completedtime,
+  CourseDetail({
+    required this.courseId,
+    required this.courseName,
+    required this.sequence,
+    required this.timeenrolled,
+    required this.timestarted,
+    required this.timecompleted,
+    required this.enrolled,
+    required this.started,
+    required this.completed,
   });
 
-  factory UserProgress.fromJson(Map<String, dynamic> json) {
-    return UserProgress(
-      progress: json['progress'] ?? '',
-      status: json['status'],
-      completedtime: json['completedtime'] ?? '',
+  factory CourseDetail.fromJson(Map<String, dynamic> json) {
+    return CourseDetail(
+      courseId: json["courseId"] ?? '',
+      courseName: json["courseName"] ?? '',
+      sequence: json["sequence"] ?? '',
+      timeenrolled: json["timeenrolled"],
+      timestarted: json["timestarted"],
+      timecompleted: json["timecompleted"],
+      enrolled: json["enrolled"] ?? 0,
+      started: json["started"] ?? 0,
+      completed: json["completed"] ?? 0,
     );
   }
 }

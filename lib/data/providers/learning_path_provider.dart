@@ -7,20 +7,22 @@ import 'package:hslms/common/config/app_packages.dart'
         LearningPathService,
         SessionProvider;
 
-enum LearningPathApi { localLearningpathList }
+enum LearningPathApi { localLearningpath }
 
 class LearningPathProvider extends ChangeNotifier {
   final LearningPathService learningPathService;
 
   LearningPathProvider(this.learningPathService);
 
-  List<LearningPathModel> learningPaths = []; // List to hold Learningpath
+  List<LearningPathModel> learningPaths = [];
+  List<LearningPathModel> sendLearningPathEnrolled =
+      []; // List to hold Learningpath
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
 
   Future<void> fetchLearningPathData({
-    LearningPathApi api = LearningPathApi.localLearningpathList,
+    LearningPathApi api = LearningPathApi.localLearningpath,
     bool forceFetch = false,
   }) async {
     if (!_isDataLoaded || forceFetch) {
@@ -32,7 +34,7 @@ class LearningPathProvider extends ChangeNotifier {
         late Map<String, String> parameters;
 
         switch (api) {
-          case LearningPathApi.localLearningpathList:
+          case LearningPathApi.localLearningpath:
             parameters = {
               'userid': userId,
               'companyid': companyId.toString(),
@@ -47,6 +49,7 @@ class LearningPathProvider extends ChangeNotifier {
           parameters: parameters,
         );
 
+        // print("companyid id: ${companyid}");
         for (var learningPath in learningPaths) {
           AppImageUrlModifier.modifyUrl(learningPath.img, token);
         }
@@ -61,8 +64,34 @@ class LearningPathProvider extends ChangeNotifier {
 
   String _getWSFunction(LearningPathApi api) {
     switch (api) {
-      case LearningPathApi.localLearningpathList:
-        return 'local_learningpath_list';
+      case LearningPathApi.localLearningpath:
+        return 'local_learningpath';
+    }
+  }
+
+  Future<dynamic> learningPathEnrolled(int pathId,
+      {bool forceFetch = false}) async {
+    if (!_isDataLoaded || forceFetch) {
+      _isDataLoaded = false;
+      try {
+        final token = await SessionProvider.getToken();
+        final userId = await SessionProvider.getuserId();
+
+        final params = <String, dynamic>{};
+        params['wstoken'] = token;
+        params['moodlewsrestformat'] = 'json';
+        params['wsfunction'] = 'local_learningpath_enrolled';
+        params['userid'] = userId.toString();
+        params['pathid'] = pathId.toString();
+        sendLearningPathEnrolled =
+            await learningPathService.sendLearningPathEnrolled(params);
+      } catch (error) {
+        // print(
+        //     'Error fetching qulearning Path Enrolled data in provider: $error');
+      } finally {
+        _isDataLoaded = true;
+        notifyListeners();
+      }
     }
   }
 }
