@@ -30,7 +30,7 @@ class Timer extends StatelessWidget {
         children: <Widget>[
           Text(AppString.timeRemaining,
               style: isLaptopLarge
-                  ? AppText.title_18_4.copyWith(color: AppColors.frenchGrey)
+                  ? AppText.title_16_4.copyWith(color: AppColors.frenchGrey)
                   : AppText.title_12_4.copyWith(color: AppColors.frenchGrey)),
           const SizedBox(height: 5),
           Container(

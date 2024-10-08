@@ -33,8 +33,9 @@ export 'package:hslms/common/components/continue_and_coundown_timer.dart';
 export 'package:hslms/common/components/default_text_field.dart';
 export 'package:hslms/common/components/default_button.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
+export 'package:hslms/common/components/my_completed_module_progress.dart';
+export 'package:hslms/common/components/my_current_module_progress.dart';
 export 'package:hslms/common/components/notifications.dart';
-export 'package:hslms/common/components/percent_indicator.dart';
 export 'package:hslms/common/components/progress_bar.dart';
 export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
@@ -350,9 +351,7 @@ export 'package:hslms/views/components/home/my_courses/course_widget.dart';
 export 'package:hslms/views/components/home/my_courses/my_course_list.dart';
 
 // my_current_module sub section
-export 'package:hslms/views/components/home/my_current_module/my_completed_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_title.dart';
-export 'package:hslms/views/components/home/my_current_module/my_current_module_progress.dart';
 export 'package:hslms/views/components/home/my_current_module/my_current_module_widget.dart';
 //  my_progress_bar_chart sub section
 export 'package:hslms/views/components/home/my_progress_bar_chart/my_progress_bar_chart.dart';
