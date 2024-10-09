@@ -597,10 +597,10 @@ class _GradebookPageState extends State<GradebookPage> {
                                   itemBuilder: (context, index) {
                                     final gradebook = gradebooks[index];
                                     final String fullName = gradebook.fullname;
-                                    final String imageUrl =
-                                        gradebook.overviewfiles.isNotEmpty
-                                            ? gradebook.overviewfiles[0].fileurl
-                                            : AppImages.banner;
+                                    final String imageUrl = gradebook
+                                            .overviewfiles.isNotEmpty
+                                        ? gradebook.overviewfiles[0].fileurl
+                                        : 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg';
                                     String certificateButtonText =
                                         gradebook.hasCertificate == 'Yes'
                                             ? AppString.downloadCertificate

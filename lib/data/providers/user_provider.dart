@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppImages,
-        AppImageUrlModifier,
-        Enrolledcourse,
-        SessionProvider,
-        UserService;
+    show AppImageUrlModifier, Enrolledcourse, SessionProvider, UserService;
 
 enum UserApi {
   coreUserGetUsers,
@@ -22,7 +17,8 @@ class UserProvider extends ChangeNotifier {
   late String email = 'Email'; // Initialize a default value
   late String firstName; // Variable to store first name
   List<Enrolledcourse> enrolledCourses = []; // List to hold enrolled courses
-  late String userPictureUrl = AppImages.defaultFemaleUser;
+  late String userPictureUrl =
+      'https://i.postimg.cc/jqF2gXyV/default-female-user.png';
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
