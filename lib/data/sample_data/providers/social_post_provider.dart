@@ -16,7 +16,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -28,7 +28,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -40,7 +40,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -52,7 +52,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -64,7 +64,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -76,7 +76,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -88,7 +88,7 @@ class SocialPostProvider extends ChangeNotifier {
       likeCount: 252,
       commentCount: 128,
       replyUserCount: 251,
-      postBodyImage: AppImages.banner,
+      postBodyImage: AppImages.socilwallPost,
     ),
     // Add more posts if needed
   ];

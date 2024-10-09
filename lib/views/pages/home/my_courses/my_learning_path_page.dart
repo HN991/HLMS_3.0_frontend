@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
-        AppImages,
         AppProviders,
         AppString,
         LearningPathProvider,
@@ -55,7 +54,7 @@ class _MyLearningPathPageState extends State<MyLearningPathPage> {
                         final String fullName = learningPath.name;
                         final String imageUrl = learningPath.img.isNotEmpty
                             ? learningPath.img
-                            : AppImages.learningpathDefault;
+                            : 'https://i.postimg.cc/fRS1vxCX/learningpath-default.png';
 
                         final stepDetails = learningPath.stepDetails != null
                             ? List<StepDetails>.from(learningPath.stepDetails!)

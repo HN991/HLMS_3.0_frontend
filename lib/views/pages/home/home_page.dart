@@ -309,8 +309,7 @@ class _HomePageState extends State<HomePage> {
                                                         userLastName: socialPost
                                                             .userLastName,
                                                         userProfilePicURL:
-                                                            socialPost
-                                                                .userProfilePicURL,
+                                                            'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
                                                         replyUserCount:
                                                             socialPost
                                                                 .replyUserCount
@@ -327,8 +326,7 @@ class _HomePageState extends State<HomePage> {
                                                             .likeCount
                                                             .toString(),
                                                         postBodyImage:
-                                                            socialPost
-                                                                .postBodyImage!,
+                                                            'https://i.postimg.cc/cCrc5758/social-Wall-Post.jpg',
                                                         postDate:
                                                             socialPost.postDate,
                                                       );
