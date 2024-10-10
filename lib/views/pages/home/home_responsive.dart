@@ -10,7 +10,7 @@ class HomeResponsive {
         AppCustomResponsive.isMobileMedium(context)) {
       return 310;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return 333;
+      return 323;
     } else if (AppCustomResponsive.isTabletSmall(context) ||
         AppCustomResponsive.isTabletMedium(context) ||
         AppCustomResponsive.isTabletLarge(context)) {
@@ -130,6 +130,31 @@ class HomeResponsive {
     } else {
       // Default for other screen sizes
       return 430;
+    }
+  }
+
+  // My leanningpath Progress bar width
+  double leanningpathProgressBarWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 260;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 258;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 40;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 40;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 40;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 400;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 400;
+    } else {
+      // Default for other screen sizes
+      return 400;
     }
   }
 

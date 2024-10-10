@@ -6,7 +6,9 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
         AppProviders,
+        AppResponsive,
         AppString,
+        HomeResponsive,
         LearningPathProvider,
         LearningPathWidget,
         StepDetails;
@@ -33,6 +35,8 @@ class _MyLearningPathPageState extends State<MyLearningPathPage> {
                 Provider.of<LearningPathProvider>(context);
             final ScrollController scrollController = ScrollController();
             // print(courseProvider.courses);
+            final double leanningpathProgressBarWidth =
+                HomeResponsive().leanningpathProgressBarWidth(context);
             return AppFutureBuilder(
               fetchData: () => learningPathProvider.fetchLearningPathData(),
               successBuilder: () {
@@ -73,6 +77,10 @@ class _MyLearningPathPageState extends State<MyLearningPathPage> {
                           onTapped: (int courseId) {},
                           completedMilestones: completedMilestones,
                           totalMilestones: totalMilestones,
+                          leanningpathProgressBarWidth:
+                              leanningpathProgressBarWidth,
+                          learningPathContainerWidth:
+                              !AppResponsive.isMobile(context) ? 450 : 300,
                         );
                       },
                     ),
