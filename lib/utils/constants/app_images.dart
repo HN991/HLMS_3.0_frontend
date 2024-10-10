@@ -78,6 +78,7 @@ class AppImages {
 
   //socilwall
   static const socilwallBanner = '${_sampleImages}socialWallImage.png';
+  static const socilwallPost = '${_sampleImages}socialWallPost.jpg';
 
   //learning path
   static const learningpathDefault = '${_sampleImages}learningpath_default.png';

@@ -7,7 +7,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppCustomResponsive,
         AppFutureBuilder,
         AppImageUrlModifier,
-        AppImages,
         AppResponsive,
         AppString,
         AppText,
@@ -166,7 +165,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                               children: [
                                 MeasureUpUser(
                                   profilePicUrl: userPictureUrl ??
-                                      AppImages.defaultFemaleUser,
+                                      'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
                                   userLevel: loggedUserDetails.lvl,
                                   userFullName: userName!,
                                   firstXpValue: loggedUserDetails.xp,
@@ -185,7 +184,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                               children: [
                                 MeasureUpUser(
                                   profilePicUrl: userPictureUrl ??
-                                      AppImages.defaultFemaleUser,
+                                      'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
                                   userLevel: '1',
                                   userFullName: userName!,
                                   firstXpValue: 10,
