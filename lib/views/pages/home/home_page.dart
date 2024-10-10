@@ -194,18 +194,14 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 //current course list
                                 Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(16),
-                                    // color: Colors.yellow,
-                                    child: MyCoursePage(
-                                      onPressed: () {
-                                        toggleLoadAllCourseWindow();
-                                      },
-                                      onTapped: (courseId, fullName) {
-                                        toggleLoadCourseWindow(
-                                            courseId, fullName!);
-                                      },
-                                    ),
+                                  child: MyCoursePage(
+                                    onPressed: () {
+                                      toggleLoadAllCourseWindow();
+                                    },
+                                    onTapped: (courseId, fullName) {
+                                      toggleLoadCourseWindow(
+                                          courseId, fullName!);
+                                    },
                                   ),
                                 ),
 
@@ -227,8 +223,10 @@ class _HomePageState extends State<HomePage> {
                                         child: const MyCurrentModulePage(),
                                       ),
                                     ),
-                                    const SizedBox(
-                                      width: 30,
+                                    SizedBox(
+                                      width: AppResponsive.isMobile(context)
+                                          ? 10
+                                          : 30,
                                     ),
                                     // My Progress chart
                                     if (!AppResponsive.isMobile(context))
