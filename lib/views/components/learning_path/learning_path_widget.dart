@@ -19,7 +19,8 @@ class LearningPathWidget extends StatelessWidget {
   final String title;
   final String? deadline;
 
-  // final double progress;
+  final double leanningpathProgressBarWidth;
+  final double learningPathContainerWidth;
   final Duration? durationToEnd;
   final void Function(int) onTapped;
   final int totalMilestones;
@@ -36,6 +37,8 @@ class LearningPathWidget extends StatelessWidget {
     required this.totalMilestones,
     required this.completedMilestones,
     required this.courseId,
+    required this.leanningpathProgressBarWidth,
+    required this.learningPathContainerWidth,
   });
 
   @override
@@ -44,10 +47,6 @@ class LearningPathWidget extends StatelessWidget {
         ? AppDateTimeFormats.formatDate(
             deadline!, AppDateTimeFormats.dateEDMMMM)
         : null;
-
-    // final double progressBarWidth = HomeResponsive().progressBarWidth(context);
-    // final double learningPathProgressWidth =
-    //     PathwaysResponsive().getLearningPathProgressWidth(context);
     final TextStyle learningPathTimeRemainingStyle =
         PathwaysResponsive().getLearningPathTimeRemainingStyle(context);
     final TextStyle learningPathContinueTextStyle =
@@ -56,13 +55,15 @@ class LearningPathWidget extends StatelessWidget {
         PathwaysResponsive().getLearningPathRePassTextStyle(context);
     final TextStyle learningPathCompletedTextStyle =
         PathwaysResponsive().getLearningPathCompletedTextStyle(context);
+
     return Container(
-      width: !AppResponsive.isMobile(context) ? 450 : 335,
+      width: learningPathContainerWidth,
       color: AppColors.transparent,
       child: Container(
         margin: const EdgeInsets.all(5),
         width: !AppResponsive.isMobile(context) ? 455 : 335,
         child: Container(
+          // width: learningPathContainerWidth,
           decoration: BoxDecoration(
             // border: Border.all(
             //   color: AppColors.grey,
@@ -97,7 +98,8 @@ class LearningPathWidget extends StatelessWidget {
                       children: [
                         for (int index = 0; index < totalMilestones; index++)
                           Container(
-                            width: 400 / totalMilestones,
+                            width:
+                                leanningpathProgressBarWidth / totalMilestones,
                             height: 20,
                             decoration: const BoxDecoration(
                                 // color: Colors.amberAccent,

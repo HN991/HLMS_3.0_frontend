@@ -46,6 +46,12 @@ class _PathwaysPageState extends State<PathwaysPage> {
                   final learningPathProvider =
                       Provider.of<LearningPathProvider>(context);
                   final ScrollController scrollController = ScrollController();
+                  final double getLearningPathProgressWidth =
+                      PathwaysResponsive()
+                          .getLearningPathProgressWidth(context);
+                  final double getLearningPathContainerWidth =
+                      PathwaysResponsive()
+                          .getLearningPathContainerWidth(context);
 
                   return AppFutureBuilder(
                     fetchData: () =>
@@ -69,56 +75,66 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                     scrollController.offset - details.delta.dx,
                                   );
                                 },
-                                child: GridView.builder(
-                                  controller: scrollController,
-                                  gridDelegate:
-                                      SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: AppResponsive.isMobile(
-                                            context)
-                                        ? 1
-                                        : 4, // Number of columns in the grid
-                                    crossAxisSpacing:
-                                        10.0, // Space between columns
-                                    mainAxisSpacing: 10.0, // Space between rows
-                                    childAspectRatio:
-                                        learningPathCardchildAspectRatio, // Aspect ratio of each item
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: GridView.builder(
+                                    itemCount: learningPathProvider
+                                        .learningPaths.length,
+                                    itemBuilder: (context, index) {
+                                      final learningPath = learningPathProvider
+                                          .learningPaths[index];
+
+                                      final int courseId = learningPath.id;
+                                      final String fullName = learningPath.name;
+                                      final String imageUrl = learningPath
+                                              .img.isNotEmpty
+                                          ? learningPath.img
+                                          : 'https://i.postimg.cc/fRS1vxCX/learningpath-default.png';
+
+                                      final stepDetails =
+                                          learningPath.stepDetails != null
+                                              ? List<StepDetails>.from(
+                                                  learningPath.stepDetails!)
+                                              : <StepDetails>[];
+
+                                      final completedMilestones =
+                                          completedMilestonesCount(stepDetails);
+
+                                      final totalMilestones =
+                                          stepDetails.length;
+
+                                      return LearningPathWidget(
+                                        courseId: courseId,
+                                        imageUrl: imageUrl,
+                                        title: fullName,
+                                        durationToEnd: learningPath.duration,
+                                        onTapped: (int courseId) {
+                                          toggleShowSecondWindow(courseId);
+                                        },
+                                        completedMilestones:
+                                            completedMilestones,
+                                        totalMilestones: totalMilestones,
+                                        leanningpathProgressBarWidth:
+                                            getLearningPathProgressWidth,
+                                        learningPathContainerWidth:
+                                            getLearningPathContainerWidth,
+                                      );
+                                    },
+                                    controller: scrollController,
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: AppResponsive.isMobile(
+                                              context)
+                                          ? 1
+                                          : 4, // Number of columns in the grid
+                                      crossAxisSpacing:
+                                          10.0, // Space between columns
+                                      mainAxisSpacing:
+                                          10.0, // Space between rows
+                                      childAspectRatio:
+                                          learningPathCardchildAspectRatio, // Aspect ratio of each item
+                                    ),
                                   ),
-                                  itemCount:
-                                      learningPathProvider.learningPaths.length,
-                                  itemBuilder: (context, index) {
-                                    final learningPath = learningPathProvider
-                                        .learningPaths[index];
-
-                                    final int courseId = learningPath.id;
-                                    final String fullName = learningPath.name;
-                                    final String imageUrl = learningPath
-                                            .img.isNotEmpty
-                                        ? learningPath.img
-                                        : 'https://i.postimg.cc/fRS1vxCX/learningpath-default.png';
-
-                                    final stepDetails =
-                                        learningPath.stepDetails != null
-                                            ? List<StepDetails>.from(
-                                                learningPath.stepDetails!)
-                                            : <StepDetails>[];
-
-                                    final completedMilestones =
-                                        completedMilestonesCount(stepDetails);
-
-                                    final totalMilestones = stepDetails.length;
-
-                                    return LearningPathWidget(
-                                      courseId: courseId,
-                                      imageUrl: imageUrl,
-                                      title: fullName,
-                                      durationToEnd: learningPath.duration,
-                                      onTapped: (int courseId) {
-                                        toggleShowSecondWindow(courseId);
-                                      },
-                                      completedMilestones: completedMilestones,
-                                      totalMilestones: totalMilestones,
-                                    );
-                                  },
                                 ),
                               ),
                             ),
