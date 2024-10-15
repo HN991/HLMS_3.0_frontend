@@ -98,7 +98,11 @@ class Certification extends StatelessWidget {
                             final badge = filteredBadges[index];
 
                             return Container(
-                              width: isMobileTab ? 120 : 160,
+                              width: isMobileTab
+                                  ? AppCustomResponsive.isMobileSmall(context)
+                                      ? 110
+                                      : 120
+                                  : 160,
                               color: AppColors.transparent,
                               margin: const EdgeInsets.all(8),
                               child: Card(

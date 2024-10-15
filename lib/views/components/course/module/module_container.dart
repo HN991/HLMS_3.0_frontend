@@ -230,7 +230,13 @@ class ModuleContainer extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     (completedModuleCount == 0)
-                                        ? const Icon(Icons.lock)
+                                        ? Icon(
+                                            Icons.lock,
+                                            size: AppCustomResponsive
+                                                    .isMobileSmall(context)
+                                                ? 10
+                                                : 23.0,
+                                          )
                                         : const SizedBox.shrink(),
                                     Text(
                                       (completedModuleCount != 0)
@@ -257,7 +263,10 @@ class ModuleContainer extends StatelessWidget {
                                 ModuleDefaultButton(
                                   commonButtonText: moduleDisplayText,
                                   fontSize: AppResponsive.isMobile(context)
-                                      ? width * 0.008
+                                      ? !AppCustomResponsive.isMobileSmall(
+                                              context)
+                                          ? width * 0.008
+                                          : width * 0.015
                                       : AppCustomResponsive.isTabletSmall(
                                               context)
                                           ? width * 0.0113
