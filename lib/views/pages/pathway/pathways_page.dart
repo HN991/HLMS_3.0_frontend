@@ -6,7 +6,6 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
         AppProviders,
-        AppResponsive,
         AppString,
         AppText,
         LearningPathProvider,
@@ -37,6 +36,18 @@ class _PathwaysPageState extends State<PathwaysPage> {
   Widget build(BuildContext context) {
     final double learningPathCardchildAspectRatio =
         PathwaysResponsive().getLearningPathCardChildAspectRatio(context);
+    final double getLearningPathimageHeight =
+        PathwaysResponsive().getLearningPathimageHeight(context);
+    final TextStyle learningPathContinueTextStyle =
+        PathwaysResponsive().getLearningPathContinueTextStyle(context);
+    final TextStyle learningPathTimeRemainingStyle =
+        PathwaysResponsive().getLearningPathTimeRemainingStyle(context);
+    final TextStyle learningPathrePassTextStyle =
+        PathwaysResponsive().getLearningPathRePassTextStyle(context);
+    final TextStyle learningPathCompletedTextStyle =
+        PathwaysResponsive().getLearningPathCompletedTextStyle(context);
+    final int learningPathcolumnCount =
+        PathwaysResponsive().getLearningPathcolumnCount(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: !showSecondWindow
@@ -104,6 +115,8 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                           stepDetails.length;
 
                                       return LearningPathWidget(
+                                        learningPathimageHeight:
+                                            getLearningPathimageHeight,
                                         courseId: courseId,
                                         imageUrl: imageUrl,
                                         title: fullName,
@@ -118,15 +131,21 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                             getLearningPathProgressWidth,
                                         learningPathContainerWidth:
                                             getLearningPathContainerWidth,
+                                        learningPathContinueTextStyle:
+                                            learningPathContinueTextStyle,
+                                        learningPathTimeRemainingStyle:
+                                            learningPathTimeRemainingStyle,
+                                        learningPathrePassTextStyle:
+                                            learningPathrePassTextStyle,
+                                        learningPathCompletedTextStyle:
+                                            learningPathCompletedTextStyle,
                                       );
                                     },
                                     controller: scrollController,
                                     gridDelegate:
                                         SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: AppResponsive.isMobile(
-                                              context)
-                                          ? 1
-                                          : 4, // Number of columns in the grid
+                                      crossAxisCount:
+                                          learningPathcolumnCount, // Number of columns in the grid
                                       crossAxisSpacing:
                                           10.0, // Space between columns
                                       mainAxisSpacing:
