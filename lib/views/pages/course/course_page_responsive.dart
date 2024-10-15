@@ -155,7 +155,7 @@ class CoursePageResponsive {
       return 20.0;
     } else {
       // Default for other screen sizes
-      return 15.0;
+      return 17.5;
     }
   }
 
@@ -723,7 +723,7 @@ class CoursePageResponsive {
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return MediaQuery.of(context).size.width * 0.67;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
-      return MediaQuery.of(context).size.width * 0.974;
+      return MediaQuery.of(context).size.width * 0.9739;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
       return MediaQuery.of(context).size.width * 0.970;
     } else {

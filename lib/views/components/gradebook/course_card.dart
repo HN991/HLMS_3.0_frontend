@@ -509,7 +509,7 @@ class _CourseCardState extends State<CourseCard> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10.0),
-                    child: Image.asset(
+                    child: Image.network(
                       widget.courseImage,
                       fit: BoxFit.cover,
                       width: double.infinity,
