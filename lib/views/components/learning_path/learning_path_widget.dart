@@ -11,8 +11,7 @@ import 'package:hslms/common/config/app_packages.dart'
         ContinueAndCoundownTimer,
         CourseBanner,
         CourseDeadlineAndPercentage,
-        CourseTitleAndCategory,
-        PathwaysResponsive;
+        CourseTitleAndCategory;
 
 class LearningPathWidget extends StatelessWidget {
   final String imageUrl;
@@ -21,6 +20,11 @@ class LearningPathWidget extends StatelessWidget {
 
   final double leanningpathProgressBarWidth;
   final double learningPathContainerWidth;
+  final double learningPathimageHeight;
+  final TextStyle learningPathContinueTextStyle;
+  final TextStyle learningPathTimeRemainingStyle;
+  final TextStyle learningPathrePassTextStyle;
+  final TextStyle learningPathCompletedTextStyle;
   final Duration? durationToEnd;
   final void Function(int) onTapped;
   final int totalMilestones;
@@ -39,6 +43,11 @@ class LearningPathWidget extends StatelessWidget {
     required this.courseId,
     required this.leanningpathProgressBarWidth,
     required this.learningPathContainerWidth,
+    required this.learningPathContinueTextStyle,
+    required this.learningPathTimeRemainingStyle,
+    required this.learningPathrePassTextStyle,
+    required this.learningPathCompletedTextStyle,
+    required this.learningPathimageHeight,
   });
 
   @override
@@ -47,14 +56,6 @@ class LearningPathWidget extends StatelessWidget {
         ? AppDateTimeFormats.formatDate(
             deadline!, AppDateTimeFormats.dateEDMMMM)
         : null;
-    final TextStyle learningPathTimeRemainingStyle =
-        PathwaysResponsive().getLearningPathTimeRemainingStyle(context);
-    final TextStyle learningPathContinueTextStyle =
-        PathwaysResponsive().getLearningPathContinueTextStyle(context);
-    final TextStyle learningPathrePassTextStyle =
-        PathwaysResponsive().getLearningPathRePassTextStyle(context);
-    final TextStyle learningPathCompletedTextStyle =
-        PathwaysResponsive().getLearningPathCompletedTextStyle(context);
 
     return Container(
       width: learningPathContainerWidth,
@@ -76,12 +77,15 @@ class LearningPathWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CourseBanner(imageUrl: imageUrl, imageHeight: 150),
+              CourseBanner(
+                  imageUrl: imageUrl, imageHeight: learningPathimageHeight),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CourseTitleAndCategory(
+                    titleHeight: 20,
+                    courseTitleAndCategoryWidth: 4,
                     title: title,
                   ),
                   CourseDeadlineAndPercentage(

@@ -140,10 +140,12 @@ class _HomePageState extends State<HomePage> {
                                               Expanded(
                                                 flex: 2,
                                                 child: SizedBox(
-                                                  height:
-                                                      AppResponsive.isDesktop(
+                                                  height: AppResponsive
+                                                          .isDesktop(context)
+                                                      ? 350
+                                                      : AppResponsive.isTablet(
                                                               context)
-                                                          ? 350
+                                                          ? 645
                                                           : 610,
                                                   // user profile card
                                                   child: const ProfileCard(),
@@ -151,7 +153,9 @@ class _HomePageState extends State<HomePage> {
                                               ),
                                               //user earned badges only show in web
                                               if (!AppResponsive.isMobile(
-                                                  context))
+                                                      context) &&
+                                                  !AppResponsive.isTablet(
+                                                      context))
                                                 const EarnedBadgesPage()
                                             ],
                                           ),
@@ -161,7 +165,8 @@ class _HomePageState extends State<HomePage> {
                                         width: 10,
                                       ),
                                       //Upcomming Course
-                                      if (!AppResponsive.isMobile(context))
+                                      if (!AppResponsive.isMobile(context) &&
+                                          !AppResponsive.isTablet(context))
                                         Expanded(
                                           flex: 2,
                                           child: Container(
@@ -179,7 +184,8 @@ class _HomePageState extends State<HomePage> {
                                     ],
                                   ),
                                 ),
-                                if (AppResponsive.isMobile(context))
+                                if (AppResponsive.isMobile(context) ||
+                                    AppResponsive.isTablet(context))
                                   Expanded(
                                     flex: 1,
                                     child: Container(
@@ -229,7 +235,8 @@ class _HomePageState extends State<HomePage> {
                                           : 30,
                                     ),
                                     // My Progress chart
-                                    if (!AppResponsive.isMobile(context))
+                                    if (!AppResponsive.isMobile(context) &&
+                                        !AppResponsive.isTablet(context))
                                       Expanded(
                                         flex: 5,
                                         child: Container(
@@ -239,10 +246,12 @@ class _HomePageState extends State<HomePage> {
                                       ),
                                   ],
                                 ),
-                                if (AppResponsive.isMobile(context))
+                                if (AppResponsive.isMobile(context) ||
+                                    AppResponsive.isTablet(context))
                                   const MyProgressBarPage(),
                                 //social wall and notificaton
-                                if (!AppResponsive.isMobile(context))
+                                if (!AppResponsive.isMobile(context) &&
+                                    !AppResponsive.isTablet(context))
                                   Container(
                                     padding: const EdgeInsets.all(16),
                                     margin: const EdgeInsets.only(top: 20),

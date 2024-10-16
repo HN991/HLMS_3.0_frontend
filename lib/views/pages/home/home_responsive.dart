@@ -11,10 +11,12 @@ class HomeResponsive {
       return 310;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 323;
-    } else if (AppCustomResponsive.isTabletSmall(context) ||
-        AppCustomResponsive.isTabletMedium(context) ||
-        AppCustomResponsive.isTabletLarge(context)) {
-      return 120;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 350;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 625;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 800;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
       return 270;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
@@ -64,9 +66,9 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 103;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 40;
+      return 65;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 45;
+      return 75;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 80;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
@@ -116,11 +118,11 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 320;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 350;
+      return 395;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 360;
+      return 399;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 370;
+      return 400;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
       return 430;
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
@@ -141,11 +143,11 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 258;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 40;
+      return 335;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 40;
+      return 396;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 40;
+      return 360;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
       return 400;
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
@@ -155,6 +157,109 @@ class HomeResponsive {
     } else {
       // Default for other screen sizes
       return 400;
+    }
+  }
+
+  double learningPathContainerWidth(BuildContext context) {
+    if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return 300;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return 370;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return 430;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return 400;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return 450;
+    } else if (AppCustomResponsive.isLaptopMedium(context) ||
+        AppCustomResponsive.isLaptopLarge(context) ||
+        AppCustomResponsive.isMonitor(context)) {
+      return 450;
+    } else {
+      // Default for other screen sizes
+      return 450;
+    }
+  }
+
+  TextStyle getLearningPathContinueTextStyle(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return AppText.title_12_4;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return AppText.title_12_7;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isTabletMedium(context)) {
+      return AppText.title_12_3;
+    } else if (AppCustomResponsive.isTabletLarge(context)) {
+      return AppText.title_12_7;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_30_7;
+    }
+  }
+
+  TextStyle getLearningPathTimeRemainingStyle(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_16_7;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return AppText.title_14_7;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return AppText.title_12_7;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isLaptopMedium(context)) {
+      return AppText.title_16_6;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return AppText.title_12_7;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_12_5;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_30_7;
+    }
+  }
+
+  TextStyle getLearningPathRePassTextStyle(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return AppText.title_14_7;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return AppText.title_12_3;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_12_7;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_30_7;
+    }
+  }
+
+  TextStyle getLearningPathCompletedTextStyle(BuildContext context) {
+    if (AppCustomResponsive.isLaptopLarge(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isMobileLarge(context)) {
+      return AppText.title_12_3;
+    } else if (AppCustomResponsive.isMobileSmall(context) ||
+        AppCustomResponsive.isMobileMedium(context)) {
+      return AppText.title_12_5;
+    } else if (AppCustomResponsive.isLaptopSmall(context)) {
+      return AppText.title_12_7;
+    } else if (AppCustomResponsive.isTabletSmall(context)) {
+      return AppText.title_12_3;
+    } else {
+      // Default for other screen sizes
+      return AppText.title_30_7;
     }
   }
 

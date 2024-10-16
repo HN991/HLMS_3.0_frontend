@@ -21,13 +21,15 @@ class EarnedBadgesPage extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(20.0),
         margin: !AppResponsive.isMobile(context)
-            ? const EdgeInsets.only(right: 30, bottom: 15)
+            ? const EdgeInsets.only(right: 30, bottom: 15, left: 30)
             : const EdgeInsets.all(20),
         height: 300,
         child: Column(
           children: [
             //badge head text and all view text only visible for web
-            if (!AppResponsive.isMobile(context)) const BadgeHeader(),
+            if (!AppResponsive.isMobile(context) &&
+                !AppResponsive.isTablet(context))
+              const BadgeHeader(),
             //call all earned badges in horazontal Widget
             const HorizontalScrollBadgesPage()
           ],

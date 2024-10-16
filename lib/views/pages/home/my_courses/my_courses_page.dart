@@ -44,7 +44,8 @@ class _MyCoursePageState extends State<MyCoursePage>
             const TitleName(
                 title: AppString.courses, fontStyle: AppText.title_24_7),
             //tooglebutton
-            if (!AppResponsive.isMobile(context))
+            if (!AppResponsive.isMobile(context) &&
+                !AppResponsive.isTablet(context))
               Expanded(
                 child: MainTabBar(
                   tabContainerWidth: 660,
@@ -77,7 +78,7 @@ class _MyCoursePageState extends State<MyCoursePage>
         ),
         //tooglebutton for mobile
         const SizedBox(height: 20),
-        if (AppResponsive.isMobile(context))
+        if (AppResponsive.isMobile(context) || AppResponsive.isTablet(context))
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -102,7 +103,7 @@ class _MyCoursePageState extends State<MyCoursePage>
           ),
 
         Container(
-          padding: const EdgeInsets.all(8),
+          // padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             // color: const Color.fromARGB(255, 26, 70, 204),

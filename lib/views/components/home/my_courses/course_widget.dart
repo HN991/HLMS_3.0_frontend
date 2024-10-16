@@ -43,7 +43,11 @@ class CourseWidget extends StatelessWidget {
     final double progressBarWidth = HomeResponsive().progressBarWidth(context);
     return Container(
       margin: const EdgeInsets.all(5),
-      width: !AppResponsive.isMobile(context) ? 455 : 335,
+      width: !AppResponsive.isMobile(context)
+          ? !AppResponsive.isTablet(context)
+              ? 455
+              : 400
+          : 335,
       child: Container(
         decoration: BoxDecoration(
           // border: Border.all(
@@ -62,7 +66,12 @@ class CourseWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CourseTitleAndCategory(title: title, category: category),
+                CourseTitleAndCategory(
+                  titleHeight: 50,
+                  title: title,
+                  category: category,
+                  courseTitleAndCategoryWidth: 8,
+                ),
                 CourseDeadlineAndPercentage(
                   deadline: formattedDeadline,
                   percentage: '${(progress)}%',

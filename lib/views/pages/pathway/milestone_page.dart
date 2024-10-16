@@ -77,20 +77,19 @@ class _MilestonePageState extends State<MilestonePage> {
                               final isEnrolledLearningPathCourse =
                                   enrolledLearningPathCourse(stepDetails);
                               return Container(
-                                margin:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
+                                // margin:
+                                //     const EdgeInsets.symmetric(vertical: 8.0),
                                 padding: const EdgeInsets.all(16.0),
                                 decoration: BoxDecoration(
-                                  // color: Colors.white,
+                                  // color: Colors.red,
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Text(completedMilestones.toString()),
                                     Row(
                                       children: [
-                                        const SizedBox(width: 16.0),
+                                        // const SizedBox(width: 16.0),
                                         Expanded(
                                           child: Column(
                                             crossAxisAlignment:
@@ -258,14 +257,13 @@ class _MilestonePageState extends State<MilestonePage> {
                                                 .where((course) =>
                                                     course.completed == 1)
                                                 .length;
-
                                             // Calculate milestone percentage
                                             double milestonePercentage =
                                                 totalCourses > 0
                                                     ? completedCourses /
                                                         totalCourses
                                                     : 0; // Handle division by zero
-// Check if the previous milestone is completed (except for the first milestone)
+                                            // Check if the previous milestone is completed (except for the first milestone)
                                             bool isPreviousMilestoneCompleted =
                                                 index == 0 ||
                                                     (learningPath
@@ -400,7 +398,7 @@ class _MilestonePageState extends State<MilestonePage> {
                                                           child: Column(
                                                             children: [
                                                               Text(
-                                                                ' ${AppString.step} ${index + 1}',
+                                                                ' ${AppString.step} ${index + 1} / ${learningPath.stepDetails!.length}',
                                                                 style: AppText
                                                                     .title_18_7,
                                                               ),
@@ -507,21 +505,21 @@ class _MilestonePageState extends State<MilestonePage> {
                                                                           10),
                                                             ),
                                                           ),
-                                                          child: const Column(
+                                                          child: Column(
                                                             crossAxisAlignment:
                                                                 CrossAxisAlignment
                                                                     .start,
                                                             children: [
-                                                              Text(
+                                                              const Text(
                                                                 AppString
                                                                     .coursesCompletion,
                                                                 style: AppText
                                                                     .title_14_7,
                                                               ),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   height: 5),
                                                               Text(
-                                                                '07 ${AppString.days}',
+                                                                '${step.duration} ${AppString.days}',
                                                                 style: AppText
                                                                     .title_14_7,
                                                               ),

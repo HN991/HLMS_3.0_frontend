@@ -6,7 +6,6 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppFutureBuilder,
         AppProviders,
-        AppResponsive,
         AppString,
         HomeResponsive,
         LearningPathProvider,
@@ -25,6 +24,17 @@ class MyLearningPathPage extends StatefulWidget {
 class _MyLearningPathPageState extends State<MyLearningPathPage> {
   @override
   Widget build(BuildContext context) {
+    final double learningPathContainerWidth =
+        HomeResponsive().learningPathContainerWidth(context);
+
+    final TextStyle learningPathContinueTextStyle =
+        HomeResponsive().getLearningPathContinueTextStyle(context);
+    final TextStyle learningPathTimeRemainingStyle =
+        HomeResponsive().getLearningPathTimeRemainingStyle(context);
+    final TextStyle learningPathrePassTextStyle =
+        HomeResponsive().getLearningPathRePassTextStyle(context);
+    final TextStyle learningPathCompletedTextStyle =
+        HomeResponsive().getLearningPathCompletedTextStyle(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: SizedBox(
@@ -80,7 +90,16 @@ class _MyLearningPathPageState extends State<MyLearningPathPage> {
                           leanningpathProgressBarWidth:
                               leanningpathProgressBarWidth,
                           learningPathContainerWidth:
-                              !AppResponsive.isMobile(context) ? 450 : 300,
+                              learningPathContainerWidth,
+                          learningPathContinueTextStyle:
+                              learningPathContinueTextStyle,
+                          learningPathTimeRemainingStyle:
+                              learningPathTimeRemainingStyle,
+                          learningPathrePassTextStyle:
+                              learningPathrePassTextStyle,
+                          learningPathCompletedTextStyle:
+                              learningPathCompletedTextStyle,
+                          learningPathimageHeight: 150,
                         );
                       },
                     ),
