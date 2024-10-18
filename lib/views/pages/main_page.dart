@@ -138,20 +138,15 @@ class _MainPageState extends State<MainPage> {
                     ),
                   ],
                 ),
-                drawer: AppResponsive.isMobile(context) ||
-                        AppResponsive.isTablet(context)
-                    ? _sideMenu()
-                    : null,
+                drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
                 body: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: EdgeInsets.only(
                           left: !AppResponsive.isMobile(context) ? 15 : 0),
-                      child: !AppResponsive.isMobile(context) &&
-                              !AppResponsive.isTablet(context)
-                          ? _sideMenu()
-                          : null,
+                      child:
+                          !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),
                     Expanded(child: _screens[_selectedIndex]),
                   ],
