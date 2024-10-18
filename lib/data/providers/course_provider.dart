@@ -114,7 +114,11 @@ class CourseProvider extends ChangeNotifier {
       case CourseApi.coreCourseGetCategories:
         return {'addsubcategories': '1'};
       case CourseApi.coreCourseGetCoursesByField:
-        return {'field': 'category', 'value': categoryId.toString()};
+        return {
+          'field': 'category',
+          'value': categoryId.toString(),
+          'userid': userId!
+        };
       case CourseApi.coreCourseGetRecentCourses:
         return {'userid': userId!};
       case CourseApi.coreCourseGetContents:

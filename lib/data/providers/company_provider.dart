@@ -40,6 +40,7 @@ class CompanyProvider extends ChangeNotifier {
             parameters = {
               'criteria[0][companyid]': companyId.toString(),
               'criteria[0][shared]': '0',
+              'criteria[0][userid]': userId,
             };
             break;
         }
