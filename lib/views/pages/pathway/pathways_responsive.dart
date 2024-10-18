@@ -29,11 +29,11 @@ class PathwaysResponsive {
     if (AppCustomResponsive.isMonitor(context)) {
       return 560;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 435;
+      return 320;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 350;
+      return 290;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 280;
+      return 245;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
       return 396;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
@@ -83,11 +83,11 @@ class PathwaysResponsive {
     if (AppCustomResponsive.isMonitor(context)) {
       return 560;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 195;
+      return 125;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 150;
+      return 105;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 90;
+      return 68;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
       return 180;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {

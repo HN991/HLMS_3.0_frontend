@@ -12,11 +12,11 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 323;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 350;
+      return 250;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return 625;
+      return 550;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return 800;
+      return 750;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
       return 270;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
@@ -143,7 +143,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 258;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 335;
+      return 280;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
       return 396;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
@@ -167,7 +167,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 300;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return 370;
+      return 320;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
       return 430;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
