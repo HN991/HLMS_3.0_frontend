@@ -62,6 +62,7 @@ class _CourseCardState extends State<CourseCard> {
         GradebookPageResponsive().getGradebookCourseCardDetailsHeight(context);
     final double certificateBtnWidth =
         GradebookPageResponsive().getCertificateBtnWidth(context);
+
     bool isMobileTab = AppResponsive.isMobile(context) ||
         AppCustomResponsive.isTabletSmall(context);
 
@@ -547,28 +548,11 @@ class _CourseCardState extends State<CourseCard> {
                                 context: context,
                                 backgroundColor: AppColors.white,
                                 builder: (BuildContext context) {
-                                  return FractionallySizedBox(
-                                    heightFactor: widget.exams == '0'
-                                        ? AppCustomResponsive.isMobileLarge(
-                                                    context) ||
-                                                AppCustomResponsive
-                                                    .isTabletSmall(context)
-                                            ? 0.698
-                                            : 0.8
-                                        : AppCustomResponsive.isMobileLarge(
-                                                    context) ||
-                                                AppCustomResponsive
-                                                    .isTabletSmall(context)
-                                            ? 1.0
-                                            : 1.08,
-                                    child: SizedBox(
-                                      width: double.infinity,
-                                      child: Center(
-                                        child: ExamDetailsScreen(
-                                          courseTitle: widget.courseTitle,
-                                          courseExamData: widget.courseExamData,
-                                        ),
-                                      ),
+                                  return SizedBox(
+                                    width: double.infinity,
+                                    child: ExamDetailsScreen(
+                                      courseTitle: widget.courseTitle,
+                                      courseExamData: widget.courseExamData,
                                     ),
                                   );
                                 },
@@ -737,22 +721,10 @@ class _CourseCardState extends State<CourseCard> {
                               context: context,
                               backgroundColor: AppColors.white,
                               builder: (BuildContext context) {
-                                return FractionallySizedBox(
-                                  heightFactor:
-                                      AppCustomResponsive.isMobileLarge(
-                                                  context) ||
-                                              AppCustomResponsive.isTabletSmall(
-                                                  context)
-                                          ? 0.605
-                                          : 0.85,
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    child: Center(
-                                      child: GetCertificateScreen(
-                                        isCertificatePending:
-                                            widget.exams == '0',
-                                      ),
-                                    ),
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: GetCertificateScreen(
+                                    isCertificatePending: widget.exams == '0',
                                   ),
                                 );
                               },
