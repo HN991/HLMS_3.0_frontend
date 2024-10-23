@@ -62,14 +62,17 @@ class _MyCoursePageState extends State<MyCoursePage>
                 ),
               ),
             //view all
-            MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: widget.onPressed,
-                child: Text(
-                  AppString.viewAll,
-                  style: AppText.title_16_5.copyWith(
-                    color: AppColors.blue,
+            Padding(
+              padding: const EdgeInsets.only(right: 14),
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: widget.onPressed,
+                  child: Text(
+                    AppString.viewAll,
+                    style: AppText.title_16_5.copyWith(
+                      color: AppColors.blue,
+                    ),
                   ),
                 ),
               ),

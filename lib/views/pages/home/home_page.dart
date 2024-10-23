@@ -189,10 +189,11 @@ class _HomePageState extends State<HomePage> {
                                   Expanded(
                                     flex: 1,
                                     child: Container(
+                                      margin: const EdgeInsets.only(right: 10),
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(10),
-                                        // color: const Color.fromRGBO(243, 246, 255, 1),
+                                        // color: AppColors.red,
                                       ),
                                       height: 390,
                                       child: const UpcomingDeadlinesPage(),
@@ -240,6 +241,8 @@ class _HomePageState extends State<HomePage> {
                                       Expanded(
                                         flex: 5,
                                         child: Container(
+                                          margin:
+                                              const EdgeInsets.only(bottom: 50),
                                           color: AppColors.backgroundGrey,
                                           child: const MyProgressBarPage(),
                                         ),
