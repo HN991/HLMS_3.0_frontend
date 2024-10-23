@@ -51,7 +51,9 @@ class GreetingWithName extends StatelessWidget {
           '$greeting, $firstName',
           style: AppResponsive.isMobile(context)
               ? AppText.title_20_9
-              : AppText.title_30_9,
+              : AppResponsive.isTablet(context)
+                  ? AppText.title_26_7
+                  : AppText.title_30_9,
         ),
       ],
     );

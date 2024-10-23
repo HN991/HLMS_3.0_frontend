@@ -148,7 +148,9 @@ class ProfileCard extends StatelessWidget {
             );
           }),
           // show earned badges for mobile
-          if (AppResponsive.isMobile(context)) const EarnedBadgesPage()
+          if (AppResponsive.isMobile(context) ||
+              AppResponsive.isTablet(context))
+            const EarnedBadgesPage()
         ],
       ),
     );

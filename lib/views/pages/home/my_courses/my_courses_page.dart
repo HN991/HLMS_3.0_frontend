@@ -15,9 +15,13 @@ import 'package:hslms/common/config/app_packages.dart'
 class MyCoursePage extends StatefulWidget {
   final void Function() onPressed;
   final void Function(int, String?) onTapped;
+  final void Function(int) onTappedLearningPath;
 
   const MyCoursePage(
-      {super.key, required this.onPressed, required this.onTapped});
+      {super.key,
+      required this.onPressed,
+      required this.onTapped,
+      required this.onTappedLearningPath});
 
   @override
   State<MyCoursePage> createState() => _MyCoursePageState();
@@ -44,7 +48,8 @@ class _MyCoursePageState extends State<MyCoursePage>
             const TitleName(
                 title: AppString.courses, fontStyle: AppText.title_24_7),
             //tooglebutton
-            if (!AppResponsive.isMobile(context))
+            if (!AppResponsive.isMobile(context) &&
+                !AppResponsive.isTablet(context))
               Expanded(
                 child: MainTabBar(
                   tabContainerWidth: 660,
@@ -77,22 +82,22 @@ class _MyCoursePageState extends State<MyCoursePage>
         ),
         //tooglebutton for mobile
         const SizedBox(height: 20),
-        if (AppResponsive.isMobile(context))
+        if (AppResponsive.isMobile(context) || AppResponsive.isTablet(context))
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
                 MainTabBar(
-                  tabContainerWidth: 430,
+                  tabContainerWidth: 403,
                   tabController: _tabController,
                   tabOneName: AppString.recent,
                   tabTwoName: AppString.enrolled,
                   tabThreeName: AppString.mostPopular,
                   tabFourName: AppString.learningPath,
-                  tabOneNameWidth: 50,
-                  tabTwoNameWidth: 50,
-                  tabThreeNameWidth: 90,
-                  tabFourNameWidth: 100,
+                  tabOneNameWidth: 45,
+                  tabTwoNameWidth: 53,
+                  tabThreeNameWidth: 85,
+                  tabFourNameWidth: 89,
                   unselectedLabelColor: AppColors.bodyText,
                   tabFontSize: 14,
                   tabBarHeight: 30,
@@ -102,7 +107,7 @@ class _MyCoursePageState extends State<MyCoursePage>
           ),
 
         Container(
-          padding: const EdgeInsets.all(8),
+          // padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             // color: const Color.fromARGB(255, 26, 70, 204),
@@ -118,7 +123,7 @@ class _MyCoursePageState extends State<MyCoursePage>
                 MyRecentCoursesPage(onTapped: widget.onTapped),
                 MyCurrentCouresPage(onTapped: widget.onTapped),
                 MostPopularCoursesPage(onTapped: widget.onTapped),
-                MyLearningPathPage(onTapped: widget.onTapped),
+                MyLearningPathPage(onTapped: widget.onTappedLearningPath),
                 // MyRecommendedCoursePage(onTapped: widget.onTapped),
               ],
             ),

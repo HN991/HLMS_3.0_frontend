@@ -6,22 +6,26 @@ class CourseTitleAndCategory extends StatelessWidget {
     super.key,
     required this.title,
     this.category,
+    required this.courseTitleAndCategoryWidth,
+    required this.titleHeight,
   });
 
   final String title;
   final String? category;
+  final double courseTitleAndCategoryWidth;
+  final double titleHeight;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: EdgeInsets.all(courseTitleAndCategoryWidth),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: SizedBox(
-              height: 50,
+              height: titleHeight,
               child: Text(title,
                   style: AppText.title_16_5.copyWith(color: AppColors.black)),
             ),

@@ -5,7 +5,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show Category, CategoryProvider, AppText, AppColors;
 
 class CategoryTileWidget extends StatelessWidget {
-  const CategoryTileWidget({Key? key}) : super(key: key);
+  const CategoryTileWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

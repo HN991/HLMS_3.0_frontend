@@ -21,7 +21,7 @@ class CourseDeadlineAndPercentage extends StatelessWidget {
         children: [
           if (deadline != null)
             Text(
-              '${AppString.deadline}: $deadline',
+              '${AppString.deadline} $deadline',
               style: const TextStyle(color: AppColors.frenchGrey),
             ),
           Text(percentage),

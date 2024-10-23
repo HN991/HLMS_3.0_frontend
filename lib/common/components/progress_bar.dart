@@ -6,6 +6,7 @@ import 'package:hslms/common/config/app_packages.dart'
 class ProgressBar extends StatelessWidget {
   final double progressBarWidth;
   final double progressBarHeight;
+  final double? horizontalPadding;
   final double percentage;
   final Color progressColor;
   final Color progressBackgroundColor;
@@ -21,6 +22,7 @@ class ProgressBar extends StatelessWidget {
     required this.progressBackgroundColor,
     this.showPercentValue,
     this.percentFontStyle,
+    this.horizontalPadding,
   });
 
   @override
@@ -44,6 +46,7 @@ class ProgressBar extends StatelessWidget {
       barRadius: const Radius.elliptical(20, 20),
       progressColor: progressColor,
       backgroundColor: progressBackgroundColor,
+      padding: EdgeInsets.symmetric(horizontal: horizontalPadding ?? 10.0),
     );
   }
 }

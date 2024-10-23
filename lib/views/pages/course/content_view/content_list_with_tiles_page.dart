@@ -48,7 +48,7 @@ class ContentListWithTilesPage extends StatelessWidget {
           : const EdgeInsets.symmetric(vertical: 3),
       child: ExpansionTile(
         collapsedIconColor: Colors.black,
-        shape: const StarBorder(side: BorderSide.none),
+        shape: const RoundedRectangleBorder(side: BorderSide.none),
         title: ContentList(
           totalCompleted: totalCompleted,
           totalContent: totalContent,

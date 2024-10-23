@@ -18,7 +18,7 @@ import 'package:hslms/common/config/app_packages.dart'
         EnrolModel,
         EnrolProvider,
         MainTabBar,
-        PercentIndicator,
+        ProgressBar,
         Timer,
         TitleName,
         courseOverviewSampleData;
@@ -101,7 +101,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    bool isMobileLarge = AppCustomResponsive.isMobileLarge(context);
+    bool isMobile = AppResponsive.isMobile(context);
     bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
 
     final double mainContainerHeight =
@@ -110,8 +110,11 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
         CoursePageResponsive().getTitleFontSize(context);
     final TextStyle deadlineTitleFontSize =
         CoursePageResponsive().getDeadlineTitleFontSize(context);
-
+    final double progressBarWidth =
+        CoursePageResponsive().getProgressBarWidth(context);
     final double tabBarHeight = CoursePageResponsive().getTabBarHeight(context);
+    final double timerContainerWidth =
+        CoursePageResponsive().getTimerContainerWidth(context);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
@@ -122,13 +125,18 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
             width: double.infinity,
             height: mainContainerHeight,
             color: AppColors.white,
-            padding: const EdgeInsets.fromLTRB(30, 30, 0, 0),
+            padding: isMobile
+                ? const EdgeInsets.fromLTRB(5, 10, 5, 0)
+                : const EdgeInsets.fromLTRB(20, 30, 0, 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                TitleName(
-                    title: widget.fullName ?? '', fontStyle: titleFontSize),
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: TitleName(
+                      title: widget.fullName ?? '', fontStyle: titleFontSize),
+                ),
                 const SizedBox(height: 16.0),
                 Builder(builder: (context) {
                   final userEnrolProvider = Provider.of<EnrolProvider>(context);
@@ -154,34 +162,47 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                                 AppDateTimeFormats.dateEDMMMM)
                             : AppString.noDeadlineProvided;
 
-                        final progress = matchingCourseEnrol.progress == 0
-                            ? 0
-                            : matchingCourseEnrol.progress / 100;
+                        final double progress =
+                            matchingCourseEnrol.progress != null &&
+                                    matchingCourseEnrol.progress != 0
+                                ? matchingCourseEnrol.progress!.toDouble()
+                                : 0.0;
 
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            TitleName(
-                              title: '${AppString.deadline} $deadline',
-                              fontStyle: deadlineTitleFontSize,
+                            Padding(
+                              padding: const EdgeInsets.only(left: 8.0),
+                              child: TitleName(
+                                title: '${AppString.deadline} $deadline',
+                                fontStyle: deadlineTitleFontSize,
+                              ),
                             ),
-                            const SizedBox(height: 10),
-                            PercentIndicator(
-                              progress: progress.toDouble(),
+                            SizedBox(height: isMobile ? 5 : 10),
+                            ProgressBar(
+                              progressBarWidth: progressBarWidth,
+                              progressBarHeight: 11,
+                              percentage: progress.toDouble(),
+                              progressColor: AppColors.mediumGreen,
+                              progressBackgroundColor: AppColors.antiflashWhite,
                             ),
                             const SizedBox(height: 16),
                             ValueListenableBuilder<Duration?>(
                               valueListenable: _remainingTimeNotifier,
                               builder: (context, remainingTime, child) {
                                 if (remainingTime != null) {
-                                  return Timer(
-                                    remainTime: _formatDuration(remainingTime),
-                                    timerContainerWidth: 219,
-                                    timerLinearGradient:
-                                        AppColors.linearGradient5,
-                                    timerContainerHeight:
-                                        isLaptopLarge ? 32 : 28,
+                                  return Padding(
+                                    padding: const EdgeInsets.only(left: 8.0),
+                                    child: Timer(
+                                      remainTime:
+                                          _formatDuration(remainingTime),
+                                      timerContainerWidth: timerContainerWidth,
+                                      timerLinearGradient:
+                                          AppColors.linearGradient5,
+                                      timerContainerHeight:
+                                          isLaptopLarge ? 32 : 28,
+                                    ),
                                   );
                                 } else {
                                   return const SizedBox(height: 45);
@@ -191,31 +212,36 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                           ],
                         );
                       } else {
-                        return _buildNoEnrolmentView(
-                            deadlineTitleFontSize, isLaptopLarge);
+                        return _buildNoEnrolmentView(deadlineTitleFontSize,
+                            isLaptopLarge, progressBarWidth);
                       }
                     },
                     errorBuilder: (error) => Text('Error: $error'),
-                    loadingIndicatorHeight:
-                        AppResponsive.isMobile(context) ? 116.0 : 129.0,
+                    loadingIndicatorHeight: AppResponsive.isMobile(context)
+                        ? 103.0
+                        : AppResponsive.isTablet(context)
+                            ? 120
+                            : 129.0,
                   );
                 }),
                 const SizedBox(height: 16),
-                MainTabBar(
-                  tabController: widget._tabController,
-                  tabOneName: AppString.modules,
-                  tabTwoName: AppString.courseOverview,
-                  // tabThreeName: AppString.reviews,
-                  // tabFourName: AppString.chat,
-                  tabContainerWidth:
-                      isMobileLarge ? 310 : 300, //change to 482 to 300
-                  tabOneNameWidth: isMobileLarge ? 40 : 88,
-                  tabTwoNameWidth: isMobileLarge ? 80 : 142,
-                  // tabThreeNameWidth: isMobileLarge ? 38 : 74,
-                  // tabFourNameWidth: isMobileLarge ? 22 : 48,
-                  unselectedLabelColor: AppColors.bodyText,
-                  tabBarHeight: tabBarHeight,
-                  tabFontSize: isMobileLarge ? 10.0 : 18.0,
+                Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: MainTabBar(
+                    tabController: widget._tabController,
+                    tabOneName: AppString.modules,
+                    tabTwoName: AppString.courseOverview,
+                    // tabThreeName: AppString.reviews,
+                    // tabFourName: AppString.chat,
+                    tabContainerWidth: isMobile ? 188 : 300,
+                    tabOneNameWidth: isMobile ? 40 : 88,
+                    tabTwoNameWidth: isMobile ? 80 : 142,
+                    // tabThreeNameWidth: isMobileLarge ? 38 : 74,
+                    // tabFourNameWidth: isMobileLarge ? 22 : 48,
+                    unselectedLabelColor: AppColors.bodyText,
+                    tabBarHeight: tabBarHeight,
+                    tabFontSize: isMobile ? 10.0 : 18.0,
+                  ),
                 ),
               ],
             ),
@@ -227,8 +253,9 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
             ),
           ),
           SizedBox(
-            height: 800,
+            height: isMobile ? MediaQuery.of(context).size.height * 0.56 : 800,
             child: TabBarView(
+              viewportFraction: 1,
               controller: widget._tabController,
               children: [
                 CourseModule(
@@ -239,7 +266,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                 CourseOverview(
                   courseId: widget.courseId,
                   courseOverviewDescription:
-                      'Databases are a type of system for storing data in an organized manner. Understanding the inner workings of databases and knowing about paradigms used in different types of databases is crucial for organizing information.',
+                      'Welcome to this course! You will gain essential knowledge and skills through engaging activities such as videos, quizzes, documents etc. Whether you are a beginner or looking to deepen your expertise, this course is designed to support your learning journey. Let us get started!',
                   courseOverviewSampleData: courseOverviewSampleData,
                 ),
                 // CourseReview(
@@ -258,18 +285,26 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
     );
   }
 
-  Widget _buildNoEnrolmentView(
-      TextStyle deadlineTitleFontSize, bool isLaptopLarge) {
+  Widget _buildNoEnrolmentView(TextStyle deadlineTitleFontSize,
+      bool isLaptopLarge, double progressBarWidth) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         const SizedBox(height: 5),
-        TitleName(
-            title: '${AppString.deadline} -', fontStyle: deadlineTitleFontSize),
+        Padding(
+          padding: const EdgeInsets.only(left: 10.0),
+          child: TitleName(
+              title: '${AppString.deadline} -',
+              fontStyle: deadlineTitleFontSize),
+        ),
         const SizedBox(height: 31),
-        const PercentIndicator(
-          progress: 0,
+        ProgressBar(
+          progressBarWidth: progressBarWidth,
+          progressBarHeight: 11,
+          percentage: 0,
+          progressColor: AppColors.mediumGreen,
+          progressBackgroundColor: AppColors.antiflashWhite,
         ),
         const SizedBox(height: 45),
       ],

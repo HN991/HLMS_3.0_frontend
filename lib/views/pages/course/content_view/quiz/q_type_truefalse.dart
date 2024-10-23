@@ -132,7 +132,7 @@ class _TrueFalseWidgetState extends State<QTypeTrueFalse> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

@@ -5,12 +5,13 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AchievementPage,
         AppColors,
+        AppCustomResponsive,
         AppResponsive,
         GlobalRatingPage,
+        LeaderboardProvider,
         MeasureUpComparisonPage,
         MeasureUpMainPage,
-        TopEmployeePage,
-        LeaderboardProvider;
+        TopEmployeePage;
 
 class LeaderboardPage extends StatefulWidget {
   const LeaderboardPage({super.key});
@@ -56,9 +57,14 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Scaffold(
       body: Container(
-        color: AppColors.backgroundGrey,
+        color: !AppResponsive.isMobile(context)
+            ? AppColors.backgroundGrey
+            : AppColors.paleGrey,
         child: CustomScrollView(
           slivers: [
             SliverFillRemaining(
@@ -69,19 +75,25 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
                   Expanded(
                     flex: 11,
                     child: Padding(
-                      padding: AppResponsive.isDesktop(context)
-                          ? const EdgeInsets.fromLTRB(30.0, 30.0, 10.0, 30.0)
-                          : const EdgeInsets.all(30.0),
+                      padding: !AppResponsive.isMobile(context)
+                          ? EdgeInsets.fromLTRB(
+                              !AppResponsive.isTablet(context) ? 30.0 : 20,
+                              30.0,
+                              !AppResponsive.isTablet(context) ? 10.0 : 20.0,
+                              30.0)
+                          : const EdgeInsets.fromLTRB(21.0, 15.0, 20.0, 15.0),
                       child: Container(
                         decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.black.withOpacity(0.04),
-                              spreadRadius: 0,
-                              blurRadius: 3,
-                              offset: const Offset(0, 0),
-                            ),
-                          ],
+                          boxShadow: isMobileTab
+                              ? []
+                              : [
+                                  BoxShadow(
+                                    color: AppColors.black.withOpacity(0.04),
+                                    spreadRadius: 0,
+                                    blurRadius: 3,
+                                    offset: const Offset(0, 0),
+                                  ),
+                                ],
                         ),
                         child: Column(
                           children: [

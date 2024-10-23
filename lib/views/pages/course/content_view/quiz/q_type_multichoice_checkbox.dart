@@ -152,7 +152,7 @@ class _MultipleChoiceWidgetState extends State<QTypeMultiChoiceCheckbox> {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

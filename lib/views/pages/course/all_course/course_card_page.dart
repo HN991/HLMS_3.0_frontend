@@ -6,7 +6,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AllCourseCard,
         AppColors,
         AppImageUrlModifier,
-        AppImages,
         AppString,
         CompanyProvider,
         Course,
@@ -24,13 +23,13 @@ class CourseCardPage extends StatelessWidget {
   final CourseProvider? courseProvider;
 
   const CourseCardPage({
-    Key? key,
+    super.key,
     required this.courseData,
     required this.onPressed,
     this.token,
     this.courseProvider,
     this.enrolProvider,
-  }) : super(key: key);
+  });
 
   Future<Map<String, dynamic>> _fetchCourseDetails(
       BuildContext context, dynamic courseData) async {
@@ -166,7 +165,8 @@ class CourseCardPage extends StatelessWidget {
 
         return AllCourseCard(
           fullname: fullname ?? 'Course Name',
-          imageUrl: courseImgUrl ?? AppImages.courseBanner,
+          imageUrl:
+              courseImgUrl ?? 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg',
           onPressed: isButtonDisabled
               ? null
               : () async {

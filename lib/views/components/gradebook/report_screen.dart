@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppString,
         AppText,
         CleanCalendarController,
+        GradebookPageResponsive,
         Layout,
         ScrollableCleanCalendar;
 
 class ReportScreen extends StatelessWidget {
-  const ReportScreen({Key? key}) : super(key: key);
+  const ReportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final double dateRangeBoxWidth =
+        GradebookPageResponsive().getDateRangeBoxWidth(context);
+
     DateTime? selectedFirst;
     DateTime? selectedSecond;
     final TextEditingController fromDateController = TextEditingController();
@@ -101,157 +106,188 @@ class ReportScreen extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(20),
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 7.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Expanded(
-                child: Text(
-                  AppString.downloadMyCoursesReport,
-                  style:
-                      AppText.title_18_7.copyWith(color: AppColors.spaceCadet),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    AppString.downloadMyCoursesReport,
+                    style: AppText.title_18_7
+                        .copyWith(color: AppColors.spaceCadet),
+                  ),
                 ),
               ),
-              IconButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.close),
-                color: AppColors.spaceCadet,
+              Padding(
+                padding: const EdgeInsets.only(right: 10.0),
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  icon: const Icon(Icons.close),
+                  color: AppColors.frenchGrey,
+                  iconSize: 27,
+                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
+                  alignment: Alignment.topRight,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Container(
-            width: 468,
-            height: 81,
-            decoration: BoxDecoration(
-              color: AppColors.antiflashWhite,
-              borderRadius: BorderRadius.circular(4),
+          const SizedBox(height: 5),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Container(
+              width: 468,
+              height: AppCustomResponsive.isTabletSmall(context) ? 75 : 92,
+              decoration: BoxDecoration(
+                color: AppColors.antiflashWhite,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppString.pleaseNoteYourCourse,
+                    style:
+                        AppText.title_14_5.copyWith(color: AppColors.bodyText),
+                  ),
+                ],
+              ),
             ),
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+          const SizedBox(height: 15),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  AppString.pleaseNoteYourCourse,
-                  style: AppText.title_14_5.copyWith(color: AppColors.bodyText),
+                Container(
+                  width: dateRangeBoxWidth,
+                  height: 43,
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: AppColors.lavanderLight)),
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppString.from,
+                        style: AppText.title_14_4
+                            .copyWith(color: AppColors.spaceCadet),
+                      ),
+                      Expanded(
+                        child: TextField(
+                          style: AppText.title_14_6
+                              .copyWith(color: AppColors.spaceCadet),
+                          textAlign: TextAlign.center,
+                          controller: fromDateController,
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(
+                                bottom:
+                                    AppCustomResponsive.isTabletSmall(context)
+                                        ? 21
+                                        : 16),
+                            border: InputBorder.none,
+                          ),
+                          onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                  builder: (_) => const ReportScreen())),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Container(
+                  width: 20,
+                  height: 1,
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      border: Border.all(color: AppColors.frenchGrey)),
+                ),
+                const SizedBox(width: 4),
+                Container(
+                  width: dateRangeBoxWidth,
+                  height: 43,
+                  decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: AppColors.lavanderLight)),
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppString.to,
+                        style: AppText.title_14_4
+                            .copyWith(color: AppColors.spaceCadet),
+                      ),
+                      Expanded(
+                        child: TextField(
+                          style: AppText.title_14_6
+                              .copyWith(color: AppColors.spaceCadet),
+                          controller: toDateController,
+                          textAlign: TextAlign.center,
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(
+                                bottom:
+                                    AppCustomResponsive.isTabletSmall(context)
+                                        ? 21
+                                        : 16),
+                            border: InputBorder.none,
+                          ),
+                          onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                  builder: (_) => const ReportScreen())),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 216,
-                height: 43,
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: AppColors.lavanderLight)),
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppString.from,
-                      style: AppText.title_14_4
-                          .copyWith(color: AppColors.spaceCadet),
-                    ),
-                    Expanded(
-                      child: TextField(
-                        style: AppText.title_14_5
-                            .copyWith(color: AppColors.spaceCadet),
-                        textAlign: TextAlign.center,
-                        controller: fromDateController,
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.only(bottom: 21),
-                          border: InputBorder.none,
-                        ),
-                        onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                                builder: (_) => const ReportScreen())),
-                      ),
-                    ),
-                  ],
-                ),
+          const SizedBox(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Container(
+              width: 468,
+              height: 280.0,
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(4),
               ),
-              const SizedBox(width: 4),
-              Container(
-                width: 24,
-                height: 1,
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    border: Border.all(color: AppColors.lavanderLight)),
+              child: ScrollableCleanCalendar(
+                calendarController: calendarController,
+                layout: Layout.BEAUTY,
+                calendarCrossAxisSpacing: 0,
+                spaceBetweenCalendars: 2,
+                calendarMainAxisSpacing: 0,
+                spaceBetweenMonthAndCalendar: 0,
+                showWeekdays: false,
+                monthTextAlign: TextAlign.left,
+                monthTextStyle: AppText.title_16_5,
+                dayTextStyle: AppText.title_14_4,
+                daySelectedBackgroundColor: AppColors.blue,
+                daySelectedBackgroundColorBetween: AppColors.aliceBlue,
+                dayRadius: 100,
+                dayAspectRatio: 1.44,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 14.0, horizontal: 0.0),
               ),
-              const SizedBox(width: 4),
-              Container(
-                width: 216,
-                height: 43,
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(4),
-                    border: Border.all(color: AppColors.lavanderLight)),
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppString.to,
-                      style: AppText.title_14_4
-                          .copyWith(color: AppColors.spaceCadet),
-                    ),
-                    Expanded(
-                      child: TextField(
-                        style: AppText.title_14_5
-                            .copyWith(color: AppColors.spaceCadet),
-                        controller: toDateController,
-                        textAlign: TextAlign.center,
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.only(bottom: 21),
-                          border: InputBorder.none,
-                        ),
-                        onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                                builder: (_) => const ReportScreen())),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          Container(
-            // width: 390,
-            width: 468,
-            height: 400.0,
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(4),
-            ),
-
-            child: ScrollableCleanCalendar(
-              calendarController: calendarController,
-              layout: Layout.BEAUTY,
-              calendarCrossAxisSpacing: 0,
-              spaceBetweenCalendars: 4,
-              calendarMainAxisSpacing: 0,
-              spaceBetweenMonthAndCalendar: 0,
-              showWeekdays: false,
-              monthTextAlign: TextAlign.left,
-              daySelectedBackgroundColor: AppColors.blue,
-              daySelectedBackgroundColorBetween: AppColors.aliceBlue,
-              dayRadius: 100,
             ),
           ),
           Container(
-            // width: 390,
-            width: 468,
+            width: AppCustomResponsive.isTabletSmall(context)
+                ? double.infinity
+                : 468,
             height: 216,
             decoration: BoxDecoration(
               color: AppColors.white,
@@ -259,166 +295,201 @@ class ReportScreen extends StatelessWidget {
               border: const Border(
                 top: BorderSide(
                   color: AppColors.lavanderLight,
-                  width: 2,
+                  width: 1,
                 ),
               ),
             ),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(vertical: 16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  AppString.suggestions,
-                  style:
-                      AppText.title_14_7.copyWith(color: AppColors.spaceCadet),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Text(
+                    AppString.suggestions,
+                    style: AppText.title_14_7
+                        .copyWith(color: AppColors.spaceCadet),
+                  ),
                 ),
                 const SizedBox(
                   height: 16,
                 ),
-                Row(
-                  children: [
-                    Flexible(
-                      flex: 0,
-                      child: Container(
-                        width: 120,
-                        height: 60,
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(1000),
-                          border: Border.all(
-                            color: AppColors.lavanderLight,
-                            width: 1,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (AppCustomResponsive.isMobileLarge(context) ||
+                          AppCustomResponsive.isTabletSmall(context))
+                        Flexible(
+                          flex: 0,
+                          child: Container(
+                            width: 120,
+                            height: 60,
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(1000),
+                              border: Border.all(
+                                color: AppColors.lavanderLight,
+                                width: 1,
+                              ),
+                            ),
+                            padding:
+                                const EdgeInsets.fromLTRB(15.0, 8.0, 15.0, 8.0),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Text(AppString.today,
+                                          style: AppText.title_14_5.copyWith(
+                                              color: AppColors.bodyText)),
+                                    ],
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                          // '10 March 2024',
+                                          formatDate(today),
+                                          style: AppText.title_12_4.copyWith(
+                                              color: AppColors.bodyText)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(AppString.today,
-                                    style: AppText.title_14_5
-                                        .copyWith(color: AppColors.bodyText)),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(
-                                    // '10 March 2024',
-                                    formatDate(today),
-                                    style: AppText.title_12_4
-                                        .copyWith(color: AppColors.bodyText)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Flexible(
-                      flex: 0,
-                      child: Container(
-                        width: 220,
-                        height: 60,
-                        decoration: BoxDecoration(
-                          color: AppColors.aliceBlue,
-                          borderRadius: BorderRadius.circular(1000),
-                          border: Border.all(
+                      if (AppCustomResponsive.isMobileLarge(context) ||
+                          AppCustomResponsive.isTabletSmall(context))
+                        const SizedBox(width: 12),
+                      Flexible(
+                        flex: 0,
+                        child: Container(
+                          width: 220,
+                          height: 60,
+                          decoration: BoxDecoration(
                             color: AppColors.aliceBlue,
-                            width: 1,
+                            borderRadius: BorderRadius.circular(1000),
+                            border: Border.all(
+                              color: AppColors.aliceBlue,
+                              width: 1,
+                            ),
+                          ),
+                          padding:
+                              const EdgeInsets.fromLTRB(15.0, 8.0, 15.0, 8.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text(AppString.thisWeek,
+                                        style: AppText.title_14_5
+                                            .copyWith(color: AppColors.blue)),
+                                  ],
+                                ),
+                              ),
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        '${formatDate(thisWeek)} - ${formatDate(today)}',
+                                        style: AppText.title_12_4
+                                            .copyWith(color: AppColors.blue)),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(AppString.thisWeek,
-                                    style: AppText.title_14_5
-                                        .copyWith(color: AppColors.blue)),
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(
-                                    // '9 March 2024 - 15 March 2024',
-                                    '${formatDate(thisWeek)} - ${formatDate(today)}',
-                                    style: AppText.title_12_4
-                                        .copyWith(color: AppColors.blue)),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Container(
-                  width: 468,
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.black.withOpacity(0.2), // Shadow color
-                        spreadRadius: 1, // Spread radius
-                        blurRadius: 2, // Blur radius
-                        offset: const Offset(0, -1), // Offset
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        width: 167,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          color: AppColors.white,
-                          borderRadius: BorderRadius.circular(100),
-                          border: Border.all(
-                            color: AppColors.lavanderLight,
-                            width: 1,
+                const SizedBox(height: 18),
+                Container(
+                  width: AppCustomResponsive.isTabletSmall(context)
+                      ? double.infinity
+                      : 465,
+                  decoration: BoxDecoration(
+                    border: const Border(
+                      top: BorderSide(
+                        color: AppColors.lavanderLight,
+                        width: 1,
+                      ),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.black.withOpacity(0.05),
+                        spreadRadius: 2,
+                        blurRadius: 2,
+                        offset: const Offset(0, -1),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          width: 167,
+                          height: 43,
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(100),
+                            border: Border.all(
+                              color: AppColors.lavanderLight,
+                              width: 1,
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(AppString.cancel,
+                                  style: AppText.title_16_5
+                                      .copyWith(color: AppColors.bodyText))
+                            ],
                           ),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(AppString.cancel,
+                      ),
+                      SizedBox(
+                          width: AppCustomResponsive.isMobileLarge(context) ||
+                                  AppCustomResponsive.isTabletSmall(context)
+                              ? 16
+                              : 8),
+                      Expanded(
+                        child: Container(
+                          width: 167,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: AppColors.blue,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                AppString.downloadReport,
                                 style: AppText.title_16_5
-                                    .copyWith(color: AppColors.bodyText))
-                          ],
+                                    .copyWith(color: AppColors.white),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Container(
-                        width: 167,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          color: AppColors.blue,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              AppString.downloadReport,
-                              style: AppText.title_16_5
-                                  .copyWith(color: AppColors.white),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

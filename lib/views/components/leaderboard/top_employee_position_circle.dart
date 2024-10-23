@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors, AppText;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppCustomResponsive, AppResponsive, AppText;
 
 class TopEmployeePositionCircle extends StatelessWidget {
   final String positionLevel;
@@ -11,6 +12,9 @@ class TopEmployeePositionCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -18,8 +22,8 @@ class TopEmployeePositionCircle extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(100.0),
           child: Container(
-            height: 37.0,
-            width: 37.0,
+            height: !isMobileTab ? 37.0 : 30.0,
+            width: !isMobileTab ? 37.0 : 30.0,
             color: AppColors.white,
           ),
         ),
@@ -28,8 +32,8 @@ class TopEmployeePositionCircle extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(100.0),
           child: Container(
-            height: 29.0,
-            width: 29.0,
+            height: !isMobileTab ? 29.0 : 23.0,
+            width: !isMobileTab ? 29.0 : 23.0,
             decoration: BoxDecoration(
               gradient: color is Gradient ? color : null,
               color: color is Color ? color : null,
@@ -37,9 +41,13 @@ class TopEmployeePositionCircle extends StatelessWidget {
             child: Center(
               child: Text(
                 positionLevel,
-                style: AppText.title_16_6.copyWith(
-                  color: AppColors.white,
-                ),
+                style: !isMobileTab
+                    ? AppText.title_16_6.copyWith(
+                        color: AppColors.white,
+                      )
+                    : AppText.title_14_6.copyWith(
+                        color: AppColors.white,
+                      ),
               ),
             ),
           ),

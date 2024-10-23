@@ -19,6 +19,7 @@ import 'package:hslms/common/config/app_packages.dart'
         HomePage,
         LeaderboardPage,
         LoginPage,
+        MilestonePage,
         Notifications,
         PathwaysPage,
         RewardCenter,
@@ -46,6 +47,7 @@ class _MainPageState extends State<MainPage> {
   int? _courseId;
   String? _fullName;
   bool _coursesPageLoaded = false;
+  bool _milestonePageLoaded = false;
 
   removeSession() async {
     SessionProvider sessionController = SessionProvider();
@@ -65,6 +67,7 @@ class _MainPageState extends State<MainPage> {
         courseId: _courseId,
         fullName: _fullName,
         onCourseIdChanged: _handleCourseIdChanged,
+        onMilestoneIdChanged: _handleMilestoneIdChanged,
       ),
       if (_selectedIndex == 1 && _coursesPageLoaded)
         CoursesPage(
@@ -75,9 +78,10 @@ class _MainPageState extends State<MainPage> {
         const AllCoursesPage(),
       const GradebookPage(),
       const LeaderboardPage(),
-      PathwaysPage(
-        onTapped: (courseId, fullName) {},
-      ),
+      if (_selectedIndex == 4 && _milestonePageLoaded)
+        MilestonePage(filterId: _courseId!)
+      else
+        const PathwaysPage(),
       const EventsPage(),
       const SocialWallPage(),
     ];
@@ -111,27 +115,33 @@ class _MainPageState extends State<MainPage> {
                           Notifications(notificationsCount: '1'),
                           SizedBox(width: 24),
                         ],
+                      )
+                    else
+                      const Padding(
+                        padding: EdgeInsets.only(right: 20.0),
+                        child: Notifications(notificationsCount: '1'),
                       ),
 
-                    if (!AppResponsive.isMobile(context))
-                      Builder(
-                        builder: (context) {
-                          final userProvider =
-                              Provider.of<UserProvider>(context);
-                          return AppFutureBuilder(
-                            fetchData: () => userProvider.fetchUserData(),
-                            successBuilder: () {
-                              return UserProfile(
-                                username: userProvider.fullName,
-                                userEmail: userProvider.email,
-                                profilePicUrl: userProvider.userPictureUrl,
-                                onRemoveSession: removeSession,
-                              );
-                            },
-                            errorBuilder: (error) => Text('Error: $error'),
-                          );
-                        },
-                      ),
+                    Builder(
+                      builder: (context) {
+                        final userProvider = Provider.of<UserProvider>(context);
+                        return AppFutureBuilder(
+                          fetchData: () => userProvider.fetchUserData(),
+                          successBuilder: () {
+                            return UserProfile(
+                              username: userProvider.fullName,
+                              userEmail: userProvider.email,
+                              profilePicUrl: userProvider.userPictureUrl,
+                              onRemoveSession: removeSession,
+                              showUserDetails: !AppResponsive.isMobile(context)
+                                  ? false
+                                  : true,
+                            );
+                          },
+                          errorBuilder: (error) => Text('Error: $error'),
+                        );
+                      },
+                    ),
                   ],
                 ),
                 drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
@@ -139,7 +149,8 @@ class _MainPageState extends State<MainPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.only(left: 15),
+                      padding: EdgeInsets.only(
+                          left: !AppResponsive.isMobile(context) ? 15 : 0),
                       child:
                           !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),
@@ -156,23 +167,37 @@ class _MainPageState extends State<MainPage> {
     return Drawer(
       backgroundColor: AppColors.antiflashWhite,
       elevation: 0,
-      width: !AppResponsive.isMobile(context)
-          ? 112
-          : (MediaQuery.of(context).size.width) -
-              (MediaQuery.of(context).size.width / 8),
+      width: !AppResponsive.isMobile(context) ? 112 : 305,
       child: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.only(
-                  top: AppResponsive.isMobile(context) ? 32 : 0,
+                  top: AppResponsive.isMobile(context) ? 25 : 0,
                   left: AppResponsive.isMobile(context) ? 24 : 0,
                   right: AppResponsive.isMobile(context) ? 24 : 0,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left: 220.0),
+                      child: SizedBox(
+                        width: 35.0,
+                        height: 30.0,
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                          child: const Icon(
+                            Icons.close_rounded,
+                            color: AppColors.frenchGrey,
+                            size: 30.0,
+                          ),
+                        ),
+                      ),
+                    ),
                     if (AppResponsive.isMobile(context))
                       Builder(
                         builder: (context) {
@@ -185,6 +210,7 @@ class _MainPageState extends State<MainPage> {
                                 username: userProvider.fullName,
                                 userEmail: userProvider.email,
                                 profilePicUrl: userProvider.userPictureUrl,
+                                showUserDetails: false,
                               );
                             },
                             errorBuilder: (error) => Text('Error: $error'),
@@ -340,6 +366,10 @@ class _MainPageState extends State<MainPage> {
         _coursesPageLoaded = false;
         _updateScreens();
       }
+      if (selectedIndex != 4) {
+        _milestonePageLoaded = false;
+        _updateScreens();
+      }
     });
   }
 
@@ -354,6 +384,14 @@ class _MainPageState extends State<MainPage> {
       _courseId = courseId;
       _fullName = fullName;
       _coursesPageLoaded = true;
+      _updateScreens();
+    });
+  }
+
+  void _handleMilestoneIdChanged(int? courseId) {
+    setState(() {
+      _courseId = courseId;
+      _milestonePageLoaded = true;
       _updateScreens();
     });
   }

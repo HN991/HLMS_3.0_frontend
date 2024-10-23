@@ -43,6 +43,8 @@ class MyProgressBarChart extends StatelessWidget {
                       .reduce((curr, next) =>
                           curr.completed > next.completed ? curr : next)
                       .completed;
+                  // If maxValue is 0, set it to 10
+                  final adjustedMaxValue = maxValue == 0 ? 10 : maxValue;
                   return BarChart(
                     BarChartData(
                       barGroups: barData,
@@ -51,7 +53,7 @@ class MyProgressBarChart extends StatelessWidget {
                         show: true,
                         leftTitles: AxisTitles(
                           sideTitles: SideTitles(
-                            interval: maxValue / 4,
+                            interval: adjustedMaxValue / 4,
                             showTitles: true,
                             reservedSize: 50,
                           ),
@@ -69,15 +71,15 @@ class MyProgressBarChart extends StatelessWidget {
                         ),
                       ),
                       gridData: FlGridData(
-                        horizontalInterval: maxValue / 4,
+                        horizontalInterval: adjustedMaxValue / 4,
                         show: true,
                         drawVerticalLine: false,
                       ),
                       barTouchData: BarTouchData(
                         touchTooltipData: BarTouchTooltipData(
                           maxContentWidth: 166,
-                          tooltipBgColor: AppColors
-                              .white, // Background color of the tooltip
+                          // tooltipBgColor: AppColors
+                          //     .white, // Background color of the tooltip
                           tooltipRoundedRadius: 8,
                           tooltipBorder: const BorderSide(
                             color: AppColors.blue,
@@ -114,6 +116,10 @@ class MyProgressBarChart extends StatelessWidget {
     final maxValue = progress
         .reduce((curr, next) => curr.completed > next.completed ? curr : next)
         .completed;
+    // If maxValue is 0, set it to 10
+    final adjustedMaxValue = maxValue == 0 ? 10 : maxValue;
+
+    // print(adjustedMaxValue);
     return progress.map((item) {
       return BarChartGroupData(
         x: item.month - 1, // x value starts from 0
@@ -124,7 +130,7 @@ class MyProgressBarChart extends StatelessWidget {
             width: 10,
             backDrawRodData: BackgroundBarChartRodData(
               show: true,
-              toY: maxValue.toDouble(),
+              toY: adjustedMaxValue.toDouble(),
               color: AppColors.white,
             ),
           ),

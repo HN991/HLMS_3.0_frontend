@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppResponsive, AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppCustomResponsive, AppResponsive;
 
 class ToolBar extends StatelessWidget implements PreferredSizeWidget {
   final String logoUrl;
@@ -14,9 +15,13 @@ class ToolBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.antiflashWhite,
+      backgroundColor: !AppResponsive.isMobile(context)
+          ? AppColors.antiflashWhite
+          : AppColors.white,
       elevation: 0.5,
-      shadowColor: AppColors.lavanderLight,
+      shadowColor: !AppResponsive.isMobile(context)
+          ? AppColors.lavanderLight
+          : AppColors.transparent,
       surfaceTintColor: AppColors.antiflashWhite,
       centerTitle: false,
       title: !AppResponsive.isMobile(context)
@@ -26,8 +31,18 @@ class ToolBar extends StatelessWidget implements PreferredSizeWidget {
               width: 147,
               child: Image.asset(logoUrl),
             )
-          : null,
+          : Container(
+              margin: EdgeInsets.only(
+                  left: !AppCustomResponsive.isMobileSmall(context) ? 70 : 10),
+              height: 35,
+              child: Image.asset(logoUrl),
+            ),
       actions: actions,
+      iconTheme: IconThemeData(
+          color: !AppResponsive.isMobile(context)
+              ? AppColors.black
+              : AppColors.unselectedGrey,
+          size: !AppResponsive.isMobile(context) ? null : 29.0),
     );
   }
 

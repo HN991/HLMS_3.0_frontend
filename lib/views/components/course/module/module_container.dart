@@ -4,6 +4,7 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppCustomResponsive,
+        AppResponsive,
         AppString,
         AppText,
         CoursePageResponsive,
@@ -44,6 +45,13 @@ class ModuleContainer extends StatelessWidget {
         CoursePageResponsive().getModuleContainerHeight(context);
     final double width =
         CoursePageResponsive().getModuleContainerWidth(context);
+    final double radius = CoursePageResponsive().getModuleRadius(context);
+    final double centerContainerSize =
+        CoursePageResponsive().getModuleCenterContainerSize(context);
+    final double centerIconSize =
+        CoursePageResponsive().getModuleCenterIconSize(context);
+    final TextStyle myCurrentModuleTextStyle =
+        CoursePageResponsive().getMyCurrentModuleTextStyle(context);
 
     return Column(
       children: modules.map((item) {
@@ -65,6 +73,10 @@ class ModuleContainer extends StatelessWidget {
           moduleContainerColor = AppColors.white;
           badgeWidget = MyCompletedModuleProgress(
             completedModuleCount: completedModuleCount,
+            radius: radius,
+            centerContainerSize: centerContainerSize,
+            lineWidth: 5.0,
+            iconSize: centerIconSize,
           );
         } else if (completedModuleCount >= 1 &&
             completedModuleCount < totalModuleCount) {
@@ -74,8 +86,12 @@ class ModuleContainer extends StatelessWidget {
           moduleButtonBorderColor = AppColors.blue;
           moduleContainerColor = AppColors.blue;
           badgeWidget = MyCurrentModuleProgress(
-              totalModuleCount: totalModuleCount,
-              completedModuleCount: completedModuleCount);
+            totalModuleCount: totalModuleCount,
+            completedModuleCount: completedModuleCount,
+            radius: radius,
+            centerContainerSize: centerContainerSize,
+            myCurrentModuleTextStyle: myCurrentModuleTextStyle,
+          );
         } else if (completedModuleCount == 0) {
           if (modulesWithoutActivityStatus == 0) {
             moduleDisplayText = AppString.unlock;
@@ -90,6 +106,9 @@ class ModuleContainer extends StatelessWidget {
               iconColor: AppColors.white,
               centerContainerColor: AppColors.white.withOpacity(0.1),
               iconUsage: 'unlock',
+              radius: radius,
+              centerContainerSize: centerContainerSize,
+              iconSize: centerIconSize,
             );
           } else {
             moduleDisplayText = AppString.startLearning;
@@ -103,6 +122,9 @@ class ModuleContainer extends StatelessWidget {
               backgroundColor: AppColors.grey,
               iconColor: AppColors.grey,
               centerContainerColor: AppColors.grey.withOpacity(0.2),
+              radius: radius,
+              centerContainerSize: centerContainerSize,
+              iconSize: centerIconSize,
             );
           }
         } else {
@@ -117,6 +139,9 @@ class ModuleContainer extends StatelessWidget {
             backgroundColor: AppColors.white,
             iconColor: AppColors.white,
             centerContainerColor: AppColors.white.withOpacity(0.1),
+            radius: radius,
+            centerContainerSize: centerContainerSize,
+            iconSize: centerIconSize,
           );
         }
 
@@ -150,7 +175,9 @@ class ModuleContainer extends StatelessWidget {
         );
 
         return Container(
-          padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
+          padding: AppResponsive.isMobile(context)
+              ? const EdgeInsets.symmetric(vertical: 3.0, horizontal: 10.0)
+              : const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
           child: Center(
             child: Column(
               children: [
@@ -164,8 +191,9 @@ class ModuleContainer extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
+                        flex: 2,
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(40, 0, 12, 0),
+                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                           child: Center(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -175,8 +203,9 @@ class ModuleContainer extends StatelessWidget {
                         ),
                       ),
                       Expanded(
+                        flex: 5,
                         child: Container(
-                          padding: const EdgeInsets.only(left: 24),
+                          padding: const EdgeInsets.only(left: 0),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,7 +230,13 @@ class ModuleContainer extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     (completedModuleCount == 0)
-                                        ? const Icon(Icons.lock)
+                                        ? Icon(
+                                            Icons.lock,
+                                            size: AppCustomResponsive
+                                                    .isMobileSmall(context)
+                                                ? 10
+                                                : 23.0,
+                                          )
                                         : const SizedBox.shrink(),
                                     Text(
                                       (completedModuleCount != 0)
@@ -216,24 +251,31 @@ class ModuleContainer extends StatelessWidget {
                         ),
                       ),
                       Expanded(
+                        flex: 3,
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
-                            padding: const EdgeInsets.only(right: 42),
+                            padding: const EdgeInsets.only(right: 0),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 ModuleDefaultButton(
                                   commonButtonText: moduleDisplayText,
-                                  fontSize: isMobileLarge
-                                      ? width * 0.008
-                                      : width * 0.014,
+                                  fontSize: AppResponsive.isMobile(context)
+                                      ? !AppCustomResponsive.isMobileSmall(
+                                              context)
+                                          ? width * 0.008
+                                          : width * 0.015
+                                      : AppCustomResponsive.isTabletSmall(
+                                              context)
+                                          ? width * 0.0113
+                                          : width * 0.014,
                                   textColor: moduleTextColor,
                                   buttonColor: moduleButtonColor,
                                   borderColor: moduleButtonBorderColor,
                                   onPressed: onPressed,
-                                  style: AppText.title_16_5.copyWith(
+                                  style: AppText.title_14_5.copyWith(
                                     color: AppColors.white,
                                   ),
                                 ),

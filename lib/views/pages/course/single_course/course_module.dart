@@ -17,22 +17,27 @@ class CourseModule extends StatelessWidget {
   final int courseId;
   final String? fullName;
   const CourseModule(
-      {Key? key,
+      {super.key,
       required this.onPressed,
       required this.courseId,
-      this.fullName})
-      : super(key: key);
+      this.fullName});
 
   @override
   Widget build(BuildContext context) {
     final double width =
         CoursePageResponsive().getModuleContainerWidth(context);
+    final double moduleContainerPaddingVertical =
+        CoursePageResponsive().getModuleContainerPaddingVertical(context);
+    final double moduleContainerPaddingHorizontal =
+        CoursePageResponsive().getModuleContainerPaddingHorizontal(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
         backgroundColor: AppColors.backgroundGrey,
         body: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
+          padding: EdgeInsets.symmetric(
+              vertical: moduleContainerPaddingVertical,
+              horizontal: moduleContainerPaddingHorizontal),
           child: Container(
             width: width,
             color: AppColors.backgroundGrey,

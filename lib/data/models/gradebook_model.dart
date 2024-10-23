@@ -15,7 +15,7 @@ class GradebookModel {
   final bool? completionhascriteria;
   final bool? completionusertracked;
   final int? category;
-  final double progress;
+  final dynamic progress;
   final bool? completed;
   final int? startdate;
   final int? enddate;
@@ -98,7 +98,7 @@ class GradebookModel {
       completionhascriteria: _parseBool(json['completionhascriteria']),
       completionusertracked: _parseBool(json['completionusertracked']),
       category: json['category'],
-      progress: json['progress'] as double? ?? 0,
+      progress: _parseType(json["progress"]),
       completed: _parseBool(json['completed']),
       startdate: json['startdate'],
       enddate: json['enddate'],
@@ -184,5 +184,17 @@ class Overviewfile {
       timemodified: json['timemodified'],
       mimetype: json['mimetype'],
     );
+  }
+}
+
+dynamic _parseType(dynamic value) {
+  if (value is int) {
+    return value.toDouble();
+  } else if (value is double) {
+    return value;
+  } else if (value is String) {
+    return double.tryParse(value);
+  } else {
+    return null;
   }
 }

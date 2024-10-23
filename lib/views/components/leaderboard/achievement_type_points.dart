@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppNumberFormats, AppText, LeaderboardResponsive;
+    show
+        AppColors,
+        AppCustomResponsive,
+        AppNumberFormats,
+        AppResponsive,
+        AppText,
+        LeaderboardResponsive;
 
 class AchievementTypePoints extends StatelessWidget {
   final String achievementType;
@@ -15,6 +21,9 @@ class AchievementTypePoints extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     final double leftPadding =
         LeaderboardResponsive().getAchievementTypePointsLeftPadding(context);
 
@@ -28,12 +37,14 @@ class AchievementTypePoints extends StatelessWidget {
         children: [
           Text(
             achievementType,
-            style: AppText.title_14_5.copyWith(color: AppColors.spaceCadet),
+            style: !isMobileTab
+                ? AppText.title_14_5.copyWith(color: AppColors.spaceCadet)
+                : AppText.title_11_5.copyWith(color: AppColors.spaceCadet),
           ),
           SizedBox(
             width: containerWidth,
             child: Center(
-              child: _buildAchievementTypePointsWidget(),
+              child: _buildAchievementTypePointsWidget(isMobileTab),
             ),
           ),
         ],
@@ -41,8 +52,8 @@ class AchievementTypePoints extends StatelessWidget {
     );
   }
 
-  Widget _buildAchievementTypePointsWidget() {
-    if (achievementPoints is double) {
+  Widget _buildAchievementTypePointsWidget(bool isMobileTab) {
+    if (achievementPoints is int) {
       // Handle numeric achievement points
       return FittedBox(
         fit: BoxFit.scaleDown,
@@ -50,7 +61,9 @@ class AchievementTypePoints extends StatelessWidget {
           AppNumberFormats.numberFormatMBTQ(achievementPoints),
           maxLines: 1,
           overflow: TextOverflow.clip,
-          style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+          style: !isMobileTab
+              ? AppText.title_14_6.copyWith(color: AppColors.spaceCadet)
+              : AppText.title_10_7.copyWith(color: AppColors.spaceCadet),
         ),
       );
     } else if (achievementPoints is String) {
@@ -61,7 +74,9 @@ class AchievementTypePoints extends StatelessWidget {
           achievementPoints,
           maxLines: 1,
           overflow: TextOverflow.clip,
-          style: AppText.title_14_6.copyWith(color: AppColors.spaceCadet),
+          style: !isMobileTab
+              ? AppText.title_14_6.copyWith(color: AppColors.spaceCadet)
+              : AppText.title_10_7.copyWith(color: AppColors.spaceCadet),
         ),
       );
     } else if (achievementPoints is Image) {

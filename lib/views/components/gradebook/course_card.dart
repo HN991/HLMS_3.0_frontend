@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppCustomResponsive,
         AppFonts,
         AppImages,
         AppResponsive,
         AppString,
         AppText,
-        GradebookPageResponsive,
-        ProgressBar,
         ExamDetailsScreen,
-        GetCertificateScreen;
+        GetCertificateScreen,
+        GradebookPageResponsive,
+        ProgressBar;
 
 class CourseCard extends StatefulWidget {
   final String courseModules;
@@ -25,7 +26,7 @@ class CourseCard extends StatefulWidget {
   final String hasCertificate;
 
   const CourseCard({
-    Key? key,
+    super.key,
     required this.courseModules,
     required this.completeModules,
     required this.courseTitle,
@@ -36,7 +37,7 @@ class CourseCard extends StatefulWidget {
     required this.courseExamData,
     required this.certificateButtonText,
     required this.hasCertificate,
-  }) : super(key: key);
+  });
 
   @override
   State<CourseCard> createState() => _CourseCardState();
@@ -59,20 +60,20 @@ class _CourseCardState extends State<CourseCard> {
         .getGradebookCourseCardProgressBarWidth(context);
     final double heightDetails =
         GradebookPageResponsive().getGradebookCourseCardDetailsHeight(context);
-
-    // double completionPercentage = (double.parse(widget.completeModules) /
-    //         double.parse(widget.courseModules)) *
-    //     100;
-
-    bool isMobile = AppResponsive.isMobile(context);
+    final double certificateBtnWidth =
+        GradebookPageResponsive().getCertificateBtnWidth(context);
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
 
     return Container(
       width: width,
       // height: isExpanded ? 600.0 : 336.0,
-      height: isMobile
-          ? (isExpanded ? (widget.exams == '0' ? 380.0 : 608.0) : 485.0)
-          : (isExpanded ? (widget.exams == '0' ? 380.0 : 608.0) : 336.0),
-      padding: const EdgeInsets.all(16),
+      height: isMobileTab
+          ? (isExpanded ? (widget.exams == '0' ? 380.0 : 608.0) : 392.0)
+          : (isExpanded ? (widget.exams == '0' ? 333.0 : 560.0) : 290.0),
+      padding: !isMobileTab
+          ? const EdgeInsets.symmetric(horizontal: 20, vertical: 13)
+          : const EdgeInsets.all(13),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
@@ -81,7 +82,7 @@ class _CourseCardState extends State<CourseCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          if (!AppResponsive.isMobile(context)) ...[
+          if (!isMobileTab) ...[
             Row(
               children: [
                 // First Column
@@ -99,29 +100,39 @@ class _CourseCardState extends State<CourseCard> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(10.0),
                             child: SizedBox(
-                              width: 212.0,
-                              height: 186.0,
+                              width: AppCustomResponsive.isTabletMedium(context)
+                                  ? 170
+                                  : 212.0,
+                              height: 170.0,
                               child: Image.network(
                                 widget.courseImage,
                                 fit: BoxFit.cover,
                               ),
                             ),
                           ),
-                          const SizedBox(
-                            width: 32,
+                          SizedBox(
+                            width: AppCustomResponsive.isTabletMedium(context)
+                                ? 5
+                                : 25,
                           ),
                           // Text Container
                           Expanded(
                             child: Container(
-                              padding: const EdgeInsets.all(8.0),
+                              padding:
+                                  const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    widget.courseTitle,
-                                    style: AppText.title_20_7.copyWith(
-                                      color: AppColors.spaceCadet,
+                                  SizedBox(
+                                    height: 55.5,
+                                    child: Text(
+                                      widget.courseTitle,
+                                      style: AppText.title_20_7.copyWith(
+                                        color: AppColors.spaceCadet,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.clip,
                                     ),
                                   ),
                                   const SizedBox(height: 8.0),
@@ -186,7 +197,7 @@ class _CourseCardState extends State<CourseCard> {
                                   //     ),
                                   //   ],
                                   // ),
-                                  const SizedBox(height: 16.0),
+                                  const SizedBox(height: 27.0),
                                   ProgressBar(
                                     progressBarWidth: progressBarWidth,
                                     progressBarHeight: 12,
@@ -194,8 +205,9 @@ class _CourseCardState extends State<CourseCard> {
                                     progressColor: AppColors.green,
                                     progressBackgroundColor:
                                         AppColors.antiflashWhite,
+                                    horizontalPadding: 0,
                                   ),
-                                  const SizedBox(height: 16.0),
+                                  const SizedBox(height: 10.0),
                                   Row(
                                     children: [
                                       Expanded(
@@ -235,7 +247,7 @@ class _CourseCardState extends State<CourseCard> {
                                               ),
                                             ),
                                             TextSpan(
-                                              text: '/',
+                                              text: ' / ',
                                               style:
                                                   AppText.title_14_4.copyWith(
                                                 color: AppColors.frenchGrey,
@@ -265,16 +277,16 @@ class _CourseCardState extends State<CourseCard> {
                     ),
                   ],
                 ),
-                const SizedBox(
-                  width: 32,
+                SizedBox(
+                  width: AppCustomResponsive.isTabletMedium(context) ? 5 : 32,
                 ),
                 Container(
                   width: 1,
                   height: 182,
                   color: AppColors.lavanderLight,
                 ),
-                const SizedBox(
-                  width: 32,
+                SizedBox(
+                  width: AppCustomResponsive.isTabletMedium(context) ? 5 : 32,
                 ),
                 // Second Column
                 Column(
@@ -297,34 +309,51 @@ class _CourseCardState extends State<CourseCard> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Center(
-                            child: SizedBox(
-                              width: 320.0,
-                              height: 48.0,
-                              child: ElevatedButton(
-                                onPressed: widget.hasCertificate == "Yes" &&
-                                        widget.completionPercentage == 100
-                                    ? () => {}
-                                    : null,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.blue,
-                                  elevation: 0,
+                          SizedBox(
+                            width: certificateBtnWidth,
+                            height: 48.0,
+                            child: ElevatedButton(
+                              onPressed: widget.hasCertificate == "Yes" &&
+                                      widget.completionPercentage == 100
+                                  ? () => {}
+                                  : null,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.blue,
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 0),
+                                shadowColor: Colors.transparent,
+                                elevation: 0,
+                              ).copyWith(
+                                backgroundColor:
+                                    WidgetStateProperty.resolveWith<Color>(
+                                  (Set<WidgetState> states) {
+                                    if (states.contains(WidgetState.disabled)) {
+                                      return AppColors.backgroundGrey;
+                                    }
+                                    return AppColors.blue;
+                                  },
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(AppImages.certificateIcon,
-                                        width: 20.0,
-                                        height: 20.0,
-                                        color: AppColors.white),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      widget.certificateButtonText,
-                                      style: AppText.title_14_5
-                                          .copyWith(color: AppColors.white),
-                                    ),
-                                  ],
-                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(AppImages.certificateIcon,
+                                      width: 20.0,
+                                      height: 20.0,
+                                      color: widget.certificateButtonText ==
+                                              AppString.downloadCertificate
+                                          ? AppColors.white
+                                          : AppColors.frenchGrey),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    widget.certificateButtonText,
+                                    style: AppText.title_14_5.copyWith(
+                                        color: widget.certificateButtonText ==
+                                                AppString.downloadCertificate
+                                            ? AppColors.white
+                                            : AppColors.frenchGrey),
+                                  ),
+                                ],
                               ),
                             ),
                           ),
@@ -407,6 +436,10 @@ class _CourseCardState extends State<CourseCard> {
                           )
                         : Center(
                             child: Table(
+                              columnWidths: const {
+                                0: FractionColumnWidth(0.7),
+                                1: FractionColumnWidth(0.3),
+                              },
                               children: [
                                 TableRow(
                                   decoration: const BoxDecoration(
@@ -468,7 +501,7 @@ class _CourseCardState extends State<CourseCard> {
             ),
           ],
           //for mobile view
-          if (AppResponsive.isMobile(context)) ...[
+          if (isMobileTab) ...[
             SizedBox(
               width: width,
               child: Column(
@@ -476,61 +509,91 @@ class _CourseCardState extends State<CourseCard> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10.0),
-                    child: Image.asset(
+                    child: Image.network(
                       widget.courseImage,
                       fit: BoxFit.cover,
                       width: double.infinity,
-                      height: 186.0,
+                      height: 132.0,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Flexible(
-                        // Allows text to wrap onto multiple lines if needed
                         flex: 2,
-                        child: Text(
-                          widget.courseTitle,
-                          style: AppText.title_16_5.copyWith(
-                            color: AppColors.spaceCadet,
+                        child: SizedBox(
+                          height: 45.0,
+                          child: Text(
+                            widget.courseTitle,
+                            style: AppText.title_16_5.copyWith(
+                              color: AppColors.spaceCadet,
+                            ),
+                            softWrap: true,
+                            maxLines: 2,
+                            overflow: TextOverflow.clip,
                           ),
-                          softWrap: true,
-                          overflow: TextOverflow.visible,
                         ),
                       ),
                       Flexible(
-                        // Ensures button does not stretch excessively
                         flex: 1,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            // Display exam details in a bottom sheet
-                            showModalBottomSheet(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return FractionallySizedBox(
-                                  heightFactor: widget.exams == '0' ? 0.5 : 1.0,
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    child: Center(
-                                      child: ExamDetailsScreen(
-                                        courseTitle: widget.courseTitle,
-                                        courseExamData: widget.courseExamData,
+                        child: SizedBox(
+                          height: 31.0,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              // Display exam details in a bottom sheet
+                              showModalBottomSheet(
+                                context: context,
+                                backgroundColor: AppColors.white,
+                                builder: (BuildContext context) {
+                                  return FractionallySizedBox(
+                                    heightFactor: widget.exams == '0'
+                                        ? AppCustomResponsive.isMobileLarge(
+                                                    context) ||
+                                                AppCustomResponsive
+                                                    .isTabletSmall(context)
+                                            ? 0.698
+                                            : 0.8
+                                        : AppCustomResponsive.isMobileLarge(
+                                                    context) ||
+                                                AppCustomResponsive
+                                                    .isTabletSmall(context)
+                                            ? 1.0
+                                            : 1.08,
+                                    child: SizedBox(
+                                      width: double.infinity,
+                                      child: Center(
+                                        child: ExamDetailsScreen(
+                                          courseTitle: widget.courseTitle,
+                                          courseExamData: widget.courseExamData,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                );
-                              },
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.blue,
-                            elevation: 0,
-                          ),
-                          child: Text(
-                            '${AppString.exams} (${widget.exams})',
-                            style: AppText.title_12_5.copyWith(
-                              color: AppColors.antiflashWhite,
+                                  );
+                                },
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: widget.exams == '0'
+                                  ? AppColors.white
+                                  : AppColors.blue,
+                              elevation: 0,
+                              side: widget.exams == '0'
+                                  ? const BorderSide(
+                                      color: AppColors.frenchGrey, width: 1)
+                                  : BorderSide.none,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 13.0,
+                              ),
+                            ),
+                            child: Text(
+                              '${AppString.exams} (${widget.exams})',
+                              style: AppText.title_12_5.copyWith(
+                                color: widget.exams == '0'
+                                    ? AppColors.spaceCadet
+                                    : AppColors.antiflashWhite,
+                              ),
                             ),
                           ),
                         ),
@@ -596,15 +659,21 @@ class _CourseCardState extends State<CourseCard> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16.0),
-                  ProgressBar(
-                    progressBarWidth: progressBarWidth,
-                    progressBarHeight: 12,
-                    percentage: widget.completionPercentage,
-                    progressColor: AppColors.green,
-                    progressBackgroundColor: AppColors.antiflashWhite,
+                  const SizedBox(height: 7.0),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      ProgressBar(
+                        progressBarWidth: progressBarWidth,
+                        progressBarHeight: 10,
+                        percentage: widget.completionPercentage,
+                        progressColor: AppColors.green,
+                        progressBackgroundColor: AppColors.antiflashWhite,
+                        horizontalPadding: 0,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 16.0),
+                  const SizedBox(height: 7.0),
                   Row(
                     children: [
                       Expanded(
@@ -638,7 +707,7 @@ class _CourseCardState extends State<CourseCard> {
                               ),
                             ),
                             TextSpan(
-                              text: '/',
+                              text: ' / ',
                               style: AppText.title_14_4.copyWith(
                                 color: AppColors.frenchGrey,
                               ),
@@ -655,20 +724,27 @@ class _CourseCardState extends State<CourseCard> {
                       )
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 23),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       SizedBox(
-                        width: 380.0,
+                        width: certificateBtnWidth,
                         height: 48.0,
                         child: ElevatedButton(
                           onPressed: () {
                             showModalBottomSheet(
                               context: context,
+                              backgroundColor: AppColors.white,
                               builder: (BuildContext context) {
                                 return FractionallySizedBox(
-                                  heightFactor: 0.4,
+                                  heightFactor:
+                                      AppCustomResponsive.isMobileLarge(
+                                                  context) ||
+                                              AppCustomResponsive.isTabletSmall(
+                                                  context)
+                                          ? 0.605
+                                          : 0.85,
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: Center(
@@ -701,7 +777,13 @@ class _CourseCardState extends State<CourseCard> {
                                     ? AppColors.white
                                     : AppColors.frenchGrey,
                               ),
-                              const SizedBox(width: 8),
+                              SizedBox(
+                                  width: AppCustomResponsive.isMobileLarge(
+                                              context) ||
+                                          AppCustomResponsive.isTabletSmall(
+                                              context)
+                                      ? 8
+                                      : 2),
                               Text(
                                 widget.certificateButtonText,
                                 style: AppText.title_14_5.copyWith(

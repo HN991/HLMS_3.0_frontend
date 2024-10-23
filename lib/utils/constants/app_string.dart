@@ -9,6 +9,8 @@ class AppString {
   static const all = 'All';
   static const allCourses = 'All courses';
   static const apr = 'Apr';
+  static const areYouSureYouWantToEnrollInThisLearningPath =
+      'Are you sure you want to enroll in this learning path?';
   static const attempt = 'Attempt';
   static const attemptQuiz = 'Attempt Quiz';
   static const attemptsAllowed = 'Attempts Allowed';
@@ -30,14 +32,18 @@ class AppString {
   static const completedOn = 'Completed on';
   static const completedLessons = 'completed lessons';
   static const completionRatio = 'Completion Ratio';
+  static const confirm = 'Confirm';
+  static const confirmEnrollment = 'Confirm Enrollment';
   static const continues = 'Continue';
   static const continueLastAttempt = 'Continue last attempt';
   static const courseCertificate = 'Course Certificate';
   static const courseOverview = 'Course overview';
   static const courses = 'Courses';
   static const coursesCompleted = 'Courses Completed';
+  static const coursesCompletion = 'Course Completion';
   static const current = 'Current';
   static const currentPage = 'Current Page';
+  static const days = 'Days';
   static const deadline = 'Deadline: ';
   static const dec = 'Dec';
   static const description = 'Description';
@@ -46,6 +52,7 @@ class AppString {
   static const downloadReport = 'Download Report';
   static const earnedBadges = 'Earned badges';
   static const enrolled = 'Enrolled';
+  static const enrollInToLearningPath = 'Enroll in to Learning path';
   static const enrollNow = 'Enroll now';
   static const essay = 'Essay';
   static const events = 'Events';
@@ -92,6 +99,7 @@ class AppString {
   static const lesson = 'Lesson';
   static const lessons = 'Lessons';
   static const level = 'Level';
+  static const levelUpXp = 'Level Up XP';
   static const likes = 'likes';
   static const loading = 'Loading';
   static const login = 'Log in';
@@ -128,9 +136,10 @@ class AppString {
   static const noName = 'No Name';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
-  static const notification = 'Notification';
+  static const notification = 'Notifications';
   static const notPermitted = 'Not permitted';
-  static const noUpcommingEvents = 'No Upcomming events in the next 7 days';
+  static const noUpcommingEvents =
+      'No events are scheduled for the next 7 days';
   static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
@@ -177,6 +186,7 @@ class AppString {
   static const startTyping = 'Start typing...';
   static const state = 'State';
   static const status = 'Status';
+  static const step = 'Step';
   static const submitAll = 'Submit All';
   static const submitAllAndFinish = 'Submit All & Finish';
   static const submitted = 'Submitted';
@@ -214,8 +224,8 @@ class AppString {
   static const unlock = 'Unlock';
   static const unlockYourCertificate =
       'Unlock your certificate upon completion of all lessons. Keep learning to earn your certificate!';
-  static const upcomingEvent =
-      'Upcoming Event'; //this related to upcoming deadline
+  static const upcomingEvents =
+      'Upcoming Events'; //this related to upcoming deadline
   static const username = 'Username';
   static const viewAll = 'View all';
   static const vs = 'VS';
@@ -225,7 +235,6 @@ class AppString {
   static const xp = 'XP';
   static const xpGoal = 'XP Goal';
   static const xpPoints = 'XP Points';
-  static const xpToLevelUp = 'XP to Level Up';
   static const you = 'You';
   static const youAreNotAllowedToReviewThisQuiz =
       'You are not allowed to review this quiz';

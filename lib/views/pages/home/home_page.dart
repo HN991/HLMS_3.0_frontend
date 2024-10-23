@@ -14,6 +14,7 @@ import 'package:hslms/common/config/app_packages.dart'
         EarnedBadgesPage,
         GreetingWithName,
         HomeResponsive,
+        MilestonePage,
         MyCoursePage,
         MyCurrentModulePage,
         MyProgressBarPage,
@@ -29,6 +30,7 @@ class HomePage extends StatefulWidget {
   final int? courseId;
   final String? fullName;
   final Function(int, String?) onCourseIdChanged;
+  final Function(int) onMilestoneIdChanged;
 
   const HomePage({
     super.key,
@@ -36,6 +38,7 @@ class HomePage extends StatefulWidget {
     this.courseId,
     this.fullName,
     required this.onCourseIdChanged,
+    required this.onMilestoneIdChanged,
   });
 
   @override
@@ -45,7 +48,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   bool loadAllCourseWindow = false;
   bool loadCourseWindow = false;
+  bool loadMilestoneWindow = false;
   bool coursesPageLoaded = false;
+  bool milestonePageLoaded = false;
   int? courseId;
   String? fullName;
 
@@ -75,6 +80,18 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  void toggleLoadMilestoneWindow(int courseId) {
+    setState(() {
+      this.courseId = courseId;
+      if (!loadMilestoneWindow) {
+        loadMilestoneWindow = true;
+        milestonePageLoaded = true;
+        updateSelectedIndex(4);
+        widget.onMilestoneIdChanged(courseId);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     var socialPostProvider = Provider.of<SocialPostProvider>(context);
@@ -84,324 +101,352 @@ class _HomePageState extends State<HomePage> {
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
         body: !loadAllCourseWindow
-            ? (!loadCourseWindow
-                ? Container(
-                    color: AppColors.antiflashWhite,
-                    child: Padding(
-                      padding: !AppResponsive.isMobile(context)
-                          ? const EdgeInsets.all(16.0)
-                          : const EdgeInsets.only(top: 10),
-                      child: CustomScrollView(
-                        slivers: [
-                          SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: Column(
-                              children: [
-                                Builder(builder: (context) {
-                                  final userProvider =
-                                      Provider.of<UserProvider>(context);
-                                  return AppFutureBuilder(
-                                    fetchData: () =>
-                                        userProvider.fetchUserData(),
-                                    successBuilder: () {
-                                      return GreetingWithName(
-                                        firstName: userProvider.firstName,
+            ? (!loadMilestoneWindow
+                ? (!loadCourseWindow
+                    ? Container(
+                        color: AppColors.antiflashWhite,
+                        child: Padding(
+                          padding: !AppResponsive.isMobile(context)
+                              ? const EdgeInsets.all(16.0)
+                              : const EdgeInsets.only(top: 10, left: 15),
+                          child: CustomScrollView(
+                            slivers: [
+                              SliverFillRemaining(
+                                hasScrollBody: false,
+                                child: Column(
+                                  children: [
+                                    Builder(builder: (context) {
+                                      final userProvider =
+                                          Provider.of<UserProvider>(context);
+                                      return AppFutureBuilder(
+                                        fetchData: () =>
+                                            userProvider.fetchUserData(),
+                                        successBuilder: () {
+                                          return GreetingWithName(
+                                            firstName: userProvider.firstName,
+                                          );
+                                        },
+                                        errorBuilder: (error) =>
+                                            Text('Error: $error'),
+                                        loadingIndicatorHeight: 43.0,
                                       );
-                                    },
-                                    errorBuilder: (error) =>
-                                        Text('Error: $error'),
-                                    loadingIndicatorHeight: 43.0,
-                                  );
-                                }),
-                                Container(
-                                  padding: !AppResponsive.isMobile(context)
-                                      ? const EdgeInsets.all(16.0)
-                                      : const EdgeInsets.only(bottom: 16),
-                                  decoration: BoxDecoration(
-                                      color: AppColors.backgroundGrey,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
+                                    }),
+                                    Container(
+                                      padding: !AppResponsive.isMobile(context)
+                                          ? const EdgeInsets.all(16.0)
+                                          : const EdgeInsets.only(bottom: 16),
+                                      decoration: BoxDecoration(
+                                          color: AppColors.backgroundGrey,
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Expanded(
+                                            flex: 4,
+                                            child: Container(
+                                              padding: const EdgeInsets.only(
+                                                  top: 16.0),
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                gradient:
+                                                    AppColors.linearGradient4,
+                                              ),
+                                              //Profile , Earned badges section
+                                              child: Row(
+                                                children: [
+                                                  Expanded(
+                                                    flex: 2,
+                                                    child: SizedBox(
+                                                      height: AppResponsive
+                                                              .isDesktop(
+                                                                  context)
+                                                          ? 350
+                                                          : AppResponsive
+                                                                  .isTablet(
+                                                                      context)
+                                                              ? 645
+                                                              : 610,
+                                                      // user profile card
+                                                      child:
+                                                          const ProfileCard(),
+                                                    ),
+                                                  ),
+                                                  //user earned badges only show in web
+                                                  if (!AppResponsive.isMobile(
+                                                          context) &&
+                                                      !AppResponsive.isTablet(
+                                                          context))
+                                                    const EarnedBadgesPage()
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            width: 10,
+                                          ),
+                                          //Upcomming Course
+                                          if (!AppResponsive.isMobile(
+                                                  context) &&
+                                              !AppResponsive.isTablet(context))
+                                            Expanded(
+                                              flex: 2,
+                                              child: Container(
+                                                padding:
+                                                    const EdgeInsets.all(8),
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  // color: const Color.fromRGBO(243, 246, 255, 1),
+                                                ),
+                                                height: 390,
+                                                child:
+                                                    const UpcomingDeadlinesPage(),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                    if (AppResponsive.isMobile(context) ||
+                                        AppResponsive.isTablet(context))
                                       Expanded(
-                                        flex: 4,
+                                        flex: 1,
                                         child: Container(
-                                          padding:
-                                              const EdgeInsets.only(top: 16.0),
+                                          padding: const EdgeInsets.all(8),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(10),
-                                            gradient: AppColors.linearGradient4,
+                                            // color: const Color.fromRGBO(243, 246, 255, 1),
                                           ),
-                                          //Profile , Earned badges section
-                                          child: Row(
-                                            children: [
-                                              Expanded(
-                                                flex: 2,
-                                                child: SizedBox(
-                                                  height:
-                                                      AppResponsive.isDesktop(
-                                                              context)
-                                                          ? 350
-                                                          : 610,
-                                                  // user profile card
-                                                  child: const ProfileCard(),
-                                                ),
-                                              ),
-                                              //user earned badges only show in web
-                                              if (!AppResponsive.isMobile(
-                                                  context))
-                                                const EarnedBadgesPage()
-                                            ],
-                                          ),
+                                          height: 390,
+                                          child: const UpcomingDeadlinesPage(),
                                         ),
                                       ),
-                                      const SizedBox(
-                                        width: 10,
+                                    //current course list
+                                    Expanded(
+                                      child: MyCoursePage(
+                                        onPressed: () {
+                                          toggleLoadAllCourseWindow();
+                                        },
+                                        onTapped: (courseId, fullName) {
+                                          toggleLoadCourseWindow(
+                                              courseId, fullName!);
+                                        },
+                                        onTappedLearningPath: (courseId) {
+                                          toggleLoadMilestoneWindow(courseId);
+                                        },
                                       ),
-                                      //Upcomming Course
-                                      if (!AppResponsive.isMobile(context))
+                                    ),
+
+                                    //My Current module and my progress
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
                                         Expanded(
                                           flex: 2,
                                           child: Container(
-                                            padding: const EdgeInsets.all(8),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              // color: const Color.fromRGBO(243, 246, 255, 1),
-                                            ),
-                                            height: 390,
-                                            child:
-                                                const UpcomingDeadlinesPage(),
+                                            // height: 750,
+                                            // margin: const EdgeInsets.symmetric(horizontal: 10),
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal:
+                                                    AppResponsive.isMobile(
+                                                            context)
+                                                        ? 2
+                                                        : 10),
+                                            // color: Colors.pink,
+                                            child: const MyCurrentModulePage(),
                                           ),
                                         ),
-                                    ],
-                                  ),
-                                ),
-                                if (AppResponsive.isMobile(context))
-                                  Expanded(
-                                    flex: 1,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(10),
-                                        // color: const Color.fromRGBO(243, 246, 255, 1),
-                                      ),
-                                      height: 390,
-                                      child: const UpcomingDeadlinesPage(),
+                                        SizedBox(
+                                          width: AppResponsive.isMobile(context)
+                                              ? 10
+                                              : 30,
+                                        ),
+                                        // My Progress chart
+                                        if (!AppResponsive.isMobile(context) &&
+                                            !AppResponsive.isTablet(context))
+                                          Expanded(
+                                            flex: 5,
+                                            child: Container(
+                                              color: AppColors.backgroundGrey,
+                                              child: const MyProgressBarPage(),
+                                            ),
+                                          ),
+                                      ],
                                     ),
-                                  ),
-                                //current course list
-                                Expanded(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(16),
-                                    // color: Colors.yellow,
-                                    child: MyCoursePage(
-                                      onPressed: () {
-                                        toggleLoadAllCourseWindow();
-                                      },
-                                      onTapped: (courseId, fullName) {
-                                        toggleLoadCourseWindow(
-                                            courseId, fullName!);
-                                      },
-                                    ),
-                                  ),
-                                ),
+                                    if (AppResponsive.isMobile(context) ||
+                                        AppResponsive.isTablet(context))
+                                      const MyProgressBarPage(),
+                                    //social wall and notificaton
+                                    if (!AppResponsive.isMobile(context) &&
+                                        !AppResponsive.isTablet(context))
+                                      Container(
+                                        padding: const EdgeInsets.all(16),
+                                        margin: const EdgeInsets.only(top: 20),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              flex: 3,
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                padding: const EdgeInsets.only(
+                                                    right: 50, left: 20),
+                                                height: 1000,
+                                                child: Column(
+                                                  children: [
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              16.0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        // crossAxisAlignment:
+                                                        //     CrossAxisAlignment.start,
+                                                        children: [
+                                                          const Text(
+                                                            AppString
+                                                                .socialWall,
+                                                            style: AppText
+                                                                .title_22_7,
+                                                          ),
+                                                          Text(
+                                                            AppString
+                                                                .goToSocialWall,
+                                                            style: AppText
+                                                                .title_16_7
+                                                                .copyWith(
+                                                                    color: AppColors
+                                                                        .blue),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    SizedBox(
+                                                      width: socialWallWidth,
+                                                      height: socialWallHeight,
+                                                      child: ListView.builder(
+                                                        itemCount: 2,
+                                                        itemBuilder:
+                                                            (context, index) {
+                                                          var socialPost =
+                                                              socialPostProvider
+                                                                      .socialPostList[
+                                                                  index];
 
-                                //My Current module and my progress
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: Container(
-                                        // height: 750,
-                                        // margin: const EdgeInsets.symmetric(horizontal: 10),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal:
-                                                AppResponsive.isMobile(context)
-                                                    ? 2
-                                                    : 10),
-                                        // color: Colors.pink,
-                                        child: const MyCurrentModulePage(),
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      width: 30,
-                                    ),
-                                    // My Progress chart
-                                    if (!AppResponsive.isMobile(context))
-                                      Expanded(
-                                        flex: 5,
-                                        child: Container(
-                                          color: AppColors.backgroundGrey,
-                                          child: const MyProgressBarPage(),
+                                                          return SocialPostTile(
+                                                            userFirstName:
+                                                                socialPost
+                                                                    .userFirstName,
+                                                            userLastName:
+                                                                socialPost
+                                                                    .userLastName,
+                                                            userProfilePicURL:
+                                                                'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
+                                                            replyUserCount:
+                                                                socialPost
+                                                                    .replyUserCount
+                                                                    .toString(),
+                                                            postBody: socialPost
+                                                                .postBody,
+                                                            commentCount:
+                                                                socialPost
+                                                                    .commentCount
+                                                                    .toString(),
+                                                            hoursAgo: socialPost
+                                                                .hoursAgo
+                                                                .toString(),
+                                                            likeCount:
+                                                                socialPost
+                                                                    .likeCount
+                                                                    .toString(),
+                                                            postBodyImage:
+                                                                'https://i.postimg.cc/cCrc5758/social-Wall-Post.jpg',
+                                                            postDate: socialPost
+                                                                .postDate,
+                                                          );
+                                                        },
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 20,
+                                            ),
+                                            //notification
+                                            Expanded(
+                                              flex: 1,
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                height: 1000,
+                                                child: Column(
+                                                  children: [
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              16.0),
+                                                      child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          const Text(
+                                                            AppString
+                                                                .notification,
+                                                            style: AppText
+                                                                .title_22_7,
+                                                          ),
+                                                          Text(
+                                                            AppString.viewAll,
+                                                            style: AppText
+                                                                .title_16_7
+                                                                .copyWith(
+                                                              color: AppColors
+                                                                  .blue,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    const SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    const Expanded(
+                                                      child: NotificationPage(),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                   ],
                                 ),
-                                if (AppResponsive.isMobile(context))
-                                  const MyProgressBarPage(),
-                                //social wall and notificaton
-                                if (!AppResponsive.isMobile(context))
-                                  Container(
-                                    padding: const EdgeInsets.all(16),
-                                    margin: const EdgeInsets.only(top: 20),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          flex: 3,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: AppColors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            padding: const EdgeInsets.only(
-                                                right: 50, left: 20),
-                                            height: 1000,
-                                            child: Column(
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(
-                                                      16.0),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    // crossAxisAlignment:
-                                                    //     CrossAxisAlignment.start,
-                                                    children: [
-                                                      const Text(
-                                                        AppString.socialWall,
-                                                        style:
-                                                            AppText.title_22_7,
-                                                      ),
-                                                      Text(
-                                                        AppString
-                                                            .goToSocialWall,
-                                                        style: AppText
-                                                            .title_16_7
-                                                            .copyWith(
-                                                                color: AppColors
-                                                                    .blue),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  width: socialWallWidth,
-                                                  height: socialWallHeight,
-                                                  child: ListView.builder(
-                                                    itemCount: 2,
-                                                    itemBuilder:
-                                                        (context, index) {
-                                                      var socialPost =
-                                                          socialPostProvider
-                                                                  .socialPostList[
-                                                              index];
-
-                                                      return SocialPostTile(
-                                                        userFirstName:
-                                                            socialPost
-                                                                .userFirstName,
-                                                        userLastName: socialPost
-                                                            .userLastName,
-                                                        userProfilePicURL:
-                                                            socialPost
-                                                                .userProfilePicURL,
-                                                        replyUserCount:
-                                                            socialPost
-                                                                .replyUserCount
-                                                                .toString(),
-                                                        postBody:
-                                                            socialPost.postBody,
-                                                        commentCount: socialPost
-                                                            .commentCount
-                                                            .toString(),
-                                                        hoursAgo: socialPost
-                                                            .hoursAgo
-                                                            .toString(),
-                                                        likeCount: socialPost
-                                                            .likeCount
-                                                            .toString(),
-                                                        postBodyImage:
-                                                            socialPost
-                                                                .postBodyImage!,
-                                                        postDate:
-                                                            socialPost.postDate,
-                                                      );
-                                                    },
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 20,
-                                        ),
-                                        //notification
-                                        Expanded(
-                                          flex: 1,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: AppColors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            height: 1000,
-                                            child: Column(
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.all(
-                                                      16.0),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      const Text(
-                                                        AppString.notification,
-                                                        style:
-                                                            AppText.title_22_7,
-                                                      ),
-                                                      Text(
-                                                        AppString.viewAll,
-                                                        style: AppText
-                                                            .title_16_7
-                                                            .copyWith(
-                                                          color: AppColors.blue,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                const SizedBox(
-                                                  height: 10,
-                                                ),
-                                                const Expanded(
-                                                  child: NotificationPage(),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  )
-                : CoursesPage(
-                    courseId: courseId ?? 0,
-                    fullName: fullName,
-                  ))
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    : CoursesPage(
+                        courseId: courseId ?? 0,
+                        fullName: fullName,
+                      ))
+                : MilestonePage(filterId: courseId!))
             : const AllCoursesPage(),
       ),
     );

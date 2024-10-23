@@ -7,4 +7,6 @@ abstract class LearningPathService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   });
+
+  Future<dynamic> sendLearningPathEnrolled(Map<String, dynamic> data);
 }

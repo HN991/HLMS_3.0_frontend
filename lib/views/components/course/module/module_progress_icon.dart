@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, ProgressCircularPercentIndicator, HomeResponsive;
+    show AppColors, ProgressCircularPercentIndicator;
 
 class ModuleProgressIcon extends StatelessWidget {
   final int totalModuleCount;
@@ -9,16 +9,22 @@ class ModuleProgressIcon extends StatelessWidget {
   final Color iconColor;
   final Color centerContainerColor;
   final String? iconUsage;
+  final double radius;
+  final double centerContainerSize;
+  final double iconSize;
 
   const ModuleProgressIcon({
-    Key? key,
+    super.key,
     required this.totalModuleCount,
     required this.completedModuleCount,
     required this.backgroundColor,
     required this.iconColor,
     required this.centerContainerColor,
     this.iconUsage,
-  }) : super(key: key);
+    required this.radius,
+    required this.centerContainerSize,
+    required this.iconSize,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +36,6 @@ class ModuleProgressIcon extends StatelessWidget {
       myCurrentModuleProgress = completedModuleCount / totalModuleCount;
     }
 
-    final double radius = HomeResponsive().getRadius(context);
-    final double centerContainerSize =
-        HomeResponsive().centerContainerSize(context);
     return Expanded(
       flex: 3,
       child: ProgressCircularPercentIndicator(
@@ -46,7 +49,7 @@ class ModuleProgressIcon extends StatelessWidget {
           centerContainerColor: centerContainerColor,
           centerChild: Icon(
             Icons.lock,
-            size: 46,
+            size: iconSize,
             color: iconColor,
           )),
     );

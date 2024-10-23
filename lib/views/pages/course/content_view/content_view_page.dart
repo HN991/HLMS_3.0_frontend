@@ -65,8 +65,8 @@ class _ContentViewPageState extends State<ContentViewPage> {
         child: Padding(
           padding: AppResponsive.isDesktop(context)
               ? const EdgeInsets.all(25.0)
-              : EdgeInsets.fromLTRB(
-                  AppResponsive.isTablet(context) ? 10.0 : 0, 10.0, 12.0, 10.0),
+              : EdgeInsets.fromLTRB(AppResponsive.isTablet(context) ? 10.0 : 12,
+                  10.0, 12.0, 10.0),
           child: Column(
             children: [
               //previous section

@@ -16,12 +16,12 @@ class RatingChart extends StatelessWidget {
   final String courseReviewDescription;
 
   const RatingChart({
-    Key? key,
+    super.key,
     required this.reviewRate,
     required this.noOfReviews,
     required this.courseReviewDescription,
     required this.courseReviewRatingChartSampleData,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

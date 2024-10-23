@@ -15,11 +15,11 @@ class AboutTheCourse extends StatelessWidget {
   final String? hasCertificate;
 
   const AboutTheCourse({
-    Key? key,
+    super.key,
     required this.noOfLessons,
     required this.courseOverviewDescription,
     required this.hasCertificate,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

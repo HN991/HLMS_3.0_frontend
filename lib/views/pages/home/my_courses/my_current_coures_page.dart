@@ -5,7 +5,6 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppDateTimeFormats,
         AppFutureBuilder,
-        AppImages,
         AppProviders,
         AppString,
         CourseWidget,
@@ -53,15 +52,18 @@ class MyCurrentCouresPage extends StatelessWidget {
                             DateTime.parse(deadline).difference(DateTime.now());
                         final String imageUrl = enrol.overviewfiles.isNotEmpty
                             ? enrol.overviewfiles[0].fileurl
-                            : AppImages.banner;
+                            : 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg';
+
+                        final progress = enrol.progress != null
+                            ? double.parse(enrol.progress!.toStringAsFixed(2))
+                            : 0.0;
 
                         return CourseWidget(
                           imageUrl: imageUrl,
                           title: enrol.fullname,
                           category: enrol.category.toString(),
                           deadline: deadline,
-                          progress:
-                              double.parse(enrol.progress.toStringAsFixed(2)),
+                          progress: progress,
                           durationToEnd: durationToEnd,
                           onTapped: () => onTapped(courseId, fullName),
                         );

@@ -14,10 +14,10 @@ class Reviews extends StatelessWidget {
   final List<Map<String, dynamic>> courseReviewSampleData;
 
   const Reviews({
-    Key? key,
+    super.key,
     required this.noOfReviews,
     required this.courseReviewSampleData,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

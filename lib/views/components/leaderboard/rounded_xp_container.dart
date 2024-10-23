@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppNumberFormats;
+    show AppColors, AppCustomResponsive, AppNumberFormats, AppResponsive;
 
 class RoundedXpContainer extends StatelessWidget {
   final double xpContainerHeight;
@@ -22,6 +22,9 @@ class RoundedXpContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Container(
       height: xpContainerHeight,
       width: xpContainerWidth,
@@ -35,8 +38,8 @@ class RoundedXpContainer extends StatelessWidget {
         children: [
           Image.asset(
             flashIconUrl,
-            width: 20.0,
-            height: 20.0,
+            width: !isMobileTab ? 20.0 : 18.0,
+            height: !isMobileTab ? 20.0 : 18.0,
           ),
           const SizedBox(width: 3.0),
           Text(

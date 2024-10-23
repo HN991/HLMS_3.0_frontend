@@ -15,7 +15,7 @@ class UpcomingDeadlineList extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(AppString.upcomingEvent, style: AppText.title_24_7),
+              const Text(AppString.upcomingEvents, style: AppText.title_24_7),
               SvgPicture.asset(AppImages.calendar)
             ],
           ),

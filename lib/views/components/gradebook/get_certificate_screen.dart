@@ -1,33 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppCustomResponsive, AppString, AppText;
 
 class GetCertificateScreen extends StatelessWidget {
   final bool isCertificatePending;
   const GetCertificateScreen({
-    Key? key,
+    super.key,
     required this.isCertificatePending,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      // width: 390,
       width: 480,
-      height: 218,
+      height: AppCustomResponsive.isMobileLarge(context) ||
+              AppCustomResponsive.isTabletSmall(context)
+          ? 218
+          : 223,
       decoration: BoxDecoration(
-        color: AppColors.antiflashWhite,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                // 'Get Certificate',
                 isCertificatePending
                     ? AppString.certificatePending
                     : AppString.getCertificate,
@@ -38,29 +40,32 @@ class GetCertificateScreen extends StatelessWidget {
                   Navigator.of(context).pop();
                 },
                 icon: const Icon(Icons.close),
-                color: AppColors.spaceCadet,
+                color: AppColors.frenchGrey,
+                iconSize: 27,
+                padding: const EdgeInsets.symmetric(horizontal: 0.0),
+                alignment: Alignment.topRight,
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 2),
           Text(AppString.unlockYourCertificate,
               style: AppText.title_16_4.copyWith(color: AppColors.bodyText)),
           const SizedBox(height: 24),
           Container(
-            width: 342.0,
+            width: MediaQuery.of(context).size.width * 0.9,
             height: 48.0,
-            color: AppColors.antiflashWhite,
+            color: AppColors.white,
             child: ElevatedButton(
               onPressed: () {
                 // Handle button press
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.antiflashWhite,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(100),
-                  side: const BorderSide(color: AppColors.lavanderLight),
-                ),
-              ),
+                  backgroundColor: AppColors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100),
+                    side: const BorderSide(color: AppColors.lavanderLight),
+                  ),
+                  elevation: 0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
