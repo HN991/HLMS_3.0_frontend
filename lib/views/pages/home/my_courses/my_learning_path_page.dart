@@ -13,7 +13,7 @@ import 'package:hslms/common/config/app_packages.dart'
         StepDetails;
 
 class MyLearningPathPage extends StatefulWidget {
-  final void Function(int, String?) onTapped;
+  final void Function(int) onTapped;
 
   const MyLearningPathPage({super.key, required this.onTapped});
 
@@ -84,7 +84,7 @@ class _MyLearningPathPageState extends State<MyLearningPathPage> {
                           imageUrl: imageUrl,
                           title: fullName,
                           durationToEnd: learningPath.duration,
-                          onTapped: (int courseId) {},
+                          onTapped: widget.onTapped,
                           completedMilestones: completedMilestones,
                           totalMilestones: totalMilestones,
                           leanningpathProgressBarWidth:

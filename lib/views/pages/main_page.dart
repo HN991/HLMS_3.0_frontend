@@ -19,6 +19,7 @@ import 'package:hslms/common/config/app_packages.dart'
         HomePage,
         LeaderboardPage,
         LoginPage,
+        MilestonePage,
         Notifications,
         PathwaysPage,
         RewardCenter,
@@ -46,6 +47,7 @@ class _MainPageState extends State<MainPage> {
   int? _courseId;
   String? _fullName;
   bool _coursesPageLoaded = false;
+  bool _milestonePageLoaded = false;
 
   removeSession() async {
     SessionProvider sessionController = SessionProvider();
@@ -65,6 +67,7 @@ class _MainPageState extends State<MainPage> {
         courseId: _courseId,
         fullName: _fullName,
         onCourseIdChanged: _handleCourseIdChanged,
+        onMilestoneIdChanged: _handleMilestoneIdChanged,
       ),
       if (_selectedIndex == 1 && _coursesPageLoaded)
         CoursesPage(
@@ -75,7 +78,10 @@ class _MainPageState extends State<MainPage> {
         const AllCoursesPage(),
       const GradebookPage(),
       const LeaderboardPage(),
-      const PathwaysPage(),
+      if (_selectedIndex == 4 && _milestonePageLoaded)
+        MilestonePage(filterId: _courseId!)
+      else
+        const PathwaysPage(),
       const EventsPage(),
       const SocialWallPage(),
     ];
@@ -360,6 +366,10 @@ class _MainPageState extends State<MainPage> {
         _coursesPageLoaded = false;
         _updateScreens();
       }
+      if (selectedIndex != 4) {
+        _milestonePageLoaded = false;
+        _updateScreens();
+      }
     });
   }
 
@@ -374,6 +384,14 @@ class _MainPageState extends State<MainPage> {
       _courseId = courseId;
       _fullName = fullName;
       _coursesPageLoaded = true;
+      _updateScreens();
+    });
+  }
+
+  void _handleMilestoneIdChanged(int? courseId) {
+    setState(() {
+      _courseId = courseId;
+      _milestonePageLoaded = true;
       _updateScreens();
     });
   }

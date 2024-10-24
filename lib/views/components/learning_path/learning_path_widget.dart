@@ -138,11 +138,7 @@ class LearningPathWidget extends StatelessWidget {
                 ContinueAndCoundownTimer(
                   timerFontStyle: AppText.title_12_7,
                   durationToEnd: durationToEnd,
-                  onTapped: () {
-                    onTapped(
-                      courseId,
-                    );
-                  },
+                  onTapped: () => onTapped(courseId),
                   continueAndCoundownTimerTextStyle:
                       learningPathTimeRemainingStyle,
                   continueTextStyle: learningPathContinueTextStyle.copyWith(
@@ -150,11 +146,7 @@ class LearningPathWidget extends StatelessWidget {
                 ),
               if (totalMilestones == completedMilestones)
                 CompletedAndRepass(
-                  onTapped: () {
-                    onTapped(
-                      courseId,
-                    );
-                  },
+                  onTapped: () => onTapped(courseId),
                   rePassTextStyle: learningPathrePassTextStyle.copyWith(
                       color: AppColors.white),
                   completedTextStyle: learningPathCompletedTextStyle.copyWith(

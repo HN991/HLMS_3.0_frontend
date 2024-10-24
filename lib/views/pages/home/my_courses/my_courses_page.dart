@@ -15,9 +15,13 @@ import 'package:hslms/common/config/app_packages.dart'
 class MyCoursePage extends StatefulWidget {
   final void Function() onPressed;
   final void Function(int, String?) onTapped;
+  final void Function(int) onTappedLearningPath;
 
   const MyCoursePage(
-      {super.key, required this.onPressed, required this.onTapped});
+      {super.key,
+      required this.onPressed,
+      required this.onTapped,
+      required this.onTappedLearningPath});
 
   @override
   State<MyCoursePage> createState() => _MyCoursePageState();
@@ -122,7 +126,7 @@ class _MyCoursePageState extends State<MyCoursePage>
                 MyRecentCoursesPage(onTapped: widget.onTapped),
                 MyCurrentCouresPage(onTapped: widget.onTapped),
                 MostPopularCoursesPage(onTapped: widget.onTapped),
-                MyLearningPathPage(onTapped: widget.onTapped),
+                MyLearningPathPage(onTapped: widget.onTappedLearningPath),
                 // MyRecommendedCoursePage(onTapped: widget.onTapped),
               ],
             ),
