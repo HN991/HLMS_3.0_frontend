@@ -214,6 +214,8 @@ class _HomePageState extends State<HomePage> {
                                       Expanded(
                                         flex: 1,
                                         child: Container(
+                                          margin:
+                                              const EdgeInsets.only(right: 10),
                                           padding: const EdgeInsets.all(8),
                                           decoration: BoxDecoration(
                                             borderRadius:
@@ -271,6 +273,8 @@ class _HomePageState extends State<HomePage> {
                                           Expanded(
                                             flex: 5,
                                             child: Container(
+                                              margin: const EdgeInsets.only(
+                                                  bottom: 50),
                                               color: AppColors.backgroundGrey,
                                               child: const MyProgressBarPage(),
                                             ),
