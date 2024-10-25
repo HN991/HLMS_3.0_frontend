@@ -153,7 +153,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return 400;
+      return 410;
     } else {
       // Default for other screen sizes
       return 400;
@@ -162,9 +162,8 @@ class HomeResponsive {
 
   double learningPathContainerWidth(BuildContext context) {
     if (AppCustomResponsive.isMobileSmall(context) ||
-        AppCustomResponsive.isMobileMedium(context)) {
-      return 300;
-    } else if (AppCustomResponsive.isMobileLarge(context)) {
+        AppCustomResponsive.isMobileMedium(context) ||
+        AppCustomResponsive.isMobileLarge(context)) {
       return 300;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
       return 320;
@@ -177,7 +176,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return 450;
+      return 455;
     } else {
       // Default for other screen sizes
       return 450;
