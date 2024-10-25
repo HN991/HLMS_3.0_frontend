@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show CompanyService, Course, SessionProvider;
+    show CompanyService, Course, Environment, SessionProvider;
 
 enum CompanyApi {
   blockIomadCompanyAdminGetCompanyCourses,
@@ -28,7 +28,7 @@ class CompanyProvider extends ChangeNotifier {
     if (!_isDataLoaded) {
       try {
         final userId = await SessionProvider.getuserId();
-        const token = '0461c4f8dd1f94f353a77e03fd21bbb3'; // Admin token
+        const token = Environment.token;
         final companyId = await SessionProvider.getCompanyId();
 
         _token = token;

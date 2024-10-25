@@ -83,9 +83,13 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - assets/favicons/
     - assets/images/
     - assets/images/sample_images/ #This should be removed once the api call is finished
     - assets/svg/
+    - assets/logos/cdb/
+    - assets/logos/headstart/
+    - assets/logos/singer/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

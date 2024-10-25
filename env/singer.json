@@ -1,0 +1,9 @@
+{
+    "title": "LMS | Singer",
+    "domain": "https://hslmssinger-admin.headstartcloud.com",
+    "companyAdminToken": "f00dd69de9a95ac31dbdc5d03874c68f",
+    "loginLogo": "assets/logos/singer/singer_logo.png",
+    "appLogo": "assets/logos/singer/singer_logo.png",
+    "favicon": "assets/favicons/singer_favicon.png",
+    "mainCategory": "Singer"
+}

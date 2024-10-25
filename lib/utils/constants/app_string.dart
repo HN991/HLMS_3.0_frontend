@@ -1,5 +1,7 @@
 // Variable names should be placed in alphabetic order
 
+import 'package:hslms/common/config/app_packages.dart' show Environment;
+
 class AppString {
   static const abandoned = 'Abandoned';
   static const aboutTheCourse = 'About the course';
@@ -210,7 +212,7 @@ class AppString {
   static const timeLimit = 'Time Limit';
   static const timeRemaining = 'Time remaining';
   static const timeTaken = 'Time taken';
-  static const title = 'HS | LMS';
+  static const title = Environment.title;
   static const to = 'To:';
   static const today = 'Today';
   static const toLevelUp = ' to level up';

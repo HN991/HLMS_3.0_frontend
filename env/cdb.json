@@ -1,0 +1,9 @@
+{
+    "title": "LMS | CDB",
+    "domain": "https://hslmscdb-admin.headstartcloud.com",
+    "companyAdminToken": "000a4fe450cdcdd1b8a2effc5179f0d0",
+    "loginLogo": "assets/logos/cdb/cdb_logo.jpg",
+    "appLogo": "assets/logos/cdb/cdb_logo.jpg",
+    "favicon": "assets/favicons/cdb_favicon.png",
+    "mainCategory": "CDB"
+}

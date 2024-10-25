@@ -2,7 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppImageUrlModifier, CourseModel, CourseService, SessionProvider;
+    show
+        AppImageUrlModifier,
+        CourseModel,
+        CourseService,
+        Environment,
+        SessionProvider;
 
 enum CourseApi {
   coreCourseGetCategories,
@@ -150,7 +155,7 @@ class CourseProvider extends ChangeNotifier {
   // Category tree
   List<CourseModel> _buildCategoryTree(List<CourseModel> courses) {
     CourseModel? parentCategory =
-        courses.firstWhere((category) => category.name == 'Headstart(Pvt)Ltd');
+        courses.firstWhere((category) => category.name == Environment.category);
     parentCategory.children = _findSubcategories(courses, parentCategory.id);
     return [parentCategory];
   }
