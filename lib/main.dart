@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppString, SessionWrapper;
+    show AppColors, AppFonts, AppString, Environment, SessionWrapper;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const SessionWrapper());
+
+  Environment.updateTitle();
+  Environment.updateFavicon();
 }
 
 class MyApp extends StatelessWidget {

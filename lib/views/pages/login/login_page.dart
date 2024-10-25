@@ -58,7 +58,7 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Expanded(
                           flex: 1,
-                          child: Image.asset(AppImages.appLogo, width: 250),
+                          child: Image.asset(AppImages.loginLogo, width: 250),
                         ),
                         const Expanded(
                           flex: 3,

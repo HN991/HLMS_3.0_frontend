@@ -1,0 +1,9 @@
+{
+    "title": "LMS | Headstart",
+    "domain": "https://lms-admin.headstartcloud.com",
+    "companyAdminToken": "1b150e85ae67da03e305f60e4b3e7d92",
+    "loginLogo": "assets/logos/headstart/headstart_logo.png",
+    "appLogo": "assets/logos/headstart/headstart_logo.png",
+    "favicon": "assets/favicons/headstart_favicon.png",
+    "mainCategory": "Headstart"
+}
