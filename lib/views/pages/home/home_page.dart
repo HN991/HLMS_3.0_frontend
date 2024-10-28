@@ -338,7 +338,7 @@ class _HomePageState extends State<HomePage> {
                                                       width: socialWallWidth,
                                                       height: socialWallHeight,
                                                       child: ListView.builder(
-                                                        itemCount: 2,
+                                                        itemCount: 3,
                                                         itemBuilder:
                                                             (context, index) {
                                                           var socialPost =
@@ -354,7 +354,7 @@ class _HomePageState extends State<HomePage> {
                                                                 socialPost
                                                                     .userLastName,
                                                             userProfilePicURL:
-                                                                'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
+                                                                '',
                                                             replyUserCount:
                                                                 socialPost
                                                                     .replyUserCount
@@ -372,8 +372,7 @@ class _HomePageState extends State<HomePage> {
                                                                 socialPost
                                                                     .likeCount
                                                                     .toString(),
-                                                            postBodyImage:
-                                                                'https://i.postimg.cc/cCrc5758/social-Wall-Post.jpg',
+                                                            postBodyImage: '',
                                                             postDate: socialPost
                                                                 .postDate,
                                                           );

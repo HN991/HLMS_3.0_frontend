@@ -64,7 +64,7 @@ class SocialPostTile extends StatelessWidget {
               postBody,
               style: AppText.title_18_4,
             ),
-            if (postBodyImage != null) ...[
+            if (postBodyImage != null && postBodyImage!.isNotEmpty) ...[
               const SizedBox(height: 20),
               Image.network(postBodyImage!),
             ],

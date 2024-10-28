@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppImages;
 
 class Avatar extends StatelessWidget {
   final String imgUrl;
@@ -38,11 +39,15 @@ class Avatar extends StatelessWidget {
         gradient: bgColor is Gradient ? bgColor : null,
       ),
       child: ClipOval(
-        child: Image.network(
-          imgUrl,
-          fit: BoxFit.cover,
-        ),
-      ),
+          child: imgUrl.isNotEmpty && imgUrl != ''
+              ? Image.network(
+                  imgUrl,
+                  fit: BoxFit.cover,
+                )
+              : Image.asset(
+                  AppImages.defaultAvatar,
+                  fit: BoxFit.cover,
+                )),
     );
   }
 }

@@ -165,8 +165,7 @@ class CourseCardPage extends StatelessWidget {
 
         return AllCourseCard(
           fullname: fullname ?? 'Course Name',
-          imageUrl:
-              courseImgUrl ?? 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg',
+          imageUrl: courseImgUrl ?? '',
           onPressed: isButtonDisabled
               ? null
               : () async {

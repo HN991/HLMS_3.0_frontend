@@ -21,13 +21,13 @@ class SocialPostList extends StatelessWidget {
           return SocialPostTile(
             userFirstName: socialPost.userFirstName,
             userLastName: socialPost.userLastName,
-            userProfilePicURL: 'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
+            userProfilePicURL: '',
             replyUserCount: socialPost.replyUserCount.toString(),
             postBody: socialPost.postBody,
             commentCount: socialPost.commentCount.toString(),
             hoursAgo: socialPost.hoursAgo.toString(),
             likeCount: socialPost.likeCount.toString(),
-            postBodyImage: 'https://i.postimg.cc/cCrc5758/social-Wall-Post.jpg',
+            postBodyImage: '',
             postDate: socialPost.postDate,
           );
         },
