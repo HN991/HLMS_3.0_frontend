@@ -78,7 +78,10 @@ class LearningPathWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CourseBanner(
-                  imageUrl: imageUrl, imageHeight: learningPathimageHeight),
+                imageUrl: imageUrl,
+                imageHeight: learningPathimageHeight,
+                isCourse: false,
+              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,

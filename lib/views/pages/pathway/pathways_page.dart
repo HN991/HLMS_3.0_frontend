@@ -101,10 +101,10 @@ class _PathwaysPageState extends State<PathwaysPage> {
 
                                       final int courseId = learningPath.id;
                                       final String fullName = learningPath.name;
-                                      final String imageUrl = learningPath
-                                              .img.isNotEmpty
-                                          ? learningPath.img
-                                          : 'https://i.postimg.cc/fRS1vxCX/learningpath-default.png';
+                                      final String imageUrl =
+                                          learningPath.img.isNotEmpty
+                                              ? learningPath.img
+                                              : '';
                                       final stepDetails =
                                           learningPath.stepDetails != null
                                               ? List<StepDetails>.from(

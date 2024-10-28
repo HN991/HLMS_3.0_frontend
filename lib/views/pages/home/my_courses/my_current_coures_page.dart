@@ -52,7 +52,7 @@ class MyCurrentCouresPage extends StatelessWidget {
                             DateTime.parse(deadline).difference(DateTime.now());
                         final String imageUrl = enrol.overviewfiles.isNotEmpty
                             ? enrol.overviewfiles[0].fileurl
-                            : 'https://i.postimg.cc/bvm0fZtM/course-banner.jpg';
+                            : '';
 
                         final progress = enrol.progress != null
                             ? double.parse(enrol.progress!.toStringAsFixed(2))

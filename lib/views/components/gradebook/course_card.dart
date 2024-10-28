@@ -105,10 +105,16 @@ class _CourseCardState extends State<CourseCard> {
                                   ? 170
                                   : 212.0,
                               height: 170.0,
-                              child: Image.network(
-                                widget.courseImage,
-                                fit: BoxFit.cover,
-                              ),
+                              child: widget.courseImage.isNotEmpty &&
+                                      widget.courseImage != ''
+                                  ? Image.network(
+                                      widget.courseImage,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : Image.asset(
+                                      AppImages.courseBanner,
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
                           SizedBox(
@@ -510,12 +516,20 @@ class _CourseCardState extends State<CourseCard> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10.0),
-                    child: Image.network(
-                      widget.courseImage,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: 132.0,
-                    ),
+                    child: widget.courseImage.isNotEmpty &&
+                            widget.courseImage != ''
+                        ? Image.network(
+                            widget.courseImage,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: 132.0,
+                          )
+                        : Image.asset(
+                            AppImages.courseBanner,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: 132.0,
+                          ),
                   ),
                   const SizedBox(height: 10),
                   Row(

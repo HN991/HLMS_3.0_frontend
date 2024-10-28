@@ -17,8 +17,7 @@ class UserProvider extends ChangeNotifier {
   late String email = 'Email'; // Initialize a default value
   late String firstName; // Variable to store first name
   List<Enrolledcourse> enrolledCourses = []; // List to hold enrolled courses
-  late String userPictureUrl =
-      'https://i.postimg.cc/jqF2gXyV/default-female-user.png';
+  late String userPictureUrl = '';
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
