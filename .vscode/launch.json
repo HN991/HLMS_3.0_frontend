@@ -29,6 +29,14 @@
             ]
         },
         {
+            "name": "LMS - Live Demo",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "--dart-define-from-file=env/livedemo.json"
+            ]
+        },
+        {
             "name": "LMS - Singer",
             "request": "launch",
             "type": "dart",
