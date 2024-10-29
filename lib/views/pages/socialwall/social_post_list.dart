@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
 import 'package:hslms/common/config/app_packages.dart'
-    show SocialPostProvider, SocialPostTile;
+    show AppImages, SocialPostProvider, SocialPostTile;
 import 'package:provider/provider.dart';
 
 class SocialPostList extends StatelessWidget {
@@ -13,24 +14,29 @@ class SocialPostList extends StatelessWidget {
     var socialPostProvider = Provider.of<SocialPostProvider>(context);
     return SizedBox(
       width: MediaQuery.of(context).size.width * 0.5,
-      height: MediaQuery.of(context).size.height * 1, // Or any fixed height
-      child: ListView.builder(
-        itemCount: socialPostProvider.socialPostList.length,
-        itemBuilder: (context, index) {
-          var socialPost = socialPostProvider.socialPostList[index];
-          return SocialPostTile(
-            userFirstName: socialPost.userFirstName,
-            userLastName: socialPost.userLastName,
-            userProfilePicURL: '',
-            replyUserCount: socialPost.replyUserCount.toString(),
-            postBody: socialPost.postBody,
-            commentCount: socialPost.commentCount.toString(),
-            hoursAgo: socialPost.hoursAgo.toString(),
-            likeCount: socialPost.likeCount.toString(),
-            postBodyImage: '',
-            postDate: socialPost.postDate,
-          );
-        },
+      height: MediaQuery.of(context).size.height * 1,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 7.0),
+        child: ListView.builder(
+          itemCount: socialPostProvider.socialPostList.length,
+          itemBuilder: (context, index) {
+            var socialPost = socialPostProvider.socialPostList[index];
+            return SocialPostTile(
+              userFullName: 'Admin User',
+              userProfilePicURL: '',
+              postCreatorProfilePicURL: AppImages.femaleUserOne,
+              postBody: socialPost.postBody,
+              replyUserCount: '2',
+              commentCount: '3',
+              likeCount: '5',
+              postBodyImage: AppImages.gradebookArea4,
+              postDate: socialPost.postDate,
+              activityType: socialPost.type,
+              activityLink: socialPost.link,
+              isHome: false,
+            );
+          },
+        ),
       ),
     );
   }

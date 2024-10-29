@@ -385,3 +385,7 @@ export 'package:hslms/views/components/gradebook/report_screen.dart';
 
 // learning_path OR pathway section
 export 'package:hslms/views/components/learning_path/learning_path_widget.dart';
+
+// socialwall section
+export 'package:hslms/views/components/socialwall/social_link.dart';
+export 'package:hslms/views/components/socialwall/social_video.dart';

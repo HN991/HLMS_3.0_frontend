@@ -1,74 +1,112 @@
 import 'package:flutter/material.dart';
+
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText, Avatar;
+    show
+        AppColors,
+        AppImages,
+        AppString,
+        AppText,
+        Avatar,
+        DefaultTextField,
+        SocialLink,
+        SocialVideo;
 
 class SocialPostTile extends StatelessWidget {
-  final String userFirstName;
-  final String userLastName;
+  final String userFullName;
   final String postDate;
-  final String hoursAgo;
+  final String? activityType;
+  final String? activityLink;
   final String likeCount;
   final String commentCount;
   final String replyUserCount;
   final String userProfilePicURL;
+  final String postCreatorProfilePicURL;
   final String postBody;
-  final String? postBodyImage; // Nullable
+  final String? postBodyImage;
+  final bool? isHome;
 
   const SocialPostTile({
     super.key,
-    required this.userFirstName,
-    required this.userLastName,
     required this.postDate,
-    required this.hoursAgo,
     required this.likeCount,
     required this.commentCount,
     required this.replyUserCount,
     required this.userProfilePicURL,
     required this.postBody,
-    this.postBodyImage, // Nullable
+    this.postBodyImage,
+    this.activityType,
+    this.activityLink,
+    required this.userFullName,
+    required this.postCreatorProfilePicURL,
+    this.isHome = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    final textController = TextEditingController();
+
     return Padding(
-      padding: const EdgeInsets.only(top: 20),
+      padding: const EdgeInsets.only(top: 13),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Avatar(
-                  imgUrl: userProfilePicURL,
-                  size: 48,
-                ),
-                const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('$userFirstName $userLastName',
-                        style: AppText.title_20_7),
-                    Text(
-                      '$postDate • $hoursAgo ${AppString.hoursAgo}',
-                      style: AppText.title_12_3.copyWith(
-                        color: AppColors.frenchGrey,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Row(
+                children: [
+                  Avatar(
+                    imgUrl: postCreatorProfilePicURL,
+                    size: 41.07,
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(userFullName, style: AppText.title_18_7),
+                      const SizedBox(height: 2),
+                      Text(
+                        postDate,
+                        style: AppText.title_13_1.copyWith(
+                          color: AppColors.linkWater,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 20),
-            Text(
-              postBody,
-              style: AppText.title_18_4,
+            const SizedBox(height: 18),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                postBody,
+                style: AppText.title_17_3,
+              ),
             ),
-            if (postBodyImage != null && postBodyImage!.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              Image.network(postBodyImage!),
-            ],
-            const SizedBox(height: 20),
+
+            // Post types
+            if (activityType == "link" && activityLink != 'null')
+              SocialLink(activityLink: activityLink)
+            else if (activityType == "youtube" && activityLink != 'null')
+              SocialVideo(videoURL: activityLink!)
+            else if (activityType == "attachment" && postBodyImage != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10.0, left: 8, right: 8.0),
+                child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: Image.network(
+                      postBodyImage!,
+                      width: 320,
+                      alignment: Alignment.topLeft,
+                      fit: BoxFit.cover,
+                    )),
+              )
+            else
+              Container(), // for other types
+
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -78,13 +116,22 @@ class SocialPostTile extends StatelessWidget {
                       children: [
                         IconButton(
                           onPressed: () {},
-                          icon: const Icon(Icons.thumb_up_outlined),
-                          color: AppColors.stormGrey,
+                          icon: Image.asset(
+                            AppImages.likeInactive,
+                            width: 23,
+                            height: 23,
+                          ),
+                          color: AppColors.transparent,
                         ),
-                        const SizedBox(width: 16),
-                        const Icon(
-                          Icons.chat_bubble_outline_outlined,
-                          color: AppColors.stormGrey,
+                        const SizedBox(width: 15),
+                        IconButton(
+                          onPressed: () {},
+                          icon: Image.asset(
+                            AppImages.message,
+                            width: 23,
+                            height: 23,
+                          ),
+                          color: AppColors.transparent,
                         ),
                         const SizedBox(width: 8),
                       ],
@@ -93,64 +140,84 @@ class SocialPostTile extends StatelessWidget {
                 ),
                 Column(
                   children: [
-                    Text(
-                      '$likeCount ${AppString.likes}. $commentCount ${AppString.comments}',
-                      style: AppText.title_14_1.copyWith(
-                        color: AppColors.frenchGrey,
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: Text(
+                        '$likeCount ${AppString.likes} . $commentCount ${AppString.comments}',
                       ),
                     ),
                   ],
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            Text('$replyUserCount ${AppString.othersReplied}'),
-            const SizedBox(height: 20),
             Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Avatar(
-                  imgUrl: userProfilePicURL,
-                  size: 48,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      hintText: '${AppString.writeAComment}....',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(
-                          color: AppColors.lightGrey,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(
-                          color: AppColors.lightGrey,
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(
-                          color: AppColors.lightGrey,
-                          width: 2.0,
-                        ),
+                const SizedBox(width: 12.5),
+                ...List.generate(
+                  5,
+                  (i) => Align(
+                    widthFactor: 0.55,
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: isHome == true
+                          ? AppColors.white
+                          : AppColors.antiflashWhite,
+                      child: const CircleAvatar(
+                        radius: 12,
+                        backgroundColor: AppColors.jaggedIce,
+                        // backgroundImage: NetworkImage(AppImages.femaleUserFive),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                IconButton(
-                  color: AppColors.blue,
-                  icon: const Icon(Icons.send),
-                  onPressed: () {
-                    // Handle the send action
-                  },
+                const SizedBox(width: 7),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Text(
+                      '${AppString.you} ${AppString.and} $replyUserCount ${AppString.others}'),
                 ),
               ],
             ),
             const SizedBox(height: 20),
-            const Divider(color: AppColors.lightGrey)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Row(
+                children: [
+                  Avatar(
+                    imgUrl: userProfilePicURL,
+                    size: 50,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: DefaultTextField(
+                      fieldName: AppString.writeAComment,
+                      textEditingController: textController,
+                      padding: 0,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  IconButton(
+                    icon: Image.asset(
+                      AppImages.share,
+                      width: 40,
+                      height: 40,
+                    ),
+                    color: AppColors.transparent,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                    onPressed: () {
+                      // Handle the send action
+                    },
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 23),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8.0),
+              child: Divider(color: AppColors.lightGrey),
+            )
           ],
         ),
       ),

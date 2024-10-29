@@ -21,9 +21,13 @@ class AppImages {
   static const flashWhite = '${_images}flash_white.png';
   static const google = '${_images}google.png';
   static const lessons = '${_images}lessons.png';
+  static const likeActive = '${_images}like_active.png';
+  static const likeInactive = '${_images}like_inactive.png';
   static const linkedInGrey = '${_images}linkedInGrey.png';
   static const linkedInBlue = '${_images}linkedInBlue.png';
+  static const message = '${_images}message.png';
   static const rocket = '${_images}rocket.png';
+  static const share = '${_images}share.png';
   static const trophy = '${_images}trophy.png';
   static const upArrow = '${_images}up_arrow.png';
 

@@ -337,46 +337,53 @@ class _HomePageState extends State<HomePage> {
                                                     SizedBox(
                                                       width: socialWallWidth,
                                                       height: socialWallHeight,
-                                                      child: ListView.builder(
-                                                        itemCount: 3,
-                                                        itemBuilder:
-                                                            (context, index) {
-                                                          var socialPost =
-                                                              socialPostProvider
-                                                                      .socialPostList[
-                                                                  index];
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .only(top: 7.0),
+                                                        child: ListView.builder(
+                                                          itemCount: 3,
+                                                          itemBuilder:
+                                                              (context, index) {
+                                                            var socialPost =
+                                                                socialPostProvider
+                                                                        .socialPostList[
+                                                                    index];
 
-                                                          return SocialPostTile(
-                                                            userFirstName:
-                                                                socialPost
-                                                                    .userFirstName,
-                                                            userLastName:
-                                                                socialPost
-                                                                    .userLastName,
-                                                            userProfilePicURL:
-                                                                '',
-                                                            replyUserCount:
-                                                                socialPost
-                                                                    .replyUserCount
-                                                                    .toString(),
-                                                            postBody: socialPost
-                                                                .postBody,
-                                                            commentCount:
-                                                                socialPost
-                                                                    .commentCount
-                                                                    .toString(),
-                                                            hoursAgo: socialPost
-                                                                .hoursAgo
-                                                                .toString(),
-                                                            likeCount:
-                                                                socialPost
-                                                                    .likeCount
-                                                                    .toString(),
-                                                            postBodyImage: '',
-                                                            postDate: socialPost
-                                                                .postDate,
-                                                          );
-                                                        },
+                                                            return SocialPostTile(
+                                                              userFullName:
+                                                                  'Admin User',
+                                                              userProfilePicURL:
+                                                                  '',
+                                                              replyUserCount:
+                                                                  socialPost
+                                                                      .replyUserCount
+                                                                      .toString(),
+                                                              postBody:
+                                                                  socialPost
+                                                                      .postBody,
+                                                              commentCount:
+                                                                  socialPost
+                                                                      .commentCount
+                                                                      .toString(),
+                                                              likeCount:
+                                                                  socialPost
+                                                                      .likeCount
+                                                                      .toString(),
+                                                              postBodyImage: '',
+                                                              postDate:
+                                                                  socialPost
+                                                                      .postDate,
+                                                              postCreatorProfilePicURL:
+                                                                  socialPost
+                                                                      .userProfilePicURL,
+                                                              activityType:
+                                                                  'link',
+                                                              activityLink:
+                                                                  'www.w3schol.com',
+                                                            );
+                                                          },
+                                                        ),
                                                       ),
                                                     )
                                                   ],

@@ -10,6 +10,7 @@ class AppString {
   static const addAReview = 'Add a Review';
   static const all = 'All';
   static const allCourses = 'All courses';
+  static const and = 'and';
   static const apr = 'Apr';
   static const areYouSureYouWantToEnrollInThisLearningPath =
       'Are you sure you want to enroll in this learning path?';
@@ -145,7 +146,7 @@ class AppString {
   static const oct = 'Oct';
   static const opened = 'Opened';
   static const or = 'or';
-  static const othersReplied = 'others replied';
+  static const others = 'others';
   static const outOf = 'out of';
   static const overDue = 'Overdue';
   static const password = 'Password';
@@ -231,6 +232,8 @@ class AppString {
   static const username = 'Username';
   static const viewAll = 'View all';
   static const vs = 'VS';
+  static const weAreHavingTroubleOpeningTheLink =
+      'We are having trouble opening the link';
   static const wed = 'Wed';
   static const whoIs = 'Who is?';
   static const writeAComment = 'Write a comment';
