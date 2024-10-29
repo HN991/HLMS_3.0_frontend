@@ -5,5 +5,8 @@
     "loginLogo": "assets/logos/headstart/headstart_logo.png",
     "appLogo": "assets/logos/headstart/headstart_logo.png",
     "favicon": "assets/favicons/headstart_favicon.png",
-    "mainCategory": "Headstart(Pvt)Ltd"
+    "mainCategory": "Headstart(Pvt)Ltd",
+    
+    "getStreamUrl": "",
+    "apiKey": ""
 }

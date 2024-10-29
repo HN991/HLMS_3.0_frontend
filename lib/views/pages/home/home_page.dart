@@ -380,7 +380,7 @@ class _HomePageState extends State<HomePage> {
                                                               activityType:
                                                                   'link',
                                                               activityLink:
-                                                                  'www.w3schol.com',
+                                                                  'https://www.w3schools.com/c/',
                                                             );
                                                           },
                                                         ),

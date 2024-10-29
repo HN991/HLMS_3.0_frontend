@@ -78,6 +78,7 @@ export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/learning_path_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
+export 'package:hslms/data/models/socialwall_model.dart' hide Activity; // since both socialwall model & gradebook model contain
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/user_progress_model.dart';
@@ -95,6 +96,7 @@ export 'package:hslms/data/providers/learning_path_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
+export 'package:hslms/data/providers/socialwall_provider.dart';
 export 'package:hslms/data/providers/user_progress_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 
@@ -150,6 +152,7 @@ export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/learning_path_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
+export 'package:hslms/data/services/socialwall_service.dart';
 export 'package:hslms/data/services/user_progress_service.dart';
 export 'package:hslms/data/services/user_service.dart';
 // implementation section
@@ -165,6 +168,7 @@ export 'package:hslms/data/services/implementation/learning_path_service_impl.da
 export 'package:hslms/data/services/implementation/pdf_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
+export 'package:hslms/data/services/implementation/socialwall_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
 

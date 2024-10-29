@@ -143,7 +143,7 @@ class SocialPostTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: Text(
-                        '$likeCount ${AppString.likes} . $commentCount ${AppString.comments}',
+                        '$likeCount ${AppString.likes}  . $commentCount ${AppString.comments}',
                       ),
                     ),
                   ],
