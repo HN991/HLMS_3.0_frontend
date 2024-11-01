@@ -1,40 +1,57 @@
 class SocialwallModel {
-  final List<Activity> activities;
-  final int activityCount;
-  final int actorCount;
-  final DateTime createdAt;
-  final String group;
-  final String id;
-  final DateTime updatedAt;
-  final String verb;
+  final List<Activity>? activities;
+  final int? activityCount;
+  final int? actorCount;
+  final DateTime? createdAt;
+  final String? group;
+  final String? id;
+  final DateTime? updatedAt;
+  final String? verb;
+  final int? likeCount;
+  final List<LikeInfo>? likeInfo;
 
   SocialwallModel({
-    required this.activities,
-    required this.activityCount,
-    required this.actorCount,
-    required this.createdAt,
-    required this.group,
-    required this.id,
-    required this.updatedAt,
-    required this.verb,
+    this.activities,
+    this.activityCount,
+    this.actorCount,
+    this.createdAt,
+    this.group,
+    this.id,
+    this.updatedAt,
+    this.verb,
+    this.likeCount,
+    this.likeInfo,
   });
 
   factory SocialwallModel.fromJson(Map<String, dynamic> json) {
     List<Activity>? activities = [];
+    List<LikeInfo>? likeInfo = [];
+
     if (json['activities'] != null) {
       activities = List<Activity>.from(
           json['activities'].map((activity) => Activity.fromJson(activity)));
+    }
+
+    if (json['likeInfo'] != null) {
+      likeInfo = List<LikeInfo>.from(
+          json['likeInfo'].map((like) => LikeInfo.fromJson(like)));
     }
 
     return SocialwallModel(
       activities: activities,
       activityCount: json["activity_count"],
       actorCount: json["actor_count"],
-      createdAt: DateTime.parse(json["created_at"]),
+      createdAt: json["created_at"] != null
+          ? DateTime.parse(json["created_at"])
+          : null,
       group: json["group"],
       id: json["id"],
-      updatedAt: DateTime.parse(json["updated_at"]),
+      updatedAt: json["updated_at"] != null
+          ? DateTime.parse(json["updated_at"])
+          : null,
       verb: json["verb"],
+      likeCount: json["likeCount"],
+      likeInfo: likeInfo,
     );
   }
 }
@@ -102,6 +119,29 @@ class By {
     return By(
       id: json["id"],
       name: json["name"],
+    );
+  }
+}
+
+class LikeInfo {
+  final int id;
+  final int likes;
+  final String userId;
+  final DateTime time;
+
+  LikeInfo({
+    required this.id,
+    required this.likes,
+    required this.userId,
+    required this.time,
+  });
+
+  factory LikeInfo.fromJson(Map<String, dynamic> json) {
+    return LikeInfo(
+      id: json["id"],
+      likes: json["likes"],
+      userId: json["userId"],
+      time: DateTime.parse(json["time"]),
     );
   }
 }

@@ -54,13 +54,13 @@ class _SocialPostListState extends State<SocialPostList> {
                   itemBuilder: (context, index) {
                     var socialPost = socialPostProvider.socialwallPosts[index];
                     var socialPostActivity = socialPostProvider
-                        .socialwallPosts[index].activities.first;
+                        .socialwallPosts[index].activities!.first;
 
                     final userPictureUrl =
                         socialPostProvider.getUserPictureUrl();
 
                     // Add 5 hours and 30 minutes to the received DateTime
-                    final adjustedPostDate = socialPost.createdAt
+                    final adjustedPostDate = socialPost.createdAt!
                         .add(const Duration(hours: 5, minutes: 30));
 
                     final postDateDisplay =
@@ -72,14 +72,12 @@ class _SocialPostListState extends State<SocialPostList> {
                       userProfilePicURL: userPictureUrl!,
                       postCreatorProfilePicURL: AppImages.defaultAvatar,
                       postBody: socialPostActivity.title,
-                      replyUserCount: '2',
-                      commentCount: '3',
-                      likeCount: '5',
                       postBodyImage: AppImages.gradebookArea4,
                       postDate: postDateDisplay,
                       activityType: socialPostActivity.type,
                       activityLink: socialPostActivity.link,
                       isHome: false,
+                      postId: '23',
                     );
                   },
                 ),

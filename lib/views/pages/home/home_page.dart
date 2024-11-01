@@ -20,8 +20,8 @@ import 'package:hslms/common/config/app_packages.dart'
         MyProgressBarPage,
         NotificationPage,
         ProfileCard,
+        SocialPostHomeTile,
         SocialPostProvider,
-        SocialPostTile,
         UpcomingDeadlinesPage,
         UserProvider;
 
@@ -350,26 +350,14 @@ class _HomePageState extends State<HomePage> {
                                                                         .socialPostList[
                                                                     index];
 
-                                                            return SocialPostTile(
+                                                            return SocialPostHomeTile(
                                                               userFullName:
                                                                   'Admin User',
                                                               userProfilePicURL:
                                                                   '',
-                                                              replyUserCount:
-                                                                  socialPost
-                                                                      .replyUserCount
-                                                                      .toString(),
                                                               postBody:
                                                                   socialPost
                                                                       .postBody,
-                                                              commentCount:
-                                                                  socialPost
-                                                                      .commentCount
-                                                                      .toString(),
-                                                              likeCount:
-                                                                  socialPost
-                                                                      .likeCount
-                                                                      .toString(),
                                                               postBodyImage: '',
                                                               postDate:
                                                                   socialPost

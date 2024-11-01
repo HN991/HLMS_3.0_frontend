@@ -41,7 +41,9 @@ export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
-export 'package:hslms/common/components/social_post_tile.dart';
+export 'package:hslms/common/components/social_post_body.dart';
+export 'package:hslms/common/components/social_post_comment.dart';
+export 'package:hslms/common/components/social_post_like.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -78,7 +80,8 @@ export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/learning_path_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
-export 'package:hslms/data/models/socialwall_model.dart' hide Activity; // since both socialwall model & gradebook model contain
+export 'package:hslms/data/models/socialwall_model.dart'
+    hide Activity; // since both socialwall model & gradebook model contain
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/user_progress_model.dart';
@@ -258,6 +261,8 @@ export 'package:hslms/views/pages/home/earned_badges/earned_badges_page.dart';
 export 'package:hslms/views/pages/home/earned_badges/horizontal_scroll_badges_page.dart';
 //notification sub section
 export 'package:hslms/views/pages/home/notification/notification_list.dart';
+// socialwall sub section
+export 'package:hslms/views/pages/home/socialwall/social_post_home_tile.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -284,7 +289,7 @@ export 'package:hslms/views/pages/pathway/milestone_page.dart';
 
 // socialwall section
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
-export 'package:hslms/views/pages/socialwall/social_post_list_section.dart';
+export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
 
 // --components sub folder--
