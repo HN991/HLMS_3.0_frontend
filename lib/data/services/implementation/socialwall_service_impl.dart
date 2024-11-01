@@ -26,53 +26,11 @@ class SocialwallServiceImpl implements SocialwallService {
         // print("data content: $data");
 
         // Handle logic based on API response structure
-        if (data is Map<String, dynamic>) {
-          return [SocialwallModel.fromJson(data)];
-        } else if (data is List) {
-          List<SocialwallModel> socialwallModels = [];
-          for (var item in data) {
-            if (item is Map<String, dynamic>) {
-              socialwallModels.addAll(parseLikeCommentList(item));
-            }
-          }
-          return socialwallModels;
-        } else if (data is List<dynamic>) {
+        if (data is List<dynamic>) {
+          // print('structure 3');
           return parseSocialwallList(data);
         } else {
           throw ErrorModel.fromJSon(data);
-        }
-      } else {
-        throw Exception("Failed to get data: ${response.statusCode}");
-      }
-    } catch (e) {
-      // print("An error occurred in first service: $e");
-      rethrow;
-    }
-  }
-
-  @override
-  Future<dynamic> fetchGetStream(String getStreamToken, String userNode) async {
-    try {
-      final url = Uri.parse(
-          "${AppApi.getStreamUrl}/enrich/feed/node/$userNode?api_key=${AppApi.apiKey}");
-
-      final response = await http.get(
-        url,
-        headers: {
-          "Authorization": getStreamToken,
-          "Stream-Auth-Type": "jwt",
-        },
-      );
-
-      if (response.statusCode == 200) {
-        // print("data fetch successful from getstream");
-        final data = jsonDecode(response.body);
-        // print("data content: $data");
-        if (data.containsKey('results')) {
-          final socialwallsJson = data['results'] as List<dynamic>;
-          return parseSocialwallList(socialwallsJson);
-        } else {
-          return ErrorModel.fromJSon(data);
         }
       } else {
         throw Exception("Failed to get data: ${response.statusCode}");

@@ -7,6 +7,4 @@ abstract class SocialwallService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   });
-
-  Future<dynamic> fetchGetStream(String getStreamToken, String userNode);
 }

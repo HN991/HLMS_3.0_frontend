@@ -12,6 +12,8 @@ import 'package:hslms/common/config/app_packages.dart'
         CourseServiceImpl,
         EnrolProvider,
         EnrolServiceImpl,
+        GetstreamProvider,
+        GetstreamServiceImpl,
         GradebookProvider,
         GradebookServiceImpl,
         LeaderboardProvider,
@@ -76,6 +78,9 @@ class AppProviders {
       ),
       ChangeNotifierProvider<LearningPathProvider>(
         create: (_) => LearningPathProvider(LearningPathServiceImpl()),
+      ),
+      ChangeNotifierProvider<GetstreamProvider>(
+        create: (_) => GetstreamProvider(GetstreamServiceImpl()),
       ),
     ];
   }

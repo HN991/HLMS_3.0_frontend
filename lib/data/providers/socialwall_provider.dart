@@ -1,41 +1,56 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show
-        AppImageUrlModifier,
-        SessionProvider,
-        SocialwallModel,
-        SocialwallService;
+    show SessionProvider, SocialwallModel, SocialwallService;
 
-enum SocialwallMainApi { localIomadSocialwallGetcomment }
+enum SocialwallMainApi {
+  localIomadSocialwallGetcomment,
+  localIomadSocialwallProfileImage
+}
 
 class SocialwallProvider extends ChangeNotifier {
   final SocialwallService socialwallService;
-  String? _userPic;
+  String? _token;
 
   SocialwallProvider(this.socialwallService);
 
-  String? getUserPictureUrl() {
-    return _userPic;
+  String? getToken() {
+    return _token;
   }
 
-  List<SocialwallModel> socialwallPosts = [];
-  List<SocialwallModel> getLikeComments = [];
+  final Map<String, List<SocialwallModel>> _imageCache =
+      {}; //  // Maps to store cached images
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
 
+  List<SocialwallModel> getLikeComments = [];
+
+  List<SocialwallModel> getImages({required String actorId}) {
+    return _imageCache[actorId] ?? [];
+  }
+
   Future<void> fetchPostData({
     SocialwallMainApi api = SocialwallMainApi.localIomadSocialwallGetcomment,
     String? postId,
+    String? actorId,
     bool forceFetch = false,
     List<Map<String, String>>? data,
   }) async {
     if (!_isDataLoaded || forceFetch) {
+      if (api == SocialwallMainApi.localIomadSocialwallProfileImage &&
+          actorId != null &&
+          _imageCache.containsKey(actorId)) {
+        // Image data is already cached for this actorId
+        return;
+      }
+
       _isDataLoaded = false;
       try {
         final userId = await SessionProvider.getuserId();
         final token = await SessionProvider.getToken();
+
+        _token = token;
 
         late Map<String, String> parameters;
 
@@ -43,6 +58,11 @@ class SocialwallProvider extends ChangeNotifier {
           case SocialwallMainApi.localIomadSocialwallGetcomment:
             parameters = {
               'postid': postId!,
+            };
+            break;
+          case SocialwallMainApi.localIomadSocialwallProfileImage:
+            parameters = {
+              'userid': actorId!,
             };
             break;
         }
@@ -55,12 +75,15 @@ class SocialwallProvider extends ChangeNotifier {
         );
 
         switch (api) {
+          case SocialwallMainApi.localIomadSocialwallProfileImage:
+            _imageCache[actorId!] = fetchedData;
+            break;
           default:
             getLikeComments = fetchedData;
             break;
         }
       } catch (error) {
-        // print('Error fetching quiz data in provider: $error');
+        // print('Error fetching data in provider: $error');
       } finally {
         _isDataLoaded = true;
         notifyListeners();
@@ -72,30 +95,8 @@ class SocialwallProvider extends ChangeNotifier {
     switch (api) {
       case SocialwallMainApi.localIomadSocialwallGetcomment:
         return 'local_iomad_socialwall_getcomment';
-    }
-  }
-
-  Future<dynamic> fetchGetStreamData({bool forceFetch = false}) async {
-    if (!_isDataLoaded || forceFetch) {
-      _isDataLoaded = false;
-      try {
-        final token = await SessionProvider.getToken();
-        final userPic = await SessionProvider.getUserPictureUrl();
-
-        const userNode = '13';
-        const getStreamToken =
-            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTMifQ.C8QuY4A1SM75dPvkw4SWbvfsXf6MV3yNnzXxfCbLV2U';
-
-        _userPic = AppImageUrlModifier.modifyUrl(userPic!, token);
-
-        socialwallPosts =
-            await socialwallService.fetchGetStream(getStreamToken, userNode);
-      } catch (error) {
-        // print('Error fetching getstream data in provider: $error');
-      } finally {
-        _isDataLoaded = true;
-        notifyListeners();
-      }
+      case SocialwallMainApi.localIomadSocialwallProfileImage:
+        return 'local_iomad_socialwall_profileimage';
     }
   }
 }

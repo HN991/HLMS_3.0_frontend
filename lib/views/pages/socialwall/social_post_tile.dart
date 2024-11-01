@@ -1,18 +1,29 @@
 import 'package:flutter/material.dart';
 
+import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, SocialPostBody, SocialPostComment, SocialPostLike;
+    show
+        AppColors,
+        AppFutureBuilder,
+        AppImageUrlModifier,
+        AppImages,
+        SocialPostBody,
+        SocialPostComment,
+        SocialPostLike,
+        SocialwallMainApi,
+        SocialwallModel,
+        SocialwallProvider;
 
 class SocialPostTile extends StatefulWidget {
   final String userFullName;
   final String postDate;
   final String? activityType;
   final String? activityLink;
-  final String postId;
+  // final String postId;
   final String userProfilePicURL;
-  final String postCreatorProfilePicURL;
   final String postBody;
   final String? postBodyImage;
+  final String actorId;
   final bool? isHome;
 
   const SocialPostTile({
@@ -24,9 +35,9 @@ class SocialPostTile extends StatefulWidget {
     this.activityType,
     this.activityLink,
     required this.userFullName,
-    required this.postCreatorProfilePicURL,
     this.isHome = true,
-    required this.postId,
+    // required this.postId,
+    required this.actorId,
   });
 
   @override
@@ -45,15 +56,43 @@ class _SocialPostTileState extends State<SocialPostTile> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SocialPostBody(
-              postCreatorProfilePicURL: widget.postCreatorProfilePicURL,
-              userFullName: widget.userFullName,
-              postDate: widget.postDate,
-              postBody: widget.postBody,
-              activityLink: widget.activityLink,
-              activityType: widget.activityType,
-              postBodyImage: widget.postBodyImage,
-            ),
+            Builder(builder: (context) {
+              final profileImageProvider =
+                  Provider.of<SocialwallProvider>(context, listen: false);
+
+              return AppFutureBuilder(
+                fetchData: () async {
+                  await profileImageProvider.fetchPostData(
+                    api: SocialwallMainApi.localIomadSocialwallProfileImage,
+                    actorId: widget.actorId,
+                  );
+                },
+                successBuilder: () {
+                  String actorImage = '';
+                  List<SocialwallModel> actorImages =
+                      profileImageProvider.getImages(actorId: widget.actorId);
+
+                  final token = profileImageProvider.getToken();
+
+                  actorImage = actorImages.isNotEmpty
+                      ? AppImageUrlModifier.modifyUrl(
+                          actorImages.first.userpic!, token!)
+                      : AppImages.defaultAvatar;
+
+                  return SocialPostBody(
+                    postCreatorProfilePicURL: actorImage,
+                    userFullName: widget.userFullName,
+                    postDate: widget.postDate,
+                    postBody: widget.postBody,
+                    activityLink: widget.activityLink,
+                    activityType: widget.activityType,
+                    postBodyImage: widget.postBodyImage,
+                  );
+                },
+                errorBuilder: (error) => Text('Error: $error'),
+                loadingIndicatorHeight: 70.0,
+              );
+            }),
             Column(
               children: [
                 SocialPostLike(
