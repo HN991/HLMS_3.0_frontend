@@ -6,7 +6,9 @@ class SessionProvider {
       TokenModel tokenModel, SiteInfoModel siteInfoModel) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     await sharedPreferences.setString('token', tokenModel.token);
-    await sharedPreferences.setString('privatetoken', tokenModel.privatetoken);
+    await sharedPreferences.setString('getstreamtoken', tokenModel.getstreamToken);
+    await sharedPreferences.setString('departmentid', tokenModel.departmentId);
+    await sharedPreferences.setString('privatetoken', tokenModel.privateToken);
     await sharedPreferences.setInt('userid', siteInfoModel.userId);
     await sharedPreferences.setString('sitename', siteInfoModel.sitename);
     await sharedPreferences.setString('username', siteInfoModel.username);
