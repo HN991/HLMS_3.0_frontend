@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hslms/js_interop.dart';
 
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
@@ -74,6 +75,12 @@ class _MainPageState extends State<MainPage> {
       const SocialWallPage(),
     ];
   }
+
+
+void updateUrl(String newUrl) {
+  pushState(null, '', newUrl.replaceAll(' ', '_').toLowerCase());
+  //replaceState(null, 'test', newUrl.toLowerCase());
+}
 
   @override
   Widget build(BuildContext context) {
@@ -228,6 +235,7 @@ class _MainPageState extends State<MainPage> {
       hoverColor: Colors.transparent,
       onTap: () {
         _onItemTaped(tileIndex);
+        updateUrl(tileTitle,);
       },
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
