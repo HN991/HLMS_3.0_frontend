@@ -27,7 +27,7 @@ class MeasureUpOpponent extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(top: !isMobileTab ? 28.0 : 20.0),
             child: UserAvatarLevel(
-              profilePicUrl: 'https://i.postimg.cc/DyYdj4Xc/default-avatar.png',
+              profilePicUrl: '',
               profilePicSize: !isMobileTab ? 122.0 : 90.0,
               userLevelSides: 6,
               userLevel: '',

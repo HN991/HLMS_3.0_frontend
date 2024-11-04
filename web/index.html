@@ -28,9 +28,21 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
 
-  <title>hslms</title>
+  <title></title>
+
+  <script type="text/javascript">
+    function updatePageTitle(title) {
+      document.title = title;
+    }
+
+    function updatePageFavicon(favicon) {
+      const faviconElement = document.getElementById('dynamic-favicon');
+      faviconElement.href = favicon;
+    }
+  </script>
+
   <link rel="manifest" href="manifest.json">
 </head>
 

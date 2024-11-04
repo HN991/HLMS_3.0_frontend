@@ -1,9 +1,12 @@
+import 'package:hslms/common/config/app_packages.dart' show Environment;
+
 class AppImages {
   //png and jped default path
   static const _images = 'assets/images/';
 
   static const alarm = '${_images}alarm.png';
-  static const appLogo = '${_images}company_logo.png';
+  static final appLogo = Environment.getAppLogo();
+  static final loginLogo = Environment.getLoginLogo();
   static const certificateIcon = '${_images}certificateIcon.png';
   static const clock = '${_images}clock.png';
   static const crown = '${_images}crown.png';

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
+        AppImages,
         AppRoutes,
         AppString,
         AppText,
@@ -132,7 +133,7 @@ class _LoginFormState extends State<LoginForm> {
               Row(
                 children: [
                   RoundButton(
-                    imageUrl: 'https://i.postimg.cc/zXhyFyXN/google.png',
+                    imageUrl: AppImages.google,
                     onTap: () {},
                     size: 30,
                   ),
@@ -140,7 +141,7 @@ class _LoginFormState extends State<LoginForm> {
                     width: 20,
                   ),
                   RoundButton(
-                    imageUrl: 'https://i.postimg.cc/ZKQLCBsh/facebook.png',
+                    imageUrl: AppImages.facebook,
                     onTap: () {},
                     size: 30,
                   ),

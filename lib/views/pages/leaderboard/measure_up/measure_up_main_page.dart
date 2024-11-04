@@ -164,8 +164,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 MeasureUpUser(
-                                  profilePicUrl: userPictureUrl ??
-                                      'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
+                                  profilePicUrl: userPictureUrl ?? '',
                                   userLevel: loggedUserDetails.lvl,
                                   userFullName: userName!,
                                   firstXpValue: loggedUserDetails.xp,
@@ -183,8 +182,7 @@ class _MeasureUpMainPageState extends State<MeasureUpMainPage> {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 MeasureUpUser(
-                                  profilePicUrl: userPictureUrl ??
-                                      'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
+                                  profilePicUrl: userPictureUrl ?? '',
                                   userLevel: '1',
                                   userFullName: userName!,
                                   firstXpValue: 10,

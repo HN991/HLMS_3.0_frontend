@@ -1,0 +1,9 @@
+{
+    "title": "LMS | HS Test",
+    "domain": "https://hslmsheadstart-admin.headstartcloud.com",
+    "companyAdminToken": "43b7d69fed1d96c69851aba7f877b605",
+    "loginLogo": "assets/logos/headstart/headstart_logo.png",
+    "appLogo": "assets/logos/headstart/headstart_logo.png",
+    "favicon": "assets/favicons/headstart_favicon.png",
+    "mainCategory": "Headstart(Pvt)Ltd"
+}

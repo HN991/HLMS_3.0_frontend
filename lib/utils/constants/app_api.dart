@@ -1,5 +1,7 @@
+import 'package:hslms/common/config/app_packages.dart' show Environment;
+
 class AppApi {
-  static const String domain = 'https://hslmsnew.headstartcloud.com';
+  static const String domain = Environment.domain;
   static const String restEndpoint = 'webservice/rest/server.php?';
 
   static String getUrl({

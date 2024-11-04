@@ -21,7 +21,7 @@ class RoundButton extends StatelessWidget {
             width: size,
             height: size,
             child: Image(
-              image: NetworkImage(imageUrl),
+              image: AssetImage(imageUrl),
             ),
           ),
         ),
