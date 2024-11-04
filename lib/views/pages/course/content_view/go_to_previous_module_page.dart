@@ -4,8 +4,13 @@ import 'package:hslms/common/config/app_packages.dart'
 
 class GoToPreviousModulePage extends StatelessWidget {
   final String? fullName;
+  final VoidCallback onPressed;
 
-  const GoToPreviousModulePage({super.key, this.fullName});
+  const GoToPreviousModulePage({
+    super.key,
+    this.fullName,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +39,7 @@ class GoToPreviousModulePage extends StatelessWidget {
                       Icons.arrow_back,
                       size: 30,
                     ),
-                    onPressed: () {},
+                    onPressed: onPressed,
                   ),
                 ),
               ),
