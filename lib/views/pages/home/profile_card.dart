@@ -89,6 +89,7 @@ class ProfileCard extends StatelessWidget {
                   userLevelFontSize: AppText.title_30_7.copyWith(
                     color: AppColors.white,
                   ),
+                  shapeBoarderWidth: 5,
                 );
               },
               errorBuilder: (error) => Text('Error: $error'),

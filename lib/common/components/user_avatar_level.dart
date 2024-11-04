@@ -9,6 +9,7 @@ class UserAvatarLevel extends StatelessWidget {
   final String userLevel;
   final double userLevelsize;
   final TextStyle userLevelFontSize;
+  final double? shapeBoarderWidth;
 
   const UserAvatarLevel({
     super.key,
@@ -19,6 +20,7 @@ class UserAvatarLevel extends StatelessWidget {
     required this.userLevel,
     required this.userLevelsize,
     required this.userLevelFontSize,
+    this.shapeBoarderWidth = 1.5,
   });
 
   @override
@@ -41,6 +43,7 @@ class UserAvatarLevel extends StatelessWidget {
             level: userLevel,
             size: userLevelsize,
             fontSize: userLevelFontSize,
+            shapeBoarderWidth: shapeBoarderWidth,
           ),
         ),
       ],

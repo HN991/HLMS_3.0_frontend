@@ -98,59 +98,82 @@ class _MainPageState extends State<MainPage> {
             return MultiProvider(
               providers: AppProviders.getAppProviders(),
               child: Scaffold(
-                appBar: ToolBar(
-                  logoUrl: AppImages.appLogo,
-                  actions: [
-                    // Text(
-                    //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
-                    //   style: const TextStyle(fontSize: 10),
-                    // ),
-                    if (!AppResponsive.isMobile(context))
-                      const Row(
-                        children: [
-                          Coins(coins: '253'),
-                          SizedBox(width: 24),
-                          RewardCenter(),
-                          SizedBox(width: 24),
-                          Notifications(notificationsCount: '1'),
-                          SizedBox(width: 24),
-                        ],
-                      )
-                    else
-                      const Padding(
-                        padding: EdgeInsets.only(right: 20.0),
-                        child: Notifications(notificationsCount: '1'),
+                appBar: PreferredSize(
+                  preferredSize:
+                      const Size.fromHeight(60.0), // Set the desired height
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: Colors.grey.withOpacity(
+                              0.5), // Border color with slight transparency
+                          width: 2.0, // Thickness of the border
+                        ),
                       ),
-
-                    Builder(
-                      builder: (context) {
-                        final userProvider = Provider.of<UserProvider>(context);
-                        return AppFutureBuilder(
-                          fetchData: () => userProvider.fetchUserData(),
-                          successBuilder: () {
-                            return UserProfile(
-                              username: userProvider.fullName,
-                              userEmail: userProvider.email,
-                              profilePicUrl: userProvider.userPictureUrl,
-                              onRemoveSession: removeSession,
-                              showUserDetails: !AppResponsive.isMobile(context)
-                                  ? false
-                                  : true,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black
+                              .withOpacity(0.1), // Shadow color with opacity
+                          spreadRadius: 1,
+                          blurRadius: 5,
+                          offset: const Offset(
+                              0, 5), // Horizontal and vertical shadow offset
+                        ),
+                      ],
+                    ),
+                    child: ToolBar(
+                      logoUrl: AppImages.appLogo,
+                      actions: [
+                        if (!AppResponsive.isMobile(context))
+                          const Row(
+                            children: [
+                              Coins(coins: '253'),
+                              SizedBox(width: 24),
+                              RewardCenter(),
+                              SizedBox(width: 24),
+                              Notifications(notificationsCount: '0'),
+                              SizedBox(width: 24),
+                            ],
+                          )
+                        else
+                          const Padding(
+                            padding: EdgeInsets.only(right: 20.0),
+                            child: Notifications(notificationsCount: '0'),
+                          ),
+                        Builder(
+                          builder: (context) {
+                            final userProvider =
+                                Provider.of<UserProvider>(context);
+                            return AppFutureBuilder(
+                              fetchData: () => userProvider.fetchUserData(),
+                              successBuilder: () {
+                                return UserProfile(
+                                  username: userProvider.fullName,
+                                  userEmail: userProvider.email,
+                                  profilePicUrl: userProvider.userPictureUrl,
+                                  onRemoveSession: removeSession,
+                                  showUserDetails:
+                                      !AppResponsive.isMobile(context)
+                                          ? false
+                                          : true,
+                                );
+                              },
+                              errorBuilder: (error) => Text('Error: $error'),
                             );
                           },
-                          errorBuilder: (error) => Text('Error: $error'),
-                        );
-                      },
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
                 drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
                 body: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: EdgeInsets.only(
-                          left: !AppResponsive.isMobile(context) ? 15 : 0),
+                          left: !AppResponsive.isMobile(context) ? 0 : 0),
                       child:
                           !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),
@@ -169,6 +192,7 @@ class _MainPageState extends State<MainPage> {
       elevation: 0,
       width: !AppResponsive.isMobile(context) ? 112 : 305,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -179,25 +203,26 @@ class _MainPageState extends State<MainPage> {
                   right: AppResponsive.isMobile(context) ? 24 : 0,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 220.0),
-                      child: SizedBox(
-                        width: 35.0,
-                        height: 30.0,
-                        child: TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: const Icon(
-                            Icons.close_rounded,
-                            color: AppColors.frenchGrey,
-                            size: 30.0,
+                    if (AppResponsive.isMobile(context))
+                      Padding(
+                        padding: const EdgeInsets.only(left: 220.0),
+                        child: SizedBox(
+                          width: 35.0,
+                          height: 30.0,
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: const Icon(
+                              Icons.close_rounded,
+                              color: AppColors.frenchGrey,
+                              size: 30.0,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                     if (AppResponsive.isMobile(context))
                       Builder(
                         builder: (context) {

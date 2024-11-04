@@ -66,7 +66,10 @@ class UpcomingDeadlineTile extends StatelessWidget {
                             ListTile(
                               leading: Image.asset(AppImages.rocket),
                               trailing: const Icon(Icons.arrow_forward_ios),
-                              title: Text(activity.name ?? AppString.noName),
+                              title: Text(
+                                activity.name ?? AppString.noName,
+                                style: AppText.title_20_7,
+                              ),
                               subtitle: Text(
                                 activity.duedate != null
                                     ? AppDateTimeFormats
@@ -100,7 +103,11 @@ class UpcomingDeadlineTile extends StatelessWidget {
                                 ],
                               ),
                             const SizedBox(height: 20),
-                            if (index < activities.length - 1) const Divider(),
+                            // if (index < activities.length - 1)
+                            const Divider(
+                              endIndent: 30,
+                              indent: 25,
+                            ),
                           ],
                         ),
                       );
