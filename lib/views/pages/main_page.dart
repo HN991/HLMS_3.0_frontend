@@ -108,11 +108,11 @@ class _MainPageState extends State<MainPage> {
                     if (!AppResponsive.isMobile(context))
                       const Row(
                         children: [
-                          Coins(coins: '253'),
+                          //Coins(coins: '253'),
                           SizedBox(width: 24),
-                          RewardCenter(),
+                          //RewardCenter(),
                           SizedBox(width: 24),
-                          Notifications(notificationsCount: '1'),
+                          //Notifications(notificationsCount: '1'),
                           SizedBox(width: 24),
                         ],
                       )
