@@ -78,7 +78,7 @@ class MyProgressBarChart extends StatelessWidget {
                       barTouchData: BarTouchData(
                         touchTooltipData: BarTouchTooltipData(
                           getTooltipColor: (BarChartGroupData group) =>
-                              Colors.white,
+                              AppColors.white,
                           maxContentWidth: 166,
                           // tooltipBgColor: AppColors
                           //     .white, // Background color of the tooltip

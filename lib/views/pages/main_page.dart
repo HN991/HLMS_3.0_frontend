@@ -98,73 +98,46 @@ class _MainPageState extends State<MainPage> {
             return MultiProvider(
               providers: AppProviders.getAppProviders(),
               child: Scaffold(
-                appBar: PreferredSize(
-                  preferredSize:
-                      const Size.fromHeight(60.0), // Set the desired height
-                  child: Container(
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: Colors.grey.withOpacity(
-                              0.5), // Border color with slight transparency
-                          width: 2.0, // Thickness of the border
-                        ),
+                appBar: ToolBar(
+                  logoUrl: AppImages.appLogo,
+                  actions: [
+                    if (!AppResponsive.isMobile(context))
+                      const Row(
+                        children: [
+                          Coins(coins: '253'),
+                          SizedBox(width: 24),
+                          RewardCenter(),
+                          SizedBox(width: 24),
+                          Notifications(notificationsCount: '0'),
+                          SizedBox(width: 24),
+                        ],
+                      )
+                    else
+                      const Padding(
+                        padding: EdgeInsets.only(right: 20.0),
+                        child: Notifications(notificationsCount: '0'),
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black
-                              .withOpacity(0.1), // Shadow color with opacity
-                          spreadRadius: 1,
-                          blurRadius: 5,
-                          offset: const Offset(
-                              0, 5), // Horizontal and vertical shadow offset
-                        ),
-                      ],
-                    ),
-                    child: ToolBar(
-                      logoUrl: AppImages.appLogo,
-                      actions: [
-                        if (!AppResponsive.isMobile(context))
-                          const Row(
-                            children: [
-                              Coins(coins: '253'),
-                              SizedBox(width: 24),
-                              RewardCenter(),
-                              SizedBox(width: 24),
-                              Notifications(notificationsCount: '0'),
-                              SizedBox(width: 24),
-                            ],
-                          )
-                        else
-                          const Padding(
-                            padding: EdgeInsets.only(right: 20.0),
-                            child: Notifications(notificationsCount: '0'),
-                          ),
-                        Builder(
-                          builder: (context) {
-                            final userProvider =
-                                Provider.of<UserProvider>(context);
-                            return AppFutureBuilder(
-                              fetchData: () => userProvider.fetchUserData(),
-                              successBuilder: () {
-                                return UserProfile(
-                                  username: userProvider.fullName,
-                                  userEmail: userProvider.email,
-                                  profilePicUrl: userProvider.userPictureUrl,
-                                  onRemoveSession: removeSession,
-                                  showUserDetails:
-                                      !AppResponsive.isMobile(context)
-                                          ? false
-                                          : true,
-                                );
-                              },
-                              errorBuilder: (error) => Text('Error: $error'),
+                    Builder(
+                      builder: (context) {
+                        final userProvider = Provider.of<UserProvider>(context);
+                        return AppFutureBuilder(
+                          fetchData: () => userProvider.fetchUserData(),
+                          successBuilder: () {
+                            return UserProfile(
+                              username: userProvider.fullName,
+                              userEmail: userProvider.email,
+                              profilePicUrl: userProvider.userPictureUrl,
+                              onRemoveSession: removeSession,
+                              showUserDetails: !AppResponsive.isMobile(context)
+                                  ? false
+                                  : true,
                             );
                           },
-                        ),
-                      ],
+                          errorBuilder: (error) => Text('Error: $error'),
+                        );
+                      },
                     ),
-                  ),
+                  ],
                 ),
                 drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
                 body: Row(
