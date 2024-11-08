@@ -24,6 +24,8 @@ class GetstreamProvider extends ChangeNotifier {
       try {
         final token = await SessionProvider.getToken();
         final userPic = await SessionProvider.getUserPictureUrl();
+        // final userNode = await SessionProvider.getDepartmentId();
+        // final getStreamToken = await SessionProvider.getGetStreamToken();
 
         const userNode = '13';
         const getStreamToken =
