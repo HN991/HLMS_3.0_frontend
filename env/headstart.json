@@ -7,6 +7,6 @@
     "favicon": "assets/favicons/headstart_favicon.png",
     "mainCategory": "Headstart(Pvt)Ltd",
     
-    "getStreamUrl": "",
-    "apiKey": ""
+    "getStreamUrl": "https://api.getstream.io/api/v1.0",
+    "apiKey": "64yjwf9ykdbg"
 }
