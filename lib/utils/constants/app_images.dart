@@ -26,6 +26,7 @@ class AppImages {
   static const linkedInGrey = '${_images}linkedInGrey.png';
   static const linkedInBlue = '${_images}linkedInBlue.png';
   static const message = '${_images}message.png';
+  static const messageBox = '${_images}message_box.png';
   static const rocket = '${_images}rocket.png';
   static const share = '${_images}share.png';
   static const trophy = '${_images}trophy.png';

@@ -7,4 +7,6 @@ abstract class SocialwallService {
     required String wsFunction,
     Map<String, dynamic>? parameters,
   });
+
+  Future<dynamic> createComment(Map<String, dynamic> data);
 }

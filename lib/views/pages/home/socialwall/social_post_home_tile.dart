@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, SocialPostBody, SocialPostComment, SocialPostLike;
+    show AppColors, SocialPostAddComment, SocialPostBody, SocialPostLike;
 
 class SocialPostHomeTile extends StatelessWidget {
   final String userFullName;
@@ -12,7 +12,6 @@ class SocialPostHomeTile extends StatelessWidget {
   final String postCreatorProfilePicURL;
   final String postBody;
   final String? postBodyImage;
-  final bool? isHome;
 
   const SocialPostHomeTile({
     super.key,
@@ -24,7 +23,6 @@ class SocialPostHomeTile extends StatelessWidget {
     this.activityLink,
     required this.userFullName,
     required this.postCreatorProfilePicURL,
-    this.isHome = true,
   });
 
   @override
@@ -47,16 +45,17 @@ class SocialPostHomeTile extends StatelessWidget {
               activityType: activityType,
               postBodyImage: postBodyImage,
             ),
-            SocialPostLike(
+            const SocialPostLike(
               likeCount: '5',
               commentCount: '3',
-              isHome: isHome,
               replyUserCount: '2',
+              userLiked: false,
             ),
             const SizedBox(height: 20),
-            SocialPostComment(
+            SocialPostAddComment(
               userProfilePicURL: userProfilePicURL,
               textController: textController,
+              onPressedAddComment: () {},
             ),
             const SizedBox(height: 23),
             const Padding(

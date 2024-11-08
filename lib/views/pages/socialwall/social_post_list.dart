@@ -5,7 +5,6 @@ import 'package:hslms/common/config/app_packages.dart'
     show
         AppDateTimeFormats,
         AppFutureBuilder,
-        AppImages,
         AppString,
         GetstreamProvider,
         SocialPostTile;
@@ -76,12 +75,10 @@ Widget _buildPost(BuildContext context) {
               userFullName: socialPostActivity.by.name,
               userProfilePicURL: userPictureUrl!,
               postBody: socialPostActivity.title,
-              postBodyImage: AppImages.gradebookArea4,
               postDate: postDateDisplay,
               activityType: socialPostActivity.type,
               activityLink: socialPostActivity.link,
-              isHome: false,
-              // postId: '23',
+              postId: socialPostActivity.object,
               actorId: socialPostActivity.actor,
             );
           },
@@ -90,7 +87,10 @@ Widget _buildPost(BuildContext context) {
     );
   } else {
     return const Center(
-      child: Text(AppString.noDataAvailable),
+      child: Padding(
+        padding: EdgeInsets.only(top: 30.0),
+        child: Text(AppString.noPostsAvailableAtTheMoment),
+      ),
     );
   }
 }

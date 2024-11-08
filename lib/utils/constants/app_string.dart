@@ -21,6 +21,7 @@ class AppString {
   static const available = 'Available';
   static const averageGrade = 'Average Grade';
   static const badgesToBeAchieved = 'Badges to be achieved:';
+  static const beTheFirstToComment = 'Be the first to comment.';
   static const cancel = 'Cancel';
   static const certificate = 'Certificate';
   static const certificatePending = 'Certificate Pending';
@@ -29,6 +30,7 @@ class AppString {
   static const chat = 'Chat';
   static const closes = 'Closes';
   static const coins = 'Coins';
+  static const comment = 'Comment';
   static const comments = 'comments';
   static const compareAgain = 'Compare Again';
   static const completed = 'Completed';
@@ -49,6 +51,7 @@ class AppString {
   static const days = 'Days';
   static const deadline = 'Deadline: ';
   static const dec = 'Dec';
+  static const delete = 'Delete';
   static const description = 'Description';
   static const downloadCertificate = 'Download Certificate';
   static const downloadMyCoursesReport = 'Download My Courses Report';
@@ -103,6 +106,7 @@ class AppString {
   static const lessons = 'Lessons';
   static const level = 'Level';
   static const levelUpXp = 'Level Up XP';
+  static const like = 'Like';
   static const likes = 'likes';
   static const loading = 'Loading';
   static const login = 'Log in';
@@ -128,6 +132,7 @@ class AppString {
   static const nov = 'Nov';
   static const noBadge = 'No badge';
   static const noBadgeAvailable = 'No badge available';
+  static const noCommentsYet = 'No comments yet';
   static const noCoursesAvailable = 'No courses available';
   static const noDataAvailable = 'No data available';
   static const noDeadlineProvided = 'No deadline provided';
@@ -137,6 +142,7 @@ class AppString {
   static const noMatchingCoursesFound = 'No matching courses found';
   static const noMoreAttemptsAreAllowed = 'No more attempts are allowed';
   static const noName = 'No Name';
+  static const noPostsAvailableAtTheMoment = 'No posts available at the moment';
   static const noQuestionAvailable = 'No question available';
   static const noQuestionsHaveBeenAddedYet = 'No questions have been added yet';
   static const notification = 'Notifications';

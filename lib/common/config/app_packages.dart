@@ -42,8 +42,10 @@ export 'package:hslms/common/components/progress_circular_percent_indicator.dart
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
 export 'package:hslms/common/components/social_post_body.dart';
-export 'package:hslms/common/components/social_post_comment.dart';
+export 'package:hslms/common/components/social_post_add_comment.dart';
 export 'package:hslms/common/components/social_post_like.dart';
+export 'package:hslms/common/components/social_post_no_comment.dart';
+export 'package:hslms/common/components/social_post_user_comments.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -292,6 +294,7 @@ export 'package:hslms/views/pages/pathway/pathways_responsive.dart';
 export 'package:hslms/views/pages/pathway/milestone_page.dart';
 
 // socialwall section
+export 'package:hslms/views/pages/socialwall/like_comment_page.dart';
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
 export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';

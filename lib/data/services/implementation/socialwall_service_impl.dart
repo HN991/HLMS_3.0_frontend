@@ -27,10 +27,38 @@ class SocialwallServiceImpl implements SocialwallService {
 
         // Handle logic based on API response structure
         if (data is List<dynamic>) {
-          // print('structure 3');
           return parseSocialwallList(data);
         } else {
           throw ErrorModel.fromJSon(data);
+        }
+      } else {
+        throw Exception("Failed to get data: ${response.statusCode}");
+      }
+    } catch (e) {
+      // print("An error occurred in service: $e");
+      rethrow;
+    }
+  }
+
+  @override
+  Future<dynamic> createComment(Map<String, dynamic> data) async {
+    try {
+      final url = Uri.parse("${AppApi.domain}/${AppApi.restEndpoint}");
+
+      final response = await http.post(
+        url,
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: data,
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        if (data is Map<String, dynamic>) {
+          return [SocialwallModel.fromJson(data)];
+        } else if (data is List<dynamic>) {
+          return parseSocialwallList(data);
+        } else {
+          return ErrorModel.fromJSon(data);
         }
       } else {
         throw Exception("Failed to get data: ${response.statusCode}");
@@ -50,18 +78,5 @@ class SocialwallServiceImpl implements SocialwallService {
     } else {
       throw Exception('No data in the API response');
     }
-  }
-
-  List<SocialwallModel> parseLikeCommentList(Map<String, dynamic> data) {
-    final likeCount = data['LikeCount'] is int ? data['LikeCount'] : 0;
-
-    List<SocialwallModel> likeComments = [];
-
-    likeComments.add(SocialwallModel(likeCount: likeCount));
-
-    if (likeComments.isEmpty) {
-      throw Exception('No data in the API response');
-    }
-    return likeComments;
   }
 }

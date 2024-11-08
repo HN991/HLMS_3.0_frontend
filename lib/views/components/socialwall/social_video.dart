@@ -25,7 +25,7 @@ class _SocialVideoState extends State<SocialVideo> {
       autoPlay: false,
       params: const YoutubePlayerParams(
         showControls: true,
-        showFullscreenButton: true,
+        showFullscreenButton: false,
       ),
     );
   }

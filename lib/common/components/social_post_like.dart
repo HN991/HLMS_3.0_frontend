@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppString;
+    show AppColors, AppImages, AppString, AppText;
 
 class SocialPostLike extends StatelessWidget {
   final String likeCount;
   final String commentCount;
-  final bool? isHome;
   final String replyUserCount;
+  final bool userLiked;
+  final void Function()? onPressedLike;
+  final void Function()? onPressedUnLike;
+  final void Function()? onPressedComment;
 
   const SocialPostLike({
     super.key,
     required this.likeCount,
     required this.commentCount,
-    required this.isHome,
     required this.replyUserCount,
+    required this.userLiked,
+    this.onPressedLike,
+    this.onPressedUnLike,
+    this.onPressedComment,
   });
 
   @override
@@ -29,24 +35,41 @@ class SocialPostLike extends StatelessWidget {
                 Row(
                   children: [
                     IconButton(
-                      onPressed: () {},
+                      onPressed:
+                          userLiked == true ? onPressedUnLike : onPressedLike,
                       icon: Image.asset(
-                        AppImages.likeInactive,
+                        userLiked == true
+                            ? AppImages.likeActive
+                            : AppImages.likeInactive,
                         width: 23,
                         height: 23,
                       ),
                       color: AppColors.transparent,
+                      hoverColor: userLiked == true
+                          ? AppColors.lightGrey
+                          : AppColors.jaggedIce,
+                      splashRadius: 0.5,
                     ),
+                    Text(AppString.like,
+                        style: AppText.title_14_7.copyWith(
+                            color: userLiked == true
+                                ? AppColors.tealishBlue
+                                : AppColors.darkGrey)),
                     const SizedBox(width: 15),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: onPressedComment,
                       icon: Image.asset(
                         AppImages.message,
                         width: 23,
                         height: 23,
                       ),
                       color: AppColors.transparent,
+                      hoverColor: AppColors.lightGrey,
+                      splashRadius: 0.5,
                     ),
+                    Text(AppString.comment,
+                        style: AppText.title_14_7
+                            .copyWith(color: AppColors.darkGrey)),
                     const SizedBox(width: 8),
                   ],
                 ),
@@ -67,29 +90,11 @@ class SocialPostLike extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const SizedBox(width: 12.5),
-            ...List.generate(
-              5,
-              (i) => Align(
-                widthFactor: 0.55,
-                child: CircleAvatar(
-                  radius: 14,
-                  backgroundColor: isHome == true
-                      ? AppColors.white
-                      : AppColors.antiflashWhite,
-                  child: const CircleAvatar(
-                    radius: 12,
-                    backgroundColor: AppColors.jaggedIce,
-                    // backgroundImage: NetworkImage(AppImages.femaleUserFive),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 7),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Text(
-                  '${AppString.you} ${AppString.and} $replyUserCount ${AppString.others}'),
+              child: Text(userLiked == true
+                  ? '${AppString.you} ${AppString.and} $replyUserCount ${AppString.others}'
+                  : '$replyUserCount ${AppString.others}'),
             ),
           ],
         )
