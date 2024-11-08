@@ -68,7 +68,12 @@ class _PathwaysPageState extends State<PathwaysPage> {
                     fetchData: () =>
                         learningPathProvider.fetchLearningPathData(),
                     successBuilder: () {
-                      if (learningPathProvider.learningPaths.isNotEmpty) {
+                      final filteredLearningPaths = learningPathProvider
+                          .learningPaths
+                          .where((learningPath) => learningPath.status == 1)
+                          .toList();
+
+                      if (filteredLearningPaths.isNotEmpty) {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -89,19 +94,17 @@ class _PathwaysPageState extends State<PathwaysPage> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: GridView.builder(
-                                    itemCount: learningPathProvider
-                                        .learningPaths.length,
+                                    itemCount: filteredLearningPaths.length,
                                     itemBuilder: (context, index) {
-                                      final learningPath = learningPathProvider
-                                          .learningPaths[index];
+                                      final learningPath =
+                                          filteredLearningPaths[index];
 
                                       final int courseId = learningPath.id;
                                       final String fullName = learningPath.name;
-                                      final String imageUrl = learningPath
-                                              .img.isNotEmpty
-                                          ? learningPath.img
-                                          : 'https://i.postimg.cc/fRS1vxCX/learningpath-default.png';
-
+                                      final String imageUrl =
+                                          learningPath.img.isNotEmpty
+                                              ? learningPath.img
+                                              : '';
                                       final stepDetails =
                                           learningPath.stepDetails != null
                                               ? List<StepDetails>.from(

@@ -1,0 +1,9 @@
+{
+    "title": "LMS | Demo",
+    "domain": "https://demo5-admin.headstartcloud.com",
+    "companyAdminToken": "ac58f9842160a450bc2f4f75b72b3664",
+    "loginLogo": "assets/logos/headstart/headstart_logo.png",
+    "appLogo": "assets/logos/headstart/headstart_logo.png",
+    "favicon": "assets/favicons/headstart_favicon.png",
+    "mainCategory": "Demo"
+}

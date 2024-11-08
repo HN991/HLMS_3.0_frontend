@@ -76,7 +76,7 @@ class ProfileCard extends StatelessWidget {
                 final token = userXpProvider.getToken();
                 final userPictures = userPictureUrl != null && token != null
                     ? AppImageUrlModifier.modifyUrl(userPictureUrl, token)
-                    : AppImages.defaultFemaleUser;
+                    : AppImages.defaultAvatar;
                 final userLevel = data['userLevel'] ?? '0';
 
                 return UserAvatarLevel(
@@ -89,6 +89,7 @@ class ProfileCard extends StatelessWidget {
                   userLevelFontSize: AppText.title_30_7.copyWith(
                     color: AppColors.white,
                   ),
+                  shapeBoarderWidth: 5,
                 );
               },
               errorBuilder: (error) => Text('Error: $error'),

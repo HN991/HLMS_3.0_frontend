@@ -54,6 +54,7 @@ export 'package:hslms/common/components/round_button.dart';
 // --config sub folder--
 export 'package:hslms/common/config/app_providers.dart';
 export 'package:hslms/common/config/app_routes.dart';
+export 'package:hslms/common/config/environment.dart';
 
 // --styles sub folder--
 export 'package:hslms/common/styles/app_colors.dart';

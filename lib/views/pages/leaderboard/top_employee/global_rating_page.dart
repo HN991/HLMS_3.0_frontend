@@ -265,8 +265,7 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                     xpContainerLeftPosition,
                                 roundedUserContainerBottomPadding: 0.0,
                                 xpValue: loggedUserXp,
-                                userImageURL: userPictureUrl ??
-                                    'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
+                                userImageURL: userPictureUrl ?? '',
                                 specialBackgoundColor: AppColors.twilightBlue,
                                 originalIndex: isLoggedUserIndex,
                                 userId: loggedUserDetails.userid,
@@ -310,8 +309,7 @@ class _GlobalRatingPageState extends State<GlobalRatingPage> {
                                     xpContainerLeftPosition,
                                 roundedUserContainerBottomPadding: 0.0,
                                 xpValue: 10,
-                                userImageURL: userPictureUrl ??
-                                    'https://i.postimg.cc/jqF2gXyV/default-female-user.png',
+                                userImageURL: userPictureUrl ?? '',
                                 specialBackgoundColor: AppColors.twilightBlue,
                                 originalIndex: isLoggedUserIndex,
                                 userId: userId,

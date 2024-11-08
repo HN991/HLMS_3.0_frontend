@@ -66,14 +66,17 @@ class _MyCoursePageState extends State<MyCoursePage>
                 ),
               ),
             //view all
-            MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: widget.onPressed,
-                child: Text(
-                  AppString.viewAll,
-                  style: AppText.title_16_5.copyWith(
-                    color: AppColors.blue,
+            Padding(
+              padding: const EdgeInsets.only(right: 14),
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: widget.onPressed,
+                  child: Text(
+                    AppString.viewAll,
+                    style: AppText.title_16_5.copyWith(
+                      color: AppColors.blue,
+                    ),
                   ),
                 ),
               ),
@@ -81,7 +84,7 @@ class _MyCoursePageState extends State<MyCoursePage>
           ],
         ),
         //tooglebutton for mobile
-        const SizedBox(height: 20),
+        // const SizedBox(height: 20),
         if (AppResponsive.isMobile(context) || AppResponsive.isTablet(context))
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,

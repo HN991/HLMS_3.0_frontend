@@ -16,15 +16,14 @@ class ExamDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 490,
-      height: courseExamData.isEmpty
-          ? AppCustomResponsive.isMobileLarge(context) ||
-                  AppCustomResponsive.isTabletSmall(context)
-              ? 466
-              : 566
-          : AppCustomResponsive.isMobileLarge(context) ||
-                  AppCustomResponsive.isTabletSmall(context)
-              ? 600
-              : 800,
+      height: AppCustomResponsive.isMobileLarge(context) ||
+              AppCustomResponsive.isTabletSmall(context)
+          ? courseExamData.isEmpty
+              ? 229
+              : 500
+          : courseExamData.isEmpty
+              ? 230
+              : 500,
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 5),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,

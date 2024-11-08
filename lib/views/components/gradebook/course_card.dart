@@ -62,6 +62,7 @@ class _CourseCardState extends State<CourseCard> {
         GradebookPageResponsive().getGradebookCourseCardDetailsHeight(context);
     final double certificateBtnWidth =
         GradebookPageResponsive().getCertificateBtnWidth(context);
+
     bool isMobileTab = AppResponsive.isMobile(context) ||
         AppCustomResponsive.isTabletSmall(context);
 
@@ -104,10 +105,16 @@ class _CourseCardState extends State<CourseCard> {
                                   ? 170
                                   : 212.0,
                               height: 170.0,
-                              child: Image.network(
-                                widget.courseImage,
-                                fit: BoxFit.cover,
-                              ),
+                              child: widget.courseImage.isNotEmpty &&
+                                      widget.courseImage != ''
+                                  ? Image.network(
+                                      widget.courseImage,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : Image.asset(
+                                      AppImages.courseBanner,
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
                           SizedBox(
@@ -509,12 +516,20 @@ class _CourseCardState extends State<CourseCard> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10.0),
-                    child: Image.network(
-                      widget.courseImage,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: 132.0,
-                    ),
+                    child: widget.courseImage.isNotEmpty &&
+                            widget.courseImage != ''
+                        ? Image.network(
+                            widget.courseImage,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: 132.0,
+                          )
+                        : Image.asset(
+                            AppImages.courseBanner,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: 132.0,
+                          ),
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -547,28 +562,11 @@ class _CourseCardState extends State<CourseCard> {
                                 context: context,
                                 backgroundColor: AppColors.white,
                                 builder: (BuildContext context) {
-                                  return FractionallySizedBox(
-                                    heightFactor: widget.exams == '0'
-                                        ? AppCustomResponsive.isMobileLarge(
-                                                    context) ||
-                                                AppCustomResponsive
-                                                    .isTabletSmall(context)
-                                            ? 0.698
-                                            : 0.8
-                                        : AppCustomResponsive.isMobileLarge(
-                                                    context) ||
-                                                AppCustomResponsive
-                                                    .isTabletSmall(context)
-                                            ? 1.0
-                                            : 1.08,
-                                    child: SizedBox(
-                                      width: double.infinity,
-                                      child: Center(
-                                        child: ExamDetailsScreen(
-                                          courseTitle: widget.courseTitle,
-                                          courseExamData: widget.courseExamData,
-                                        ),
-                                      ),
+                                  return SizedBox(
+                                    width: double.infinity,
+                                    child: ExamDetailsScreen(
+                                      courseTitle: widget.courseTitle,
+                                      courseExamData: widget.courseExamData,
                                     ),
                                   );
                                 },
@@ -737,22 +735,10 @@ class _CourseCardState extends State<CourseCard> {
                               context: context,
                               backgroundColor: AppColors.white,
                               builder: (BuildContext context) {
-                                return FractionallySizedBox(
-                                  heightFactor:
-                                      AppCustomResponsive.isMobileLarge(
-                                                  context) ||
-                                              AppCustomResponsive.isTabletSmall(
-                                                  context)
-                                          ? 0.605
-                                          : 0.85,
-                                  child: SizedBox(
-                                    width: double.infinity,
-                                    child: Center(
-                                      child: GetCertificateScreen(
-                                        isCertificatePending:
-                                            widget.exams == '0',
-                                      ),
-                                    ),
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: GetCertificateScreen(
+                                    isCertificatePending: widget.exams == '0',
                                   ),
                                 );
                               },

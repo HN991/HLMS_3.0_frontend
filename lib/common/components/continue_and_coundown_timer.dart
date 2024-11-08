@@ -21,7 +21,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 8, top: 15),
+      padding: const EdgeInsets.only(right: 15, top: 5, bottom: 5),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -91,7 +91,7 @@ class ContinueAndCoundownTimer extends StatelessWidget {
       );
     } else {
       return Padding(
-        padding: const EdgeInsets.only(left: 25),
+        padding: const EdgeInsets.only(left: 10),
         child: Text(
           '${AppString.timeRemaining} : N/A',
           style: continueAndCoundownTimerTextStyle,

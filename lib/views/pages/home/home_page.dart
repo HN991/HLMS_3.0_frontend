@@ -107,7 +107,8 @@ class _HomePageState extends State<HomePage> {
                         color: AppColors.antiflashWhite,
                         child: Padding(
                           padding: !AppResponsive.isMobile(context)
-                              ? const EdgeInsets.all(16.0)
+                              ? const EdgeInsets.only(
+                                  top: 30, left: 16, right: 60)
                               : const EdgeInsets.only(top: 10, left: 15),
                           child: CustomScrollView(
                             slivers: [
@@ -131,6 +132,9 @@ class _HomePageState extends State<HomePage> {
                                         loadingIndicatorHeight: 43.0,
                                       );
                                     }),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
                                     Container(
                                       padding: !AppResponsive.isMobile(context)
                                           ? const EdgeInsets.all(16.0)
@@ -214,6 +218,8 @@ class _HomePageState extends State<HomePage> {
                                       Expanded(
                                         flex: 1,
                                         child: Container(
+                                          margin:
+                                              const EdgeInsets.only(right: 10),
                                           padding: const EdgeInsets.all(8),
                                           decoration: BoxDecoration(
                                             borderRadius:
@@ -224,6 +230,9 @@ class _HomePageState extends State<HomePage> {
                                           child: const UpcomingDeadlinesPage(),
                                         ),
                                       ),
+                                    const SizedBox(
+                                      height: 30,
+                                    ),
                                     //current course list
                                     Expanded(
                                       child: MyCoursePage(
@@ -239,7 +248,9 @@ class _HomePageState extends State<HomePage> {
                                         },
                                       ),
                                     ),
-
+                                    const SizedBox(
+                                      height: 30,
+                                    ),
                                     //My Current module and my progress
                                     Row(
                                       mainAxisAlignment:
@@ -263,7 +274,7 @@ class _HomePageState extends State<HomePage> {
                                         SizedBox(
                                           width: AppResponsive.isMobile(context)
                                               ? 10
-                                              : 30,
+                                              : 20,
                                         ),
                                         // My Progress chart
                                         if (!AppResponsive.isMobile(context) &&
@@ -271,7 +282,14 @@ class _HomePageState extends State<HomePage> {
                                           Expanded(
                                             flex: 5,
                                             child: Container(
-                                              color: AppColors.backgroundGrey,
+                                              height: 750,
+                                              // margin: const EdgeInsets.only(),
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                color: AppColors.backgroundGrey,
+                                                // color: const Color.fromRGBO(243, 246, 255, 1),
+                                              ),
                                               child: const MyProgressBarPage(),
                                             ),
                                           ),
@@ -334,7 +352,7 @@ class _HomePageState extends State<HomePage> {
                                                       width: socialWallWidth,
                                                       height: socialWallHeight,
                                                       child: ListView.builder(
-                                                        itemCount: 2,
+                                                        itemCount: 3,
                                                         itemBuilder:
                                                             (context, index) {
                                                           var socialPost =
@@ -350,7 +368,7 @@ class _HomePageState extends State<HomePage> {
                                                                 socialPost
                                                                     .userLastName,
                                                             userProfilePicURL:
-                                                                'https://i.postimg.cc/d1Sq7H4q/male-user-01.png',
+                                                                '',
                                                             replyUserCount:
                                                                 socialPost
                                                                     .replyUserCount
@@ -368,8 +386,7 @@ class _HomePageState extends State<HomePage> {
                                                                 socialPost
                                                                     .likeCount
                                                                     .toString(),
-                                                            postBodyImage:
-                                                                'https://i.postimg.cc/cCrc5758/social-Wall-Post.jpg',
+                                                            postBodyImage: '',
                                                             postDate: socialPost
                                                                 .postDate,
                                                           );
