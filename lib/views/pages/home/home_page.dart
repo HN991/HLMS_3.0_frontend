@@ -343,7 +343,7 @@ class _HomePageState extends State<HomePage> {
                                                         ],
                                                       ),
                                                     ),
-                                                    SocialPostHomeList()
+                                                    const SocialPostHomeList()
                                                   ],
                                                 ),
                                               ),
