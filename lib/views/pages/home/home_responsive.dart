@@ -275,7 +275,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return AppText.title_20_9;
+      return AppText.title_14_5;
     } else {
       // Default for other screen sizes
       return AppText.title_12_3;

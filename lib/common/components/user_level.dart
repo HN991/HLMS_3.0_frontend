@@ -5,6 +5,7 @@ class UserLevel extends StatelessWidget {
   final double sides;
   final String level;
   final double size;
+  final double? shapeBoarderWidth;
   final TextStyle fontSize;
   const UserLevel({
     super.key,
@@ -12,6 +13,7 @@ class UserLevel extends StatelessWidget {
     required this.level,
     required this.size,
     required this.fontSize,
+    this.shapeBoarderWidth,
   });
 
   @override
@@ -24,9 +26,9 @@ class UserLevel extends StatelessWidget {
           shape: StarBorder.polygon(
             pointRounding: 0.3,
             sides: sides,
-            side: const BorderSide(
-              color: Colors.white,
-              width: 1.5,
+            side: BorderSide(
+              color: AppColors.white,
+              width: shapeBoarderWidth!,
               strokeAlign: BorderSide.strokeAlignOutside,
             ),
           ),

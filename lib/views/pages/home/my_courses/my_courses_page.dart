@@ -84,7 +84,7 @@ class _MyCoursePageState extends State<MyCoursePage>
           ],
         ),
         //tooglebutton for mobile
-        const SizedBox(height: 20),
+        // const SizedBox(height: 20),
         if (AppResponsive.isMobile(context) || AppResponsive.isTablet(context))
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,

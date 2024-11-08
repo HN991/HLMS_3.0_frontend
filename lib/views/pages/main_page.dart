@@ -101,10 +101,6 @@ class _MainPageState extends State<MainPage> {
                 appBar: ToolBar(
                   logoUrl: AppImages.appLogo,
                   actions: [
-                    // Text(
-                    //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
-                    //   style: const TextStyle(fontSize: 10),
-                    // ),
                     if (!AppResponsive.isMobile(context))
                       const Row(
                         children: [
@@ -112,16 +108,15 @@ class _MainPageState extends State<MainPage> {
                           SizedBox(width: 24),
                           RewardCenter(),
                           SizedBox(width: 24),
-                          Notifications(notificationsCount: '1'),
+                          Notifications(notificationsCount: '0'),
                           SizedBox(width: 24),
                         ],
                       )
                     else
                       const Padding(
                         padding: EdgeInsets.only(right: 20.0),
-                        child: Notifications(notificationsCount: '1'),
+                        child: Notifications(notificationsCount: '0'),
                       ),
-
                     Builder(
                       builder: (context) {
                         final userProvider = Provider.of<UserProvider>(context);
@@ -146,11 +141,12 @@ class _MainPageState extends State<MainPage> {
                 ),
                 drawer: AppResponsive.isMobile(context) ? _sideMenu() : null,
                 body: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: EdgeInsets.only(
-                          left: !AppResponsive.isMobile(context) ? 15 : 0),
+                          left: !AppResponsive.isMobile(context) ? 0 : 0),
                       child:
                           !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),
@@ -169,6 +165,7 @@ class _MainPageState extends State<MainPage> {
       elevation: 0,
       width: !AppResponsive.isMobile(context) ? 112 : 305,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Expanded(
             child: SingleChildScrollView(
@@ -179,25 +176,26 @@ class _MainPageState extends State<MainPage> {
                   right: AppResponsive.isMobile(context) ? 24 : 0,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 220.0),
-                      child: SizedBox(
-                        width: 35.0,
-                        height: 30.0,
-                        child: TextButton(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          child: const Icon(
-                            Icons.close_rounded,
-                            color: AppColors.frenchGrey,
-                            size: 30.0,
+                    if (AppResponsive.isMobile(context))
+                      Padding(
+                        padding: const EdgeInsets.only(left: 220.0),
+                        child: SizedBox(
+                          width: 35.0,
+                          height: 30.0,
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            child: const Icon(
+                              Icons.close_rounded,
+                              color: AppColors.frenchGrey,
+                              size: 30.0,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                     if (AppResponsive.isMobile(context))
                       Builder(
                         builder: (context) {

@@ -42,7 +42,7 @@ class CourseWidget extends StatelessWidget {
         : null;
     final double progressBarWidth = HomeResponsive().progressBarWidth(context);
     return Container(
-      margin: const EdgeInsets.all(5),
+      margin: const EdgeInsets.only(right: 25),
       width: !AppResponsive.isMobile(context)
           ? !AppResponsive.isTablet(context)
               ? 455
