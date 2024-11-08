@@ -8,6 +8,7 @@ class AppImages {
   static final appLogo = Environment.getAppLogo();
   static final loginLogo = Environment.getLoginLogo();
   static const certificateIcon = '${_images}certificateIcon.png';
+  static const clock = '${_images}clock.png';
   static const crown = '${_images}crown.png';
   static const defaultAvatar = '${_images}default_avatar.png';
   static const defaultBadge = '${_images}default_badge.png';

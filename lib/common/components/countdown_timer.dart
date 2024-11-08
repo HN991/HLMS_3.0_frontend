@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppImages;
 
 class CountdownTimer extends StatelessWidget {
   final Duration duration;
@@ -72,11 +73,11 @@ class CountdownTimer extends StatelessWidget {
         vertical: timerVerticalPadding,
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-      ),
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: timerColor)),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           timerColor == AppColors.red
               ? Image.asset(
@@ -84,15 +85,19 @@ class CountdownTimer extends StatelessWidget {
                   width: warningImageSize,
                   height: warningImageSize,
                 )
-              : Icon(
-                  Icons.alarm,
-                  color: timerColor,
+              : Image.asset(
+                  AppImages.clock,
+                  width: warningImageSize,
+                  height: warningImageSize,
+                  color: AppColors.black,
                 ),
           const SizedBox(width: 10),
-          Text(
-            '$days : $hours : $minutes : $seconds ',
-            textAlign: TextAlign.center,
-            style: timerFontStyle.copyWith(color: timerColor),
+          SizedBox(
+            child: Text(
+              '$days : $hours : $minutes : $seconds ',
+              textAlign: TextAlign.center,
+              style: timerFontStyle.copyWith(color: timerColor),
+            ),
           ),
         ],
       ),

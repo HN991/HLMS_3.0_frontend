@@ -32,16 +32,16 @@ class CourseTitleAndCategory extends StatelessWidget {
           ),
           Container(
             padding: const EdgeInsets.all(5),
-            margin: const EdgeInsets.symmetric(horizontal: 15),
+            margin: const EdgeInsets.symmetric(horizontal: 5),
             decoration: const BoxDecoration(
-              color: AppColors.stoicWhite,
+              color: AppColors.ghostWhite,
               borderRadius: BorderRadius.horizontal(
                 left: Radius.circular(25),
                 right: Radius.circular(25),
               ),
             ),
             child: Text(
-              category ?? " ", // Default to "k" if category is null
+              category ?? " ",
               style: AppText.title_12_4.copyWith(color: AppColors.black),
             ),
           )
