@@ -8,7 +8,7 @@ void main() {
   runApp(const SessionWrapper());
 
   Environment.updateTitle();
-  Environment.updateFavicon();
+  // Environment.updateFavicon();
 }
 
 class MyApp extends StatelessWidget {

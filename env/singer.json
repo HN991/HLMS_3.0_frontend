@@ -5,5 +5,8 @@
     "loginLogo": "assets/logos/singer/singer_logo.png",
     "appLogo": "assets/logos/singer/singer_logo.png",
     "favicon": "assets/favicons/singer_favicon.png",
-    "mainCategory": "Singer"
+    "mainCategory": "Singer",
+    
+    "getStreamUrl": "",
+    "apiKey": ""
 }

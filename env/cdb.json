@@ -5,5 +5,8 @@
     "loginLogo": "assets/logos/cdb/cdb_logo.png",
     "appLogo": "assets/logos/cdb/cdb_logo.png",
     "favicon": "assets/favicons/cdb_favicon.png",
-    "mainCategory": "CDB"
+    "mainCategory": "CDB",
+    
+    "getStreamUrl": "",
+    "apiKey": ""
 }

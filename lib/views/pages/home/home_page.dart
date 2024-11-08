@@ -13,15 +13,13 @@ import 'package:hslms/common/config/app_packages.dart'
         CoursesPage,
         EarnedBadgesPage,
         GreetingWithName,
-        HomeResponsive,
         MilestonePage,
         MyCoursePage,
         MyCurrentModulePage,
         MyProgressBarPage,
         NotificationPage,
         ProfileCard,
-        SocialPostProvider,
-        SocialPostTile,
+        SocialPostHomeList,
         UpcomingDeadlinesPage,
         UserProvider;
 
@@ -94,9 +92,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    var socialPostProvider = Provider.of<SocialPostProvider>(context);
-    final double socialWallHeight = HomeResponsive().socialWallHeight(context);
-    final double socialWallWidth = HomeResponsive().socialWallWidth(context);
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
@@ -348,51 +343,7 @@ class _HomePageState extends State<HomePage> {
                                                         ],
                                                       ),
                                                     ),
-                                                    SizedBox(
-                                                      width: socialWallWidth,
-                                                      height: socialWallHeight,
-                                                      child: ListView.builder(
-                                                        itemCount: 3,
-                                                        itemBuilder:
-                                                            (context, index) {
-                                                          var socialPost =
-                                                              socialPostProvider
-                                                                      .socialPostList[
-                                                                  index];
-
-                                                          return SocialPostTile(
-                                                            userFirstName:
-                                                                socialPost
-                                                                    .userFirstName,
-                                                            userLastName:
-                                                                socialPost
-                                                                    .userLastName,
-                                                            userProfilePicURL:
-                                                                '',
-                                                            replyUserCount:
-                                                                socialPost
-                                                                    .replyUserCount
-                                                                    .toString(),
-                                                            postBody: socialPost
-                                                                .postBody,
-                                                            commentCount:
-                                                                socialPost
-                                                                    .commentCount
-                                                                    .toString(),
-                                                            hoursAgo: socialPost
-                                                                .hoursAgo
-                                                                .toString(),
-                                                            likeCount:
-                                                                socialPost
-                                                                    .likeCount
-                                                                    .toString(),
-                                                            postBodyImage: '',
-                                                            postDate: socialPost
-                                                                .postDate,
-                                                          );
-                                                        },
-                                                      ),
-                                                    )
+                                                    const SocialPostHomeList()
                                                   ],
                                                 ),
                                               ),

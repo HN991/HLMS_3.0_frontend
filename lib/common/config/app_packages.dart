@@ -41,7 +41,11 @@ export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
 export 'package:hslms/common/components/reward_center.dart';
 export 'package:hslms/common/components/rounded_flash.dart';
-export 'package:hslms/common/components/social_post_tile.dart';
+export 'package:hslms/common/components/social_post_body.dart';
+export 'package:hslms/common/components/social_post_add_comment.dart';
+export 'package:hslms/common/components/social_post_like.dart';
+export 'package:hslms/common/components/social_post_no_comment.dart';
+export 'package:hslms/common/components/social_post_user_comments.dart';
 export 'package:hslms/common/components/title_name.dart';
 export 'package:hslms/common/components/tool_bar.dart';
 export 'package:hslms/common/components/timer.dart';
@@ -72,12 +76,15 @@ export 'package:hslms/data/models/course_model.dart'
 export 'package:hslms/data/models/enrol_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/error_model.dart';
+export 'package:hslms/data/models/getstream_model.dart'
+    hide Activity; // since both getstream model & gradebook model contain
 export 'package:hslms/data/models/gradebook_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/learning_path_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
+export 'package:hslms/data/models/socialwall_model.dart';
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/user_progress_model.dart';
@@ -89,12 +96,14 @@ export 'package:hslms/data/providers/company_provider.dart';
 export 'package:hslms/data/providers/completion_provider.dart';
 export 'package:hslms/data/providers/course_provider.dart';
 export 'package:hslms/data/providers/enrol_provider.dart';
+export 'package:hslms/data/providers/getstream_provider.dart';
 export 'package:hslms/data/providers/gradebook_provider.dart';
 export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/learning_path_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
+export 'package:hslms/data/providers/socialwall_provider.dart';
 export 'package:hslms/data/providers/user_progress_provider.dart';
 export 'package:hslms/data/providers/user_provider.dart';
 
@@ -145,11 +154,13 @@ export 'package:hslms/data/services/company_service.dart';
 export 'package:hslms/data/services/completion_service.dart';
 export 'package:hslms/data/services/course_service.dart';
 export 'package:hslms/data/services/enrol_service.dart';
+export 'package:hslms/data/services/getstream_service.dart';
 export 'package:hslms/data/services/gradebook_service.dart';
 export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/learning_path_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
+export 'package:hslms/data/services/socialwall_service.dart';
 export 'package:hslms/data/services/user_progress_service.dart';
 export 'package:hslms/data/services/user_service.dart';
 // implementation section
@@ -159,12 +170,14 @@ export 'package:hslms/data/services/implementation/company_service_impl.dart';
 export 'package:hslms/data/services/implementation/completion_service_impl.dart';
 export 'package:hslms/data/services/implementation/course_service_impl.dart';
 export 'package:hslms/data/services/implementation/enrol_service_impl.dart';
+export 'package:hslms/data/services/implementation/getstream_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
 export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/learning_path_service_impl.dart';
 export 'package:hslms/data/services/implementation/pdf_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
+export 'package:hslms/data/services/implementation/socialwall_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
 
@@ -254,6 +267,10 @@ export 'package:hslms/views/pages/home/earned_badges/earned_badges_page.dart';
 export 'package:hslms/views/pages/home/earned_badges/horizontal_scroll_badges_page.dart';
 //notification sub section
 export 'package:hslms/views/pages/home/notification/notification_list.dart';
+// socialwall sub section
+export 'package:hslms/views/pages/home/socialwall/like_comment_home_page.dart';
+export 'package:hslms/views/pages/home/socialwall/social_post_home_list.dart';
+export 'package:hslms/views/pages/home/socialwall/social_post_home_tile.dart';
 
 // leaderboard section
 export 'package:hslms/views/pages/leaderboard/leaderboard_page.dart';
@@ -279,9 +296,11 @@ export 'package:hslms/views/pages/pathway/pathways_responsive.dart';
 export 'package:hslms/views/pages/pathway/milestone_page.dart';
 
 // socialwall section
+export 'package:hslms/views/pages/socialwall/like_comment_page.dart';
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
-export 'package:hslms/views/pages/socialwall/social_post_list_section.dart';
+export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
+export 'package:hslms/views/pages/socialwall/socialwall_responsive.dart';
 
 // --components sub folder--
 // course section
@@ -385,3 +404,7 @@ export 'package:hslms/views/components/gradebook/report_screen.dart';
 
 // learning_path OR pathway section
 export 'package:hslms/views/components/learning_path/learning_path_widget.dart';
+
+// socialwall section
+export 'package:hslms/views/components/socialwall/social_link.dart';
+export 'package:hslms/views/components/socialwall/social_video.dart';
