@@ -12,7 +12,7 @@ class UserRank extends StatelessWidget {
     return Container(
       width: 100,
       height: 27,
-      padding: const EdgeInsets.only(left: 5, right: 5),
+      padding: const EdgeInsets.all(5),
       margin: const EdgeInsets.symmetric(horizontal: 15),
       decoration: BoxDecoration(
         color: AppColors.white.withOpacity(0.1),

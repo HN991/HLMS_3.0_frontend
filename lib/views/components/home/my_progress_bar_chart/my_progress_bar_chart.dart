@@ -22,7 +22,7 @@ class MyProgressBarChart extends StatelessWidget {
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: SizedBox(
-        height: 600,
+        height: 680,
         child: Builder(
           builder: (context) {
             final userProgressProvider =
@@ -77,6 +77,8 @@ class MyProgressBarChart extends StatelessWidget {
                       ),
                       barTouchData: BarTouchData(
                         touchTooltipData: BarTouchTooltipData(
+                          getTooltipColor: (BarChartGroupData group) =>
+                              AppColors.white,
                           maxContentWidth: 166,
                           // tooltipBgColor: AppColors
                           //     .white, // Background color of the tooltip
@@ -92,6 +94,7 @@ class MyProgressBarChart extends StatelessWidget {
                             right: 10,
                             top: 15,
                           ),
+
                           // tooltipMargin: 20,
                           getTooltipItem: getToolTipData,
                         ),
@@ -231,8 +234,10 @@ class MyProgressBarChart extends StatelessWidget {
     final progress = rod.toY;
 
     return BarTooltipItem(
-      '$monthName\n$progress ${AppString.completedLessons}',
-      AppText.title_14_7.apply(color: AppColors.black),
-    );
+        '$monthName\n$progress ${AppString.completedLessons}',
+        AppText.title_14_7.apply(
+          color: AppColors.black,
+        ),
+        textAlign: TextAlign.left);
   }
 }
