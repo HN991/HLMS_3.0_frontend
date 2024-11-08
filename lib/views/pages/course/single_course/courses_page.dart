@@ -51,6 +51,12 @@ class _CoursesPageState extends State<CoursesPage>
           : ContentViewPage(
               courseId: widget.courseId,
               fullName: widget.fullName,
+              onPressed:() {
+                setState(() {
+                  showSecondWindow = true;
+                });
+
+              },
             ),
     );
   }

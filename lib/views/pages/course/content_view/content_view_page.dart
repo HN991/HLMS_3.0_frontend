@@ -10,10 +10,16 @@ import 'package:hslms/common/config/app_packages.dart'
         IntroContentViewSectionPage;
 
 class ContentViewPage extends StatefulWidget {
+  final VoidCallback onPressed;
   final int courseId;
   final String? fullName;
 
-  const ContentViewPage({super.key, required this.courseId, this.fullName});
+  const ContentViewPage({
+    super.key,
+    required this.courseId,
+    this.fullName,
+    required this.onPressed,
+  });
 
   @override
   State<ContentViewPage> createState() => _ContentViewPageState();
@@ -74,6 +80,7 @@ class _ContentViewPageState extends State<ContentViewPage> {
                 children: [
                   GoToPreviousModulePage(
                     fullName: widget.fullName,
+                    onPressed: widget.onPressed,
                   )
                 ],
               ),
