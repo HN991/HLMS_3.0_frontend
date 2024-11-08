@@ -1,23 +1,28 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppImages, AppResponsive, SocialPostList;
+    show AppImages, AppResponsive, SocialPostList, SocialwallResponsive;
 
 class SocialWallPage extends StatelessWidget {
   const SocialWallPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final double postBannerWidth =
+        SocialwallResponsive().getPostListWidth(context);
+
     return Scaffold(
       body: Column(
         children: [
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16.0, 30.0, 16.0, 16.0),
+              padding: EdgeInsets.fromLTRB(16.0,
+                  !AppResponsive.isMobile(context) ? 30.0 : 16.0, 16.0, 16.0),
               child: SizedBox(
                 child: SingleChildScrollView(
                   primary: false,
-                  padding: const EdgeInsets.only(right: 16),
+                  padding: EdgeInsets.only(
+                      right: !AppResponsive.isMobile(context) ? 16 : 0),
                   child: Column(
                     children: [
                       Center(
@@ -25,7 +30,7 @@ class SocialWallPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.0),
                           child: Image.asset(
                             AppImages.socilwallBanner,
-                            width: MediaQuery.of(context).size.width * 0.5,
+                            width: postBannerWidth,
                             fit: BoxFit.cover,
                             height:
                                 AppResponsive.isDesktop(context) ? 300 : 180,

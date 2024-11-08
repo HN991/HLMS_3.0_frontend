@@ -52,42 +52,43 @@ Widget _buildHomePost(BuildContext context) {
       Provider.of<GetstreamProvider>(context, listen: false);
 
   final double socialWallHeight = HomeResponsive().socialWallHeight(context);
-  final double socialWallWidth = HomeResponsive().socialWallWidth(context);
 
   if (socialPostProvider.socialwallPosts.isNotEmpty) {
-    return SizedBox(
-      width: socialWallWidth,
-      height: socialWallHeight,
-      child: Padding(
-        padding: const EdgeInsets.only(top: 7.0),
-        child: ListView.builder(
-          itemCount: socialPostProvider.socialwallPosts.length < 5
-              ? socialPostProvider.socialwallPosts.length
-              : 5,
-          itemBuilder: (context, index) {
-            var socialPost = socialPostProvider.socialwallPosts[index];
-            var socialPostActivity =
-                socialPostProvider.socialwallPosts[index].activities!.first;
+    return Padding(
+      padding: const EdgeInsets.only(left: 10.0),
+      child: SizedBox(
+        height: socialWallHeight,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 7.0),
+          child: ListView.builder(
+            itemCount: socialPostProvider.socialwallPosts.length < 5
+                ? socialPostProvider.socialwallPosts.length
+                : 5,
+            itemBuilder: (context, index) {
+              var socialPost = socialPostProvider.socialwallPosts[index];
+              var socialPostActivity =
+                  socialPostProvider.socialwallPosts[index].activities!.first;
 
-            final userPictureUrl = socialPostProvider.getUserPictureUrl();
+              final userPictureUrl = socialPostProvider.getUserPictureUrl();
 
-            final adjustedPostDate = socialPost.createdAt!
-                .add(const Duration(hours: 5, minutes: 30));
+              final adjustedPostDate = socialPost.createdAt!
+                  .add(const Duration(hours: 5, minutes: 30));
 
-            final postDateDisplay =
-                AppDateTimeFormats.formatTimeDifference(adjustedPostDate);
+              final postDateDisplay =
+                  AppDateTimeFormats.formatTimeDifference(adjustedPostDate);
 
-            return SocialPostHomeTile(
-              userFullName: socialPostActivity.by.name,
-              userProfilePicURL: userPictureUrl!,
-              postBody: socialPostActivity.title,
-              postDate: postDateDisplay,
-              activityType: socialPostActivity.type,
-              activityLink: socialPostActivity.link,
-              postId: socialPostActivity.object,
-              actorId: socialPostActivity.actor,
-            );
-          },
+              return SocialPostHomeTile(
+                userFullName: socialPostActivity.by.name,
+                userProfilePicURL: userPictureUrl!,
+                postBody: socialPostActivity.title,
+                postDate: postDateDisplay,
+                activityType: socialPostActivity.type,
+                activityLink: socialPostActivity.link,
+                postId: socialPostActivity.object,
+                actorId: socialPostActivity.actor,
+              );
+            },
+          ),
         ),
       ),
     );

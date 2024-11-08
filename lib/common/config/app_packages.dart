@@ -300,6 +300,7 @@ export 'package:hslms/views/pages/socialwall/like_comment_page.dart';
 export 'package:hslms/views/pages/socialwall/social_post_list.dart';
 export 'package:hslms/views/pages/socialwall/social_post_tile.dart';
 export 'package:hslms/views/pages/socialwall/social_wall_page.dart';
+export 'package:hslms/views/pages/socialwall/socialwall_responsive.dart';
 
 // --components sub folder--
 // course section

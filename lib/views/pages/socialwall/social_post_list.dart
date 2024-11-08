@@ -7,7 +7,8 @@ import 'package:hslms/common/config/app_packages.dart'
         AppFutureBuilder,
         AppString,
         GetstreamProvider,
-        SocialPostTile;
+        SocialPostTile,
+        SocialwallResponsive;
 
 class SocialPostList extends StatefulWidget {
   const SocialPostList({
@@ -49,9 +50,12 @@ class _SocialPostListState extends State<SocialPostList> {
 Widget _buildPost(BuildContext context) {
   final socialPostProvider =
       Provider.of<GetstreamProvider>(context, listen: false);
+
+  final double postListWidth = SocialwallResponsive().getPostListWidth(context);
+
   if (socialPostProvider.socialwallPosts.isNotEmpty) {
     return SizedBox(
-      width: MediaQuery.of(context).size.width * 0.5,
+      width: postListWidth,
       height: MediaQuery.of(context).size.height * 1,
       child: Padding(
         padding: const EdgeInsets.only(top: 7.0),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
-import 'package:hslms/common/config/app_packages.dart' show AppColors;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppColors, AppResponsive;
 
 class SocialVideo extends StatefulWidget {
   final String videoURL;
@@ -46,6 +47,9 @@ class _SocialVideoState extends State<SocialVideo> {
           color: AppColors.white,
         ),
         height: 250,
+        width: AppResponsive.isMobile(context)
+            ? MediaQuery.of(context).size.width * 0.9
+            : 480,
         child: YoutubePlayer(
           controller: _controller,
           aspectRatio: 16 / 9,

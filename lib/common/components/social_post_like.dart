@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppImages, AppString, AppText;
+    show
+        AppColors,
+        AppCustomResponsive,
+        AppImages,
+        AppResponsive,
+        AppString,
+        AppText;
 
 class SocialPostLike extends StatelessWidget {
   final String likeCount;
@@ -25,6 +31,9 @@ class SocialPostLike extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
+
     return Column(
       children: [
         Row(
@@ -50,11 +59,12 @@ class SocialPostLike extends StatelessWidget {
                           : AppColors.jaggedIce,
                       splashRadius: 0.5,
                     ),
-                    Text(AppString.like,
-                        style: AppText.title_14_7.copyWith(
-                            color: userLiked == true
-                                ? AppColors.tealishBlue
-                                : AppColors.darkGrey)),
+                    if (!isMobileTab)
+                      Text(AppString.like,
+                          style: AppText.title_14_7.copyWith(
+                              color: userLiked == true
+                                  ? AppColors.tealishBlue
+                                  : AppColors.darkGrey)),
                     const SizedBox(width: 15),
                     IconButton(
                       onPressed: onPressedComment,
@@ -67,9 +77,10 @@ class SocialPostLike extends StatelessWidget {
                       hoverColor: AppColors.lightGrey,
                       splashRadius: 0.5,
                     ),
-                    Text(AppString.comment,
-                        style: AppText.title_14_7
-                            .copyWith(color: AppColors.darkGrey)),
+                    if (!isMobileTab)
+                      Text(AppString.comment,
+                          style: AppText.title_14_7
+                              .copyWith(color: AppColors.darkGrey)),
                     const SizedBox(width: 8),
                   ],
                 ),
