@@ -45,11 +45,10 @@ class _SocialPostTileState extends State<SocialPostTile> {
   final ValueNotifier<String> replyUserCount = ValueNotifier('0');
   final ValueNotifier<bool> userLiked = ValueNotifier(false);
   final ValueNotifier<String> commentCount = ValueNotifier('0');
-  late Future<dynamic> _fetchLikeCommentData;
-  late Future<dynamic> _fetchImgData;
-
   final ValueNotifier<List<CommentList>> commentListNotifier =
       ValueNotifier([]);
+  late Future<dynamic> _fetchLikeCommentData;
+  late Future<dynamic> _fetchImgData;
 
   @override
   void initState() {

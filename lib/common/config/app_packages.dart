@@ -268,6 +268,8 @@ export 'package:hslms/views/pages/home/earned_badges/horizontal_scroll_badges_pa
 //notification sub section
 export 'package:hslms/views/pages/home/notification/notification_list.dart';
 // socialwall sub section
+export 'package:hslms/views/pages/home/socialwall/like_comment_home_page.dart';
+export 'package:hslms/views/pages/home/socialwall/social_post_home_list.dart';
 export 'package:hslms/views/pages/home/socialwall/social_post_home_tile.dart';
 
 // leaderboard section
