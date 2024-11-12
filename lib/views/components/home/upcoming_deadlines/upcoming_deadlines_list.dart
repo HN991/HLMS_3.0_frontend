@@ -11,7 +11,7 @@ class UpcomingDeadlineList extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 35.0),
+          padding: const EdgeInsets.only(top: 29, left: 20, right: 30),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -21,7 +21,7 @@ class UpcomingDeadlineList extends StatelessWidget {
           ),
         ),
         const SizedBox(
-          height: 15,
+          height: 5,
         ),
         const UpcomingDeadlineTile()
       ],

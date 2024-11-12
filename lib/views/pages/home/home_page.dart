@@ -137,7 +137,7 @@ class _HomePageState extends State<HomePage> {
                                     ),
                                     Container(
                                       padding: !AppResponsive.isMobile(context)
-                                          ? const EdgeInsets.all(16.0)
+                                          ? const EdgeInsets.only(left: 10)
                                           : const EdgeInsets.only(bottom: 16),
                                       decoration: BoxDecoration(
                                           color: AppColors.backgroundGrey,

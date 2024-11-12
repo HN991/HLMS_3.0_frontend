@@ -18,7 +18,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 750;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return 270;
+      return 255;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 320;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
@@ -103,7 +103,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return 250;
+      return 193;
     } else {
       // Default for other screen sizes
       return 75;
@@ -275,7 +275,7 @@ class HomeResponsive {
     } else if (AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopLarge(context) ||
         AppCustomResponsive.isMonitor(context)) {
-      return AppText.title_14_5;
+      return AppText.title_16_8;
     } else {
       // Default for other screen sizes
       return AppText.title_12_3;
