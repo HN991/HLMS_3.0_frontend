@@ -4,6 +4,10 @@ class AppApi {
   static const String domain = Environment.domain;
   static const String restEndpoint = 'webservice/rest/server.php?';
 
+  // GetStream
+  static const getStreamUrl = Environment.getStreamUrl;
+  static const apiKey = Environment.apiKey;
+
   static String getUrl({
     required String token,
     required String wsFunction,

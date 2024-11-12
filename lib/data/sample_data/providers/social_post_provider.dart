@@ -17,6 +17,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "link",
+      link: "https://www.w3schools.com/c/",
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -29,6 +31,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "youtube",
+      link: "https://www.youtube.com/watch?v=Xhl6UC3nsnE",
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -41,6 +45,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "attachment",
+      link: null,
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -53,6 +59,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "link",
+      link: "www.w3schol.com",
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -65,6 +73,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "link",
+      link: "https://www.w3schools.com/c/",
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -77,6 +87,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "link",
+      link: "https://www.w3schools.com/c/",
     ),
     SocialPost(
       userProfilePicURL: AppImages.badgeTwo,
@@ -89,6 +101,8 @@ class SocialPostProvider extends ChangeNotifier {
       commentCount: 128,
       replyUserCount: 251,
       postBodyImage: AppImages.socilwallPost,
+      type: "link",
+      link: "https://www.w3schools.com/c/",
     ),
     // Add more posts if needed
   ];

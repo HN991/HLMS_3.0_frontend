@@ -40,6 +40,7 @@ class AppColors {
   static const lightOrange = Color(0xffFF5C00);
   static const orangeAccent = Color(0xffFFAB40);
   static const chromeYellow = Color(0xffFCA707);
+  static const jaggedIce = Color(0xffB0E7F3);
   static const denimBlue = Color(0xff7DBBF5);
   static const dodgerBlue = Color(0xff448AFF);
   static const summerSkyBlue = Color(0xff459DF0);

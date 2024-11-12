@@ -18,6 +18,9 @@ class SessionProvider {
     await sharedPreferences.setInt('companyid', siteInfoModel.companyId);
     await sharedPreferences.setString(
         'userpictureurl', siteInfoModel.userPictureUrl);
+    await sharedPreferences.setString(
+        'getstreamtoken', tokenModel.getstreamToken);
+    await sharedPreferences.setString('departmentid', tokenModel.departmentId);
   }
 
   invalidateSession() async {
@@ -53,6 +56,16 @@ class SessionProvider {
   static Future<String?> getUserPictureUrl() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     return sharedPreferences.getString('userpictureurl');
+  }
+
+  static Future<String> getGetStreamToken() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('getstreamtoken').toString();
+  }
+
+  static Future<String> getDepartmentId() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    return sharedPreferences.getString('departmentid').toString();
   }
 
   static Future<bool> checkSessionAvailability() async {

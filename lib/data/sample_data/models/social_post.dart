@@ -9,6 +9,8 @@ class SocialPost {
   int commentCount;
   int replyUserCount;
   String? postBodyImage;
+  String? type;
+  String? link;
 
   SocialPost({
     required this.userProfilePicURL,
@@ -21,5 +23,7 @@ class SocialPost {
     required this.commentCount,
     required this.replyUserCount,
     this.postBodyImage,
+    this.type,
+    this.link,
   });
 }

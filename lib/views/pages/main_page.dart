@@ -12,7 +12,6 @@ import 'package:hslms/common/config/app_packages.dart'
         AppRoutes,
         AppString,
         AppText,
-        Coins,
         CoursesPage,
         EventsPage,
         GradebookPage,
@@ -22,7 +21,6 @@ import 'package:hslms/common/config/app_packages.dart'
         MilestonePage,
         Notifications,
         PathwaysPage,
-        RewardCenter,
         SessionProvider,
         SocialWallPage,
         SvgPicture,
@@ -104,9 +102,9 @@ class _MainPageState extends State<MainPage> {
                     if (!AppResponsive.isMobile(context))
                       const Row(
                         children: [
-                          Coins(coins: '253'),
+                          //Coins(coins: '253'),
                           SizedBox(width: 24),
-                          RewardCenter(),
+                          //RewardCenter(),
                           SizedBox(width: 24),
                           Notifications(notificationsCount: '0'),
                           SizedBox(width: 24),
