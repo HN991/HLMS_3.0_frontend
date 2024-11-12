@@ -18,20 +18,20 @@ class ToolBar extends StatelessWidget implements PreferredSizeWidget {
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: AppColors.grey
-                .withOpacity(0.5), // Border color with slight transparency
-            width: 2.0, // Thickness of the border
+            color: AppColors.frenchGrey
+                .withOpacity(0.3), // Border color with slight transparency
+            width: 1.0, // Thickness of the border
           ),
         ),
-        boxShadow: [
-          BoxShadow(
-            color:
-                AppColors.black.withOpacity(0.1), // Shadow color with opacity
-            spreadRadius: 1,
-            blurRadius: 5,
-            offset: const Offset(0, 5), // Horizontal and vertical shadow offset
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     color:
+        //         AppColors.black.withOpacity(0.1), // Shadow color with opacity
+        //     spreadRadius: 1,
+        //     blurRadius: 5,
+        //     offset: const Offset(0, 5), // Horizontal and vertical shadow offset
+        //   ),
+        // ],
       ),
       child: AppBar(
         backgroundColor: !AppResponsive.isMobile(context)

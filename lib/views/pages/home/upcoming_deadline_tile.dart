@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AppColors,
         AppDateTimeFormats,
         AppFutureBuilder,
         AppImages,
