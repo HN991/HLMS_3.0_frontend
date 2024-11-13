@@ -90,6 +90,7 @@ class LearningPathWidget extends StatelessWidget {
                     titleHeight: 20,
                     courseTitleAndCategoryWidth: 4,
                     title: title,
+                    categoryBgColor: AppColors.transparent,
                   ),
                   CourseDeadlineAndPercentage(
                     deadline: formattedDeadline,

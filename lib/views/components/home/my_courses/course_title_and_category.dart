@@ -8,12 +8,14 @@ class CourseTitleAndCategory extends StatelessWidget {
     this.category,
     required this.courseTitleAndCategoryWidth,
     required this.titleHeight,
+    this.categoryBgColor,
   });
 
   final String title;
   final String? category;
   final double courseTitleAndCategoryWidth;
   final double titleHeight;
+  final Color? categoryBgColor;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +35,9 @@ class CourseTitleAndCategory extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(5),
             margin: const EdgeInsets.symmetric(horizontal: 5),
-            decoration: const BoxDecoration(
-              color: AppColors.ghostWhite,
-              borderRadius: BorderRadius.horizontal(
+            decoration: BoxDecoration(
+              color: categoryBgColor,
+              borderRadius: const BorderRadius.horizontal(
                 left: Radius.circular(25),
                 right: Radius.circular(25),
               ),

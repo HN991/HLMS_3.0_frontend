@@ -37,25 +37,28 @@ class GreetingWithName extends StatelessWidget {
   Widget build(BuildContext context) {
     String greeting = getGreeting();
     IconData icon = getIcon();
-    return Row(
-      children: [
-        Icon(icon,
-            size: AppResponsive.isMobile(context)
-                ? 20
-                : (AppResponsive.isTablet(context) ? 30 : 30),
-            color: AppColors.yellow),
-        const SizedBox(
-          width: 16,
-        ),
-        Text(
-          '$greeting, $firstName',
-          style: AppResponsive.isMobile(context)
-              ? AppText.title_20_9
-              : AppResponsive.isTablet(context)
-                  ? AppText.title_26_7
-                  : AppText.title_30_9,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(left: 50),
+      child: Row(
+        children: [
+          Icon(icon,
+              size: AppResponsive.isMobile(context)
+                  ? 20
+                  : (AppResponsive.isTablet(context) ? 30 : 30),
+              color: AppColors.yellow),
+          const SizedBox(
+            width: 16,
+          ),
+          Text(
+            '$greeting, $firstName',
+            style: AppResponsive.isMobile(context)
+                ? AppText.title_20_9
+                : AppResponsive.isTablet(context)
+                    ? AppText.title_26_7
+                    : AppText.title_30_9,
+          ),
+        ],
+      ),
     );
   }
 }

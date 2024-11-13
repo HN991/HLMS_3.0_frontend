@@ -35,11 +35,14 @@ class CountdownTimer extends StatelessWidget {
 
         Color timerColor =
             value.inHours < warningTime ? AppColors.red : AppColors.black;
-
+        Color timerBoaderColor = value.inHours < warningTime
+            ? AppColors.red
+            : AppColors.lavanderLight;
         return Padding(
           padding: const EdgeInsets.only(left: 5),
           child: _buildTimerWidget(
             timerColor,
+            timerBoaderColor,
             days,
             hours,
             minutes,
@@ -57,6 +60,7 @@ class CountdownTimer extends StatelessWidget {
 
   Widget _buildTimerWidget(
     Color timerColor,
+    Color timerBoaderColor,
     int days,
     int hours,
     int minutes,
@@ -75,7 +79,7 @@ class CountdownTimer extends StatelessWidget {
       decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: timerColor)),
+          border: Border.all(color: timerBoaderColor)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
