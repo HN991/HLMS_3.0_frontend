@@ -65,49 +65,60 @@ class UpcomingDeadlineTile extends StatelessWidget {
                           children: [
                             ListTile(
                               leading: Image.asset(AppImages.rocket),
-                              trailing: const Icon(Icons.arrow_forward_ios),
+                              trailing: const Icon(
+                                Icons.arrow_forward_ios,
+                                size: 12,
+                              ),
                               title: Text(
                                 activity.name ?? AppString.noName,
                                 style: AppText.title_20_7,
                               ),
                               subtitle: Text(
                                 activity.duedate != null
-                                    ? AppDateTimeFormats
-                                        .formatTimestampToReadableDate(
-                                            activity.duedate!)
+                                    ? AppDateTimeFormats.formatDate(
+                                        activity.duedate.toString(),
+                                        AppDateTimeFormats.dateEDMMMM)
                                     : AppString.noDueDate,
                               ),
                             ),
                             if (activity.duedate != null)
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const SizedBox(height: 20, width: 20),
-                                  const Text(AppString.timeRemaining),
-                                  const SizedBox(width: 30),
-                                  SizedBox(
-                                    width: timerWidth,
-                                    child: CountdownTimer(
-                                      duration:
-                                          DateTime.fromMillisecondsSinceEpoch(
-                                                  activity.duedate! * 1000)
-                                              .difference(DateTime.now()),
-                                      warningTime: 24,
-                                      timerFontStyle: timerFontSize,
-                                      timerHorizontalPadding: 15,
-                                      timerVerticalPadding: 5,
-                                      warningImageURL: AppImages.fire,
-                                      warningImageSize: 24,
+                              Container(
+                                margin: const EdgeInsets.only(left: 60),
+                                width: 350,
+                                // decoration: BoxDecoration(
+                                //     // border: Border.all(color: AppColors.red),
+                                //     ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    const SizedBox(height: 20),
+                                    const Text(AppString.timeRemaining),
+                                    const SizedBox(width: 30),
+                                    SizedBox(
+                                      width: timerWidth,
+                                      child: CountdownTimer(
+                                        duration:
+                                            DateTime.fromMillisecondsSinceEpoch(
+                                                    activity.duedate! * 1000)
+                                                .difference(DateTime.now()),
+                                        warningTime: 24,
+                                        timerFontStyle: timerFontSize,
+                                        timerHorizontalPadding: 15,
+                                        timerVerticalPadding: 5,
+                                        warningImageURL: AppImages.fire,
+                                        warningImageSize: 24,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             const SizedBox(height: 20),
-                            // if (index < activities.length - 1)
-                            const Divider(
-                              endIndent: 30,
-                              indent: 25,
-                            ),
+                            if (index < activities.length - 1)
+                              const Divider(
+                                endIndent: 30,
+                                indent: 25,
+                              ),
                           ],
                         ),
                       );

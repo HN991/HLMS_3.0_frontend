@@ -103,7 +103,7 @@ class MainTabBar extends StatelessWidget {
           width: tabContainerWidth,
           height: tabBarHeight,
           decoration: BoxDecoration(
-            color: AppColors.antiflashWhite,
+            color: AppColors.backgroundGrey,
             borderRadius: BorderRadius.circular(100.0),
             border: Border.all(
               color: AppColors.transparent,

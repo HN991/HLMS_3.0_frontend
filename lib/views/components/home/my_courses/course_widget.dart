@@ -71,6 +71,7 @@ class CourseWidget extends StatelessWidget {
                   title: title,
                   category: category,
                   courseTitleAndCategoryWidth: 8,
+                  categoryBgColor: AppColors.ghostWhite,
                 ),
                 CourseDeadlineAndPercentage(
                   deadline: formattedDeadline,
