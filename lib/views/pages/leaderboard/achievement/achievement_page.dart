@@ -71,7 +71,9 @@ class AchievementPage extends StatelessWidget {
                         await badgeProvider.fetchBadgeData();
                       },
                       successBuilder: () {
-                        final badges = badgeProvider.badges;
+                        final badges = badgeProvider.badges
+                            .where((badge) => badge.status != 4)
+                            .toList();
 
                         return LayoutBuilder(
                           builder: (context, constraints) {
