@@ -95,7 +95,7 @@ Widget _buildHomePost(BuildContext context) {
   } else {
     return const Center(
       child: Padding(
-        padding: EdgeInsets.only(top: 30.0),
+        padding: EdgeInsets.only(top: 125.0),
         child: Text(AppString.noPostsAvailableAtTheMoment),
       ),
     );
