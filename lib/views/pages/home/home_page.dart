@@ -99,7 +99,7 @@ class _HomePageState extends State<HomePage> {
             ? (!loadMilestoneWindow
                 ? (!loadCourseWindow
                     ? Container(
-                        color: AppColors.antiflashWhite,
+                        color: AppColors.white,
                         child: Padding(
                           padding: !AppResponsive.isMobile(context)
                               ? const EdgeInsets.only(

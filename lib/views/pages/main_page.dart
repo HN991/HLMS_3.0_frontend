@@ -99,6 +99,10 @@ class _MainPageState extends State<MainPage> {
                 appBar: ToolBar(
                   logoUrl: AppImages.appLogo,
                   actions: [
+                    // Text(
+                    //   ' (Screen Width: ${MediaQuery.of(context).size.width})',
+                    //   style: const TextStyle(fontSize: 10),
+                    // ),
                     if (!AppResponsive.isMobile(context))
                       const Row(
                         children: [
@@ -159,9 +163,19 @@ class _MainPageState extends State<MainPage> {
 
   Drawer _sideMenu() {
     return Drawer(
-      backgroundColor: AppColors.antiflashWhite,
+      backgroundColor: AppResponsive.isMobile(context)
+          ? AppColors.antiflashWhite
+          : AppColors.white,
       elevation: 0,
       width: !AppResponsive.isMobile(context) ? 112 : 305,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppResponsive.isMobile(context)
+            ? const BorderRadius.only(
+                topRight: Radius.circular(15),
+                bottomRight: Radius.circular(15),
+              )
+            : BorderRadius.zero,
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [

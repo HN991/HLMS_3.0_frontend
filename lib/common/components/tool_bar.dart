@@ -34,9 +34,7 @@ class ToolBar extends StatelessWidget implements PreferredSizeWidget {
         // ],
       ),
       child: AppBar(
-        backgroundColor: !AppResponsive.isMobile(context)
-            ? AppColors.antiflashWhite
-            : AppColors.white,
+        backgroundColor: AppColors.white,
         elevation: 0.5,
         shadowColor: !AppResponsive.isMobile(context)
             ? AppColors.lavanderLight
