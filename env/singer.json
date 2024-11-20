@@ -7,6 +7,6 @@
     "favicon": "assets/favicons/singer_favicon.png",
     "mainCategory": "Singer",
     
-    "getStreamUrl": "",
-    "apiKey": ""
+    "getStreamUrl": "https://api.getstream.io/api/v1.0",
+    "apiKey": "nmxh2g6f89jx"
 }
