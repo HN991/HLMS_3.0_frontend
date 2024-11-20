@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppImages, AppResponsive, SocialPostList, SocialwallResponsive;
+    show
+        AppColors,
+        AppImages,
+        AppResponsive,
+        SocialPostList,
+        SocialwallResponsive;
 
 class SocialWallPage extends StatelessWidget {
   const SocialWallPage({super.key});
@@ -12,6 +17,7 @@ class SocialWallPage extends StatelessWidget {
         SocialwallResponsive().getPostListWidth(context);
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           Expanded(

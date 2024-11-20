@@ -289,7 +289,7 @@ class _CourseCardState extends State<CourseCard> {
                 ),
                 Container(
                   width: 1,
-                  height: 182,
+                  height: 158,
                   color: AppColors.lavanderLight,
                 ),
                 SizedBox(
@@ -365,23 +365,23 @@ class _CourseCardState extends State<CourseCard> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          Text(
-                            AppString.share,
-                            style: AppText.title_14_4.copyWith(
-                              color: AppColors.spaceCadet,
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 8,
-                          ),
-                          Image.asset(
-                            widget.certificateButtonText ==
-                                    AppString.downloadCertificate
-                                ? AppImages.linkedInBlue
-                                : AppImages.linkedInGrey,
-                            width: 48.0,
-                            height: 48.0,
-                          ),
+                          // Text(
+                          //   AppString.share,
+                          //   style: AppText.title_14_4.copyWith(
+                          //     color: AppColors.spaceCadet,
+                          //   ),
+                          // ),
+                          // const SizedBox(
+                          //   height: 8,
+                          // ),
+                          // Image.asset(
+                          //   widget.certificateButtonText ==
+                          //           AppString.downloadCertificate
+                          //       ? AppImages.linkedInBlue
+                          //       : AppImages.linkedInGrey,
+                          //   width: 48.0,
+                          //   height: 48.0,
+                          // ),
                         ],
                       ),
                     ),
@@ -783,14 +783,14 @@ class _CourseCardState extends State<CourseCard> {
                           ),
                         ),
                       ),
-                      Image.asset(
-                        widget.certificateButtonText ==
-                                AppString.downloadCertificate
-                            ? AppImages.linkedInBlue
-                            : AppImages.linkedInGrey,
-                        width: 48.0,
-                        height: 48.0,
-                      ),
+                      // Image.asset(
+                      //   widget.certificateButtonText ==
+                      //           AppString.downloadCertificate
+                      //       ? AppImages.linkedInBlue
+                      //       : AppImages.linkedInGrey,
+                      //   width: 48.0,
+                      //   height: 48.0,
+                      // ),
                     ],
                   )
                 ],

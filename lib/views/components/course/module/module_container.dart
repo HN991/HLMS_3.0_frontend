@@ -39,7 +39,8 @@ class ModuleContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isMobileLarge = AppCustomResponsive.isMobileLarge(context);
+    bool isMobileTab = AppResponsive.isMobile(context) ||
+        AppCustomResponsive.isTabletSmall(context);
 
     final double height =
         CoursePageResponsive().getModuleContainerHeight(context);
@@ -145,39 +146,39 @@ class ModuleContainer extends StatelessWidget {
           );
         }
 
-        TextStyle moduleIdTextStyle = AppText.title_14_4.copyWith(
+        TextStyle moduleIdTextStyle = AppText.title_16_4.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
-          fontSize: isMobileLarge ? width * 0.008 : width * 0.010,
+          fontSize: isMobileTab ? width * 0.008 : 16,
         );
-        TextStyle moduleTitleTextStyle = AppText.title_18_7.copyWith(
+        TextStyle moduleTitleTextStyle = AppText.title_20_7.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
-          fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
+          fontSize: isMobileTab ? width * 0.012 : 20,
         );
-        TextStyle moduleSubTitleTextStyle = AppText.title_16_5.copyWith(
+        TextStyle moduleSubTitleTextStyle = AppText.title_18_5.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
-          fontSize: isMobileLarge ? width * 0.010 : width * 0.012,
+          fontSize: isMobileTab ? width * 0.010 : 18,
         );
-        TextStyle moduleCountTextStyle = AppText.title_18_7.copyWith(
+        TextStyle moduleCountTextStyle = AppText.title_20_7.copyWith(
           color: (moduleDisplayText == AppString.continues ||
                   moduleDisplayText == AppString.unlock)
               ? AppColors.white
               : AppColors.bodyText,
-          fontSize: isMobileLarge ? width * 0.012 : width * 0.014,
+          fontSize: isMobileTab ? width * 0.012 : 20,
         );
 
         return Container(
           padding: AppResponsive.isMobile(context)
               ? const EdgeInsets.symmetric(vertical: 3.0, horizontal: 10.0)
-              : const EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
+              : const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 4.5),
           child: Center(
             child: Column(
               children: [
@@ -270,7 +271,7 @@ class ModuleContainer extends StatelessWidget {
                                       : AppCustomResponsive.isTabletSmall(
                                               context)
                                           ? width * 0.0113
-                                          : width * 0.014,
+                                          : 18,
                                   textColor: moduleTextColor,
                                   buttonColor: moduleButtonColor,
                                   borderColor: moduleButtonBorderColor,

@@ -33,14 +33,14 @@ class CourseModule extends StatelessWidget {
     return MultiProvider(
       providers: AppProviders.getAppProviders(),
       child: Scaffold(
-        backgroundColor: AppColors.backgroundGrey,
+        backgroundColor: AppColors.antiflashWhite,
         body: Padding(
           padding: EdgeInsets.symmetric(
               vertical: moduleContainerPaddingVertical,
               horizontal: moduleContainerPaddingHorizontal),
           child: Container(
             width: width,
-            color: AppColors.backgroundGrey,
+            color: AppColors.antiflashWhite,
             child: Builder(
               builder: (context) {
                 final courseProvider = Provider.of<CourseProvider>(context);

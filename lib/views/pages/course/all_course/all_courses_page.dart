@@ -102,7 +102,7 @@ class _AllCoursesPageState extends State<AllCoursesPage> {
       ],
       child: Scaffold(
         backgroundColor:
-            isMobileTab ? AppColors.paleGrey : AppColors.backgroundGrey,
+            isMobileTab ? AppColors.paleGrey : AppColors.antiflashWhite,
         drawer: isMobileTab
             ? Drawer(
                 width: 305.0,
