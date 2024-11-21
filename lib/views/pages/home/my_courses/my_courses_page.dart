@@ -73,7 +73,7 @@ class _MyCoursePageState extends State<MyCoursePage>
                 child: GestureDetector(
                   onTap: widget.onPressed,
                   child: Text(
-                    AppString.viewAll,
+                    AppString.viewAllCourses,
                     style: AppText.title_16_5.copyWith(
                       color: AppColors.blue,
                     ),

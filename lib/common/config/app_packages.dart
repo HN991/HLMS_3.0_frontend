@@ -142,7 +142,7 @@ export 'package:hslms/data/sample_data/providers/earned_badge_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_course_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_current_module_provider.dart';
 export 'package:hslms/data/sample_data/providers/my_progress_bar_provider.dart';
-export 'package:hslms/data/sample_data/providers/notification_provider.dart';
+// export 'package:hslms/data/sample_data/providers/notification_provider.dart';
 export 'package:hslms/data/sample_data/providers/social_post_provider.dart';
 export 'package:hslms/data/sample_data/providers/upcoming_deadline_provider.dart';
 export 'package:hslms/data/sample_data/providers/video_player_provider.dart';

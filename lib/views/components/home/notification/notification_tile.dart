@@ -20,7 +20,7 @@ class NotificationTile extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(width: 1, color: AppColors.white),
+          border: Border.all(width: 1, color: AppColors.backgroundGrey),
         ),
         child: ListTile(
           leading: Stack(

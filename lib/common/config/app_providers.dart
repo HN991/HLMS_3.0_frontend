@@ -1,3 +1,6 @@
+import 'package:hslms/data/providers/notification_provider.dart';
+import 'package:hslms/data/sample_data/providers/notification_provider_sample.dart';
+import 'package:hslms/data/services/implementation/notification_service_impl.dart';
 import 'package:provider/provider.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
@@ -20,7 +23,6 @@ import 'package:hslms/common/config/app_packages.dart'
         LeaderboardServiceImpl,
         LearningPathProvider,
         LearningPathServiceImpl,
-        NotificationProvider,
         QuizMainProvider,
         QuizServiceImpl,
         QuizSubProvider,
@@ -74,7 +76,10 @@ class AppProviders {
         create: (_) => SocialwallProvider(SocialwallServiceImpl()),
       ),
       ChangeNotifierProvider<NotificationProvider>(
-        create: (_) => NotificationProvider(),
+        create: (_) => NotificationProvider(NotificationServiceImpl()),
+      ),
+      ChangeNotifierProvider<NotificationProviderSample>(
+        create: (_) => NotificationProviderSample(),
       ),
       ChangeNotifierProvider<LearningPathProvider>(
         create: (_) => LearningPathProvider(LearningPathServiceImpl()),

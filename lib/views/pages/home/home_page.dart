@@ -361,39 +361,29 @@ class _HomePageState extends State<HomePage> {
                                                       BorderRadius.circular(10),
                                                 ),
                                                 height: 1000,
-                                                child: Column(
+                                                child: const Column(
                                                   children: [
                                                     Padding(
                                                       padding:
-                                                          const EdgeInsets.all(
-                                                              16.0),
+                                                          EdgeInsets.all(16.0),
                                                       child: Row(
                                                         mainAxisAlignment:
                                                             MainAxisAlignment
                                                                 .spaceBetween,
                                                         children: [
-                                                          const Text(
+                                                          Text(
                                                             AppString
                                                                 .notification,
                                                             style: AppText
                                                                 .title_22_7,
                                                           ),
-                                                          Text(
-                                                            AppString.viewAll,
-                                                            style: AppText
-                                                                .title_16_7
-                                                                .copyWith(
-                                                              color: AppColors
-                                                                  .blue,
-                                                            ),
-                                                          ),
                                                         ],
                                                       ),
                                                     ),
-                                                    const SizedBox(
+                                                    SizedBox(
                                                       height: 10,
                                                     ),
-                                                    const Expanded(
+                                                    Expanded(
                                                       child: NotificationPage(),
                                                     ),
                                                   ],
