@@ -63,7 +63,7 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
     return Scaffold(
       body: Container(
         color: !AppResponsive.isMobile(context)
-            ? AppColors.backgroundGrey
+            ? AppColors.antiflashWhite
             : AppColors.paleGrey,
         child: CustomScrollView(
           slivers: [

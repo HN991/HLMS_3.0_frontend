@@ -2,7 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppCustomResponsive, AppText;
+    show AppColors, AppCustomResponsive, AppResponsive, AppText;
 
 class CoursePageResponsive {
   double getMainContainerHeight(BuildContext context) {
@@ -521,20 +521,6 @@ class CoursePageResponsive {
       return 280;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return 300;
-      // } else if (AppCustomResponsive.isTabletSmall(context)) {
-      //   return 500;
-      // } else if (AppCustomResponsive.isTabletMedium(context)) {
-      //   return 500;
-      // } else if (AppCustomResponsive.isTabletLarge(context)) {
-      //   return 500;
-      // } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      //   return 600;
-      // } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      //   return 600;
-      // } else if (AppCustomResponsive.isLaptopLarge(context)) {
-      //   return 600;
-      // } else if (AppCustomResponsive.isMonitor(context)) {
-      //   return 600;
     } else {
       // Default for other screen sizes
       return 600;
@@ -711,17 +697,17 @@ class CoursePageResponsive {
   double getProgressBarWidth(BuildContext context) {
     if (AppCustomResponsive.isMonitor(context) ||
         AppCustomResponsive.isLaptopLarge(context)) {
-      return MediaQuery.of(context).size.width * 0.895;
+      return MediaQuery.of(context).size.width * 0.9105;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
-      return MediaQuery.of(context).size.width * 0.885;
+      return MediaQuery.of(context).size.width * 0.9;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
-      return MediaQuery.of(context).size.width * 0.87;
+      return MediaQuery.of(context).size.width * 0.89;
     } else if (AppCustomResponsive.isTabletLarge(context)) {
-      return MediaQuery.of(context).size.width * 0.837;
+      return MediaQuery.of(context).size.width * 0.85;
     } else if (AppCustomResponsive.isTabletMedium(context)) {
-      return MediaQuery.of(context).size.width * 0.79;
+      return MediaQuery.of(context).size.width * 0.815;
     } else if (AppCustomResponsive.isTabletSmall(context)) {
-      return MediaQuery.of(context).size.width * 0.67;
+      return MediaQuery.of(context).size.width * 0.71;
     } else if (AppCustomResponsive.isMobileLarge(context)) {
       return MediaQuery.of(context).size.width * 0.9739;
     } else if (AppCustomResponsive.isMobileMedium(context)) {
@@ -867,7 +853,7 @@ class CoursePageResponsive {
         AppCustomResponsive.isLaptopMedium(context) ||
         AppCustomResponsive.isLaptopSmall(context) ||
         AppCustomResponsive.isTabletLarge(context)) {
-      return 15;
+      return 19;
     } else {
       // Default for other screen sizes
       return 10;
@@ -896,6 +882,17 @@ class CoursePageResponsive {
     } else {
       // Default for other screen sizes
       return MediaQuery.of(context).size.width * 0.9;
+    }
+  }
+
+  EdgeInsets getCourseOverviewPadding(BuildContext context) {
+    if (AppResponsive.isMobile(context)) {
+      return const EdgeInsets.symmetric(vertical: 13.0, horizontal: 10.0);
+    } else if (AppResponsive.isTablet(context)) {
+      return const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0);
+    } else {
+      // Default for other screen sizes
+      return const EdgeInsets.symmetric(vertical: 30.0, horizontal: 28.0);
     }
   }
 }

@@ -44,7 +44,7 @@ class BadgeDetails extends StatelessWidget {
           child: Text(
             badgeTitle,
             maxLines: 1,
-            overflow: TextOverflow.clip,
+            overflow: TextOverflow.ellipsis,
             style: !isMobileTab
                 ? AppText.title_14_7.copyWith(color: badgeTitleColor)
                 : AppText.title_12_7.copyWith(color: badgeTitleColor),

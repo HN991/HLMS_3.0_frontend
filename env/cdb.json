@@ -7,6 +7,6 @@
     "favicon": "assets/favicons/cdb_favicon.png",
     "mainCategory": "CDB",
     
-    "getStreamUrl": "",
-    "apiKey": ""
+    "getStreamUrl": "https://api.getstream.io/api/v1.0",
+    "apiKey": "hvc2qydjb5mz"
 }

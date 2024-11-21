@@ -9,6 +9,7 @@ import 'package:hslms/common/config/app_packages.dart'
         AppResponsive,
         Certification,
         CompanyProvider,
+        CoursePageResponsive,
         HowLearningHapeens;
 
 class CourseOverview extends StatelessWidget {
@@ -53,14 +54,14 @@ class CourseOverview extends StatelessWidget {
     final companyCourseProvider =
         Provider.of<CompanyProvider>(context, listen: false);
 
+    final EdgeInsets courseOverviewPadding =
+        CoursePageResponsive().getCourseOverviewPadding(context);
     bool isDesktop = AppResponsive.isDesktop(context);
 
     return Scaffold(
-      backgroundColor: AppColors.backgroundGrey,
+      backgroundColor: AppColors.antiflashWhite,
       body: Padding(
-        padding: AppResponsive.isMobile(context)
-            ? const EdgeInsets.symmetric(vertical: 13.0, horizontal: 10.0)
-            : const EdgeInsets.symmetric(vertical: 30.0, horizontal: 20.0),
+        padding: courseOverviewPadding,
         child: SingleChildScrollView(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +114,7 @@ class CourseOverview extends StatelessWidget {
               if (isDesktop)
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 16.0),
+                    padding: const EdgeInsets.only(left: 20.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

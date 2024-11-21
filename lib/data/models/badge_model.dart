@@ -12,7 +12,7 @@ class BadgeModel {
   final dynamic expiredate;
   final dynamic expireperiod;
   final int type;
-  final int courseid;
+  final dynamic courseid;
   final String message;
   final String messagesubject;
   final int attachment;

@@ -28,6 +28,10 @@ class HorizontalScrollBadgesPage extends StatelessWidget {
                 await badgeProvider.fetchBadgeData();
               },
               successBuilder: () {
+                final activeBadges = badgeProvider.badges
+                    .where((badge) => badge.status != 4)
+                    .toList();
+
                 return GestureDetector(
                   onHorizontalDragUpdate: (details) {
                     scrollController.jumpTo(
@@ -37,12 +41,11 @@ class HorizontalScrollBadgesPage extends StatelessWidget {
                   child: ListView.builder(
                     controller: scrollController,
                     scrollDirection: Axis.horizontal,
-                    itemCount: badgeProvider.badges.isNotEmpty
-                        ? badgeProvider.badges.length
-                        : 5,
+                    itemCount:
+                        activeBadges.isNotEmpty ? activeBadges.length : 5,
                     itemBuilder: (context, index) {
-                      if (badgeProvider.badges.isNotEmpty) {
-                        final badge = badgeProvider.badges[index];
+                      if (activeBadges.isNotEmpty) {
+                        final badge = activeBadges[index];
                         return EarnedBadgeWidget(
                           badgeImage: badge.badgeurl!,
                           title: badge.name,

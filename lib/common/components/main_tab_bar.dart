@@ -17,6 +17,7 @@ class MainTabBar extends StatelessWidget {
     required this.unselectedLabelColor,
     this.tabBarHeight,
     this.tabFontSize,
+    this.unselectedBackgroundColor,
   }) : _tabController = tabController;
 
   final TabController _tabController;
@@ -31,6 +32,7 @@ class MainTabBar extends StatelessWidget {
   final double? tabFourNameWidth;
   final double tabContainerWidth;
   final Color unselectedLabelColor;
+  final Color? unselectedBackgroundColor;
   final double? tabBarHeight;
   final double? tabFontSize;
 
@@ -103,7 +105,7 @@ class MainTabBar extends StatelessWidget {
           width: tabContainerWidth,
           height: tabBarHeight,
           decoration: BoxDecoration(
-            color: AppColors.backgroundGrey,
+            color: unselectedBackgroundColor ?? AppColors.backgroundGrey,
             borderRadius: BorderRadius.circular(100.0),
             border: Border.all(
               color: AppColors.transparent,

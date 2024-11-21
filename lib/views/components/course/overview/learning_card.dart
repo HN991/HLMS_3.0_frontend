@@ -16,7 +16,7 @@ class LearningCard extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isLaptopLarge = AppCustomResponsive.isLaptopLarge(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: 6.0),
+      margin: const EdgeInsets.only(bottom: 16.0),
       decoration: BoxDecoration(
         color: AppColors.transparent,
         border: Border.all(

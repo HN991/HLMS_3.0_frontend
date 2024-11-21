@@ -241,6 +241,7 @@ class _CourseDetailsPageState extends State<CourseDetailsPage> {
                     unselectedLabelColor: AppColors.bodyText,
                     tabBarHeight: tabBarHeight,
                     tabFontSize: isMobile ? 10.0 : 18.0,
+                    unselectedBackgroundColor: AppColors.antiflashWhite,
                   ),
                 ),
               ],
