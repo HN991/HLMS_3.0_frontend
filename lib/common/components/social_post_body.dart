@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppText, Avatar, SocialLink, SocialVideo;
+    show AppColors, AppText, Avatar, SocialImage, SocialLink, SocialVideo;
 
 class SocialPostBody extends StatelessWidget {
   final String postCreatorProfilePicURL;
@@ -11,6 +11,7 @@ class SocialPostBody extends StatelessWidget {
   final String? activityType;
   final String? activityLink;
   final String? postBodyImage;
+  final String postId;
 
   const SocialPostBody({
     super.key,
@@ -21,6 +22,7 @@ class SocialPostBody extends StatelessWidget {
     this.activityType,
     this.activityLink,
     this.postBodyImage,
+    required this.postId,
   });
 
   @override
@@ -63,21 +65,15 @@ class SocialPostBody extends StatelessWidget {
         ),
         // Post types
         if (activityType == "link" && activityLink != 'null')
-          SocialLink(activityLink: activityLink)
+          SocialLink(
+            activityLink: activityLink,
+            postId: postId,
+            postBodyImage: postBodyImage,
+          )
         else if (activityType == "youtube" && activityLink != 'null')
           SocialVideo(videoURL: activityLink!)
         else if (activityType == "attachment" && postBodyImage != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 10.0, left: 8, right: 8.0),
-            child: ClipRRect(
-                borderRadius: BorderRadius.circular(5),
-                child: Image.network(
-                  postBodyImage!,
-                  width: 320,
-                  alignment: Alignment.topLeft,
-                  fit: BoxFit.cover,
-                )),
-          )
+          SocialImage(postBodyImage: postBodyImage)
         else
           Container(), // for other types
 

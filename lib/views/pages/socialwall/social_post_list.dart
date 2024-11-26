@@ -75,16 +75,20 @@ Widget _buildPost(BuildContext context) {
             final postDateDisplay =
                 AppDateTimeFormats.formatTimeDifference(adjustedPostDate);
 
-            return SocialPostTile(
-              userFullName: socialPostActivity.by.name,
-              userProfilePicURL: userPictureUrl!,
-              postBody: socialPostActivity.title,
-              postDate: postDateDisplay,
-              activityType: socialPostActivity.type,
-              activityLink: socialPostActivity.link,
-              postId: socialPostActivity.object,
-              actorId: socialPostActivity.actor,
-            );
+            if (socialPostActivity.type == 'course') {
+              return Container();
+            } else {
+              return SocialPostTile(
+                userFullName: socialPostActivity.by.name,
+                userProfilePicURL: userPictureUrl!,
+                postBody: socialPostActivity.title,
+                postDate: postDateDisplay,
+                activityType: socialPostActivity.type,
+                activityLink: socialPostActivity.link,
+                postId: socialPostActivity.object,
+                actorId: socialPostActivity.actor,
+              );
+            }
           },
         ),
       ),
