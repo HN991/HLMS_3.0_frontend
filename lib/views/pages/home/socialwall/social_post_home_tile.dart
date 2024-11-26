@@ -106,6 +106,7 @@ class _SocialPostHomeTileState extends State<SocialPostHomeTile> {
                     activityLink: widget.activityLink,
                     activityType: widget.activityType,
                     postBodyImage: postImage,
+                    postId: widget.postId,
                   );
                 },
                 errorBuilder: (error) => Text('Error: $error'),
