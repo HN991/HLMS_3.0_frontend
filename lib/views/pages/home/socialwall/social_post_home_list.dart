@@ -53,7 +53,11 @@ Widget _buildHomePost(BuildContext context) {
 
   final double socialWallHeight = HomeResponsive().socialWallHeight(context);
 
-  if (socialPostProvider.socialwallPosts.isNotEmpty) {
+  final filteredPosts = socialPostProvider.socialwallPosts
+      .where((socialPost) => socialPost.activities!.first.type != 'course')
+      .toList();
+
+  if (filteredPosts.isNotEmpty) {
     return Padding(
       padding: const EdgeInsets.only(left: 10.0),
       child: SizedBox(
@@ -61,13 +65,10 @@ Widget _buildHomePost(BuildContext context) {
         child: Padding(
           padding: const EdgeInsets.only(top: 7.0),
           child: ListView.builder(
-            itemCount: socialPostProvider.socialwallPosts.length < 5
-                ? socialPostProvider.socialwallPosts.length
-                : 5,
+            itemCount: filteredPosts.length < 5 ? filteredPosts.length : 5,
             itemBuilder: (context, index) {
-              var socialPost = socialPostProvider.socialwallPosts[index];
-              var socialPostActivity =
-                  socialPostProvider.socialwallPosts[index].activities!.first;
+              var socialPost = filteredPosts[index];
+              var socialPostActivity = socialPost.activities!.first;
 
               final userPictureUrl = socialPostProvider.getUserPictureUrl();
 
