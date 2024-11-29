@@ -14,8 +14,8 @@ class BadgeHeader extends StatelessWidget {
       children: [
         Text(AppString.earnedBadges,
             style: AppText.title_24_7.copyWith(color: AppColors.white)),
-        Text(AppString.viewAll,
-            style: AppText.title_16_5.copyWith(color: AppColors.white))
+        // Text(AppString.viewAll,
+        //     style: AppText.title_16_5.copyWith(color: AppColors.white))
       ],
     );
   }

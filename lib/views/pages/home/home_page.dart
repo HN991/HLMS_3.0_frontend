@@ -312,38 +312,37 @@ class _HomePageState extends State<HomePage> {
                                                 padding: const EdgeInsets.only(
                                                     right: 50, left: 20),
                                                 height: 1000,
-                                                child: Column(
+                                                child: const Column(
                                                   children: [
                                                     Padding(
                                                       padding:
-                                                          const EdgeInsets.all(
-                                                              16.0),
+                                                          EdgeInsets.all(16.0),
                                                       child: Row(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceBetween,
+                                                        // mainAxisAlignment:
+                                                        //     MainAxisAlignment
+                                                        //         .spaceBetween,
                                                         // crossAxisAlignment:
                                                         //     CrossAxisAlignment.start,
                                                         children: [
-                                                          const Text(
+                                                          Text(
                                                             AppString
                                                                 .socialWall,
                                                             style: AppText
                                                                 .title_22_7,
                                                           ),
-                                                          Text(
-                                                            AppString
-                                                                .goToSocialWall,
-                                                            style: AppText
-                                                                .title_16_7
-                                                                .copyWith(
-                                                                    color: AppColors
-                                                                        .blue),
-                                                          ),
+                                                          // Text(
+                                                          //   AppString
+                                                          //       .goToSocialWall,
+                                                          //   style: AppText
+                                                          //       .title_16_7
+                                                          //       .copyWith(
+                                                          //           color: AppColors
+                                                          //               .blue),
+                                                          // ),
                                                         ],
                                                       ),
                                                     ),
-                                                    const SocialPostHomeList()
+                                                    SocialPostHomeList()
                                                   ],
                                                 ),
                                               ),
