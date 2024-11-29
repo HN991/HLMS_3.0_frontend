@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppString, AppText;
+    show AppColors, AppImages, AppString, AppText, SocialImage;
 
 class SocialLink extends StatefulWidget {
+  final String? activityLink;
+  final String postId;
+  final String? postBodyImage;
+
   const SocialLink({
     super.key,
     required this.activityLink,
+    required this.postId,
+    this.postBodyImage,
   });
-
-  final String? activityLink;
 
   @override
   State<SocialLink> createState() => _SocialLinkState();
@@ -43,14 +47,21 @@ class _SocialLinkState extends State<SocialLink> {
           }
         }
       },
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 1.0),
-        child: Text(
-          widget.activityLink ?? '',
-          style: AppText.title_18_4.copyWith(
-            color: AppColors.ceruleanBlue,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.postBodyImage != AppImages.certificate)
+            SocialImage(postBodyImage: widget.postBodyImage),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 1.0),
+            child: Text(
+              widget.activityLink ?? '',
+              style: AppText.title_18_4.copyWith(
+                color: AppColors.ceruleanBlue,
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
