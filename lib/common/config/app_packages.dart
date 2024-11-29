@@ -35,7 +35,7 @@ export 'package:hslms/common/components/default_button.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/my_completed_module_progress.dart';
 export 'package:hslms/common/components/my_current_module_progress.dart';
-export 'package:hslms/common/components/notifications.dart';
+export 'package:hslms/common/components/notification_bar.dart';
 export 'package:hslms/common/components/progress_bar.dart';
 export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
@@ -82,13 +82,13 @@ export 'package:hslms/data/models/gradebook_model.dart'
     hide Overviewfile; // since both course model & enrol model contain
 export 'package:hslms/data/models/leaderboard_model.dart';
 export 'package:hslms/data/models/learning_path_model.dart';
+export 'package:hslms/data/models/notification_model.dart';
 export 'package:hslms/data/models/quiz_model.dart';
 export 'package:hslms/data/models/site_info_model.dart';
 export 'package:hslms/data/models/socialwall_model.dart';
 export 'package:hslms/data/models/token_model.dart';
 export 'package:hslms/data/models/user_model.dart';
 export 'package:hslms/data/models/user_progress_model.dart';
-
 // --provider sub folder--
 export 'package:hslms/data/providers/auth_provider.dart';
 export 'package:hslms/data/providers/badge_provider.dart';
@@ -100,6 +100,7 @@ export 'package:hslms/data/providers/getstream_provider.dart';
 export 'package:hslms/data/providers/gradebook_provider.dart';
 export 'package:hslms/data/providers/leaderboard_provider.dart';
 export 'package:hslms/data/providers/learning_path_provider.dart';
+export 'package:hslms/data/providers/notification_provider.dart';
 export 'package:hslms/data/providers/quiz_main_provider.dart';
 export 'package:hslms/data/providers/quiz_sub_provider.dart';
 export 'package:hslms/data/providers/session_provider.dart';
@@ -158,6 +159,7 @@ export 'package:hslms/data/services/getstream_service.dart';
 export 'package:hslms/data/services/gradebook_service.dart';
 export 'package:hslms/data/services/leaderboard_service.dart';
 export 'package:hslms/data/services/learning_path_service.dart';
+export 'package:hslms/data/services/notification_service.dart';
 export 'package:hslms/data/services/quiz_service.dart';
 export 'package:hslms/data/services/site_info_service.dart';
 export 'package:hslms/data/services/socialwall_service.dart';

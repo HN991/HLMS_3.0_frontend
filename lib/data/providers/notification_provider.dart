@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:hslms/common/config/app_packages.dart' show SessionProvider;
-import 'package:hslms/data/models/notification_model.dart';
-import 'package:hslms/data/services/notification_service.dart';
+import 'package:hslms/common/config/app_packages.dart'
+    show NotificationModel, NotificationService, SessionProvider;
 
 enum NotificationApi { messagePopupGetPopupNotifications }
 
@@ -12,6 +11,7 @@ class NotificationProvider extends ChangeNotifier {
   NotificationProvider(this.notificationService);
 
   List<NotificationModel> notificationsl = [];
+  List<NotificationModel> sendNotificationRead = [];
 
   bool _isDataLoaded = false;
   bool get isDataLoaded => _isDataLoaded;
@@ -39,7 +39,7 @@ class NotificationProvider extends ChangeNotifier {
           parameters: parameters,
         );
       } catch (error) {
-        print('Error fetching data in provider notification: $error');
+        // print('Error fetching data in provider notification: $error');
       } finally {
         _isDataLoaded = true;
       }
@@ -52,6 +52,33 @@ class NotificationProvider extends ChangeNotifier {
     switch (api) {
       case NotificationApi.messagePopupGetPopupNotifications:
         return 'message_popup_get_popup_notifications';
+    }
+  }
+
+  Future<dynamic> notificationRead(int notificationID,
+      {bool forceFetch = false}) async {
+    if (!_isDataLoaded || forceFetch) {
+      _isDataLoaded = false;
+      try {
+        final token = await SessionProvider.getToken();
+        // final userId = await SessionProvider.getuserId();
+
+        final params = <String, dynamic>{};
+        params['wstoken'] = token;
+        params['moodlewsrestformat'] = 'json';
+        params['wsfunction'] = 'message_popup_read_popup_notification';
+        // params['userid'] = userId.toString();
+        params['id'] = notificationID.toString();
+
+        sendNotificationRead =
+            await notificationService.sendNotificationRead(params);
+      } catch (error) {
+        // print(
+        //     'Error fetching qulearning Notification data in provider: $error');
+      } finally {
+        _isDataLoaded = true;
+        notifyListeners();
+      }
     }
   }
 }

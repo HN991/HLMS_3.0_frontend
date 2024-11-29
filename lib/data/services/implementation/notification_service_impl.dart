@@ -1,9 +1,8 @@
 import 'dart:convert';
 
-import 'package:hslms/data/models/notification_model.dart';
-import 'package:hslms/data/services/notification_service.dart';
 import 'package:http/http.dart' as http;
-import 'package:hslms/common/config/app_packages.dart' show AppApi, ErrorModel;
+import 'package:hslms/common/config/app_packages.dart'
+    show AppApi, ErrorModel, NotificationModel, NotificationService;
 
 class NotificationServiceImpl implements NotificationService {
   @override
@@ -24,12 +23,7 @@ class NotificationServiceImpl implements NotificationService {
       if (response.statusCode == 200) {
         // print("data fetch successful from api: $wsFunction");
         final data = jsonDecode(response.body);
-        // print(data);
-        // Handle logic based on API response structure
-        // if (data is List<dynamic>) {
-        //   print("Test on3e");
-        //   return parseNotificationList(data);
-        // }
+
         if (data is Map<String, dynamic>) {
           // print("Test two");
           return [NotificationModel.fromJson(data)];
@@ -45,30 +39,27 @@ class NotificationServiceImpl implements NotificationService {
     }
   }
 
-  List<NotificationModel> parseNotificationList(
-      List<dynamic> notificationsJson) {
-    if (notificationsJson.isNotEmpty) {
-      return notificationsJson
-          .map<NotificationModel>(
-              (notifications) => NotificationModel.fromJson(notifications))
-          .toList();
+  @override
+  Future<dynamic> sendNotificationRead(Map<String, dynamic> data) async {
+    final url = Uri.parse("${AppApi.domain}/${AppApi.restEndpoint}");
+
+    final response = await http.post(
+      url,
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: data,
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      // print(data);
+      if (data is List<dynamic>) {
+        // print(data);
+        return [NotificationModel.fromJson(data as Map<String, dynamic>)];
+      } else {
+        return ErrorModel.fromJSon(data);
+      }
     } else {
-      throw Exception('No data in the API response');
+      throw Exception("Failed to get data: ${response.statusCode}");
     }
   }
-
-  // List<NotificationModel> parseNotification(Map<String, dynamic> data) {
-  //   final unreadcount = data['unreadcount'];
-  //   final notificationsJson = data['notifications'] as Map<String, dynamic>;
-
-  //   List<NotificationModel> notificationDetials = [];
-
-  //   // QuizModel object from notifications data and set the unreadcount
-  //   final notificationsModel =
-  //       NotificationModel.fromJson(notificationsJson).unreadcount = unreadcount;
-  //   notificationDetials.add(notificationsModel);
-  //   notificationDetials.addAll(parseNotificationList(questionsJson));
-
-  //   return notificationDetials;
-  // }
 }
