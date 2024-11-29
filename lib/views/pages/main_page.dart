@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hslms/data/providers/notification_provider.dart';
 
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
@@ -20,7 +19,9 @@ import 'package:hslms/common/config/app_packages.dart'
         LeaderboardPage,
         LoginPage,
         MilestonePage,
+        NotificationApi,
         NotificationBar,
+        NotificationProvider,
         PathwaysPage,
         SessionProvider,
         SocialWallPage,

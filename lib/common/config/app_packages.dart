@@ -35,7 +35,6 @@ export 'package:hslms/common/components/default_button.dart';
 export 'package:hslms/common/components/main_tab_bar.dart';
 export 'package:hslms/common/components/my_completed_module_progress.dart';
 export 'package:hslms/common/components/my_current_module_progress.dart';
-export 'package:hslms/common/components/notification_bar.dart';
 export 'package:hslms/common/components/progress_bar.dart';
 export 'package:hslms/common/components/progress_bar_flash.dart';
 export 'package:hslms/common/components/progress_circular_percent_indicator.dart';
@@ -176,13 +175,13 @@ export 'package:hslms/data/services/implementation/getstream_service_impl.dart';
 export 'package:hslms/data/services/implementation/gradebook_service_impl.dart';
 export 'package:hslms/data/services/implementation/leaderboard_service_impl.dart';
 export 'package:hslms/data/services/implementation/learning_path_service_impl.dart';
+export 'package:hslms/data/services/implementation/notification_service_impl.dart';
 export 'package:hslms/data/services/implementation/pdf_service_impl.dart';
 export 'package:hslms/data/services/implementation/quiz_service_impl.dart';
 export 'package:hslms/data/services/implementation/site_info_service_impl.dart';
 export 'package:hslms/data/services/implementation/socialwall_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_progress_service_impl.dart';
 export 'package:hslms/data/services/implementation/user_service_impl.dart';
-
 // -------------------utils main folder--------------------
 // --constants sub folder--
 export 'package:hslms/utils/constants/app_api.dart';
@@ -205,6 +204,7 @@ export 'package:hslms/utils/helper/app_image_url_modifier.dart';
 // --pages sub folder--
 export 'package:hslms/session_wrapper.dart';
 export 'package:hslms/views/pages/main_page.dart';
+export 'package:hslms/views/pages/notification_bar.dart';
 
 // course section
 export 'package:hslms/views/pages/course/course_page_responsive.dart';

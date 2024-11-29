@@ -88,7 +88,7 @@ class PathwaysResponsive {
     } else if (AppCustomResponsive.isTabletLarge(context)) {
       return 68;
     } else if (AppCustomResponsive.isLaptopLarge(context)) {
-      return 140;
+      return 142;
     } else if (AppCustomResponsive.isLaptopMedium(context)) {
       return 200;
     } else if (AppCustomResponsive.isLaptopSmall(context)) {
