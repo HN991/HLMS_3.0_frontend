@@ -1,45 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppResponsive, AppText, NotificationProvider;
+    show AppColors, AppResponsive, AppText;
 
-import 'package:provider/provider.dart';
-
-class NotificationBar extends StatefulWidget {
+class NotificationBar extends StatelessWidget {
   final int notificationsCount;
   final List<Map<String, dynamic>> notifications;
+  final Future<void> Function(BuildContext context, int id) onNotificationRead;
 
   const NotificationBar({
     super.key,
     required this.notificationsCount,
     required this.notifications,
+    required this.onNotificationRead,
   });
-
-  @override
-  State<NotificationBar> createState() => _NotificationsState();
-}
-
-class _NotificationsState extends State<NotificationBar> {
-  late List<Map<String, dynamic>> _notifications;
-
-  @override
-  void initState() {
-    super.initState();
-    _notifications = widget.notifications;
-  }
-
-  Future<void> _notificationData(BuildContext context, int id) async {
-    final notificationProvider =
-        Provider.of<NotificationProvider>(context, listen: false);
-
-    await notificationProvider.notificationRead(forceFetch: true, id);
-
-    // Find the notification and mark it as read
-    setState(() {
-      final notification =
-          _notifications.firstWhere((notif) => notif['id'] == id);
-      notification['read'] = true;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,9 +22,9 @@ class _NotificationsState extends State<NotificationBar> {
           color: AppColors.white,
           offset: const Offset(150, 50),
           onSelected: (id) {
-            _notificationData(context, id);
+            onNotificationRead(context, id);
           },
-          itemBuilder: (context) => _notifications
+          itemBuilder: (context) => notifications
               .map(
                 (notification) => PopupMenuItem<int>(
                   value: notification['id'],
@@ -63,7 +36,7 @@ class _NotificationsState extends State<NotificationBar> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            if (notification['read'] == false)
+                            if (!notification['read'])
                               Container(
                                 width: 8,
                                 height: 8,
@@ -115,14 +88,13 @@ class _NotificationsState extends State<NotificationBar> {
             child: Container(
               width: 12,
               height: 12,
-              decoration: BoxDecoration(
-                color: widget.notificationsCount == 0 ? null : AppColors.red,
+              decoration: const BoxDecoration(
+                color: AppColors.red,
                 shape: BoxShape.circle,
               ),
-              child: FittedBox(
-                alignment: Alignment.center,
+              child: Center(
                 child: Text(
-                  widget.notificationsCount.toString(),
+                  notificationsCount.toString(),
                   style: AppText.title_14_7.copyWith(color: AppColors.white),
                 ),
               ),

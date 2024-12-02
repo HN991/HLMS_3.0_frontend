@@ -143,6 +143,7 @@ class _MainPageState extends State<MainPage> {
                                             .toList();
 
                                     return NotificationBar(
+                                      onNotificationRead: _notificationData,
                                       notifications: notification,
                                       notificationsCount:
                                           notificationUnreadCount,
@@ -452,4 +453,11 @@ class _MainPageState extends State<MainPage> {
       _updateScreens();
     });
   }
+}
+
+Future<void> _notificationData(BuildContext context, int id) async {
+  final notificationProvider =
+      Provider.of<NotificationProvider>(context, listen: false);
+
+  await notificationProvider.notificationRead(forceFetch: true, id);
 }
