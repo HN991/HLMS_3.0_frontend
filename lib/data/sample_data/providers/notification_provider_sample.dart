@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:hslms/common/config/app_packages.dart' show NotificationData;
 
-class NotificationProvider extends ChangeNotifier {
+class NotificationProviderSample extends ChangeNotifier {
   List<NotificationData> notificationList = [
     NotificationData(
         notificationTitle: "Database Internals Assessment",

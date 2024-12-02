@@ -237,6 +237,7 @@ class AppString {
       'Upcoming Events'; //this related to upcoming deadline
   static const username = 'Username';
   static const viewAll = 'View all';
+  static const viewAllCourses = 'View all Courses';
   static const vs = 'VS';
   static const weAreHavingTroubleOpeningTheLink =
       'We are having trouble opening the link';

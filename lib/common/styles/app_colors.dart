@@ -117,10 +117,11 @@ class AppColors {
   );
 
   static const linearGradient9 = LinearGradient(
-    end: Alignment.topRight,
+    stops: [0.01, 1.0],
+    end: Alignment.centerRight,
     colors: [
       Color(0xff176CEC),
-      Color(0xffCE2353),
+      Color(0xffb06ab3),
     ],
   );
 }

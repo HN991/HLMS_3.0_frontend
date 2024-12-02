@@ -19,7 +19,9 @@ import 'package:hslms/common/config/app_packages.dart'
         LeaderboardPage,
         LoginPage,
         MilestonePage,
-        Notifications,
+        NotificationApi,
+        NotificationBar,
+        NotificationProvider,
         PathwaysPage,
         SessionProvider,
         SocialWallPage,
@@ -104,20 +106,66 @@ class _MainPageState extends State<MainPage> {
                     //   style: const TextStyle(fontSize: 10),
                     // ),
                     if (!AppResponsive.isMobile(context))
-                      const Row(
+                      Row(
                         children: [
                           //Coins(coins: '253'),
-                          SizedBox(width: 24),
+                          const SizedBox(width: 24),
                           //RewardCenter(),
-                          SizedBox(width: 24),
-                          Notifications(notificationsCount: '0'),
-                          SizedBox(width: 24),
+                          const SizedBox(width: 24),
+                          Builder(
+                            builder: (context) {
+                              final notificationProvider =
+                                  Provider.of<NotificationProvider>(context);
+                              // final ScrollController scrollController = ScrollController();
+                              return AppFutureBuilder(
+                                fetchData: () =>
+                                    notificationProvider.fetchNotificationData(
+                                  api: NotificationApi
+                                      .messagePopupGetPopupNotifications,
+                                ),
+                                successBuilder: () {
+                                  if (notificationProvider
+                                      .notificationsl.isNotEmpty) {
+                                    final notificationUnreadCount =
+                                        notificationProvider
+                                            .notificationsl.first.unreadcount;
+                                    List<Map<String, dynamic>> notification =
+                                        notificationProvider.notificationsl
+                                            .expand((notify) =>
+                                                notify.notifications)
+                                            .map((notify) => {
+                                                  'id': notify.id,
+                                                  'subject': notify.subject,
+                                                  'text': notify.text,
+                                                  'read': notify
+                                                      .read, // Include additional fields if needed
+                                                })
+                                            .toList();
+
+                                    return NotificationBar(
+                                      onNotificationRead: _notificationData,
+                                      notifications: notification,
+                                      notificationsCount:
+                                          notificationUnreadCount,
+                                    );
+                                  } else {
+                                    return const Center(
+                                      child: Text(AppString.noDataAvailable),
+                                    );
+                                  }
+                                },
+                                errorBuilder: (error) => Text('Error: $error'),
+                              );
+                            },
+                          ),
+                          // const Notifications(notificationsCount: '0'),
+                          const SizedBox(width: 24),
                         ],
                       )
                     else
                       const Padding(
                         padding: EdgeInsets.only(right: 20.0),
-                        child: Notifications(notificationsCount: '0'),
+                        // child: Notifications(notificationsCount: '0'),
                       ),
                     Builder(
                       builder: (context) {
@@ -253,11 +301,11 @@ class _MainPageState extends State<MainPage> {
                       AppImages.pathways,
                       AppString.pathways,
                     ),
-                    _listTile(
-                      5,
-                      AppImages.events,
-                      AppString.events,
-                    ),
+                    // _listTile(
+                    //   5,
+                    //   AppImages.events,
+                    //   AppString.events,
+                    // ),
                     _listTile(
                       6,
                       AppImages.socialWall,
@@ -405,4 +453,11 @@ class _MainPageState extends State<MainPage> {
       _updateScreens();
     });
   }
+}
+
+Future<void> _notificationData(BuildContext context, int id) async {
+  final notificationProvider =
+      Provider.of<NotificationProvider>(context, listen: false);
+
+  await notificationProvider.notificationRead(forceFetch: true, id);
 }

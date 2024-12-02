@@ -21,6 +21,7 @@ import 'package:hslms/common/config/app_packages.dart'
         LearningPathProvider,
         LearningPathServiceImpl,
         NotificationProvider,
+        NotificationServiceImpl,
         QuizMainProvider,
         QuizServiceImpl,
         QuizSubProvider,
@@ -74,7 +75,7 @@ class AppProviders {
         create: (_) => SocialwallProvider(SocialwallServiceImpl()),
       ),
       ChangeNotifierProvider<NotificationProvider>(
-        create: (_) => NotificationProvider(),
+        create: (_) => NotificationProvider(NotificationServiceImpl()),
       ),
       ChangeNotifierProvider<LearningPathProvider>(
         create: (_) => LearningPathProvider(LearningPathServiceImpl()),

@@ -60,6 +60,7 @@ class UserProfile extends StatelessWidget {
               right: AppResponsive.isMobile(context) ? 0 : 30,
             ),
             child: PopupMenuButton(
+              color: AppColors.white,
               enabled: !AppResponsive.isMobile(context),
               tooltip: AppString.profile,
               offset: const Offset(0, 50),
@@ -67,7 +68,18 @@ class UserProfile extends StatelessWidget {
                 return [
                   PopupMenuItem(
                     value: 0,
-                    child: const Text(AppString.logout),
+                    child: const Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(Icons.power_settings_new_outlined),
+                          Text(
+                            AppString.logout,
+                            style: AppText.title_15_6,
+                          ),
+                        ],
+                      ),
+                    ),
                     onTap: () {
                       if (onRemoveSession != null) {
                         onRemoveSession!();
