@@ -88,11 +88,12 @@ class NotificationBar extends StatelessWidget {
             child: Container(
               width: 12,
               height: 12,
-              decoration: const BoxDecoration(
-                color: AppColors.red,
+              decoration: BoxDecoration(
+                color: notificationsCount == 0 ? null : AppColors.red,
                 shape: BoxShape.circle,
               ),
-              child: Center(
+              child: FittedBox(
+                alignment: Alignment.center,
                 child: Text(
                   notificationsCount.toString(),
                   style: AppText.title_14_7.copyWith(color: AppColors.white),
