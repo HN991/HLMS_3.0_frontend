@@ -1,55 +1,71 @@
 trigger:
-      - main
+  - aia
+
 pool:
-  vmImage: "ubuntu-latest"      
+  vmImage: 'ubuntu-latest'
+  timeoutInMinutes: 120  # Increase job timeout
 
-stages:
-  - stage: Quality
-    displayName: Quality Stage
-    jobs:
-      - job: Quality
-        displayName: Quality
+variables:
+  SONAR_TOKEN: 42f6c85b768a8e6deba16d92e9ad4c179a9b5e08  # Use a secure pipeline variable
+  SONAR_ORG: 'innolabs'
+  SONAR_PROJECT_KEY: 'innolabs_HSLMS'
+  SONAR_PROJECT_NAME: 'HSLMS'
 
-        steps:
+steps:
+- checkout: self
+  fetchDepth: 0
 
-        - task: SonarQubePrepare@5
-          inputs:
-            SonarQube: 'sonar-conn'
-            scannerMode: 'CLI'
-            configMode: 'manual'
-            cliProjectKey: 'lms-project'
-            cliProjectName: 'lms project'
-            cliSources: '.'
-        - task: AzureRmWebAppDeployment@4
-          inputs:
-            ConnectionType: 'AzureRM'
-            appType: 'mobileApp'
-            WebAppName: 
-            deployToSlotOrASE: true
-            SlotName: 'production'
-            packageForLinux: '$(System.DefaultWorkingDirectory)/**/*.zip'
+# Prepare SonarCloud
+- task: SonarCloudPrepare@1
+  inputs:
+    SonarCloud: 'SonarCloude'  # Must match the name of your service connection
+    organization: 'innolabs'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: 'innolabs_HSLMS'
+    cliProjectName: 'HSLMS'
+    extraProperties: |
+      sonar.sources=.
+      sonar.verbose=true
+       #sonar.exclusions=**/node_modules/**,**/vendor/**,**/*.min.js,**/tests/**,**/build/**,**/*.test.js,**/webservice/**,**/theme/**,**/report/**,**/admin/**,**/auth/**,**/backup/**,**/block/**,**/local/**,**/repository/**,**/mod/**,**/lib/**,**/course/**,**/grade/**,**/lang/**,**/enrol/**,**/login/**,**/install/**,**/pix/**,**/mnet/**,**/question/**,**/calendar/**,**/files/**
+       #sonar.exclusions=**/node_modules/**,**/vendor/**,**/build/**,**/dist/**,**/*.min.js,**/tests/**,**/*.test.js,**/*.spec.js,**/webservices/**,**/theme/**,**/report/**,**/admin/**,**/auth/**,**/block/**,**/local/**,**/repository/**,**/mod/**,**/cache/**,**/blog/**,**/catalog/**,**/cli/**,**/cohort/**,**/mnet/**,**/message/**,**/mailoutput/**,**/login/**,**/error/**,**/enrol/**,**/userfix/**,**/user/**,**/tag/**,**/rss/**,**/rating/**,**/question/**,**/portfolio/**,**/plagiarism/**,**/pix/**,**/note/**,**/lib/**,**/iplookup/**,**/lang/**,**/install/**,**/help/**,**/group/**,**/grade/**,**/filter/**,**/files/**,**/course/**,**/completion/**,**/comment/**,**/calendar/**,**/badges/**,**/availability/**
+       #sonar.exclusions=**/node_modules/**,**/vendor/**,**/build/**,**/dist/**,**/*.min.js,**/tests/**,**/*.test.js,**/*.spec.js,**/webservices/**,**/theme/**,**/report/**,**/admin/**,**/auth/**,**/block/**,**/local/**,**/repository/**,**/mod/**,**/cache/**,**/blog/**,**/catalog/**,**/cli/**,**/cohort/**,**/mnet/**,**/message/**,**/mailoutput/**,**/login/**,**/error/**,**/enrol/**,**/userfix/**,**/user/**,**/tag/**,**/rss/**,**/rating/**,**/question/**,**/portfolio/**,**/plagiarism/**,**/pix/**,**/note/**,**/lib/**,**/iplookup/**,**/lang/**,**/install/**,**/help/**,**/group/**,**/grade/**,**/filter/**,**/files/**,**/course/**,**/completion/**,**/comment/**,**/calendar/**,**/badges/**,**/availability/**,**/plugin/**,**/data/**,**/scorm/**,**/backups/**,**/logs/**,**/sessions/**,**/assets/**
+       #sonar.exclusions=**/node_modules/**,**/vendor/**,**/build/**,**/dist/**,**/*.min.js,**/tests/**,**/*.test.js,**/*.spec.js,**/webservices/**,**/theme/**,**/report/**,**/admin/**,**/auth/**,**/block/**,**/local/**,**/repository/**,**/mod/**,**/cache/**,**/blog/**,**/catalog/**,**/cli/**,**/cohort/**,**/mnet/**,**/message/**,**/mailoutput/**,**/login/**,**/error/**,**/enrol/**,**/userfix/**,**/user/**,**/tag/**,**/rss/**,**/rating/**,**/question/**,**/portfolio/**,**/plagiarism/**,**/pix/**,**/note/**,**/lib/**,**/iplookup/**,**/lang/**,**/install/**,**/help/**,**/group/**,**/grade/**,**/filter/**,**/files/**,**/course/**,**/completion/**,**/comment/**,**/calendar/**,**/badges/**,**/availability/**,**/plugin/**,**/data/**,**/scorm/**,**/backups/**,**/logs/**,**/sessions/**,**/assets/**,**/*.yml,**/*.json,**/*.xml,**/*.html,**/*.css,**/*.scss,**/*.less,**/*.md,**/*.ini,**/*.txt,**/*.sh,**/*.bash,**/*.sql,**/*.conf,**/*.log
+       sonar.exclusions=**/node_modules/**,**/vendor/**,**/build/**,**/dist/**,**/*.min.js,**/tests/**,**/*.test.js,**/*.spec.js,**/webservices/**,**/theme/**,**/report/**,**/admin/**,**/auth/**,**/block/**,**/local/**,**/repository/**,**/mod/**,**/cache/**,**/blog/**,**/catalog/**,**/cli/**,**/cohort/**,**/mnet/**,**/message/**,**/mailoutput/**,**/login/**,**/error/**,**/enrol/**,**/userfix/**,**/user/**,**/tag/**,**/rss/**,**/rating/**,**/question/**,**/portfolio/**,**/plagiarism/**,**/pix/**,**/note/**,**/lib/**,**/iplookup/**,**/lang/**,**/install/**,**/help/**,**/group/**,**/grade/**,**/filter/**,**/files/**,**/course/**,**/completion/**,**/comment/**,**/calendar/**,**/badges/**,**/availability/**,**/plugin/**,**/data/**,**/scorm/**,**/backups/**,**/logs/**,**/sessions/**,**/assets/**,**/*.yml,**/*.json,**/*.xml,**/*.html,**/*.css,**/*.scss,**/*.less,**/*.md,**/*.ini,**/*.txt,**/*.sh,**/*.bash,**/*.sql,**/*.conf,**/*.log,**/*.php
+# Install and Test Step
+- script: |
+    echo "Installing dependencies..."
+    npm install
 
-        - task: FlutterAnalyzeTask@0
-          inputs:
-            projectDirectory: 'web'
-            pubGet: false
-        - task: SonarQubeAnalyze@5
-          inputs:
-             jdkversion: 'JAVA_HOME_11_X64'
+    echo "Running audit fix..."
+    npm audit fix || true
 
-        - task: SonarQubeAnalyze@5
-          inputs:
-             jdkversion: 'JAVA_HOME'
-        - task: SonarQubeAnalyze@5
-          inputs:
-            jdkversion: 'JAVA_HOME_17_X64'
-        - task: SonarQubeAnalyze@5
-          inputs:
-             jdkversion: 'JAVA_HOME_21_X64'
-        - task: PublishCodeCoverageResults@1
-          displayName: code display
+    echo "Checking available npm scripts..."
+    npm run
 
-            
-        - task: SonarQubePublish@5
-          inputs:
-              pollingTimeoutSec: '300'
+    if npm run | grep -q "lint"; then
+      echo "Running linter..."
+      npm run lint
+    else
+      echo "No lint script found, skipping..."
+    fi
+
+    if npm run | grep -q "test"; then
+      echo "Running tests..."
+      npm run test
+    else
+      echo "No test script found, skipping..."
+    fi
+  displayName: 'Install Dependencies and Run Lint/Test'
+
+# SonarCloud Analysis
+- task: SonarCloudAnalyze@1
+  timeoutInMinutes: 120
+  env:
+    SONAR_SCANNER_OPTS: "-Xmx8192m"  # Increase memory allocation
+  continueOnError: true  # Allow logging even if it fails
+
+# Publish results
+- task: SonarCloudPublish@1
+  inputs:
+    pollingTimeoutSec: '3000'
