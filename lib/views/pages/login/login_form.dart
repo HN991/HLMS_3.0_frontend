@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
@@ -107,7 +108,7 @@ class _LoginFormState extends State<LoginForm> {
                 setState(() {
                   _isVisible = false;
                 });
-                Navigator.of(context).pushReplacementNamed(AppRoutes.main);
+                context.go(AppRoutes.home);
               } else {
                 _changeErrorMessage((auth as ErrorModel).errorcode);
               }

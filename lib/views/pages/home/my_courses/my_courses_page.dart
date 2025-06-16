@@ -15,7 +15,7 @@ import 'package:hslms/common/config/app_packages.dart'
 class MyCoursePage extends StatefulWidget {
   final void Function() onPressed;
   final void Function(int, String?) onTapped;
-  final void Function(int) onTappedLearningPath;
+  final void Function(int, String) onTappedLearningPath;
 
   const MyCoursePage(
       {super.key,

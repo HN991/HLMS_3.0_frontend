@@ -13,7 +13,7 @@ import 'package:hslms/common/config/app_packages.dart'
         StepDetails;
 
 class MyLearningPathPage extends StatefulWidget {
-  final void Function(int) onTapped;
+  final void Function(int, String) onTapped;
 
   const MyLearningPathPage({super.key, required this.onTapped});
 

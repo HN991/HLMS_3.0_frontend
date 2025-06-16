@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show AppColors, AppFonts, AppRoutes, AppString, SessionProvider;
+    show AppColors, AppFonts, AppString, SessionProvider, createAppRouter;
 
 class SessionWrapper extends StatefulWidget {
   const SessionWrapper({super.key});
@@ -27,16 +27,16 @@ class _SessionWrapperState extends State<SessionWrapper> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final router = createAppRouter(isSessionAvailable);
+
+    return MaterialApp.router(
       title: AppString.title,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         fontFamily: AppFonts.satoshiFontFamily,
         scaffoldBackgroundColor: AppColors.antiflashWhite,
       ),
-      //home: const SessionWrapper(),
-      initialRoute: isSessionAvailable ? AppRoutes.main : AppRoutes.login,
-      routes: AppRoutes.pages,
+      routerConfig: router,
     );
   }
 }

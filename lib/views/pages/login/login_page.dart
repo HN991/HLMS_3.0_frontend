@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+
+import 'package:go_router/go_router.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppColors,
         AppImages,
         AppResponsive,
+        AppRoutes,
         LoginForm,
-        MainPage,
         SessionProvider;
 
 class LoginPage extends StatefulWidget {
@@ -28,7 +30,10 @@ class _LoginPageState extends State<LoginPage> {
         future: _checkSessionAndNavigate(),
         builder: (context, snapshot) {
           if (snapshot.data == true) {
-            return const MainPage();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              context.go(AppRoutes.home);
+            });
+            return const SizedBox.shrink();
           } else {
             return Row(
               children: [
