@@ -26,7 +26,7 @@ class LearningPathWidget extends StatelessWidget {
   final TextStyle learningPathrePassTextStyle;
   final TextStyle learningPathCompletedTextStyle;
   final Duration? durationToEnd;
-  final void Function(int) onTapped;
+  final void Function(int, String) onTapped;
   final int totalMilestones;
   final int completedMilestones;
   final int courseId;
@@ -35,7 +35,6 @@ class LearningPathWidget extends StatelessWidget {
     required this.imageUrl,
     required this.title,
     this.deadline,
-    // required this.progress,
     this.durationToEnd,
     required this.onTapped,
     required this.totalMilestones,
@@ -142,7 +141,7 @@ class LearningPathWidget extends StatelessWidget {
                 ContinueAndCoundownTimer(
                   timerFontStyle: AppText.title_12_7,
                   durationToEnd: durationToEnd,
-                  onTapped: () => onTapped(courseId),
+                  onTapped: () => onTapped(courseId, title),
                   continueAndCoundownTimerTextStyle:
                       learningPathTimeRemainingStyle,
                   continueTextStyle: learningPathContinueTextStyle.copyWith(
@@ -150,7 +149,7 @@ class LearningPathWidget extends StatelessWidget {
                 ),
               if (totalMilestones == completedMilestones)
                 CompletedAndRepass(
-                  onTapped: () => onTapped(courseId),
+                  onTapped: () => onTapped(courseId, title),
                   rePassTextStyle: learningPathrePassTextStyle.copyWith(
                       color: AppColors.white),
                   completedTextStyle: learningPathCompletedTextStyle.copyWith(

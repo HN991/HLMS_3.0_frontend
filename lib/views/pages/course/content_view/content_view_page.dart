@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
         AppResponsive,
+        AppRoutes,
         ChapterHeader,
         ContentListPage,
         ContentViewSectionPage,
         GoToPreviousModulePage,
-        IntroContentViewSectionPage;
+        IntroContentViewSectionPage,
+        generateSlug;
 
 class ContentViewPage extends StatefulWidget {
-  final VoidCallback onPressed;
   final int courseId;
   final String? fullName;
 
@@ -18,7 +20,6 @@ class ContentViewPage extends StatefulWidget {
     super.key,
     required this.courseId,
     this.fullName,
-    required this.onPressed,
   });
 
   @override
@@ -80,7 +81,12 @@ class _ContentViewPageState extends State<ContentViewPage> {
                 children: [
                   GoToPreviousModulePage(
                     fullName: widget.fullName,
-                    onPressed: widget.onPressed,
+                    onPressed: () {
+                      final slug =
+                          generateSlug(widget.fullName!, widget.courseId);
+                      context.go('${AppRoutes.course}/$slug',
+                          extra: widget.fullName);
+                    },
                   )
                 ],
               ),

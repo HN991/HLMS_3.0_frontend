@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
@@ -84,8 +86,12 @@ class UserProfile extends StatelessWidget {
                       if (onRemoveSession != null) {
                         onRemoveSession!();
                       }
-                      Navigator.of(context)
-                          .pushReplacementNamed(AppRoutes.login);
+
+                      SchedulerBinding.instance.addPostFrameCallback((_) {
+                        if (context.mounted) {
+                          context.go(AppRoutes.login);
+                        }
+                      });
                     },
                   ),
                 ];

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
+import 'package:go_router/go_router.dart';
 import 'package:hslms/common/config/app_packages.dart'
-    show ContentViewPage, CourseDetailsPage;
+    show AppRoutes, CourseDetailsPage, generateSlug;
 
 class CoursesPage extends StatefulWidget {
   final int courseId;
@@ -20,14 +22,6 @@ class _CoursesPageState extends State<CoursesPage>
     with TickerProviderStateMixin {
   late final TabController _tabController;
 
-  bool showSecondWindow = true;
-
-  void toggleShowSecondWindow() {
-    setState(() {
-      showSecondWindow = !showSecondWindow;
-    });
-  }
-
   @override
   void initState() {
     super.initState();
@@ -37,28 +31,20 @@ class _CoursesPageState extends State<CoursesPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: showSecondWindow
-          ? SingleChildScrollView(
-              child: SizedBox(
-                child: CourseDetailsPage(
-                  tabController: _tabController,
-                  onPressed: toggleShowSecondWindow,
-                  courseId: widget.courseId,
-                  fullName: widget.fullName,
-                ),
-              ),
-            )
-          : ContentViewPage(
-              courseId: widget.courseId,
-              fullName: widget.fullName,
-              onPressed:() {
-                setState(() {
-                  showSecondWindow = true;
-                });
-
-              },
-            ),
-    );
+        body: SingleChildScrollView(
+      child: SizedBox(
+        child: CourseDetailsPage(
+          tabController: _tabController,
+          onPressed: () {
+            final slug = generateSlug(widget.fullName!, widget.courseId);
+            context.go('${AppRoutes.course}/$slug/modules',
+                extra: widget.fullName);
+          },
+          courseId: widget.courseId,
+          fullName: widget.fullName,
+        ),
+      ),
+    ));
   }
 
   @override

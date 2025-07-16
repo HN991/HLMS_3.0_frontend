@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:hslms/common/config/app_packages.dart'
     show
-        AllCoursesPage,
         AppColors,
         AppFutureBuilder,
         AppImages,
@@ -12,26 +12,19 @@ import 'package:hslms/common/config/app_packages.dart'
         AppRoutes,
         AppString,
         AppText,
-        CoursesPage,
-        EventsPage,
-        GradebookPage,
         HomePage,
-        LeaderboardPage,
-        LoginPage,
-        MilestonePage,
         NotificationApi,
         NotificationBar,
         NotificationProvider,
-        PathwaysPage,
         SessionProvider,
-        SocialWallPage,
         SvgPicture,
         ToolBar,
         UserProfile,
         UserProvider;
 
 class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+  final Widget child;
+  const MainPage({super.key, required this.child});
 
   @override
   State<MainPage> createState() => _MainPageState();
@@ -42,12 +35,8 @@ Future<bool> _checkSessionAndNavigate() async {
 }
 
 class _MainPageState extends State<MainPage> {
-  late List<Widget> _screens;
-  int _selectedIndex = 0;
   int? _courseId;
   String? _fullName;
-  bool _coursesPageLoaded = false;
-  bool _milestonePageLoaded = false;
 
   removeSession() async {
     SessionProvider sessionController = SessionProvider();
@@ -57,34 +46,6 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
-    _updateScreens();
-  }
-
-  void _updateScreens() {
-    _screens = [
-      HomePage(
-        updateSelectedIndex: updateSelectedIndex,
-        courseId: _courseId,
-        fullName: _fullName,
-        onCourseIdChanged: _handleCourseIdChanged,
-        onMilestoneIdChanged: _handleMilestoneIdChanged,
-      ),
-      if (_selectedIndex == 1 && _coursesPageLoaded)
-        CoursesPage(
-          courseId: _courseId!,
-          fullName: _fullName,
-        )
-      else
-        const AllCoursesPage(),
-      const GradebookPage(),
-      const LeaderboardPage(),
-      if (_selectedIndex == 4 && _milestonePageLoaded)
-        MilestonePage(filterId: _courseId!)
-      else
-        const PathwaysPage(),
-      const EventsPage(),
-      const SocialWallPage(),
-    ];
   }
 
   @override
@@ -93,7 +54,10 @@ class _MainPageState extends State<MainPage> {
         future: _checkSessionAndNavigate(),
         builder: (context, snapshot) {
           if (snapshot.data == false) {
-            return const LoginPage();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              context.go(AppRoutes.login);
+            });
+            return const SizedBox.shrink();
           } else {
             return MultiProvider(
               providers: AppProviders.getAppProviders(),
@@ -116,7 +80,6 @@ class _MainPageState extends State<MainPage> {
                             builder: (context) {
                               final notificationProvider =
                                   Provider.of<NotificationProvider>(context);
-                              // final ScrollController scrollController = ScrollController();
                               return AppFutureBuilder(
                                 fetchData: () =>
                                     notificationProvider.fetchNotificationData(
@@ -200,7 +163,9 @@ class _MainPageState extends State<MainPage> {
                       child:
                           !AppResponsive.isMobile(context) ? _sideMenu() : null,
                     ),
-                    Expanded(child: _screens[_selectedIndex]),
+                    Expanded(
+                      child: _wrapChildWithPage(widget.child),
+                    ),
                   ],
                 ),
               ),
@@ -307,7 +272,7 @@ class _MainPageState extends State<MainPage> {
                     //   AppString.events,
                     // ),
                     _listTile(
-                      6,
+                      5,
                       AppImages.socialWall,
                       AppString.socialWall,
                     ),
@@ -339,6 +304,8 @@ class _MainPageState extends State<MainPage> {
   }
 
   Widget _listTile(int tileIndex, String iconUrl, String tileTitle) {
+    final isSelected = _getSelectedIndexFromRoute() == tileIndex;
+
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       splashColor: Colors.transparent,
@@ -346,7 +313,7 @@ class _MainPageState extends State<MainPage> {
       onTap: () {
         if (tileIndex == 50) {
           removeSession();
-          Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+          context.go(AppRoutes.login);
         } else {
           _onItemTaped(tileIndex);
         }
@@ -357,8 +324,7 @@ class _MainPageState extends State<MainPage> {
             duration: const Duration(milliseconds: 1000),
             width: AppResponsive.isMobile(context) ? double.maxFinite : 92,
             height: AppResponsive.isMobile(context) ? 56 : 74,
-            color:
-                _selectedIndex == tileIndex ? AppColors.backgroundGrey : null,
+            color: isSelected ? AppColors.backgroundGrey : null,
             child: !AppResponsive.isMobile(context)
                 ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -371,12 +337,11 @@ class _MainPageState extends State<MainPage> {
                         width: 30,
                         height: 30,
                         // ignore: deprecated_member_use
-                        color:
-                            _selectedIndex == tileIndex ? AppColors.blue : null,
+                        color: isSelected ? AppColors.blue : null,
                       ),
                       Text(
                         tileTitle,
-                        style: _selectedIndex == tileIndex
+                        style: isSelected
                             ? AppText.title_12_7.copyWith(
                                 color: AppColors.blue,
                               )
@@ -394,13 +359,12 @@ class _MainPageState extends State<MainPage> {
                         width: 30,
                         height: 30,
                         // ignore: deprecated_member_use
-                        color:
-                            _selectedIndex == tileIndex ? AppColors.blue : null,
+                        color: isSelected ? AppColors.blue : null,
                       ),
                       const SizedBox(width: 12),
                       Text(
                         tileTitle,
-                        style: _selectedIndex == tileIndex
+                        style: isSelected
                             ? AppText.title_16_7.copyWith(
                                 color: AppColors.blue,
                               )
@@ -415,43 +379,40 @@ class _MainPageState extends State<MainPage> {
   }
 
   void _onItemTaped(int selectedIndex) {
-    setState(() {
-      if (AppResponsive.isMobile(context)) {
-        Navigator.pop(context);
-      }
-      _selectedIndex = selectedIndex;
-      if (selectedIndex != 1) {
-        _coursesPageLoaded = false;
-        _updateScreens();
-      }
-      if (selectedIndex != 4) {
-        _milestonePageLoaded = false;
-        _updateScreens();
-      }
-    });
+    final paths = [
+      AppRoutes.home,
+      AppRoutes.allCourses,
+      AppRoutes.gradebook,
+      AppRoutes.leaderboard,
+      AppRoutes.pathways,
+      AppRoutes.socialWall,
+    ];
+    context.go(paths[selectedIndex]);
   }
 
-  void updateSelectedIndex(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+  int _getSelectedIndexFromRoute() {
+    final location = GoRouterState.of(context).uri.toString();
+
+    if (location.startsWith(AppRoutes.home)) return 0;
+    if (location.startsWith(AppRoutes.allCourses) ||
+        location.startsWith(AppRoutes.course)) return 1;
+    if (location.startsWith(AppRoutes.gradebook)) return 2;
+    if (location.startsWith(AppRoutes.leaderboard)) return 3;
+    if (location.startsWith(AppRoutes.pathways) ||
+        location.startsWith(AppRoutes.pathway)) return 4;
+    if (location.startsWith(AppRoutes.socialWall)) return 5;
+
+    return 0; // default to Home
   }
 
-  void _handleCourseIdChanged(int? courseId, String? fullName) {
-    setState(() {
-      _courseId = courseId;
-      _fullName = fullName;
-      _coursesPageLoaded = true;
-      _updateScreens();
-    });
-  }
-
-  void _handleMilestoneIdChanged(int? courseId) {
-    setState(() {
-      _courseId = courseId;
-      _milestonePageLoaded = true;
-      _updateScreens();
-    });
+  Widget _wrapChildWithPage(Widget child) {
+    if (GoRouterState.of(context).uri.toString() == '/main/home') {
+      return HomePage(
+        courseId: _courseId,
+        fullName: _fullName,
+      );
+    }
+    return child;
   }
 }
 

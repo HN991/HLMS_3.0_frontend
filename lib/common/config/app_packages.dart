@@ -57,7 +57,7 @@ export 'package:hslms/common/components/round_button.dart';
 
 // --config sub folder--
 export 'package:hslms/common/config/app_providers.dart';
-export 'package:hslms/common/config/app_routes.dart';
+export 'package:hslms/common/config/app_router.dart';
 export 'package:hslms/common/config/environment.dart';
 
 // --styles sub folder--
@@ -188,8 +188,8 @@ export 'package:hslms/data/services/implementation/user_service_impl.dart';
 export 'package:hslms/utils/constants/app_api.dart';
 export 'package:hslms/utils/constants/app_fonts.dart';
 export 'package:hslms/utils/constants/app_images.dart';
+export 'package:hslms/utils/constants/app_routes.dart';
 export 'package:hslms/utils/constants/app_string.dart';
-export 'package:hslms/utils/helper/error_code_manager.dart';
 
 // --formatters sub folder--
 export 'package:hslms/utils/formatters/app_number_formats.dart';
@@ -200,6 +200,7 @@ export 'package:hslms/utils/helper/app_custom_responsive.dart';
 export 'package:hslms/utils/helper/app_futurebuilder.dart';
 export 'package:hslms/utils/helper/app_responsive.dart';
 export 'package:hslms/utils/helper/app_image_url_modifier.dart';
+export 'package:hslms/utils/helper/error_code_manager.dart';
 
 // -------------------views main folder--------------------
 // --pages sub folder--
